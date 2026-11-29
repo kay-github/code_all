@@ -1,0 +1,44 @@
+[
+  {
+    "date": "2026-10-21",
+    "issuer": "Meta",
+    "kind": "demand_context",
+    "summary": "全年资本开支区间从 1300–1450 亿美元收窄至 1350–1450 亿美元，含融资租赁本金。",
+    "source": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx"
+  },
+  {
+    "date": "2026-10-28",
+    "issuer": "Alphabet",
+    "kind": "demand_context",
+    "summary": "全年资本开支指引维持 1950–2050 亿美元。",
+    "source": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx"
+  },
+  {
+    "date": "2026-10-29",
+    "issuer": "Amazon",
+    "kind": "demand_context",
+    "summary": "2026 年现金资本开支预期约 2200 亿美元。",
+    "source": "https://ir.aboutamazon.com/files/doc_earnings/2026/q3/earnings-result/AMZN-Q3-2026-Earnings-Release.pdf"
+  },
+  {
+    "date": "2026-11-06",
+    "issuer": "中际旭创",
+    "kind": "demand_context",
+    "summary": "公司称三季度 800G、1.6T 订单均环比增长，产品价格和毛利率保持稳定。",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-11-06/1225660601.PDF"
+  },
+  {
+    "date": "2026-11-18",
+    "issuer": "新易盛",
+    "kind": "expansion",
+    "summary": "公司称未发生需求预期下修或砍单，成都、泰国快速增产，1.6T 已进入大规模放量。",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678180.PDF"
+  },
+  {
+    "date": "2026-11-24",
+    "issuer": "Applied Optoelectronics",
+    "kind": "contract",
+    "summary": "一家既有一级云客户承诺 2027 年最低采购约 15 亿美元 800G 模块，2028–2029 年最低采购约 7 亿美元激光器。",
+    "source": "https://investors.ao-inc.com/2026-11-24-AOI-Announces-Multi-Year-Long-Term-Agreement-with-Tier-1-Hyperscale-Datacenter-Customer"
+  }
+]

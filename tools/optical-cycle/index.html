@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="比较光伏历史大跌与光通信这一轮回撤，跟踪财报、资本开支和产业信号。">
+  <title>光通信周期观察｜大杂烩工具站</title>
+  <script src="/assets/site-theme.js"></script>
+  <link rel="stylesheet" href="/assets/workspace-theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-head">
+      <a href="/">← 工具站</a>
+      <h1>光通信周期观察</h1>
+      <p>用光伏历史对照这轮大跌，跟踪股价、订单与利润是否一起转弱。</p>
+    </header>
+    <nav aria-label="页内导航">
+      <a href="#watch">收盘信号</a><a href="#compare">走势对照</a><a href="#turning">光伏拐点</a><a href="#evidence">产业证据</a><a href="#rules">提醒规则</a>
+    </nav>
+    <section id="watch" class="panel" aria-labelledby="watch-title">
+      <div class="section-head"><h2 id="watch-title">收盘信号</h2><span id="as-of" class="muted"></span></div>
+      <div id="status" class="status" role="status">正在加载行情和财报</div>
+      <div id="market-summary" class="stats"></div>
+      <ul id="reasons"></ul>
+      <p id="coverage" class="muted"></p>
+    </section>
+
+    <section id="compare" class="panel" aria-labelledby="compare-title">
+      <div class="section-head"><h2 id="compare-title">走势对照</h2>
+        <label>查看
+          <select id="chart-mode">
+            <option value="overlay">两轮下跌 · 峰值对齐</option>
+            <option value="pv">光伏全程 · 2020–2024</option>
+            <option value="optical">光通信全程 · 2025–2026</option>
+          </select>
+        </label>
+      </div>
+      <p id="chart-caption" class="muted">峰值记作 100。第 0 天之后，两条线分别走自己的实际历史。</p>
+      <div id="legend" class="legend"></div>
+      <canvas id="chart" role="img" aria-label="历史收盘走势折线图。用图下滑块或关键节点查看具体数值。"></canvas>
+      <label class="chart-range"><span>查看日期</span><input type="range" id="chart-position" step="1" aria-describedby="chart-detail"></label>
+      <p id="chart-detail" class="chart-detail tabular" aria-live="polite"></p>
+      <div id="turn-buttons" class="chart-buttons" aria-label="关键节点"></div>
+      <div id="historical-moves" class="facts"></div>
+      <p class="muted">光伏用中证光伏产业指数和隆基绿能交叉核对。光通信用中际旭创、新易盛、天孚通信三股起点等权、持有不再平衡的样本组合。个股用后复权收盘价。图中约每五个交易日取一点，窗口极值和已列事件保留实际收盘日。对照图固定到 2026 年 11 月 27 日，收盘信号每日更新。</p>
+    </section>
+
+    <section id="turning" class="panel" aria-labelledby="turn-title">
+      <h2 id="turn-title">光伏什么时候进入戴维斯双杀</h2>
+      <ol class="timeline">
+        <li><b>2021 年末至 2022 年春 · 股价先跌</b><p>2022 年隆基归母净利润最终仍增 63.02%。当时的回撤首先体现估值收缩。随后指数强力反弹，隆基反弹高度较弱。</p></li>
+        <li><b>2022 年末至 2023 年中 · 供给变化可以观察</b><p>硅料在 2022 年 11 月底转跌。2023 年 5 月末，隆基同规格 M10 硅片报价降至 4.36 元/片，较前次报价低约 31%。上游降价一度修复组件利润，隆基 2023 年上半年归母净利仍增 41.63%。</p><a href="https://www.cccme.org.cn/model5-1/news/details.aspx?classid=3AFFFDC5D50285DC&id=C36DC24CF8951F3F81F49942C00590CF&xgid=F868932F64EB7AAF">机电商会</a> · <a href="https://www.longi.com/jp/news/2023-h1-business-results/">隆基半年业绩</a></li>
+        <li><b>2023 年第三季度至四季度 · 盈利开始确认</b><p>隆基第三季度归母净利 25.15 亿元，同比下滑 44.05%，第四季度亏损约 9.42 亿元。工信部统计 2023 年多晶硅、组件价格全年均跌超 50%。国内光伏新增装机仍大增，报价和盈利比装机量更能反映制造商景气。</p><a href="https://static.longi.com/601012_2024_04_30_2023_13dd4a776c.pdf">隆基 2023 年报</a> · <a href="https://www.miit.gov.cn/gxsj/tjfx/dzxx/art/2024/art_11f76ec1d5644c7d9ee6824202f86b7f.html">工信部 2023 数据</a></li>
+        <li><b>2024 年 · 双杀后进入亏损阶段</b><p>隆基一季度亏损 23.50 亿元，全年亏损 86.18 亿元。全国光伏新增装机约 2.78 亿千瓦、同比仍增 28%。</p><a href="https://static.cninfo.com.cn/finalpage/2025-04-30/1223421477.PDF">隆基 2024 年报</a> · <a href="https://www.nea.gov.cn/20250221/e10f363cabe3458aaf78ba4558970054/c.html">国家能源局</a></li>
+      </ol>
+      <details><summary>查看估值与滚动利润的记录</summary><div id="valuations" class="table-wrap"></div><p class="muted">东方财富历史市值和 TTM 市盈率。滚动归母利润按市值除以历史 PE 反推。亏损时 PE 显示“—”。中际旭创 2026 年 A/H 两地上市后沿用行情商统一市值口径，数值为估算。</p></details>
+    </section>
+
+    <section id="evidence" class="panel" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">产业证据</h2>
+      <h3>三家公司最新财报</h3>
+      <div id="financials" class="data-grid"></div>
+      <h3>四家云厂商的现金资本开支</h3>
+      <div id="buyers" class="data-grid"></div>
+      <p class="muted">SEC 现金流量表，按自然季度排列。各公司分别与自己的去年同期比较。云厂商总资本开支包含服务器、建筑和其他设备，只是光模块需求的间接线索。</p>
+      <h3>已核对的官方披露</h3>
+      <ul id="verified" class="evidence"></ul>
+      <details><summary>近期巨潮披露线索</summary><p class="muted">按公告标题抓取，方向需查正文。传闻与公告关键词均不直接触发升级。</p><ul id="disclosures" class="evidence"></ul></details>
+    </section>
+
+    <section id="rules" class="panel" aria-labelledby="rules-title">
+      <h2 id="rules-title">提醒规则</h2>
+      <div class="facts">
+        <div><b>黄色 · 一条线出现压力</b><p>行情同时满足 120 日内高点回撤至少 15%、近 20 日相对创业板跑输至少 8%、三股中至少两只跌破 60 日均线，或单家公司财报、单一云厂商、单条官方负面证据达到监测条件。</p></div>
+        <div><b>橙色 · 多项压力互证</b><p>两家供应商财报走弱、两家云厂商连续两季现金资本开支同比降至少 10%、两家独立主体披露利空，或行情走弱叠加一家供应商财报承压。</p></div>
+        <div><b>红色 · 产业信号共振</b><p>两家供应商盈利或毛利率承压，叠加两家云厂商资本开支连续下行，或两家独立主体披露利空且至少一条属于实际砍单或同规格产品降价。另一触发路径要求上述独立利空、两家公司财报压力及至少五日持续回撤同时出现。</p></div>
+      </div>
+      <p class="muted">回款压力以同季同比衡量。存货周转至少拉长 20 天或应收至少拉长 15 天，同时经营现金流/归母净利低于或等于 50%，或同比下降至少 20 个百分点。备货、信用期和产品组合变化均需结合公告核查。</p>
+      <p class="muted">交易日收盘后更新，橙色或红色升级触发微信提醒。参数为研究起点，适合跟踪证据变化。数据不足时暂停升级。</p>
+    </section>
+  </main>
+</body>
+</html>

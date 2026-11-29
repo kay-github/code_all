@@ -1,0 +1,211 @@
+{
+  "asOf": "2026-11-29",
+  "market": {
+    "date": "2026-11-27",
+    "members": [
+      {
+        "name": "中际旭创",
+        "drawdown": -62.45,
+        "dayReturn": 19.8
+      },
+      {
+        "name": "新易盛",
+        "drawdown": -62.71,
+        "dayReturn": 19.87
+      },
+      {
+        "name": "天孚通信",
+        "drawdown": -52.62,
+        "dayReturn": 19.36
+      }
+    ],
+    "peakDate": "2026-06-25",
+    "drawdown": -58.84,
+    "dayReturn": 19.66,
+    "relative20": 3.88,
+    "benchmarkDay": 11.61,
+    "belowMA60": 3,
+    "marketWeak": false,
+    "persistentWeak": false,
+    "source": "腾讯证券"
+  },
+  "coverageOk": true,
+  "gaps": [],
+  "freshFinance": 3,
+  "freshBuyers": 4,
+  "level": 2,
+  "label": "橙色 · 多项压力",
+  "reasons": [
+    "库存或应收周转变慢且回款承压 · 新易盛、天孚通信"
+  ],
+  "financials": [
+    {
+      "name": "中际旭创",
+      "period": "2026-09-30",
+      "announced": "2026-10-30",
+      "source": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300308&orgId=9900022016",
+      "profit": 85.87,
+      "revenueYoY": 171.83,
+      "profitYoY": 173.74,
+      "profitQoQ": 8.46,
+      "priorProfitYoY": 228.19,
+      "margin": 46.61,
+      "marginYoY": 3.82,
+      "priorMarginYoY": 4.93,
+      "inventoryDaysYoY": -13.39,
+      "receivableDaysYoY": -1.12,
+      "cashYoY": 46.81,
+      "cashConversion": 36.01,
+      "cashConversionYoY": -40.47,
+      "capexYoY": 467.4
+    },
+    {
+      "name": "新易盛",
+      "period": "2026-09-30",
+      "announced": "2026-10-30",
+      "source": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300502&orgId=9900026455",
+      "profit": 38.43,
+      "revenueYoY": 80.3,
+      "profitYoY": 61.15,
+      "profitQoQ": -19.07,
+      "priorProfitYoY": 100.4,
+      "margin": 46.27,
+      "marginYoY": -0.67,
+      "priorMarginYoY": 1.32,
+      "inventoryDaysYoY": 74.93,
+      "receivableDaysYoY": -4.8,
+      "cashYoY": -68.42,
+      "cashConversion": 12.88,
+      "cashConversionYoY": -60.42,
+      "capexYoY": 99.95
+    },
+    {
+      "name": "天孚通信",
+      "period": "2026-09-30",
+      "announced": "2026-10-29",
+      "source": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300394&orgId=9900023911",
+      "profit": 8.79,
+      "revenueYoY": 31.5,
+      "profitYoY": 55.3,
+      "profitQoQ": 23.47,
+      "priorProfitYoY": 26.79,
+      "margin": 65.05,
+      "marginYoY": 11.37,
+      "priorMarginYoY": 15.28,
+      "inventoryDaysYoY": 150.77,
+      "receivableDaysYoY": 34.55,
+      "cashYoY": 8.75,
+      "cashConversion": 70.16,
+      "cashConversionYoY": -21.57,
+      "capexYoY": 59.28
+    }
+  ],
+  "buyers": [
+    {
+      "name": "Alphabet",
+      "period": "2026-09-30",
+      "announced": "2026-10-29",
+      "cashCapex": 51.35,
+      "capexYoY": 114.4,
+      "priorCapexYoY": 100.14,
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.htm"
+    },
+    {
+      "name": "Amazon",
+      "period": "2026-09-30",
+      "announced": "2026-10-30",
+      "cashCapex": 77.26,
+      "capexYoY": 120.14,
+      "priorCapexYoY": 68.44,
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/0001018724-26-000040-index.htm"
+    },
+    {
+      "name": "Meta",
+      "period": "2026-09-30",
+      "announced": "2026-10-22",
+      "cashCapex": 33.94,
+      "capexYoY": 80.26,
+      "priorCapexYoY": 82.1,
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/0001628280-26-066773-index.htm"
+    },
+    {
+      "name": "Microsoft",
+      "period": "2026-09-30",
+      "announced": "2026-10-28",
+      "cashCapex": 39.37,
+      "capexYoY": 102.99,
+      "priorCapexYoY": 109.63,
+      "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.htm"
+    }
+  ],
+  "evidence": [
+    {
+      "date": "2026-11-24",
+      "issuer": "Applied Optoelectronics",
+      "kind": "contract",
+      "summary": "一家既有一级云客户承诺 2027 年最低采购约 15 亿美元 800G 模块，2028–2029 年最低采购约 7 亿美元激光器。",
+      "source": "https://investors.ao-inc.com/2026-11-24-AOI-Announces-Multi-Year-Long-Term-Agreement-with-Tier-1-Hyperscale-Datacenter-Customer"
+    },
+    {
+      "date": "2026-11-18",
+      "issuer": "新易盛",
+      "kind": "expansion",
+      "summary": "公司称未发生需求预期下修或砍单，成都、泰国快速增产，1.6T 已进入大规模放量。",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678180.PDF"
+    },
+    {
+      "date": "2026-11-06",
+      "issuer": "中际旭创",
+      "kind": "demand_context",
+      "summary": "公司称三季度 800G、1.6T 订单均环比增长，产品价格和毛利率保持稳定。",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-11-06/1225660601.PDF"
+    },
+    {
+      "date": "2026-10-29",
+      "issuer": "Amazon",
+      "kind": "demand_context",
+      "summary": "2026 年现金资本开支预期约 2200 亿美元。",
+      "source": "https://ir.aboutamazon.com/files/doc_earnings/2026/q3/earnings-result/AMZN-Q3-2026-Earnings-Release.pdf"
+    },
+    {
+      "date": "2026-10-28",
+      "issuer": "Alphabet",
+      "kind": "demand_context",
+      "summary": "全年资本开支指引维持 1950–2050 亿美元。",
+      "source": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx"
+    },
+    {
+      "date": "2026-10-21",
+      "issuer": "Meta",
+      "kind": "demand_context",
+      "summary": "全年资本开支区间从 1300–1450 亿美元收窄至 1350–1450 亿美元，含融资租赁本金。",
+      "source": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx"
+    }
+  ],
+  "disclosures": [
+    {
+      "name": "新易盛",
+      "date": "2026-11-18",
+      "title": "关于公司近期生产经营情况的公告",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678180.PDF"
+    },
+    {
+      "name": "中际旭创",
+      "date": "2026-10-30",
+      "title": "2026年三季度报告",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF"
+    },
+    {
+      "name": "新易盛",
+      "date": "2026-10-30",
+      "title": "2026年三季度报告",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF"
+    },
+    {
+      "name": "天孚通信",
+      "date": "2026-10-29",
+      "title": "2026年三季度报告",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225634414.PDF"
+    }
+  ]
+}
