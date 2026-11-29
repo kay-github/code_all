@@ -75,16 +75,70 @@ details[open] summary { margin-bottom: 8px; }
   th, td:last-child { font-size: 12px; }
 }
 
-#forward-trial { scroll-margin-top: 12px; }
-#trial-status, #trial-evaluation, #trial-signal-date { font-size: 13px; margin-bottom: 8px; }
-#trial-evaluation { margin-top: 8px; }
+.heading .section-links { justify-content: flex-start; gap: 8px; margin-top: 12px; }
+.section-links a {
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+.section-links a:hover { background: var(--accent-soft); }
+#live-signals, #forward-trial { scroll-margin-top: 12px; }
+
+#forward-trial {
+  --trial-trend: var(--accent);
+  --trial-incumbent: var(--positive);
+  --trial-equal: var(--negative);
+}
+#trial-status, #trial-evaluation, #trial-signal-date { font-size: 13px; }
+#trial-status { margin-bottom: 8px; }
+.trial-checkpoint { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 26%); align-items: center; gap: 10px; }
+.trial-checkpoint p { margin: 0; }
+.trial-checkpoint progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.trial-metrics, .trial-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.trial-metrics { margin: 12px 0; }
+.trial-metric, .trial-signals li { padding: 10px 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.trial-metric:first-child { border-color: var(--accent); }
+.trial-metric h3, .trial-signals h3 { margin: 0; }
+.trial-net small { color: var(--muted); font-size: 12px; }
+.trial-metric strong { display: block; font-size: clamp(20px, 4vw, 30px); line-height: 1.25; margin: 3px 0; }
+.trial-metric dl { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 0; }
+.trial-metric dt, .trial-metric dd { display: inline; margin: 0; font-size: 12px; }
+.trial-metric dt { color: var(--muted); margin-right: 4px; }
+.trial-figure { margin: 12px 0; padding: 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 8px; }
+.trial-figure .section-head { margin-bottom: 4px; }
+.trial-figure h3 { margin: 0; }
+.trial-legend, .trial-signals { margin: 0; list-style: none; padding: 0; }
+.trial-legend { display: flex; flex-wrap: wrap; column-gap: 14px; font-size: 12px; }
+.trial-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.trial-legend li::before { content: ""; width: 16px; border-top: 2px solid; }
+.trial-legend .trial-line-trend::before { border-color: var(--trial-trend); }
+.trial-legend .trial-line-incumbent::before { border-color: var(--trial-incumbent); border-top-style: dashed; }
+.trial-legend .trial-line-equal::before { border-color: var(--trial-equal); border-top-style: dotted; }
+#trial-chart { display: block; width: 100%; height: 190px; }
+#trial-chart-caption { font-size: 12px; color: var(--muted); }
 #trial-data details { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line); }
 #trial-data details table { margin-top: 8px; }
-#trial-results th[scope="row"], #trial-stress-results th[scope="row"] { text-align: left; background: transparent; border-bottom: 1px solid var(--line); }
-.trial-signals { margin: 0; list-style: none; padding: 0; }
-.trial-signals li { background: var(--inset); border-radius: 7px; padding: 7px 10px; margin-top: 6px; }
-.trial-signals p { font-size: 13px; }
+#trial-stress-results th[scope="row"] { text-align: left; background: transparent; border-bottom: 1px solid var(--line); }
+.trial-signals { margin-top: 8px; }
+.trial-signals p { font-size: 13px; overflow-wrap: anywhere; }
+.trial-signals .trial-execution { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.trial-signals .trial-pending { color: var(--accent); font-weight: 600; }
 #trial-days .ticker { white-space: normal; }
+#trial-more { margin-top: 8px; }
+@media (max-width: 620px) {
+  .trial-metrics, .trial-signals { grid-template-columns: 1fr; }
+  .trial-metric { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .trial-net { text-align: right; }
+  .trial-metric dl { grid-column: 1 / -1; margin-top: 2px; }
+}
 @media (max-width: 420px) {
-  #trial-days td { font-size: 12px; }
+  #trial-history table { table-layout: fixed; }
+  #trial-history th:first-child { width: 27%; }
+  #trial-days td { font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+  #trial-days .ticker { font-size: 11px; }
+  .trial-figure { padding: 8px; }
+  #trial-chart { height: 165px; }
 }

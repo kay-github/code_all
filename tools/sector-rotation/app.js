@@ -88,23 +88,25 @@
     element('status').parentElement.dataset.level = notice ? 'notice' : 'normal';
   }
 
-  async function request(path) {
-    const response = await fetch(path, { cache: 'no-cache', signal: AbortSignal.timeout(8_000) });
+  async function request(path, manual = false) {
+    const response = await fetch(path, { cache: manual ? 'no-cache' : 'default', signal: AbortSignal.timeout(8_000) });
     if (!response.ok) throw Error('快照读取失败');
     const data = await response.json();
     if (data.schema !== 1 || !data.current?.length) throw Error('快照格式无效');
     return data;
   }
 
-  async function refresh() {
+  async function refresh(manual = false) {
     if (busy) return;
     busy = true;
     element('refresh').disabled = true;
     try {
-      const data = await request('/api/investment-market?view=sector-rotation');
-      if (!snapshot || data.asOf >= snapshot.asOf) render(data);
+      const data = await request('/api/investment-market?view=sector-rotation', manual);
+      if (!snapshot || data.asOf > snapshot.asOf ||
+          (data.asOf === snapshot.asOf && !data.fallback &&
+            (snapshot.fallback || data.generatedAt !== snapshot.generatedAt))) render(data);
       const older = snapshot.asOf < expectedWorkday();
-      const notice = older || data.fallback;
+      const notice = older || data.fallback || data.asOf < snapshot.asOf;
       status(older ? '最新核对日期较早，可能遇到休市或更新延迟' : data.fallback ? '已载入发布快照' : '已载入收盘快照', notice);
     } catch {
       try {
@@ -121,7 +123,7 @@
 
   element('theme').addEventListener('click', () => window.ToolSiteTheme.toggle());
   element('filter').addEventListener('change', renderRanking);
-  element('refresh').addEventListener('click', refresh);
+  element('refresh').addEventListener('click', () => refresh(true));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60_000);
   refresh();

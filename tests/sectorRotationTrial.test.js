@@ -101,3 +101,46 @@ test('预启动仅登记计划，首日刷新后同日重试不会重复计费',
   assert.equal(retry.status, 'current');
   assert.equal(row.value, state);
 });
+
+function mockPriceSource(data, requests) {
+  return async input => {
+    const url = new URL(input);
+    const code = url.searchParams.get('secid').split('.')[1];
+    const mode = url.searchParams.get('fqt');
+    const execution = url.searchParams.get('fields2').includes('f56');
+    const start = url.searchParams.get('beg'), end = url.searchParams.get('end');
+    const signed = mode === '1' ? data.front : execution ? data.raw : data.adjusted;
+    const series = signed[code] ?? data.adjusted[SECTORS[0].code];
+    const klines = data.dates.filter(date => {
+      const compact = date.replaceAll('-', '');
+      return compact >= start && compact <= end;
+    }).map(date => {
+      const { open, close, volume, previousClose } = series.get(date);
+      return execution
+        ? [date, open, close, volume, close - previousClose].join(',')
+        : [date, open, close].join(',');
+    });
+    requests.push({ code, mode, rows: klines.length });
+    return { ok: true, async json() { return { data: { code, klines } }; } };
+  };
+}
+
+test('按记账阶段取数，普通日 11 个请求，调仓执行日才取原始成交行情', async () => {
+  const data = market('2026-12-02');
+  const seedState = trial.initialState(seed);
+  const options = { from: '2026-02-01' };
+  for (const [state, through, count] of [
+    [seedState, '2026-11-30', 31],
+    [trial.advance(seedState, data, time('2026-11-30')), '2026-12-01', 21],
+    [trial.advance(seedState, data, time('2026-12-01')), '2026-12-02', 11],
+    [seedState, '2026-12-02', 31],
+  ]) {
+    const requests = [];
+    const sparse = await trial.loadMarket({ ...options, through, state, fetcher: mockPriceSource(data, requests) });
+    assert.equal(requests.length, count);
+    assert.ok(requests.filter(request => request.code !== '000001' && request.mode === '0')
+      .every(request => request.rows <= 3));
+    assert.ok(requests.filter(request => request.mode === '1').every(request => request.rows === 21));
+    assert.deepEqual(trial.advance(state, sparse, time(through)), trial.advance(state, data, time(through)));
+  }
+});

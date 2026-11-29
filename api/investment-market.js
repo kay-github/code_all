@@ -106,6 +106,22 @@ async function sentiment(section) {
   return Object.fromEntries(await Promise.all(keys.map(async key => [key, await sentimentSections[key]()])));
 }
 
+function sendRotationSnapshot(req, res, value) {
+  const body = JSON.stringify(value);
+  const etag = '"' + createHash('sha256').update(body).digest('base64url') + '"';
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, must-revalidate');
+  res.setHeader('ETag', etag);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  const validators = String(req.headers?.['if-none-match'] ?? '').split(',')
+    .map(value => value.trim().replace(/^W\//, ''));
+  if (validators.includes(etag) || validators.includes('*')) {
+    res.statusCode = 304;
+    return res.end();
+  }
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  return res.end(body);
+}
 module.exports = async function handler(req, res) {
   try {
     const authorization = req.headers?.authorization;
@@ -173,7 +189,9 @@ module.exports = async function handler(req, res) {
       if (req.method !== 'GET') return sendJson(res, 405, { error: '只支持 GET' });
       const saved = await store.read(rotation.PATH).catch(() => null);
       const snapshot = saved?.value?.schema === seed.schema && saved.value.asOf >= seed.asOf ? saved.value : null;
-      return sendJson(res, 200, snapshot || { ...seed, fallback: true });
+      return snapshot
+        ? sendRotationSnapshot(req, res, snapshot)
+        : sendJson(res, 200, { ...seed, fallback: true });
     }
     if (req.query?.view === 'sector-rotation-trial') {
       const trial = require('../lib/sectorRotationTrial');
@@ -191,7 +209,8 @@ module.exports = async function handler(req, res) {
       }
       if (req.method !== 'GET') return sendJson(res, 405, { error: '只支持 GET' });
       const saved = await store.read(trial.PATH);
-      return sendJson(res, 200, trial.published(saved?.value, seed));
+      const snapshot = trial.published(saved?.value, seed);
+      return saved ? sendRotationSnapshot(req, res, snapshot) : sendJson(res, 200, snapshot);
     }
     if (req.query?.view === 'crowding') {
       if (req.method === 'POST') {
