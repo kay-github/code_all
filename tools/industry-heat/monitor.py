@@ -45,7 +45,7 @@ def main():
         phase = group["phase"]
         signal = {"phase": phase, "date": date, "heat": round(group["heat_score"], 1),
                   "drawdown": latest["drawdown"], "profit_growth_1y": latest["profit_growth_1y"],
-                  "pb_percentile_3y": latest["pb_percentile_3y"], "quality_ok": latest["quality_ok"] if "quality_ok" in latest else group["quality"]["valuation_coverage_positive_pe"] >= 0.5}
+                  "pb_percentile_3y": latest["pb_percentile_3y"], "quality_ok": group["quality"]["valuation_coverage"] >= 0.8}
         monitor["groups"][key] = signal
         old_phase = state.get(key, {}).get("phase")
         important = phase in ("overheat", "double_kill", "deep_pullback")
@@ -68,7 +68,7 @@ def main():
         elif recovered and signal["quality_ok"]:
             messages.append((f"风险状态降级｜{group['config']['name']}",
                              f"{group['config']['name']}已从{old_phase}转为{phase}，交易日{date}。\n降级不等于基本面出清，请继续核查供给证据。\nhttps://1.688680.xyz/industry-heat"))
-        if not state.get(key) or old_phase != phase or state.get(key, {}).get("date") != date:
+        if not state.get(key) or old_phase != phase or state.get(key, {}).get("date") != date or state.get(key) != signal:
             next_state[key] = signal
     token = os.environ.get("MONITOR_SECRET")
     results = []

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:30:41.067511+08:00",
+  "generated_at": "2026-11-29T14:37:44.277539+08:00",
   "groups": {
     "solar": {
       "config": {
@@ -38104,6 +38104,7 @@
         }
       ],
       "quality": {
+        "valuation_coverage": 1.0,
         "valuation_coverage_positive_pe": 0.25,
         "note": "固定当前成分池，存在幸存者偏差；负PE不进入PE中位数，但计入隐含净利润。"
       },
@@ -77442,6 +77443,7 @@
         }
       ],
       "quality": {
+        "valuation_coverage": 1.0,
         "valuation_coverage_positive_pe": 0.9166666666666666,
         "note": "固定当前成分池，存在幸存者偏差；负PE不进入PE中位数，但计入隐含净利润。"
       },

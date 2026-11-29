@@ -53,6 +53,7 @@ def build_group(group, key, prices, values):
     metrics["pe_positive_median"] = pos_pe.median(axis=1)
     metrics["pb_median"] = pb.median(axis=1)
     metrics["pe_coverage"] = (pe > 0).sum(axis=1) / valid
+    metrics["valuation_coverage"] = pe.notna().sum(axis=1) / valid
     metrics["net_profit"] = net_profit
     metrics["profit_growth_1y"] = net_profit / net_profit.shift(252) - 1
     metrics["ma60"] = basket.rolling(60, min_periods=30).mean()
@@ -151,7 +152,8 @@ def build_public(m, valid):
             "latest_date": m.index[-1],
             "phase": phase, "phase_label": label, "heat_score": heat,
             "history": history.to_dict(orient="records"),
-            "quality": {"valuation_coverage_positive_pe": float(latest.pe_coverage),
+            "quality": {"valuation_coverage": float(latest.valuation_coverage),
+                        "valuation_coverage_positive_pe": float(latest.pe_coverage),
                         "note": "固定当前成分池，存在幸存者偏差；负PE不进入PE中位数，但计入隐含净利润。"}}
 
 
