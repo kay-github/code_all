@@ -4,11 +4,12 @@ const byId = id => document.getElementById(id);
 const p = (value, unit = '%') => value == null ? '—' : `${value > 0 ? '+' : ''}${value.toFixed(1)}${unit}`;
 const fixed = (value, unit = '') => value == null ? '—' : `${value.toFixed(1)}${unit}`;
 const day = value => Date.parse(`${value}T00:00:00Z`) / 86400000;
-const colors = ['#8270de', '#0e8ca4', '#c07d25', '#ba5468'];
+const colors = {pv: '#8269dd', optical: '#0b8da8'};
+const names = {pv: '中证光伏产业指数', optical: '中证全指通信设备指数'};
 const chart = byId('chart');
 const mode = byId('chart-mode');
 const range = byId('chart-position');
-let historyData;
+let researchData;
 let view;
 
 function el(tag, text, parent) {
@@ -91,156 +92,280 @@ function snapshot(data) {
   }
 }
 
-function buildSeries(key, name, color, baseDate, min, max, dashed = false) {
-  const values = historyData.series[key];
-  const base = values.find(row => row[0] === baseDate)[1];
-  return {key, name, color: colors[color], dashed, values: values.map(([date, value]) => ({
-    date, y: 100 * value / base, x: day(date) - day(baseDate)
-  })).filter(row => row.x >= min && row.x <= max)};
+function chartSeries(group, name, low, min, max) {
+  const closes = researchData.series[group];
+  const start = low ? closes.findIndex(row => row[0] === low) : 0;
+  const first = Math.max(min, -start);
+  const last = Math.min(max, closes.length - 1 - start);
+  const base = closes[start][1];
+  const points = closes.slice(start + first, start + last + 1).map(([date, close], i) => ({
+    date, close, x: first + i, y: 100 * close / base
+  }));
+  return {name, first, points, color: colors[group], dashed: group === 'optical'};
 }
 
-function nearest(points, x) {
-  if (!points.length || x < points[0].x - 5 || x > points.at(-1).x + 5) return null;
-  return points.reduce((a, b) => Math.abs(a.x - x) <= Math.abs(b.x - x) ? a : b);
-}
+const session = number => number === 0 ? 'T+0' : 'T' + (number > 0 ? '+' : '−') + Math.abs(number);
+const decimal = number => number == null ? '—' : number.toFixed(2);
+const signed = number => number == null ? '—' : (number > 0 ? '+' : '') + number.toFixed(2) + '%';
+const monthDay = date => date.slice(5).replace('-', '/');
 
 function draw() {
   if (!view) return;
   const rect = chart.getBoundingClientRect();
   if (rect.width < 1) return;
-  const pixelRatio = window.devicePixelRatio || 1;
-  chart.width = rect.width * pixelRatio;
-  chart.height = rect.height * pixelRatio;
+  const density = window.devicePixelRatio || 1;
+  chart.width = Math.round(rect.width * density);
+  chart.height = Math.round(rect.height * density);
   const ctx = chart.getContext('2d');
-  ctx.scale(pixelRatio, pixelRatio);
+  ctx.scale(density, density);
   const theme = getComputedStyle(chart);
-  const width = rect.width, height = rect.height;
-  const left = 44, right = width - 13, top = 14, bottom = height - 30;
-  const {min, max, series} = view;
-  const step = view.yMax > 380 ? 200 : (view.yMax > 190 ? 50 : 25);
-  const high = Math.ceil(view.yMax / step) * step;
-  const xx = value => left + (right - left) * (value - min) / (max - min);
-  const yy = value => bottom - (bottom - top) * value / high;
+  const width = rect.width;
+  const left = 43, right = width - 17, top = 14, bottom = rect.height - 30;
+  const {min, max, series, aligned, event, yMin, yMax} = view;
+  const step = yMax - yMin > 250 ? 100 : yMax - yMin > 125 ? 50 : 25;
+  const low = Math.floor(yMin / step) * step;
+  const high = Math.ceil(yMax / step) * step;
+  const xx = x => left + (right - left) * (x - min) / (max - min);
+  const yy = y => bottom - (bottom - top) * (y - low) / (high - low);
+  const marker = Number(range.value);
+  const lineColor = theme.getPropertyValue('--line');
+  const controlColor = theme.getPropertyValue('--control-line');
+
   ctx.font = '11px system-ui,sans-serif';
   ctx.fillStyle = theme.getPropertyValue('--muted');
-  ctx.strokeStyle = theme.getPropertyValue('--line');
   ctx.textAlign = 'right';
-  for (let n = 0; n <= high; n += step) {
+  for (let n = low; n <= high; n += step) {
     const y = yy(n);
-    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-    ctx.fillText(n.toString(), left - 6, y + 4);
+    ctx.strokeStyle = n === 100 ? controlColor : lineColor;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+    ctx.stroke();
+    ctx.fillText(String(n), left - 6, y + 4);
   }
-  const axisSteps = width > 600 ? 6 : 4;
+
+  const tickCount = width > 630 ? 6 : 4;
+  const ticks = aligned ? [min, -60, 0, 20, 60].filter((n, i, list) => n >= min && list.indexOf(n) === i)
+    : Array.from({length: tickCount + 1}, (_, i) => Math.round(max * i / tickCount));
   ctx.textAlign = 'center';
-  for (let i = 0; i <= axisSteps; i++) {
-    const x = Math.round(min + (max - min) * i / axisSteps);
-    const text = view.overlay ? `${x > 0 ? '+' : ''}${x}天` :
-      new Date((day(view.base) + x) * 86400000).toISOString().slice(2, 10);
-    const edge = ctx.measureText(text).width / 2 + 2;
-    ctx.fillText(text, Math.max(edge, Math.min(width - edge, xx(x))), bottom + 21);
+  for (const x of ticks) {
+    const date = series[0].points[x]?.date;
+    const label = aligned ? session(x) : (width > 630 ? date : date.slice(2));
+    const edge = ctx.measureText(label).width / 2 + 3;
+    ctx.fillText(label, Math.max(edge, Math.min(width - edge, xx(x))), bottom + 20);
   }
-  if (view.overlay) {
-    ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(xx(0), top); ctx.lineTo(xx(0), bottom); ctx.stroke();
+
+  const eventDates = event ? [event.indexBefore, event.indexAfter].filter(Boolean) : [];
+  const eventPoints = eventDates.map(date => series[0].points.find(point => point.date === date)?.x).filter(x => x != null);
+  if (eventPoints.length === 2) {
+    ctx.fillStyle = theme.getPropertyValue('--group-bg');
+    ctx.fillRect(xx(eventPoints[0]), top, Math.max(3, xx(eventPoints[1]) - xx(eventPoints[0])), bottom - top);
   }
-  let detail = [];
-  const cursor = +range.value;
-  const marker = xx(cursor);
-  ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(marker, top); ctx.lineTo(marker, bottom); ctx.stroke();
+  ctx.setLineDash([3, 4]);
+  for (const x of new Set([...(aligned ? [0] : eventPoints), marker])) {
+    ctx.strokeStyle = controlColor;
+    ctx.beginPath();
+    ctx.moveTo(xx(x), top);
+    ctx.lineTo(xx(x), bottom);
+    ctx.stroke();
+  }
+
+  const detail = byId('chart-detail');
+  detail.replaceChildren();
+  if (aligned) el('b', session(marker), detail);
   for (const line of series) {
     ctx.strokeStyle = line.color;
-    ctx.lineWidth = 2.2;
-    ctx.setLineDash(line.dashed ? [5, 4] : []);
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash(line.dashed ? [6, 4] : []);
     ctx.beginPath();
-    line.values.forEach((point, i) => i ? ctx.lineTo(xx(point.x), yy(point.y)) : ctx.moveTo(xx(point.x), yy(point.y)));
+    line.points.forEach((point, i) => {
+      if (i) ctx.lineTo(xx(point.x), yy(point.y));
+      else ctx.moveTo(xx(point.x), yy(point.y));
+    });
     ctx.stroke();
-    const point = nearest(line.values, cursor);
-    if (!point) continue;
-    detail.push(`${line.name} ${point.date} · ${fixed(point.y)}`);
-    ctx.fillStyle = line.color;
-    ctx.beginPath(); ctx.arc(xx(point.x), yy(point.y), 3.7, 0, Math.PI * 2); ctx.fill();
+    const point = line.points[marker - line.first];
+    const value = point ? point.date + ' · ' + (aligned ? signed(point.y - 100) : decimal(point.close) + ' 点') : '尚未走到';
+    el('span', line.name + '　' + value, detail);
+    if (point) {
+      ctx.fillStyle = line.color;
+      ctx.beginPath();
+      ctx.arc(xx(point.x), yy(point.y), 3.5, 0, 2 * Math.PI);
+      ctx.fill();
+    }
   }
-  byId('chart-detail').textContent = detail.join('　｜　') || '这一日无对应收盘数据';
+  range.setAttribute('aria-valuetext', detail.textContent);
 }
 
 function jump(label, destination) {
   const button = el('button', label, byId('turn-buttons'));
   button.type = 'button';
-  button.addEventListener('click', () => { range.value = destination; draw(); });
+  button.addEventListener('click', () => {
+    range.value = destination;
+    draw();
+  });
 }
 
-function setupChart() {
-  const {pv, longi, optical} = historyData.summary;
-  const layout = mode.value;
-  const overlay = layout === 'overlay';
-  const base = overlay ? pv.peak : (layout === 'pv' ? historyData.series.pv[0][0] : '2025-04-07');
-  const min = overlay ? -310 : 0;
-  const max = overlay ? 335 : day(layout === 'pv' ? '2024-12-31' : historyData.comparisonDate) - day(base);
-  if (overlay) {
-    byId('chart-caption').textContent = '峰值记作 100。横轴是各自距离峰值的自然日，光通信线止于已有行情。';
-  } else {
-    byId('chart-caption').textContent = `起点 ${base} 记作 100，按实际日期显示。`;
-  }
-  let series;
-  if (overlay) series = [buildSeries('pv', '光伏指数', 0, pv.peak, min, max), buildSeries('optical', '光通信三股', 1, optical.peak, min, max),
-    buildSeries('longi', '隆基绿能', 2, longi.peak, min, max, true)];
-  else if (layout === 'pv') series = [buildSeries('pv', '光伏指数', 0, base, min, max), buildSeries('longi', '隆基绿能', 2, base, min, max, true)];
-  else series = [buildSeries('optical', '光通信三股', 1, base, min, max), buildSeries('benchmark', '创业板指', 0, base, min, max, true)];
-  view = {overlay, base, min, max, series, yMax: Math.max(...series.flatMap(line => line.values.map(row => row.y)))};
+function setupChart(event = null) {
+  const selected = mode.value;
+  const historical = selected === 'pv2021' || selected === 'pv2022';
+  const {phases, horizons, series: allCloses} = researchData;
+  const optical = phases.optical;
+  const peakOffset = item => {
+    const closes = allCloses[item.group];
+    return closes.findIndex(row => row[0] === item.peak) - closes.findIndex(row => row[0] === item.low);
+  };
+  const min = historical ? Math.min(peakOffset(phases[selected]), peakOffset(optical)) : 0;
+  const max = historical ? horizons.at(-1) : allCloses[selected].length - 1;
+  const series = historical
+    ? [phases[selected], optical].map(item => chartSeries(item.group, item.name, item.low, peakOffset(item), max))
+    : [chartSeries(selected, names[selected], null, min, max)];
+  const values = series.flatMap(line => line.points.map(point => point.y));
+  view = {aligned: historical, min, max, series, event, yMin: Math.min(100, ...values), yMax: Math.max(101, ...values)};
+  const eventPosition = event ? series[0].points.findIndex(point => point.date === (event.indexAfter ?? event.indexBefore)) : -1;
   range.min = min;
   range.max = max;
-  range.value = overlay ? 0 : max;
+  range.value = historical ? Math.min(max, optical.elapsed) : (eventPosition >= 0 ? eventPosition : max);
+  const caption = historical
+    ? '低点收盘记作 100，横轴为距各自低点的交易日。通信设备行情截至 ' + researchData.comparisonDate + '。'
+    : '起点 ' + series[0].points[0].date + ' 记作 100，横轴标示实际交易日期。';
+  byId('chart-caption').textContent = event
+    ? caption + ' 已定位 ' + event.date + ' ' + event.issuer + '，公告窗口 ' + (event.indexBefore ?? '无前值') + ' 至 ' + (event.indexAfter ?? '待后续收盘') + '。'
+    : caption;
   byId('legend').replaceChildren();
+  byId('turn-buttons').replaceChildren();
   for (const line of series) {
     const token = el('span', line.name, byId('legend'));
     token.style.setProperty('--legend', line.color);
     token.classList.toggle('dashed', line.dashed);
   }
-  byId('turn-buttons').replaceChildren();
-  if (overlay) {
-    jump('各自峰值', 0);
-    jump('光通信低点', day(optical.trough) - day(optical.peak));
-    jump('11 月 27 日', day(optical.rebound) - day(optical.peak));
-    jump('光伏低点', day(pv.trough) - day(pv.peak));
-    jump('光伏反弹顶', day(pv.rebound) - day(pv.peak));
-  } else if (layout === 'pv') {
-    jump('2022 年春低点', day(pv.trough) - day(base));
-    jump('2022 年夏反弹顶', day(pv.rebound) - day(base));
-    jump('2023 年硅片降价', day('2023-05-29') - day(base));
-    jump('2023 年三季报', day('2023-10-31') - day(base));
+  if (historical) {
+    for (const n of [0, ...horizons]) jump(session(n), n);
   } else {
-    jump('2026 年本轮高点', day(optical.peak) - day(base));
-    jump('本轮低点', day(optical.trough) - day(base));
-    jump('最新收盘', max);
+    const phase = phases[selected === 'pv' ? 'pv2022' : 'optical'];
+    for (const [label, date] of [['阶段高点', phase.peak], ['阶段低点', phase.low]]) {
+      jump(label, series[0].points.findIndex(point => point.date === date));
+    }
+    jump(event ? '研究末日' : '最后收盘', max);
   }
   draw();
 }
 
-function comparison(data) {
-  historyData = data;
-  const {pv, longi, optical, opticalAutumn} = data.summary;
-  for (const [label, block] of [['光伏指数', pv], ['隆基绿能', longi], ['光通信三股 · 六月高点', optical], ['光通信三股 · 九月高点', opticalAutumn]]) {
-    const item = el('div', null, byId('historical-moves'));
-    el('b', label, item);
-    el('p', `${block.peak} → ${block.trough}　${p(block.drawdown)}`, item);
-    el('p', `至 ${block.rebound}　反弹 ${p(block.bounce)}，距前高 ${p(block.distance)}`, item);
-  }
-  const table = el('table', null, byId('valuations'));
+function dataTable(id, labels, caption) {
+  const table = el('table', null, byId(id));
+  if (caption) el('caption', caption, table);
   const header = el('tr', null, el('thead', null, table));
-  for (const label of ['样本与日期', '收盘价（元）', 'PE TTM（倍）', '滚动利润（亿元）']) el('th', label, header).scope = 'col';
-  const body = el('tbody', null, table);
-  for (const code of ['601012', '300308']) {
-    for (const [date, row] of Object.entries(data.valuation[code] ?? {})) {
-      const tr = el('tr', null, body);
-      el('td', `${code === '601012' ? '隆基' : '中际'} ${date}`, tr);
-      for (const number of [row.close, row.pe, row.profitTTM]) el('td', fixed(number), tr);
+  for (const label of labels) el('th', label, header).scope = 'col';
+  return el('tbody', null, table);
+}
+
+function rowHeader(row, label) {
+  const head = el('th', label, row);
+  head.scope = 'row';
+  return head;
+}
+
+function phaseTable(data) {
+  const phases = [data.phases.pv2021, data.phases.pv2022, data.phases.optical];
+  const body = dataTable('phase-windows', ['低点后', '光伏 2021 年初', '光伏 2022 年春', '通信设备本轮'],
+    '低点后同一交易日的累计涨幅');
+  for (const n of data.horizons) {
+    const tr = el('tr', null, body);
+    rowHeader(tr, session(n));
+    for (const phase of phases) {
+      const observed = phase.windows[n];
+      const cell = el('td', null, tr);
+      if (observed) {
+        el('strong', signed(observed.return), cell);
+        el('small', monthDay(observed.date), cell).title = observed.date;
+      } else {
+        el('span', '未到', cell).className = 'muted';
+      }
     }
   }
-  mode.addEventListener('change', setupChart);
+
+  const methodology = dataTable('phase-method', ['阶段', '选择前高的区间', '寻找低点截至']);
+  for (const phase of phases) {
+    const item = el('div', null, byId('historical-moves'));
+    el('b', phase.name, item);
+    el('p', '峰谷回撤 ' + signed(phase.drawdown), item);
+    el('p', phase.peak + ' → ' + phase.low, item).className = 'muted';
+    const fifth = phase.windows[5];
+    if (fifth) el('p', 'T+5 仍距前高 ' + signed(fifth.distance) + ' · 收复跌幅 ' + decimal(fifth.recovered) + '%', item).className = 'muted';
+    const tr = el('tr', null, methodology);
+    rowHeader(tr, phase.name);
+    el('td', phase.peakOpen + ' 至 ' + phase.peakClose, tr);
+    el('td', phase.lowThrough, tr);
+  }
+}
+
+function valuationTable(data) {
+  const body = dataTable('valuations', ['估值样本', '收盘 A / H', 'A / H 股数', '人民币 / 港元', '市值（亿元）', 'TTM 净利（亿元）', 'PE（倍）', '已知财务披露']);
+  const shares = new Intl.NumberFormat('zh-CN');
+  for (const [code, rows] of Object.entries(data.valuations)) {
+    for (const row of rows) {
+      const tr = el('tr', null, body);
+      const cell = rowHeader(tr, (code === '601012' ? '隆基 ' : '中际 ') + row.date);
+      el('small', row.label, cell);
+      el('td', decimal(row.aClose) + (row.hClose ? ' / ' + decimal(row.hClose) : ''), tr);
+      el('td', shares.format(row.aShares) + (row.hShares ? ' / ' + shares.format(row.hShares) : ''), tr);
+      el('td', row.cnyPerHkd?.toFixed(4) ?? '—', tr);
+      for (const value of [row.marketCap, row.ttm, row.pe]) el('td', decimal(value), tr);
+      const filing = el('td', row.financialPeriod, tr);
+      source(row.financialDate, row.financialSource, el('small', null, filing));
+    }
+  }
+}
+
+function announcements(events) {
+  for (const event of events) {
+    const li = el('li', null, byId(event.group + '-events'));
+    const metadata = el('div', null, li);
+    metadata.className = 'event-meta';
+    el('time', event.date, metadata).dateTime = event.date;
+    el('span', event.issuer + ' · ' + event.kind, metadata);
+    el('b', event.title, li);
+    el('p', event.note, li);
+
+    const metrics = el('p', null, li);
+    metrics.className = 'event-metrics muted tabular';
+    const company = event.group === 'pv' ? '隆基' : '中际';
+    const before = event.before ? decimal(event.before.pe) : '缺前值';
+    const after = event.indexAfter ? decimal(event.after?.pe) : '待后续收盘';
+    el('span', company + ' PE（倍） ' + before + ' → ' + after, metrics);
+    if (event.before && event.after && event.before.ttm !== event.after.ttm) {
+      el('span', '滚动净利（亿元） ' + decimal(event.before.ttm) + ' → ' + decimal(event.after.ttm), metrics);
+    }
+    const dateRange = (event.indexBefore ?? '缺前值') + ' → ' + (event.indexAfter ?? '待后续收盘');
+    el('span', dateRange + (event.indexReturn == null ? '' : ' · 指数 ' + signed(event.indexReturn)), metrics);
+
+    const actions = el('div', null, li);
+    actions.className = 'event-actions';
+    source('披露来源', event.source, actions);
+    const locate = el('button', '图上定位', actions);
+    locate.type = 'button';
+    locate.setAttribute('aria-label', '在图上定位 ' + event.date + ' ' + event.issuer);
+    locate.addEventListener('click', () => {
+      mode.value = event.group;
+      setupChart(event);
+      byId('compare-title').focus({preventScroll: true});
+      byId('compare').scrollIntoView({block: 'start'});
+    });
+  }
+}
+
+function comparison(data) {
+  researchData = data;
+  byId('research-date').textContent = '披露截至 ' + data.researchDate + ' · 行情截至 ' + data.comparisonDate;
+  phaseTable(data);
+  valuationTable(data);
+  announcements(data.events);
+  range.disabled = false;
+  mode.addEventListener('change', () => setupChart());
   range.addEventListener('input', draw);
   chart.addEventListener('pointerdown', event => {
     const rect = chart.getBoundingClientRect();
-    const proportion = Math.min(1, Math.max(0, (event.clientX - rect.left - 44) / (rect.width - 57)));
-    range.value = Math.round(view.min + proportion * (view.max - view.min));
+    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left - 43) / (rect.width - 60)));
+    range.value = Math.round(view.min + ratio * (view.max - view.min));
     draw();
   });
   new ResizeObserver(draw).observe(chart);
@@ -255,9 +380,10 @@ function json(path) {
   });
 }
 
-json('data/latest.json').then(snapshot).catch(() => { byId('status').textContent = '收盘快照加载失败，请刷新重试。'; });
-json('data/history.json').then(comparison).catch(() => {
-  byId('chart-caption').textContent = '历史行情加载失败，请刷新重试。';
+json('/tools/optical-cycle/data/latest.json').then(snapshot).catch(() => { byId('status').textContent = '收盘快照加载失败，请刷新重试。'; });
+json('/tools/optical-cycle/data/phase-research.json').then(comparison).catch(() => {
+  byId('chart-caption').textContent = '行业比较数据加载失败，请刷新重试。';
   chart.hidden = true;
   range.disabled = true;
+  mode.disabled = true;
 });
