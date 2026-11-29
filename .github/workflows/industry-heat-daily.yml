@@ -1,0 +1,59 @@
+name: Industry heat monitor
+
+on:
+  schedule:
+    - cron: '25 7 * * 1-5'
+    - cron: '10 8 * * 1-5'
+    - cron: '10 9 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: industry-heat-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: tools/industry-heat/requirements.txt
+      - run: pip install -r tools/industry-heat/requirements.txt
+      - name: Refresh prices and valuations
+        run: python tools/industry-heat/fetch_data.py
+      - name: Refresh quarterly fundamentals
+        run: python tools/industry-heat/fetch_fundamentals.py
+      - name: Rebuild analysis
+        run: python tools/industry-heat/analyze.py
+      - name: Test alert rules
+        run: |
+          python -m unittest discover -s tools/industry-heat/tests -v
+          python tools/industry-heat/tests/check_data.py
+      - name: Notify on state change
+        env:
+          MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+        run: python tools/industry-heat/monitor.py
+      - name: Commit monitor data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/industry-heat/data/fundamentals.json tools/industry-heat/data/analysis.json tools/industry-heat/data/monitor.json tools/industry-heat/data/push_state.json tools/industry-heat/data/prices.csv tools/industry-heat/data/valuations.csv
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "industry-heat: update $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

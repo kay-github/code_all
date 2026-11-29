@@ -251,6 +251,17 @@
       "dest": "/tools/cycle-mirror/index.html"
     },
     {
+      "src": "^/industry-heat/?$",
+      "dest": "/tools/industry-heat/index.html"
+    },
+    {
+      "src": "^/tools/industry-heat/data/(.*)$",
+      "dest": "/tools/industry-heat/data/$1",
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    },
+    {
       "src": "^/tools/cycle-mirror/data/(.*)$",
       "dest": "/tools/cycle-mirror/data/$1",
       "headers": {

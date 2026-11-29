@@ -1,0 +1,4595 @@
+{
+  "generated_at": "2026-11-29T14:11:20.179386+08:00",
+  "groups": {
+    "solar": {
+      "latest_report": "2026-09-30",
+      "metrics": {
+        "TOTAL_OPERATE_INCOME_YOY": {
+          "median": -11.7707473031,
+          "coverage": 1.0
+        },
+        "PARENT_NETPROFIT_YOY": {
+          "median": -15.28103088155,
+          "coverage": 1.0
+        },
+        "INVENTORY_YOY": {
+          "median": 12.439406021149999,
+          "coverage": 1.0
+        },
+        "NETCASH_OPERATE_YOY": {
+          "median": -25.45962166395,
+          "coverage": 1.0
+        },
+        "CONSTRUCT_LONG_ASSET_YOY": {
+          "median": -6.1248169936500005,
+          "coverage": 1.0
+        }
+      },
+      "companies": [
+        {
+          "symbol": "sh601012",
+          "name": "隆基绿能",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": -13.8471372215,
+          "PARENT_NETPROFIT": -4713270772.66,
+          "PARENT_NETPROFIT_YOY": -38.4842982834,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -13.8471372215,
+              "PARENT_NETPROFIT": -4713270772.66,
+              "PARENT_NETPROFIT_YOY": -38.4842982834
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -17.5781292993,
+              "PARENT_NETPROFIT": -3684104428.05,
+              "PARENT_NETPROFIT_YOY": -43.3861659096
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -18.0254612015,
+              "PARENT_NETPROFIT": -1919902418.4,
+              "PARENT_NETPROFIT_YOY": -34.1975664562
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -14.8157984834,
+              "PARENT_NETPROFIT": -6419556843.85,
+              "PARENT_NETPROFIT_YOY": 25.2853778426
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -13.104240496,
+              "PARENT_NETPROFIT": -3403469441,
+              "PARENT_NETPROFIT_YOY": 47.5221248566
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -14.834541621,
+              "PARENT_NETPROFIT": -2569358351.05,
+              "PARENT_NETPROFIT_YOY": 50.8786206835
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -22.7520994965,
+              "PARENT_NETPROFIT": -1430653676.59,
+              "PARENT_NETPROFIT_YOY": 39.1277599453
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -36.2287596022,
+              "PARENT_NETPROFIT": -8592102400.42,
+              "PARENT_NETPROFIT_YOY": -179.9159363134
+            }
+          ],
+          "INVENTORY": 20084982754.9,
+          "INVENTORY_YOY": 38.3659242064,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 20084982754.9,
+              "INVENTORY_YOY": 38.3659242064
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-31 00:00:00",
+              "INVENTORY": 18903814204.51,
+              "INVENTORY_YOY": 30.7323680415
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 18157647498.78,
+              "INVENTORY_YOY": 33.1686813541
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 14541724708.56,
+              "INVENTORY_YOY": 8.664605298
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 14515844757.37,
+              "INVENTORY_YOY": -24.4572254882
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "INVENTORY": 14459934052.84,
+              "INVENTORY_YOY": -21.4544239051
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 13635073437.8,
+              "INVENTORY_YOY": -39.7031966188
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 13382209109.1,
+              "INVENTORY_YOY": -37.8714856766
+            }
+          ],
+          "NETCASH_OPERATE": -3467332774.11,
+          "NETCASH_OPERATE_YOY": -290.6531272413,
+          "CONSTRUCT_LONG_ASSET": 2432212546.73,
+          "CONSTRUCT_LONG_ASSET_YOY": -52.9643606102,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": -3467332774.11,
+              "NETCASH_OPERATE_YOY": -290.6531272413,
+              "CONSTRUCT_LONG_ASSET": 2432212546.73,
+              "CONSTRUCT_LONG_ASSET_YOY": -52.9643606102
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-31 00:00:00",
+              "NETCASH_OPERATE": -5817794006.91,
+              "NETCASH_OPERATE_YOY": -1101.1988481776,
+              "CONSTRUCT_LONG_ASSET": 1813932300.4,
+              "CONSTRUCT_LONG_ASSET_YOY": -58.4660296671
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": -2448622879.29,
+              "NETCASH_OPERATE_YOY": -40.1345695932,
+              "CONSTRUCT_LONG_ASSET": 808885625.18,
+              "CONSTRUCT_LONG_ASSET_YOY": -76.7477645755
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": 4359382755.77,
+              "NETCASH_OPERATE_YOY": 192.2624802916,
+              "CONSTRUCT_LONG_ASSET": 5893972740.27,
+              "CONSTRUCT_LONG_ASSET_YOY": -26.4454945278
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 1818660320.07,
+              "NETCASH_OPERATE_YOY": 121.7358978566,
+              "CONSTRUCT_LONG_ASSET": 5170999221.62,
+              "CONSTRUCT_LONG_ASSET_YOY": 6.9655971864
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "NETCASH_OPERATE": -484332299.83,
+              "NETCASH_OPERATE_YOY": 92.4477649558,
+              "CONSTRUCT_LONG_ASSET": 4367346261.05,
+              "CONSTRUCT_LONG_ASSET_YOY": 27.9347433333
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -1747336782.35,
+              "NETCASH_OPERATE_YOY": 64.2631774399,
+              "CONSTRUCT_LONG_ASSET": 3478743486,
+              "CONSTRUCT_LONG_ASSET_YOY": 330.6753638777
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -4724978931.84,
+              "NETCASH_OPERATE_YOY": -158.2082941714,
+              "CONSTRUCT_LONG_ASSET": 8013068271.53,
+              "CONSTRUCT_LONG_ASSET_YOY": -13.4243113158
+            }
+          ]
+        },
+        {
+          "symbol": "sh600438",
+          "name": "通威股份",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": -9.6943573847,
+          "PARENT_NETPROFIT": -6758741677.87,
+          "PARENT_NETPROFIT_YOY": -28.2453545464,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -9.6943573847,
+              "PARENT_NETPROFIT": -6758741677.87,
+              "PARENT_NETPROFIT_YOY": -28.2453545464
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -15.1864553888,
+              "PARENT_NETPROFIT": -5119294750.54,
+              "PARENT_NETPROFIT_YOY": -3.3080331628
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -23.901494389,
+              "PARENT_NETPROFIT": -2444414900.75,
+              "PARENT_NETPROFIT_YOY": 5.7211666526
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -8.5506533657,
+              "PARENT_NETPROFIT": -9553425884.06,
+              "PARENT_NETPROFIT_YOY": -35.7260287758
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -5.3795573891,
+              "PARENT_NETPROFIT": -5270164913.01,
+              "PARENT_NETPROFIT_YOY": -32.6409237005
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -7.5080468063,
+              "PARENT_NETPROFIT": -4955369484.65,
+              "PARENT_NETPROFIT_YOY": -58.3462917681
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -18.5842694812,
+              "PARENT_NETPROFIT": -2592750476.39,
+              "PARENT_NETPROFIT_YOY": -229.5573202289
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -33.8664860285,
+              "PARENT_NETPROFIT": -7038757392.54,
+              "PARENT_NETPROFIT_YOY": -151.855084566
+            }
+          ],
+          "INVENTORY": 14235691195.37,
+          "INVENTORY_YOY": -7.4008431093,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 14235691195.37,
+              "INVENTORY_YOY": -7.4008431093
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "INVENTORY": 14154879002.83,
+              "INVENTORY_YOY": 3.3036141294
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "INVENTORY": 17981843655.48,
+              "INVENTORY_YOY": 16.3467147436
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "INVENTORY": 14880555929.26,
+              "INVENTORY_YOY": 17.7884809606
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "INVENTORY": 15373456598.71,
+              "INVENTORY_YOY": 25.1908763597
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "INVENTORY": 13702210829.81,
+              "INVENTORY_YOY": 22.0780733267
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 15455394417.54,
+              "INVENTORY_YOY": 37.1251801766
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 12633286216.02,
+              "INVENTORY_YOY": 62.2067414901
+            }
+          ],
+          "NETCASH_OPERATE": 2024333134.48,
+          "NETCASH_OPERATE_YOY": -28.3524093998,
+          "CONSTRUCT_LONG_ASSET": 4739692516.65,
+          "CONSTRUCT_LONG_ASSET_YOY": -40.1884827707,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": 2024333134.48,
+              "NETCASH_OPERATE_YOY": -28.3524093998,
+              "CONSTRUCT_LONG_ASSET": 4739692516.65,
+              "CONSTRUCT_LONG_ASSET_YOY": -40.1884827707
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "NETCASH_OPERATE": 108966427.04,
+              "NETCASH_OPERATE_YOY": 105.585499047,
+              "CONSTRUCT_LONG_ASSET": 2614282874.88,
+              "CONSTRUCT_LONG_ASSET_YOY": -42.2744008296
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "NETCASH_OPERATE": -2655650519.79,
+              "NETCASH_OPERATE_YOY": -82.3244120777,
+              "CONSTRUCT_LONG_ASSET": 1752069200.89,
+              "CONSTRUCT_LONG_ASSET_YOY": -28.628302683
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "NETCASH_OPERATE": 1379185344.61,
+              "NETCASH_OPERATE_YOY": 20.5859951086,
+              "CONSTRUCT_LONG_ASSET": 13055824075.89,
+              "CONSTRUCT_LONG_ASSET_YOY": -54.0096523138
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "NETCASH_OPERATE": 2825402944.5,
+              "NETCASH_OPERATE_YOY": -5.455855657,
+              "CONSTRUCT_LONG_ASSET": 7924381015.91,
+              "CONSTRUCT_LONG_ASSET_YOY": -61.5274492754
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "NETCASH_OPERATE": -1950880774.01,
+              "NETCASH_OPERATE_YOY": -302.9426132711,
+              "CONSTRUCT_LONG_ASSET": 4528810289.46,
+              "CONSTRUCT_LONG_ASSET_YOY": -69.3434941325
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -1456552356.06,
+              "NETCASH_OPERATE_YOY": -4.4942817848,
+              "CONSTRUCT_LONG_ASSET": 2454851526.24,
+              "CONSTRUCT_LONG_ASSET_YOY": -66.9528359405
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": 1143735923.37,
+              "NETCASH_OPERATE_YOY": -96.2719626089,
+              "CONSTRUCT_LONG_ASSET": 28388183026.94,
+              "CONSTRUCT_LONG_ASSET_YOY": -22.122209669
+            }
+          ]
+        },
+        {
+          "symbol": "sz300274",
+          "name": "阳光电源",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": -26.413954051,
+          "PARENT_NETPROFIT": 6599041239.8,
+          "PARENT_NETPROFIT_YOY": -44.4582354843,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -26.413954051,
+              "PARENT_NETPROFIT": 6599041239.8,
+              "PARENT_NETPROFIT_YOY": -44.4582354843
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -28.9913921923,
+              "PARENT_NETPROFIT": 5258509295.38,
+              "PARENT_NETPROFIT_YOY": -32.0129769092
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -18.258672181,
+              "PARENT_NETPROFIT": 2291269562.74,
+              "PARENT_NETPROFIT_YOY": -40.1157031226
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-01 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 14.5489746169,
+              "PARENT_NETPROFIT": 13461279955.37,
+              "PARENT_NETPROFIT_YOY": 21.972995167
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 32.94748525,
+              "PARENT_NETPROFIT": 11881223611.34,
+              "PARENT_NETPROFIT_YOY": 56.341084501
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 40.3399556498,
+              "PARENT_NETPROFIT": 7734577947.85,
+              "PARENT_NETPROFIT_YOY": 55.9682030847
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 50.9201879614,
+              "PARENT_NETPROFIT": 3826160917.33,
+              "PARENT_NETPROFIT_YOY": 82.518087401
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 7.7595012502,
+              "PARENT_NETPROFIT": 11036278921.36,
+              "PARENT_NETPROFIT_YOY": 16.9151614757
+            }
+          ],
+          "INVENTORY": 40971756327.98,
+          "INVENTORY_YOY": 36.91247131,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 40971756327.98,
+              "INVENTORY_YOY": 36.91247131
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "INVENTORY": 32153103713.37,
+              "INVENTORY_YOY": 8.2365963491
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 27758417454.98,
+              "INVENTORY_YOY": -10.9233563032
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-01 00:00:00",
+              "INVENTORY": 27255416854.83,
+              "INVENTORY_YOY": -6.1050406742
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "INVENTORY": 29925510755.86,
+              "INVENTORY_YOY": -6.9219584617
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "INVENTORY": 29706314497.97,
+              "INVENTORY_YOY": 5.5764905652
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "INVENTORY": 31162397125.62,
+              "INVENTORY_YOY": 34.8622687423
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "INVENTORY": 29027561277.54,
+              "INVENTORY_YOY": 35.3802391232
+            }
+          ],
+          "NETCASH_OPERATE": 3647616985.34,
+          "NETCASH_OPERATE_YOY": -63.2062643237,
+          "CONSTRUCT_LONG_ASSET": 2037388288.23,
+          "CONSTRUCT_LONG_ASSET_YOY": -1.0561086089,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": 3647616985.34,
+              "NETCASH_OPERATE_YOY": -63.2062643237,
+              "CONSTRUCT_LONG_ASSET": 2037388288.23,
+              "CONSTRUCT_LONG_ASSET_YOY": -1.0561086089
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "NETCASH_OPERATE": 3735133201.04,
+              "NETCASH_OPERATE_YOY": 8.7541697577,
+              "CONSTRUCT_LONG_ASSET": 1174747639.47,
+              "CONSTRUCT_LONG_ASSET_YOY": -19.6295554033
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 1208404186.03,
+              "NETCASH_OPERATE_YOY": -32.5012190938,
+              "CONSTRUCT_LONG_ASSET": 654404859.12,
+              "CONSTRUCT_LONG_ASSET_YOY": -23.4219692711
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-01 00:00:00",
+              "NETCASH_OPERATE": 16917778579.11,
+              "NETCASH_OPERATE_YOY": 40.1833002805,
+              "CONSTRUCT_LONG_ASSET": 3008018823.6,
+              "CONSTRUCT_LONG_ASSET_YOY": 7.9709198872
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "NETCASH_OPERATE": 9913690247.24,
+              "NETCASH_OPERATE_YOY": 1133.142083294,
+              "CONSTRUCT_LONG_ASSET": 2059134990.13,
+              "CONSTRUCT_LONG_ASSET_YOY": 1.199147674
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "NETCASH_OPERATE": 3434473555.69,
+              "NETCASH_OPERATE_YOY": 231.9070703659,
+              "CONSTRUCT_LONG_ASSET": 1461666219.92,
+              "CONSTRUCT_LONG_ASSET_YOY": 25.0553249386
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "NETCASH_OPERATE": 1790260757.02,
+              "NETCASH_OPERATE_YOY": 467.0552286908,
+              "CONSTRUCT_LONG_ASSET": 854559529.53,
+              "CONSTRUCT_LONG_ASSET_YOY": 78.8945326506
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "NETCASH_OPERATE": 12068326644.66,
+              "NETCASH_OPERATE_YOY": 72.8531219917,
+              "CONSTRUCT_LONG_ASSET": 2785952760.93,
+              "CONSTRUCT_LONG_ASSET_YOY": 1.6311646937
+            }
+          ]
+        },
+        {
+          "symbol": "sz002129",
+          "name": "TCL中环",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 9.0059441438,
+          "PARENT_NETPROFIT": -4556453396.75,
+          "PARENT_NETPROFIT_YOY": 21.12263044,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 9.0059441438,
+              "PARENT_NETPROFIT": -4556453396.75,
+              "PARENT_NETPROFIT_YOY": 21.12263044
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 6.84287239,
+              "PARENT_NETPROFIT": -3204119422.64,
+              "PARENT_NETPROFIT_YOY": 24.4731351257
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 7.3428879049,
+              "PARENT_NETPROFIT": -1646700383.44,
+              "PARENT_NETPROFIT_YOY": 13.6201445113
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 2.2230001955,
+              "PARENT_NETPROFIT": -9263788838.65,
+              "PARENT_NETPROFIT_YOY": 5.6483548269
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -4.4753681024,
+              "PARENT_NETPROFIT": -5776629497.37,
+              "PARENT_NETPROFIT_YOY": 4.6962794401
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -17.3643639814,
+              "PARENT_NETPROFIT": -4242357243.31,
+              "PARENT_NETPROFIT_YOY": -38.4763713663
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -38.5769311904,
+              "PARENT_NETPROFIT": -1906347694.29,
+              "PARENT_NETPROFIT_YOY": -116.6704364002
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -51.9523185302,
+              "PARENT_NETPROFIT": -9818364927.98,
+              "PARENT_NETPROFIT_YOY": -387.4178995591
+            }
+          ],
+          "INVENTORY": 7895420788.68,
+          "INVENTORY_YOY": 11.6729570148,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 7895420788.68,
+              "INVENTORY_YOY": 11.6729570148
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "INVENTORY": 6429386029.36,
+              "INVENTORY_YOY": 1.7830832268
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 6238457836.98,
+              "INVENTORY_YOY": -5.8313713978
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-25 00:00:00",
+              "INVENTORY": 5867358031.96,
+              "INVENTORY_YOY": -7.2249731609
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "INVENTORY": 7070127808.68,
+              "INVENTORY_YOY": -21.1379136357
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "INVENTORY": 6316753064.98,
+              "INVENTORY_YOY": -23.2789375525
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "INVENTORY": 6624772952.08,
+              "INVENTORY_YOY": -11.449916232
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "INVENTORY": 6324285997.93,
+              "INVENTORY_YOY": -22.5318046971
+            }
+          ],
+          "NETCASH_OPERATE": 430889009.77,
+          "NETCASH_OPERATE_YOY": -30.4865377031,
+          "CONSTRUCT_LONG_ASSET": 3981428765.8,
+          "CONSTRUCT_LONG_ASSET_YOY": -11.1935253784,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": 430889009.77,
+              "NETCASH_OPERATE_YOY": -30.4865377031,
+              "CONSTRUCT_LONG_ASSET": 3981428765.8,
+              "CONSTRUCT_LONG_ASSET_YOY": -11.1935253784
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "NETCASH_OPERATE": 320770206.64,
+              "NETCASH_OPERATE_YOY": -38.6876300275,
+              "CONSTRUCT_LONG_ASSET": 2618614362.72,
+              "CONSTRUCT_LONG_ASSET_YOY": -20.5516699893
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 304360338.41,
+              "NETCASH_OPERATE_YOY": -37.9741146984,
+              "CONSTRUCT_LONG_ASSET": 1728224399.53,
+              "CONSTRUCT_LONG_ASSET_YOY": -20.3277924411
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-25 00:00:00",
+              "NETCASH_OPERATE": 1143746903.31,
+              "NETCASH_OPERATE_YOY": -59.7178878505,
+              "CONSTRUCT_LONG_ASSET": 5378957538.42,
+              "CONSTRUCT_LONG_ASSET_YOY": -22.6255457622
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "NETCASH_OPERATE": 619864117.73,
+              "NETCASH_OPERATE_YOY": -75.8016032041,
+              "CONSTRUCT_LONG_ASSET": 4483264066.91,
+              "CONSTRUCT_LONG_ASSET_YOY": -16.8218666333
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "NETCASH_OPERATE": 523173719.73,
+              "NETCASH_OPERATE_YOY": 308.4047121314,
+              "CONSTRUCT_LONG_ASSET": 3295996734.44,
+              "CONSTRUCT_LONG_ASSET_YOY": -4.4744013126
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "NETCASH_OPERATE": 490698902.45,
+              "NETCASH_OPERATE_YOY": 63.5125936773,
+              "CONSTRUCT_LONG_ASSET": 2169168462.23,
+              "CONSTRUCT_LONG_ASSET_YOY": 13.0923775059
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "NETCASH_OPERATE": 2839341936.85,
+              "NETCASH_OPERATE_YOY": -45.1987494145,
+              "CONSTRUCT_LONG_ASSET": 6951851992.25,
+              "CONSTRUCT_LONG_ASSET_YOY": -42.8441716692
+            }
+          ]
+        },
+        {
+          "symbol": "sh688599",
+          "name": "天合光能",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": -3.9871032641,
+          "PARENT_NETPROFIT": -1942054578,
+          "PARENT_NETPROFIT_YOY": 53.7668604879,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -3.9871032641,
+              "PARENT_NETPROFIT": -1942054578,
+              "PARENT_NETPROFIT_YOY": 53.7668604879
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-07 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 2.9920497086,
+              "PARENT_NETPROFIT": -269863927.08,
+              "PARENT_NETPROFIT_YOY": 90.7505980545
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 17.4012431787,
+              "PARENT_NETPROFIT": -283070624.77,
+              "PARENT_NETPROFIT_YOY": 78.5501541986
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -16.6091954538,
+              "PARENT_NETPROFIT": -7030544738.22,
+              "PARENT_NETPROFIT_YOY": -106.0573349209
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -20.8668596762,
+              "PARENT_NETPROFIT": -4200568247.14,
+              "PARENT_NETPROFIT_YOY": -396.2233623952
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -27.7228841994,
+              "PARENT_NETPROFIT": -2917636498.76,
+              "PARENT_NETPROFIT_YOY": -654.4700303464
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -21.4771788782,
+              "PARENT_NETPROFIT": -1319686059.24,
+              "PARENT_NETPROFIT_YOY": -355.882649088
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -29.1829791814,
+              "PARENT_NETPROFIT": -3411936168.6,
+              "PARENT_NETPROFIT_YOY": -161.7334782005
+            }
+          ],
+          "INVENTORY": 29955176028.24,
+          "INVENTORY_YOY": 12.873352644,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 29955176028.24,
+              "INVENTORY_YOY": 12.873352644
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-07 00:00:00",
+              "INVENTORY": 26070937105.06,
+              "INVENTORY_YOY": -1.7343348614
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "INVENTORY": 24254043558.88,
+              "INVENTORY_YOY": -0.7671012975
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "INVENTORY": 25257854455.54,
+              "INVENTORY_YOY": 13.006367726
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 26538749249.99,
+              "INVENTORY_YOY": 0.4755403764
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "INVENTORY": 26531074784.14,
+              "INVENTORY_YOY": -11.5682302173
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 24441534890.15,
+              "INVENTORY_YOY": -18.2421074247
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 22350824085.22,
+              "INVENTORY_YOY": -4.4992899086
+            }
+          ],
+          "NETCASH_OPERATE": 4702581252.09,
+          "NETCASH_OPERATE_YOY": 64.7268772275,
+          "CONSTRUCT_LONG_ASSET": 4058772498.31,
+          "CONSTRUCT_LONG_ASSET_YOY": 5.2311331981,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": 4702581252.09,
+              "NETCASH_OPERATE_YOY": 64.7268772275,
+              "CONSTRUCT_LONG_ASSET": 4058772498.31,
+              "CONSTRUCT_LONG_ASSET_YOY": 5.2311331981
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-07 00:00:00",
+              "NETCASH_OPERATE": 5072444189.74,
+              "NETCASH_OPERATE_YOY": 175.1442093689,
+              "CONSTRUCT_LONG_ASSET": 2209889929.13,
+              "CONSTRUCT_LONG_ASSET_YOY": -34.6478612144
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "NETCASH_OPERATE": 4092495528.59,
+              "NETCASH_OPERATE_YOY": 589.5483622662,
+              "CONSTRUCT_LONG_ASSET": 1078690181.51,
+              "CONSTRUCT_LONG_ASSET_YOY": -51.5557019971
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "NETCASH_OPERATE": 6902281166.06,
+              "NETCASH_OPERATE_YOY": -13.10674463,
+              "CONSTRUCT_LONG_ASSET": 4669241755.22,
+              "CONSTRUCT_LONG_ASSET_YOY": -64.858461022
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 2854774722.4,
+              "NETCASH_OPERATE_YOY": -25.5020655464,
+              "CONSTRUCT_LONG_ASSET": 3857007308.54,
+              "CONSTRUCT_LONG_ASSET_YOY": -63.1029460201
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "NETCASH_OPERATE": 1843558402.11,
+              "NETCASH_OPERATE_YOY": 1276.8993938316,
+              "CONSTRUCT_LONG_ASSET": 3381511256.09,
+              "CONSTRUCT_LONG_ASSET_YOY": -59.4647719534
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -835973694.13,
+              "NETCASH_OPERATE_YOY": 80.9618164723,
+              "CONSTRUCT_LONG_ASSET": 2226660775.32,
+              "CONSTRUCT_LONG_ASSET_YOY": -51.1882170048
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": 7943402668.79,
+              "NETCASH_OPERATE_YOY": -66.9024728194,
+              "CONSTRUCT_LONG_ASSET": 13286958656.38,
+              "CONSTRUCT_LONG_ASSET_YOY": -29.9296623832
+            }
+          ]
+        },
+        {
+          "symbol": "sh688223",
+          "name": "晶科能源",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": -20.1017646126,
+          "PARENT_NETPROFIT": -3366703436.87,
+          "PARENT_NETPROFIT_YOY": 14.1221008896,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -20.1017646126,
+              "PARENT_NETPROFIT": -3366703436.87,
+              "PARENT_NETPROFIT_YOY": 14.1221008896
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -22.3172452975,
+              "PARENT_NETPROFIT": -3076329814.24,
+              "PARENT_NETPROFIT_YOY": -5.7591003083
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -11.5238484027,
+              "PARENT_NETPROFIT": -1350127115.87,
+              "PARENT_NETPROFIT_YOY": 2.8485362538
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -29.1760256705,
+              "PARENT_NETPROFIT": -6881512301.12,
+              "PARENT_NETPROFIT_YOY": -7056.1122800125
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -33.1393575015,
+              "PARENT_NETPROFIT": -3920337446.24,
+              "PARENT_NETPROFIT_YOY": -422.6733186724
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -32.6341943835,
+              "PARENT_NETPROFIT": -2908808608.69,
+              "PARENT_NETPROFIT_YOY": -342.3842856228
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -40.0318318165,
+              "PARENT_NETPROFIT": -1389713611.93,
+              "PARENT_NETPROFIT_YOY": -218.2006197726
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -22.0846465368,
+              "PARENT_NETPROFIT": 98927562.18,
+              "PARENT_NETPROFIT_YOY": -98.6704137526
+            }
+          ],
+          "INVENTORY": 17614460710.44,
+          "INVENTORY_YOY": 17.9074480581,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 17614460710.44,
+              "INVENTORY_YOY": 17.9074480581
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "INVENTORY": 16473543035.25,
+              "INVENTORY_YOY": 27.8078731923
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "INVENTORY": 17706784940.16,
+              "INVENTORY_YOY": 33.5488281217
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "INVENTORY": 14485548040.31,
+              "INVENTORY_YOY": 15.7954774242
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 14939226487,
+              "INVENTORY_YOY": -1.9315013763
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "INVENTORY": 12889302218.86,
+              "INVENTORY_YOY": -33.8669787434
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 13258659914.28,
+              "INVENTORY_YOY": -34.1476273268
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 12509597406.16,
+              "INVENTORY_YOY": -31.3245761222
+            }
+          ],
+          "NETCASH_OPERATE": 610848060.25,
+          "NETCASH_OPERATE_YOY": 145.5374546033,
+          "CONSTRUCT_LONG_ASSET": 4516210389.41,
+          "CONSTRUCT_LONG_ASSET_YOY": 124.1611580624,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": 610848060.25,
+              "NETCASH_OPERATE_YOY": 145.5374546033,
+              "CONSTRUCT_LONG_ASSET": 4516210389.41,
+              "CONSTRUCT_LONG_ASSET_YOY": 124.1611580624
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "NETCASH_OPERATE": 681632844.44,
+              "NETCASH_OPERATE_YOY": 117.8798504733,
+              "CONSTRUCT_LONG_ASSET": 2714739560.76,
+              "CONSTRUCT_LONG_ASSET_YOY": 110.6987781403
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "NETCASH_OPERATE": -831730577.66,
+              "NETCASH_OPERATE_YOY": 68.2498537264,
+              "CONSTRUCT_LONG_ASSET": 1126382397.19,
+              "CONSTRUCT_LONG_ASSET_YOY": 99.130818039
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-30 00:00:00",
+              "NETCASH_OPERATE": 2000400259.68,
+              "NETCASH_OPERATE_YOY": -74.5723647608,
+              "CONSTRUCT_LONG_ASSET": 2852021128.03,
+              "CONSTRUCT_LONG_ASSET_YOY": -68.9496323436
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": -1341418982.62,
+              "NETCASH_OPERATE_YOY": -267.8341370817,
+              "CONSTRUCT_LONG_ASSET": 2014715853.74,
+              "CONSTRUCT_LONG_ASSET_YOY": -65.1777015436
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "NETCASH_OPERATE": -3812296112.09,
+              "NETCASH_OPERATE_YOY": -135.407171208,
+              "CONSTRUCT_LONG_ASSET": 1288445801.5,
+              "CONSTRUCT_LONG_ASSET_YOY": -71.1537448026
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -2619611797.98,
+              "NETCASH_OPERATE_YOY": -323.4271688499,
+              "CONSTRUCT_LONG_ASSET": 565649460.13,
+              "CONSTRUCT_LONG_ASSET_YOY": -82.061457278
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": 7867032230.32,
+              "NETCASH_OPERATE_YOY": -68.299026099,
+              "CONSTRUCT_LONG_ASSET": 9185144471.05,
+              "CONSTRUCT_LONG_ASSET_YOY": -54.882436065
+            }
+          ]
+        },
+        {
+          "symbol": "sz002459",
+          "name": "晶澳科技",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-29",
+          "TOTAL_OPERATE_INCOME_YOY": -23.624022423,
+          "PARENT_NETPROFIT": -3640166811.41,
+          "PARENT_NETPROFIT_YOY": -2.3167072167,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -23.624022423,
+              "PARENT_NETPROFIT": -3640166811.41,
+              "PARENT_NETPROFIT_YOY": -2.3167072167
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -26.8022274967,
+              "PARENT_NETPROFIT": -2662851766.77,
+              "PARENT_NETPROFIT_YOY": -3.2098325381
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -13.6472862285,
+              "PARENT_NETPROFIT": -1066837575.29,
+              "PARENT_NETPROFIT_YOY": 34.8889505047
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -29.9369301333,
+              "PARENT_NETPROFIT": -4608260132.26,
+              "PARENT_NETPROFIT_YOY": 1.0241464204
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -32.2714448328,
+              "PARENT_NETPROFIT": -3557744292.63,
+              "PARENT_NETPROFIT_YOY": -634.5193187193
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -36.0097227913,
+              "PARENT_NETPROFIT": -2580036902.77,
+              "PARENT_NETPROFIT_YOY": -195.1296450973
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -33.1791590105,
+              "PARENT_NETPROFIT": -1638489294.15,
+              "PARENT_NETPROFIT_YOY": -239.3496424865
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -14.0215990924,
+              "PARENT_NETPROFIT": -4655943814.17,
+              "PARENT_NETPROFIT_YOY": -166.1403519125
+            }
+          ],
+          "INVENTORY": 14336516172.44,
+          "INVENTORY_YOY": 29.8842144753,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-29 00:00:00",
+              "INVENTORY": 14336516172.44,
+              "INVENTORY_YOY": 29.8842144753
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "INVENTORY": 13952024922.64,
+              "INVENTORY_YOY": 39.7883493724
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 11398640012.24,
+              "INVENTORY_YOY": -6.2611924829
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 10061439708.3,
+              "INVENTORY_YOY": -4.8180302717
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 11037920374.2,
+              "INVENTORY_YOY": -8.201281133
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "INVENTORY": 9980820994.94,
+              "INVENTORY_YOY": -23.5511559447
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 12160001086.17,
+              "INVENTORY_YOY": -25.3039411188
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "INVENTORY": 10570741220.23,
+              "INVENTORY_YOY": -26.9565400615
+            }
+          ],
+          "NETCASH_OPERATE": 3980646327,
+          "NETCASH_OPERATE_YOY": -14.9498303939,
+          "CONSTRUCT_LONG_ASSET": 1848197636.73,
+          "CONSTRUCT_LONG_ASSET_YOY": -51.5810754335,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-29 00:00:00",
+              "NETCASH_OPERATE": 3980646327,
+              "NETCASH_OPERATE_YOY": -14.9498303939,
+              "CONSTRUCT_LONG_ASSET": 1848197636.73,
+              "CONSTRUCT_LONG_ASSET_YOY": -51.5810754335
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "NETCASH_OPERATE": 861005569.38,
+              "NETCASH_OPERATE_YOY": -80.8994143196,
+              "CONSTRUCT_LONG_ASSET": 1485298373.93,
+              "CONSTRUCT_LONG_ASSET_YOY": -29.5183810745
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": 204152284.95,
+              "NETCASH_OPERATE_YOY": -74.0618384434,
+              "CONSTRUCT_LONG_ASSET": 910733746.93,
+              "CONSTRUCT_LONG_ASSET_YOY": -46.0251368066
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": 4279976369.76,
+              "NETCASH_OPERATE_YOY": 27.8912063837,
+              "CONSTRUCT_LONG_ASSET": 5044100797.72,
+              "CONSTRUCT_LONG_ASSET_YOY": -57.3576839359
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 4680350839.32,
+              "NETCASH_OPERATE_YOY": 1909.865973803,
+              "CONSTRUCT_LONG_ASSET": 3817097660.22,
+              "CONSTRUCT_LONG_ASSET_YOY": -66.514226513
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "NETCASH_OPERATE": 4507744337.2,
+              "NETCASH_OPERATE_YOY": 342.4436489457,
+              "CONSTRUCT_LONG_ASSET": 2107355643.32,
+              "CONSTRUCT_LONG_ASSET_YOY": -74.6168251833
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": 787073071.87,
+              "NETCASH_OPERATE_YOY": 122.2132241011,
+              "CONSTRUCT_LONG_ASSET": 1687329421.6,
+              "CONSTRUCT_LONG_ASSET_YOY": -60.5615495376
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "NETCASH_OPERATE": 3346575961.54,
+              "NETCASH_OPERATE_YOY": -73.0422364363,
+              "CONSTRUCT_LONG_ASSET": 11828862180.33,
+              "CONSTRUCT_LONG_ASSET_YOY": -33.8363162431
+            }
+          ]
+        },
+        {
+          "symbol": "sh601865",
+          "name": "福莱特",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": -23.1229630529,
+          "PARENT_NETPROFIT": -835754169,
+          "PARENT_NETPROFIT_YOY": -231.0871050661,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -23.1229630529,
+              "PARENT_NETPROFIT": -835754169,
+              "PARENT_NETPROFIT_YOY": -231.0871050661
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -13.8143224023,
+              "PARENT_NETPROFIT": -363017628.12,
+              "PARENT_NETPROFIT_YOY": -239.0368160723
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -9.9451311896,
+              "PARENT_NETPROFIT": 38146521.6,
+              "PARENT_NETPROFIT_YOY": -64.0561729116
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -16.6776224491,
+              "PARENT_NETPROFIT": 980574130.35,
+              "PARENT_NETPROFIT_YOY": -2.5857873987
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -14.6556275208,
+              "PARENT_NETPROFIT": 637556355.05,
+              "PARENT_NETPROFIT_YOY": -50.7924303941
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -27.664253992,
+              "PARENT_NETPROFIT": 261094606.72,
+              "PARENT_NETPROFIT_YOY": -82.5776681496
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -28.7563944485,
+              "PARENT_NETPROFIT": 106128157.99,
+              "PARENT_NETPROFIT_YOY": -86.0335394798
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-03-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -13.1998909068,
+              "PARENT_NETPROFIT": 1006602737.08,
+              "PARENT_NETPROFIT_YOY": -63.5248003195
+            }
+          ],
+          "INVENTORY": 1827109987.44,
+          "INVENTORY_YOY": 51.4036179581,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 1827109987.44,
+              "INVENTORY_YOY": 51.4036179581
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-26 00:00:00",
+              "INVENTORY": 1779747481.63,
+              "INVENTORY_YOY": -9.0958806408
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 1546634089.21,
+              "INVENTORY_YOY": 5.539791383
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-27 00:00:00",
+              "INVENTORY": 1735135213.69,
+              "INVENTORY_YOY": 0.1329462742
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "INVENTORY": 1206780929.07,
+              "INVENTORY_YOY": -44.329898313
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "INVENTORY": 1957829297.7,
+              "INVENTORY_YOY": -8.3092008949
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 1465451152.54,
+              "INVENTORY_YOY": -4.064774576
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-03-28 00:00:00",
+              "INVENTORY": 1732831478.8,
+              "INVENTORY_YOY": -13.4207395814
+            }
+          ],
+          "NETCASH_OPERATE": 1751391184.98,
+          "NETCASH_OPERATE_YOY": -22.5668339281,
+          "CONSTRUCT_LONG_ASSET": 1086515551.85,
+          "CONSTRUCT_LONG_ASSET_YOY": -52.1488459782,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": 1751391184.98,
+              "NETCASH_OPERATE_YOY": -22.5668339281,
+              "CONSTRUCT_LONG_ASSET": 1086515551.85,
+              "CONSTRUCT_LONG_ASSET_YOY": -52.1488459782
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-26 00:00:00",
+              "NETCASH_OPERATE": 1340919149.58,
+              "NETCASH_OPERATE_YOY": -4.2681506302,
+              "CONSTRUCT_LONG_ASSET": 682723402.49,
+              "CONSTRUCT_LONG_ASSET_YOY": -60.7600285999
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 300420591.57,
+              "NETCASH_OPERATE_YOY": 79.9167265425,
+              "CONSTRUCT_LONG_ASSET": 423290852.26,
+              "CONSTRUCT_LONG_ASSET_YOY": -57.4201954187
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-27 00:00:00",
+              "NETCASH_OPERATE": 2911113956.32,
+              "NETCASH_OPERATE_YOY": -50.769233526,
+              "CONSTRUCT_LONG_ASSET": 2879537781.5,
+              "CONSTRUCT_LONG_ASSET_YOY": -41.065225176
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "NETCASH_OPERATE": 2261810118.1,
+              "NETCASH_OPERATE_YOY": -25.0307939146,
+              "CONSTRUCT_LONG_ASSET": 2270615148.29,
+              "CONSTRUCT_LONG_ASSET_YOY": -45.0808767251
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "NETCASH_OPERATE": 1400703275.25,
+              "NETCASH_OPERATE_YOY": -19.7702630171,
+              "CONSTRUCT_LONG_ASSET": 1739867227.55,
+              "CONSTRUCT_LONG_ASSET_YOY": -33.3928571055
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": 166977577.54,
+              "NETCASH_OPERATE_YOY": -72.2158649277,
+              "CONSTRUCT_LONG_ASSET": 994111777.69,
+              "CONSTRUCT_LONG_ASSET_YOY": -23.0940559216
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-03-28 00:00:00",
+              "NETCASH_OPERATE": 5913200554.89,
+              "NETCASH_OPERATE_YOY": 200.5926186438,
+              "CONSTRUCT_LONG_ASSET": 4885974011.27,
+              "CONSTRUCT_LONG_ASSET_YOY": -12.9423516345
+            }
+          ]
+        },
+        {
+          "symbol": "sh600732",
+          "name": "爱旭股份",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-22",
+          "TOTAL_OPERATE_INCOME_YOY": 24.793885631,
+          "PARENT_NETPROFIT": -709080946.3,
+          "PARENT_NETPROFIT_YOY": -33.2221649759,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-22 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 24.793885631,
+              "PARENT_NETPROFIT": -709080946.3,
+              "PARENT_NETPROFIT_YOY": -33.2221649759
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 8.7192780215,
+              "PARENT_NETPROFIT": -753647529.15,
+              "PARENT_NETPROFIT_YOY": -217.2489500095
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 7.2919943322,
+              "PARENT_NETPROFIT": -439738106.56,
+              "PARENT_NETPROFIT_YOY": -46.3734582495
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 39.9702728962,
+              "PARENT_NETPROFIT": -1821949448.05,
+              "PARENT_NETPROFIT_YOY": 65.7491724144
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 46.8644792542,
+              "PARENT_NETPROFIT": -532254483.65,
+              "PARENT_NETPROFIT_YOY": 81.2004008796
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-08 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 63.6255280974,
+              "PARENT_NETPROFIT": -237557139,
+              "PARENT_NETPROFIT_YOY": 86.3841997005
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 64.5300734672,
+              "PARENT_NETPROFIT": -300422024.47,
+              "PARENT_NETPROFIT_YOY": -229.3490462314
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -58.942670717,
+              "PARENT_NETPROFIT": -5319431898.39,
+              "PARENT_NETPROFIT_YOY": -802.9222737468
+            }
+          ],
+          "INVENTORY": 2194851369.31,
+          "INVENTORY_YOY": -24.2040381037,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-22 00:00:00",
+              "INVENTORY": 2194851369.31,
+              "INVENTORY_YOY": -24.2040381037
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "INVENTORY": 1991014512.5,
+              "INVENTORY_YOY": -3.4353809021
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 2414265292.83,
+              "INVENTORY_YOY": 20.9648188668
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 2483023895.2,
+              "INVENTORY_YOY": -2.610507613
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 2895736546.38,
+              "INVENTORY_YOY": -19.5255053414
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-08 00:00:00",
+              "INVENTORY": 2061846803.83,
+              "INVENTORY_YOY": -43.649041109
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 1995840869.64,
+              "INVENTORY_YOY": -49.8004042065
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 2549580898.66,
+              "INVENTORY_YOY": -18.6671360392
+            }
+          ],
+          "NETCASH_OPERATE": 1946974799.48,
+          "NETCASH_OPERATE_YOY": 10.4497552438,
+          "CONSTRUCT_LONG_ASSET": 960420341.89,
+          "CONSTRUCT_LONG_ASSET_YOY": 24.3560996225,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-22 00:00:00",
+              "NETCASH_OPERATE": 1946974799.48,
+              "NETCASH_OPERATE_YOY": 10.4497552438,
+              "CONSTRUCT_LONG_ASSET": 960420341.89,
+              "CONSTRUCT_LONG_ASSET_YOY": 24.3560996225
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "NETCASH_OPERATE": 1551359926.26,
+              "NETCASH_OPERATE_YOY": -16.3501121535,
+              "CONSTRUCT_LONG_ASSET": 830303449.49,
+              "CONSTRUCT_LONG_ASSET_YOY": 108.042860441
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 700218997.74,
+              "NETCASH_OPERATE_YOY": -2.1881052466,
+              "CONSTRUCT_LONG_ASSET": 282709410.19,
+              "CONSTRUCT_LONG_ASSET_YOY": 10.4115969944
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 2326944209.68,
+              "NETCASH_OPERATE_YOY": 151.484299615,
+              "CONSTRUCT_LONG_ASSET": 947052580.06,
+              "CONSTRUCT_LONG_ASSET_YOY": -50.8908140178
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 1762769682.18,
+              "NETCASH_OPERATE_YOY": 139.6926474489,
+              "CONSTRUCT_LONG_ASSET": 772314622.93,
+              "CONSTRUCT_LONG_ASSET_YOY": -49.2878257139
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-08 00:00:00",
+              "NETCASH_OPERATE": 1854586976.98,
+              "NETCASH_OPERATE_YOY": 156.3130077162,
+              "CONSTRUCT_LONG_ASSET": 399102111.81,
+              "CONSTRUCT_LONG_ASSET_YOY": -67.4450367818
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": 715883277.29,
+              "NETCASH_OPERATE_YOY": 129.7241225329,
+              "CONSTRUCT_LONG_ASSET": 256050467.42,
+              "CONSTRUCT_LONG_ASSET_YOY": -47.6805301263
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -4519716160.23,
+              "NETCASH_OPERATE_YOY": -384.9393981105,
+              "CONSTRUCT_LONG_ASSET": 1928463201.17,
+              "CONSTRUCT_LONG_ASSET_YOY": -69.3977724649
+            }
+          ]
+        },
+        {
+          "symbol": "sh688680",
+          "name": "杰普特",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 10.3201111541,
+          "PARENT_NETPROFIT": -60239571.7,
+          "PARENT_NETPROFIT_YOY": 71.002750942,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 10.3201111541,
+              "PARENT_NETPROFIT": -60239571.7,
+              "PARENT_NETPROFIT_YOY": 71.002750942
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -3.5093013769,
+              "PARENT_NETPROFIT": -47563515.76,
+              "PARENT_NETPROFIT_YOY": 64.280918875
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -17.5339123161,
+              "PARENT_NETPROFIT": -38075115.92,
+              "PARENT_NETPROFIT_YOY": 33.7111399884
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -55.1865372221,
+              "PARENT_NETPROFIT": -492996696.46,
+              "PARENT_NETPROFIT_YOY": 11.7183070724
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -57.6221017926,
+              "PARENT_NETPROFIT": -207742367.49,
+              "PARENT_NETPROFIT_YOY": 16.4297728555
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -57.4659213374,
+              "PARENT_NETPROFIT": -133159964.54,
+              "PARENT_NETPROFIT_YOY": 3.6529650496
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-19 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -64.0210795787,
+              "PARENT_NETPROFIT": -57438181.79,
+              "PARENT_NETPROFIT_YOY": -204.8626628145
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-19 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -46.8092866583,
+              "PARENT_NETPROFIT": -558435934.01,
+              "PARENT_NETPROFIT_YOY": -144.3144094068
+            }
+          ],
+          "INVENTORY": 133158724.16,
+          "INVENTORY_YOY": 12.0054593983,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 133158724.16,
+              "INVENTORY_YOY": 12.0054593983
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "INVENTORY": 90464518.12,
+              "INVENTORY_YOY": -0.9993543914
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 129835995.07,
+              "INVENTORY_YOY": -14.8245316925
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "INVENTORY": 94064116.06,
+              "INVENTORY_YOY": -51.2733110056
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 118885922.95,
+              "INVENTORY_YOY": -50.2852981771
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-30 00:00:00",
+              "INVENTORY": 91377705.23,
+              "INVENTORY_YOY": -77.5926886907
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-19 00:00:00",
+              "INVENTORY": 152433555.87,
+              "INVENTORY_YOY": -76.1086278831
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-19 00:00:00",
+              "INVENTORY": 193044341.82,
+              "INVENTORY_YOY": -73.524904195
+            }
+          ],
+          "NETCASH_OPERATE": -101056539.32,
+          "NETCASH_OPERATE_YOY": -136.7509334102,
+          "CONSTRUCT_LONG_ASSET": 12252809.1,
+          "CONSTRUCT_LONG_ASSET_YOY": -50.7360193188,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": -101056539.32,
+              "NETCASH_OPERATE_YOY": -136.7509334102,
+              "CONSTRUCT_LONG_ASSET": 12252809.1,
+              "CONSTRUCT_LONG_ASSET_YOY": -50.7360193188
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "NETCASH_OPERATE": 111526178.34,
+              "NETCASH_OPERATE_YOY": -37.4529203656,
+              "CONSTRUCT_LONG_ASSET": 6710998.21,
+              "CONSTRUCT_LONG_ASSET_YOY": -69.352311998
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": 64583396.7,
+              "NETCASH_OPERATE_YOY": 42.7148145882,
+              "CONSTRUCT_LONG_ASSET": 5947197.02,
+              "CONSTRUCT_LONG_ASSET_YOY": -86.7494810317
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "NETCASH_OPERATE": 173893922.6,
+              "NETCASH_OPERATE_YOY": -51.633864892,
+              "CONSTRUCT_LONG_ASSET": 33839298.93,
+              "CONSTRUCT_LONG_ASSET_YOY": -54.1274473792
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 274976796.35,
+              "NETCASH_OPERATE_YOY": 144.6855761469,
+              "CONSTRUCT_LONG_ASSET": 24871739.82,
+              "CONSTRUCT_LONG_ASSET_YOY": -61.7839203905
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-30 00:00:00",
+              "NETCASH_OPERATE": 178307570.86,
+              "NETCASH_OPERATE_YOY": 239.0375921467,
+              "CONSTRUCT_LONG_ASSET": 21897241.35,
+              "CONSTRUCT_LONG_ASSET_YOY": -45.388987108
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-19 00:00:00",
+              "NETCASH_OPERATE": 45253463.62,
+              "NETCASH_OPERATE_YOY": 116.1312685479,
+              "CONSTRUCT_LONG_ASSET": 44882747.87,
+              "CONSTRUCT_LONG_ASSET_YOY": 341.8291410426
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-19 00:00:00",
+              "NETCASH_OPERATE": 359536527.39,
+              "NETCASH_OPERATE_YOY": 133.6587458816,
+              "CONSTRUCT_LONG_ASSET": 73768074.8,
+              "CONSTRUCT_LONG_ASSET_YOY": -67.9488168199
+            }
+          ]
+        },
+        {
+          "symbol": "sz300724",
+          "name": "捷佳伟创",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": -69.1510769303,
+          "PARENT_NETPROFIT": 632772028.19,
+          "PARENT_NETPROFIT_YOY": -76.461480919,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -69.1510769303,
+              "PARENT_NETPROFIT": 632772028.19,
+              "PARENT_NETPROFIT_YOY": -76.461480919
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -67.4305820216,
+              "PARENT_NETPROFIT": 374630617.57,
+              "PARENT_NETPROFIT_YOY": -79.5294873859
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -63.5171864846,
+              "PARENT_NETPROFIT": 270264081.43,
+              "PARENT_NETPROFIT_YOY": -61.8294594125
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -18.0838631508,
+              "PARENT_NETPROFIT": 2617043651.28,
+              "PARENT_NETPROFIT_YOY": -5.3028286927
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 6.1700144917,
+              "PARENT_NETPROFIT": 2688240606.87,
+              "PARENT_NETPROFIT_YOY": 32.8989875971
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 26.4133265276,
+              "PARENT_NETPROFIT": 1830098857.96,
+              "PARENT_NETPROFIT_YOY": 49.25707751
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 58.952645915,
+              "PARENT_NETPROFIT": 708043630.69,
+              "PARENT_NETPROFIT_YOY": 22.4214391711
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 116.26338482,
+              "PARENT_NETPROFIT": 2763592212.05,
+              "PARENT_NETPROFIT_YOY": 69.1757631779
+            }
+          ],
+          "INVENTORY": 7145093715.07,
+          "INVENTORY_YOY": 7.8958437759,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 7145093715.07,
+              "INVENTORY_YOY": 7.8958437759
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "INVENTORY": 6722583170.79,
+              "INVENTORY_YOY": -27.7705445309
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "INVENTORY": 5713951447.45,
+              "INVENTORY_YOY": -50.6499632401
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "INVENTORY": 5553088420.38,
+              "INVENTORY_YOY": -60.3545553047
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "INVENTORY": 6622214039.97,
+              "INVENTORY_YOY": -63.3653709859
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "INVENTORY": 9307259935.9,
+              "INVENTORY_YOY": -56.9835650558
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "INVENTORY": 11578413761.37,
+              "INVENTORY_YOY": -47.7119765911
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "INVENTORY": 14006876358.84,
+              "INVENTORY_YOY": -34.1847693309
+            }
+          ],
+          "NETCASH_OPERATE": 2874853934.76,
+          "NETCASH_OPERATE_YOY": 456.6425160142,
+          "CONSTRUCT_LONG_ASSET": 139363233.28,
+          "CONSTRUCT_LONG_ASSET_YOY": 2.7665365224,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": 2874853934.76,
+              "NETCASH_OPERATE_YOY": 456.6425160142,
+              "CONSTRUCT_LONG_ASSET": 139363233.28,
+              "CONSTRUCT_LONG_ASSET_YOY": 2.7665365224
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "NETCASH_OPERATE": 1222095664.05,
+              "NETCASH_OPERATE_YOY": 257.5077895231,
+              "CONSTRUCT_LONG_ASSET": 115650930.36,
+              "CONSTRUCT_LONG_ASSET_YOY": 67.3873253872
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "NETCASH_OPERATE": 251251327.56,
+              "NETCASH_OPERATE_YOY": -68.8853019978,
+              "CONSTRUCT_LONG_ASSET": 66180619.08,
+              "CONSTRUCT_LONG_ASSET_YOY": 83.1438786346
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "NETCASH_OPERATE": -1204364965.64,
+              "NETCASH_OPERATE_YOY": -140.8144389648,
+              "CONSTRUCT_LONG_ASSET": 201691617.22,
+              "CONSTRUCT_LONG_ASSET_YOY": -32.7949978642
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "NETCASH_OPERATE": -806088395.43,
+              "NETCASH_OPERATE_YOY": -142.4177304746,
+              "CONSTRUCT_LONG_ASSET": 135611491.83,
+              "CONSTRUCT_LONG_ASSET_YOY": -45.4202732138
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "NETCASH_OPERATE": -775895381.27,
+              "NETCASH_OPERATE_YOY": -496.7742599581,
+              "CONSTRUCT_LONG_ASSET": 69091808.53,
+              "CONSTRUCT_LONG_ASSET_YOY": -59.7294968145
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "NETCASH_OPERATE": 807500453.78,
+              "NETCASH_OPERATE_YOY": 710.0345628656,
+              "CONSTRUCT_LONG_ASSET": 36135861.91,
+              "CONSTRUCT_LONG_ASSET_YOY": -44.5075442867
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "NETCASH_OPERATE": 2950830628.05,
+              "NETCASH_OPERATE_YOY": -16.106715498,
+              "CONSTRUCT_LONG_ASSET": 300113995.7,
+              "CONSTRUCT_LONG_ASSET_YOY": -3.4444462364
+            }
+          ]
+        },
+        {
+          "symbol": "sz301269",
+          "name": "聚合材料",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 19.3041736532,
+          "PARENT_NETPROFIT": 26934651.54,
+          "PARENT_NETPROFIT_YOY": 197.2832363412,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 19.3041736532,
+              "PARENT_NETPROFIT": 26934651.54,
+              "PARENT_NETPROFIT_YOY": 197.2832363412
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 12.9451498208,
+              "PARENT_NETPROFIT": -45063425.02,
+              "PARENT_NETPROFIT_YOY": -1568.8621396588
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 9.6490416016,
+              "PARENT_NETPROFIT": -73003923.19,
+              "PARENT_NETPROFIT_YOY": -851.5375791081
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 8.3954473032,
+              "PARENT_NETPROFIT": 60983525.27,
+              "PARENT_NETPROFIT_YOY": -44.2964933385
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 8.2358207272,
+              "PARENT_NETPROFIT": 9060265.85,
+              "PARENT_NETPROFIT_YOY": -84.5243715292
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-16 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 13.0127270427,
+              "PARENT_NETPROFIT": 3067913.85,
+              "PARENT_NETPROFIT_YOY": -91.8990992512
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 9.7737063421,
+              "PARENT_NETPROFIT": 9713941.82,
+              "PARENT_NETPROFIT_YOY": 26.7245035686
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 20.9770318688,
+              "PARENT_NETPROFIT": 109478790.34,
+              "PARENT_NETPROFIT_YOY": -45.4577235949
+            }
+          ],
+          "INVENTORY": 59408554.68,
+          "INVENTORY_YOY": -4.9542219023,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 59408554.68,
+              "INVENTORY_YOY": -4.9542219023
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "INVENTORY": 56712724.2,
+              "INVENTORY_YOY": -14.3140874812
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 48642650.44,
+              "INVENTORY_YOY": -17.9474893267
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 53363481.22,
+              "INVENTORY_YOY": -0.7626325796
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "INVENTORY": 62505201.04,
+              "INVENTORY_YOY": 8.7673449736
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-16 00:00:00",
+              "INVENTORY": 66186754.08,
+              "INVENTORY_YOY": 33.2790224987
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-29 00:00:00",
+              "INVENTORY": 59282342.54,
+              "INVENTORY_YOY": 13.3794638508
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-28 00:00:00",
+              "INVENTORY": 53773576.03,
+              "INVENTORY_YOY": 11.7079492152
+            }
+          ],
+          "NETCASH_OPERATE": -111774003.78,
+          "NETCASH_OPERATE_YOY": -160.5461437553,
+          "CONSTRUCT_LONG_ASSET": 170172887.26,
+          "CONSTRUCT_LONG_ASSET_YOY": 273.9802376139,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": -111774003.78,
+              "NETCASH_OPERATE_YOY": -160.5461437553,
+              "CONSTRUCT_LONG_ASSET": 170172887.26,
+              "CONSTRUCT_LONG_ASSET_YOY": 273.9802376139
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "NETCASH_OPERATE": -28278648.87,
+              "NETCASH_OPERATE_YOY": -111.6270676607,
+              "CONSTRUCT_LONG_ASSET": 73075711.02,
+              "CONSTRUCT_LONG_ASSET_YOY": 92.9129462585
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": -171789502.75,
+              "NETCASH_OPERATE_YOY": -171.5009994608,
+              "CONSTRUCT_LONG_ASSET": 12175845.59,
+              "CONSTRUCT_LONG_ASSET_YOY": -51.892624533
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 560653590.02,
+              "NETCASH_OPERATE_YOY": 1182.8213395529,
+              "CONSTRUCT_LONG_ASSET": 185331836.4,
+              "CONSTRUCT_LONG_ASSET_YOY": 134.2811288052
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "NETCASH_OPERATE": 184609616.48,
+              "NETCASH_OPERATE_YOY": 545.533262522,
+              "CONSTRUCT_LONG_ASSET": 45503176.41,
+              "CONSTRUCT_LONG_ASSET_YOY": -1.2256850988
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-16 00:00:00",
+              "NETCASH_OPERATE": 243213935.75,
+              "NETCASH_OPERATE_YOY": 4475.5999666178,
+              "CONSTRUCT_LONG_ASSET": 37880148.76,
+              "CONSTRUCT_LONG_ASSET_YOY": 11.5420364768
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-29 00:00:00",
+              "NETCASH_OPERATE": 240261680.32,
+              "NETCASH_OPERATE_YOY": 281.3771015384,
+              "CONSTRUCT_LONG_ASSET": 25309727.4,
+              "CONSTRUCT_LONG_ASSET_YOY": 18.1065098712
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-28 00:00:00",
+              "NETCASH_OPERATE": -51777109.44,
+              "NETCASH_OPERATE_YOY": -120.8344598398,
+              "CONSTRUCT_LONG_ASSET": 79106600.41,
+              "CONSTRUCT_LONG_ASSET_YOY": -31.0204034266
+            }
+          ]
+        }
+      ]
+    },
+    "optical": {
+      "latest_report": "2026-09-30",
+      "metrics": {
+        "TOTAL_OPERATE_INCOME_YOY": {
+          "median": 48.5126912537,
+          "coverage": 1.0
+        },
+        "PARENT_NETPROFIT_YOY": {
+          "median": 79.19661062944999,
+          "coverage": 1.0
+        },
+        "INVENTORY_YOY": {
+          "median": 80.3986915758,
+          "coverage": 1.0
+        },
+        "NETCASH_OPERATE_YOY": {
+          "median": -94.59317134535,
+          "coverage": 1.0
+        },
+        "CONSTRUCT_LONG_ASSET_YOY": {
+          "median": 102.31236506605,
+          "coverage": 1.0
+        }
+      },
+      "companies": [
+        {
+          "symbol": "sz300308",
+          "name": "中际旭创",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 178.1348195317,
+          "PARENT_NETPROFIT": 22237939006.75,
+          "PARENT_NETPROFIT_YOY": 211.8080436701,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 178.1348195317,
+              "PARENT_NETPROFIT": 22237939006.75,
+              "PARENT_NETPROFIT_YOY": 211.8080436701
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-22 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 182.4913813287,
+              "PARENT_NETPROFIT": 13651149693.27,
+              "PARENT_NETPROFIT_YOY": 241.6960057161
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-17 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 192.1169094233,
+              "PARENT_NETPROFIT": 5734501526.83,
+              "PARENT_NETPROFIT_YOY": 262.2836571329
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 60.2534559317,
+              "PARENT_NETPROFIT": 10797254300.45,
+              "PARENT_NETPROFIT_YOY": 108.7843681212
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 44.4312132346,
+              "PARENT_NETPROFIT": 7131932436.7,
+              "PARENT_NETPROFIT_YOY": 90.0500981659
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 36.9537051158,
+              "PARENT_NETPROFIT": 3995115384.7,
+              "PARENT_NETPROFIT_YOY": 69.3978851781
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 37.8236822825,
+              "PARENT_NETPROFIT": 1582876128.67,
+              "PARENT_NETPROFIT_YOY": 56.8343391843
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 122.636632875,
+              "PARENT_NETPROFIT": 5171485967.85,
+              "PARENT_NETPROFIT_YOY": 137.9305243817
+            }
+          ],
+          "INVENTORY": 23877702028.48,
+          "INVENTORY_YOY": 119.0208122326,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 23877702028.48,
+              "INVENTORY_YOY": 119.0208122326
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-22 00:00:00",
+              "INVENTORY": 19825909263.51,
+              "INVENTORY_YOY": 116.2448623445
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-17 00:00:00",
+              "INVENTORY": 15672078021.87,
+              "INVENTORY_YOY": 100.4453435008
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "INVENTORY": 12680707624.68,
+              "INVENTORY_YOY": 79.8345166035
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 10902024234.63,
+              "INVENTORY_YOY": 52.4083383043
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-27 00:00:00",
+              "INVENTORY": 9168268345.69,
+              "INVENTORY_YOY": 48.6085705021
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "INVENTORY": 7818629132.59,
+              "INVENTORY_YOY": 50.0459574422
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "INVENTORY": 7051320216.04,
+              "INVENTORY_YOY": 64.1880815104
+            }
+          ],
+          "NETCASH_OPERATE": 8008444194.49,
+          "NETCASH_OPERATE_YOY": 46.8140542209,
+          "CONSTRUCT_LONG_ASSET": 9160875564.49,
+          "CONSTRUCT_LONG_ASSET_YOY": 467.399101886,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": 8008444194.49,
+              "NETCASH_OPERATE_YOY": 46.8140542209,
+              "CONSTRUCT_LONG_ASSET": 9160875564.49,
+              "CONSTRUCT_LONG_ASSET_YOY": 467.399101886
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-22 00:00:00",
+              "NETCASH_OPERATE": 1799674832.02,
+              "NETCASH_OPERATE_YOY": -44.0827913395,
+              "CONSTRUCT_LONG_ASSET": 4802161195.37,
+              "CONSTRUCT_LONG_ASSET_YOY": 403.5178986718
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-17 00:00:00",
+              "NETCASH_OPERATE": 3367573676.62,
+              "NETCASH_OPERATE_YOY": 55.584965552,
+              "CONSTRUCT_LONG_ASSET": 1929199282.88,
+              "CONSTRUCT_LONG_ASSET_YOY": 380.4224650974
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "NETCASH_OPERATE": 10896126160.03,
+              "NETCASH_OPERATE_YOY": 244.3147582212,
+              "CONSTRUCT_LONG_ASSET": 2759994695.91,
+              "CONSTRUCT_LONG_ASSET_YOY": -3.7040055421
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 5454821227.43,
+              "NETCASH_OPERATE_YOY": 314.5422109946,
+              "CONSTRUCT_LONG_ASSET": 1614538256.06,
+              "CONSTRUCT_LONG_ASSET_YOY": -20.6479380962
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-27 00:00:00",
+              "NETCASH_OPERATE": 3218463287.3,
+              "NETCASH_OPERATE_YOY": 232.4510106612,
+              "CONSTRUCT_LONG_ASSET": 953722044.05,
+              "CONSTRUCT_LONG_ASSET_YOY": -24.1889128308
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "NETCASH_OPERATE": 2164459570.16,
+              "NETCASH_OPERATE_YOY": 232.735962262,
+              "CONSTRUCT_LONG_ASSET": 401563087.29,
+              "CONSTRUCT_LONG_ASSET_YOY": -42.924932357
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "NETCASH_OPERATE": 3164582957.85,
+              "NETCASH_OPERATE_YOY": 66.8092380452,
+              "CONSTRUCT_LONG_ASSET": 2866157321.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 68.1566860809
+            }
+          ]
+        },
+        {
+          "symbol": "sz300502",
+          "name": "新易盛",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 92.9736361603,
+          "PARENT_NETPROFIT": 11372330534.73,
+          "PARENT_NETPROFIT_YOY": 79.740228559,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 92.9736361603,
+              "PARENT_NETPROFIT": 11372330534.73,
+              "PARENT_NETPROFIT_YOY": 79.740228559
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 100.3392340098,
+              "PARENT_NETPROFIT": 7529168039.39,
+              "PARENT_NETPROFIT_YOY": 90.9844249781
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 105.759481459,
+              "PARENT_NETPROFIT": 2780222960.23,
+              "PARENT_NETPROFIT_YOY": 76.7998324281
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 187.2943215188,
+              "PARENT_NETPROFIT": 9531922730.17,
+              "PARENT_NETPROFIT_YOY": 235.8896669011
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 221.7034931799,
+              "PARENT_NETPROFIT": 6327092507.84,
+              "PARENT_NETPROFIT_YOY": 284.3749944794
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 282.6398357668,
+              "PARENT_NETPROFIT": 3942294268.37,
+              "PARENT_NETPROFIT_YOY": 355.6817076671
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 264.1319456609,
+              "PARENT_NETPROFIT": 1572525789.22,
+              "PARENT_NETPROFIT_YOY": 384.5391017328
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 179.145631521,
+              "PARENT_NETPROFIT": 2837813624.37,
+              "PARENT_NETPROFIT_YOY": 312.2565386812
+            }
+          ],
+          "INVENTORY": 17412692605.37,
+          "INVENTORY_YOY": 163.7264760734,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 17412692605.37,
+              "INVENTORY_YOY": 163.7264760734
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-25 00:00:00",
+              "INVENTORY": 11655392245.35,
+              "INVENTORY_YOY": 96.0832148499
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "INVENTORY": 9026237850.72,
+              "INVENTORY_YOY": 65.1670915119
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "INVENTORY": 7234333468.99,
+              "INVENTORY_YOY": 75.0778252435
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "INVENTORY": 6602557644.05,
+              "INVENTORY_YOY": 117.7897460937
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "INVENTORY": 5944105034.32,
+              "INVENTORY_YOY": 165.8371671724
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "INVENTORY": 5464912996.95,
+              "INVENTORY_YOY": 262.8286125471
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "INVENTORY": 4132067244.34,
+              "INVENTORY_YOY": 328.9276971714
+            }
+          ],
+          "NETCASH_OPERATE": 1464429142.65,
+          "NETCASH_OPERATE_YOY": -68.4214730321,
+          "CONSTRUCT_LONG_ASSET": 1806016532.89,
+          "CONSTRUCT_LONG_ASSET_YOY": 99.9487001132,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": 1464429142.65,
+              "NETCASH_OPERATE_YOY": -68.4214730321,
+              "CONSTRUCT_LONG_ASSET": 1806016532.89,
+              "CONSTRUCT_LONG_ASSET_YOY": 99.9487001132
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-25 00:00:00",
+              "NETCASH_OPERATE": 1616408524.15,
+              "NETCASH_OPERATE_YOY": 69.6683981115,
+              "CONSTRUCT_LONG_ASSET": 1263841519.77,
+              "CONSTRUCT_LONG_ASSET_YOY": 131.9963838578
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "NETCASH_OPERATE": 684071355.88,
+              "NETCASH_OPERATE_YOY": 243.7093004336,
+              "CONSTRUCT_LONG_ASSET": 630943247.73,
+              "CONSTRUCT_LONG_ASSET_YOY": 232.9725463942
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "NETCASH_OPERATE": 7701234651,
+              "NETCASH_OPERATE_YOY": 1101.5716071571,
+              "CONSTRUCT_LONG_ASSET": 1319702128.54,
+              "CONSTRUCT_LONG_ASSET_YOY": -10.6097573684
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "NETCASH_OPERATE": 4637420688.24,
+              "NETCASH_OPERATE_YOY": 1529.6329135223,
+              "CONSTRUCT_LONG_ASSET": 903239946.98,
+              "CONSTRUCT_LONG_ASSET_YOY": 16.5057977827
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "NETCASH_OPERATE": 952686853.97,
+              "NETCASH_OPERATE_YOY": 427.6717626744,
+              "CONSTRUCT_LONG_ASSET": 544767766.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 41.5302027959
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "NETCASH_OPERATE": 199026140.7,
+              "NETCASH_OPERATE_YOY": 20.4497535132,
+              "CONSTRUCT_LONG_ASSET": 189488068.78,
+              "CONSTRUCT_LONG_ASSET_YOY": 23.3949950017
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "NETCASH_OPERATE": 640930145.58,
+              "NETCASH_OPERATE_YOY": -48.5603563772,
+              "CONSTRUCT_LONG_ASSET": 1476338009.26,
+              "CONSTRUCT_LONG_ASSET_YOY": 166.3384244781
+            }
+          ]
+        },
+        {
+          "symbol": "sz300394",
+          "name": "天孚通信",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-29",
+          "TOTAL_OPERATE_INCOME_YOY": 21.250922103,
+          "PARENT_NETPROFIT": 2083459571.46,
+          "PARENT_NETPROFIT_YOY": 42.1811358386,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 21.250922103,
+              "PARENT_NETPROFIT": 2083459571.46,
+              "PARENT_NETPROFIT_YOY": 42.1811358386
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-19 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 15.1492291388,
+              "PARENT_NETPROFIT": 1204285104.14,
+              "PARENT_NETPROFIT_YOY": 33.9223533153
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-21 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 40.8242783073,
+              "PARENT_NETPROFIT": 492218878.05,
+              "PARENT_NETPROFIT_YOY": 45.7879020314
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-08 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 58.7914125152,
+              "PARENT_NETPROFIT": 2017266034.08,
+              "PARENT_NETPROFIT_YOY": 50.1475736483
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 63.6276360778,
+              "PARENT_NETPROFIT": 1465355835.83,
+              "PARENT_NETPROFIT_YOY": 50.0703165706
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 57.8383922928,
+              "PARENT_NETPROFIT": 899241294.92,
+              "PARENT_NETPROFIT_YOY": 37.4576505342
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 29.106096866,
+              "PARENT_NETPROFIT": 337626696.86,
+              "PARENT_NETPROFIT_YOY": 21.0664441062
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 67.7350508872,
+              "PARENT_NETPROFIT": 1343522232.87,
+              "PARENT_NETPROFIT_YOY": 84.0745425899
+            }
+          ],
+          "INVENTORY": 1273968083.13,
+          "INVENTORY_YOY": 277.5944275427,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-29 00:00:00",
+              "INVENTORY": 1273968083.13,
+              "INVENTORY_YOY": 277.5944275427
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-19 00:00:00",
+              "INVENTORY": 928830690.11,
+              "INVENTORY_YOY": 154.693023094
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-21 00:00:00",
+              "INVENTORY": 538513343.82,
+              "INVENTORY_YOY": -1.0827030913
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-08 00:00:00",
+              "INVENTORY": 457195929.7,
+              "INVENTORY_YOY": 30.5780417744
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "INVENTORY": 337390594.3,
+              "INVENTORY_YOY": 9.0880206786
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "INVENTORY": 364686350.19,
+              "INVENTORY_YOY": 35.4617039418
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "INVENTORY": 544407662.41,
+              "INVENTORY_YOY": 132.3701237749
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "INVENTORY": 350132322.01,
+              "INVENTORY_YOY": 36.9586065493
+            }
+          ],
+          "NETCASH_OPERATE": 1461851321.62,
+          "NETCASH_OPERATE_YOY": 8.7539699418,
+          "CONSTRUCT_LONG_ASSET": 491017854.77,
+          "CONSTRUCT_LONG_ASSET_YOY": 59.2816938246,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-29 00:00:00",
+              "NETCASH_OPERATE": 1461851321.62,
+              "NETCASH_OPERATE_YOY": 8.7539699418,
+              "CONSTRUCT_LONG_ASSET": 491017854.77,
+              "CONSTRUCT_LONG_ASSET_YOY": 59.2816938246
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-19 00:00:00",
+              "NETCASH_OPERATE": 1000881668.42,
+              "NETCASH_OPERATE_YOY": 64.5705128339,
+              "CONSTRUCT_LONG_ASSET": 308342051.19,
+              "CONSTRUCT_LONG_ASSET_YOY": 50.5470225236
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-21 00:00:00",
+              "NETCASH_OPERATE": 182277065.44,
+              "NETCASH_OPERATE_YOY": -37.918505051,
+              "CONSTRUCT_LONG_ASSET": 123151424.48,
+              "CONSTRUCT_LONG_ASSET_YOY": 18.3296375554
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-08 00:00:00",
+              "NETCASH_OPERATE": 1868203465.93,
+              "NETCASH_OPERATE_YOY": 47.974547154,
+              "CONSTRUCT_LONG_ASSET": 417510390.23,
+              "CONSTRUCT_LONG_ASSET_YOY": -7.5233471187
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "NETCASH_OPERATE": 1344182030.69,
+              "NETCASH_OPERATE_YOY": 50.4318545626,
+              "CONSTRUCT_LONG_ASSET": 308270111.26,
+              "CONSTRUCT_LONG_ASSET_YOY": 24.0793220113
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-26 00:00:00",
+              "NETCASH_OPERATE": 608178009.04,
+              "NETCASH_OPERATE_YOY": 26.6515605404,
+              "CONSTRUCT_LONG_ASSET": 204814446.69,
+              "CONSTRUCT_LONG_ASSET_YOY": 27.3928431285
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "NETCASH_OPERATE": 293609336.55,
+              "NETCASH_OPERATE_YOY": 115.11565663,
+              "CONSTRUCT_LONG_ASSET": 104074876.78,
+              "CONSTRUCT_LONG_ASSET_YOY": 34.2617723329
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-21 00:00:00",
+              "NETCASH_OPERATE": 1262516765.12,
+              "NETCASH_OPERATE_YOY": 39.9895060228,
+              "CONSTRUCT_LONG_ASSET": 451476537.29,
+              "CONSTRUCT_LONG_ASSET_YOY": 120.7903820273
+            }
+          ]
+        },
+        {
+          "symbol": "sz002281",
+          "name": "光迅科技",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-26",
+          "TOTAL_OPERATE_INCOME_YOY": 36.9383491766,
+          "PARENT_NETPROFIT": 1284463911.18,
+          "PARENT_NETPROFIT_YOY": 78.6529926999,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 36.9383491766,
+              "PARENT_NETPROFIT": 1284463911.18,
+              "PARENT_NETPROFIT_YOY": 78.6529926999
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-20 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 26.068034387,
+              "PARENT_NETPROFIT": 582178717.03,
+              "PARENT_NETPROFIT_YOY": 56.3446697115
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 24.7949049751,
+              "PARENT_NETPROFIT": 239931671.46,
+              "PARENT_NETPROFIT_YOY": 59.7558885585
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 44.2003123791,
+              "PARENT_NETPROFIT": 946320781.21,
+              "PARENT_NETPROFIT_YOY": 43.0967337122
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 58.6459917204,
+              "PARENT_NETPROFIT": 718971393.52,
+              "PARENT_NETPROFIT_YOY": 54.9494374775
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 68.5862672827,
+              "PARENT_NETPROFIT": 372368765.82,
+              "PARENT_NETPROFIT_YOY": 78.9795704325
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 72.1391594293,
+              "PARENT_NETPROFIT": 150186433.58,
+              "PARENT_NETPROFIT_YOY": 95.0223089816
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 36.4854851174,
+              "PARENT_NETPROFIT": 661315430.94,
+              "PARENT_NETPROFIT_YOY": 6.82314304
+            }
+          ],
+          "INVENTORY": 12110194992.71,
+          "INVENTORY_YOY": 95.8625634934,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-26 00:00:00",
+              "INVENTORY": 12110194992.71,
+              "INVENTORY_YOY": 95.8625634934
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-20 00:00:00",
+              "INVENTORY": 9069575952.18,
+              "INVENTORY_YOY": 47.0779622816
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-23 00:00:00",
+              "INVENTORY": 7477665703.75,
+              "INVENTORY_YOY": 42.7311463554
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-23 00:00:00",
+              "INVENTORY": 5745975502.72,
+              "INVENTORY_YOY": 45.274952486
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "INVENTORY": 6183006480.01,
+              "INVENTORY_YOY": 54.3540922537
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "INVENTORY": 6166509116.31,
+              "INVENTORY_YOY": 106.4490223249
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "INVENTORY": 5238986650.56,
+              "INVENTORY_YOY": 116.5653252878
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "INVENTORY": 3955241701.61,
+              "INVENTORY_YOY": 109.6853476115
+            }
+          ],
+          "NETCASH_OPERATE": -1881145440.38,
+          "NETCASH_OPERATE_YOY": -274.7549138707,
+          "CONSTRUCT_LONG_ASSET": 1168937830.81,
+          "CONSTRUCT_LONG_ASSET_YOY": 104.6760300189,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-26 00:00:00",
+              "NETCASH_OPERATE": -1881145440.38,
+              "NETCASH_OPERATE_YOY": -274.7549138707,
+              "CONSTRUCT_LONG_ASSET": 1168937830.81,
+              "CONSTRUCT_LONG_ASSET_YOY": 104.6760300189
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-20 00:00:00",
+              "NETCASH_OPERATE": -1236139694.41,
+              "NETCASH_OPERATE_YOY": -1051.7832001754,
+              "CONSTRUCT_LONG_ASSET": 600397792.73,
+              "CONSTRUCT_LONG_ASSET_YOY": 85.7446262647
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-23 00:00:00",
+              "NETCASH_OPERATE": 195572556.55,
+              "NETCASH_OPERATE_YOY": 273.7537304297,
+              "CONSTRUCT_LONG_ASSET": 288831235.14,
+              "CONSTRUCT_LONG_ASSET_YOY": 50.113932885
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-23 00:00:00",
+              "NETCASH_OPERATE": 1627903629.64,
+              "NETCASH_OPERATE_YOY": 353.9866391291,
+              "CONSTRUCT_LONG_ASSET": 825419173.8,
+              "CONSTRUCT_LONG_ASSET_YOY": 16.7601045141
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "NETCASH_OPERATE": 1076447808.37,
+              "NETCASH_OPERATE_YOY": 206.6436142,
+              "CONSTRUCT_LONG_ASSET": 571116134.46,
+              "CONSTRUCT_LONG_ASSET_YOY": 16.4279862286
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-28 00:00:00",
+              "NETCASH_OPERATE": -107323990.68,
+              "NETCASH_OPERATE_YOY": -152.1580468451,
+              "CONSTRUCT_LONG_ASSET": 323238311.01,
+              "CONSTRUCT_LONG_ASSET_YOY": 28.7354839393
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "NETCASH_OPERATE": -112557328.16,
+              "NETCASH_OPERATE_YOY": -67.5640173617,
+              "CONSTRUCT_LONG_ASSET": 192408012.76,
+              "CONSTRUCT_LONG_ASSET_YOY": 113.329153146
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-24 00:00:00",
+              "NETCASH_OPERATE": -640940655.47,
+              "NETCASH_OPERATE_YOY": -161.0322933244,
+              "CONSTRUCT_LONG_ASSET": 706935966.9,
+              "CONSTRUCT_LONG_ASSET_YOY": 5.4610138266
+            }
+          ]
+        },
+        {
+          "symbol": "sz000988",
+          "name": "华工科技",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 14.6405786817,
+          "PARENT_NETPROFIT": 1666010649.68,
+          "PARENT_NETPROFIT_YOY": 26.0879715327,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 14.6405786817,
+              "PARENT_NETPROFIT": 1666010649.68,
+              "PARENT_NETPROFIT_YOY": 26.0879715327
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 2.5266600598,
+              "PARENT_NETPROFIT": 1186000791.5,
+              "PARENT_NETPROFIT_YOY": 30.1652877008
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 27.1313315504,
+              "PARENT_NETPROFIT": 638461927.07,
+              "PARENT_NETPROFIT_YOY": 55.7587014575
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 22.5941190209,
+              "PARENT_NETPROFIT": 1470794704.16,
+              "PARENT_NETPROFIT_YOY": 20.4828859075
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 22.6210235191,
+              "PARENT_NETPROFIT": 1321308154.48,
+              "PARENT_NETPROFIT_YOY": 40.9244153362
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-15 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 44.6555461931,
+              "PARENT_NETPROFIT": 911149825.31,
+              "PARENT_NETPROFIT_YOY": 44.867342771
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 52.2772234971,
+              "PARENT_NETPROFIT": 409904500.42,
+              "PARENT_NETPROFIT_YOY": 40.875277202
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-12 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 13.5739932629,
+              "PARENT_NETPROFIT": 1220749895.79,
+              "PARENT_NETPROFIT_YOY": 21.1691231871
+            }
+          ],
+          "INVENTORY": 4647754718.03,
+          "INVENTORY_YOY": 36.1189430664,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 4647754718.03,
+              "INVENTORY_YOY": 36.1189430664
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "INVENTORY": 4507868351.57,
+              "INVENTORY_YOY": 41.7981369179
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "INVENTORY": 3688536169.5,
+              "INVENTORY_YOY": 28.0115287499
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-26 00:00:00",
+              "INVENTORY": 3581241659.54,
+              "INVENTORY_YOY": 36.6184188633
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-24 00:00:00",
+              "INVENTORY": 3414480463.43,
+              "INVENTORY_YOY": 26.0290801181
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-15 00:00:00",
+              "INVENTORY": 3179074457.22,
+              "INVENTORY_YOY": 10.3325279877
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "INVENTORY": 2881409358.61,
+              "INVENTORY_YOY": 37.7863864828
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-12 00:00:00",
+              "INVENTORY": 2621346147.42,
+              "INVENTORY_YOY": 37.3065335679
+            }
+          ],
+          "NETCASH_OPERATE": -1288173362.74,
+          "NETCASH_OPERATE_YOY": -664.6381704883,
+          "CONSTRUCT_LONG_ASSET": 773802566.77,
+          "CONSTRUCT_LONG_ASSET_YOY": 26.1328199619,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": -1288173362.74,
+              "NETCASH_OPERATE_YOY": -664.6381704883,
+              "CONSTRUCT_LONG_ASSET": 773802566.77,
+              "CONSTRUCT_LONG_ASSET_YOY": 26.1328199619
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-27 00:00:00",
+              "NETCASH_OPERATE": -1197715100.42,
+              "NETCASH_OPERATE_YOY": -148.7781194039,
+              "CONSTRUCT_LONG_ASSET": 566449337.39,
+              "CONSTRUCT_LONG_ASSET_YOY": 28.4379104393
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-27 00:00:00",
+              "NETCASH_OPERATE": -1127124073.57,
+              "NETCASH_OPERATE_YOY": -229.1185097885,
+              "CONSTRUCT_LONG_ASSET": 230530069.5,
+              "CONSTRUCT_LONG_ASSET_YOY": 73.0859667407
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-26 00:00:00",
+              "NETCASH_OPERATE": 1221020296.46,
+              "NETCASH_OPERATE_YOY": 66.8325183345,
+              "CONSTRUCT_LONG_ASSET": 1014415146.09,
+              "CONSTRUCT_LONG_ASSET_YOY": 42.9186486609
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-24 00:00:00",
+              "NETCASH_OPERATE": -168468356.99,
+              "NETCASH_OPERATE_YOY": 28.179327767,
+              "CONSTRUCT_LONG_ASSET": 613482333.15,
+              "CONSTRUCT_LONG_ASSET_YOY": 31.7288313069
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-15 00:00:00",
+              "NETCASH_OPERATE": -481439084.47,
+              "NETCASH_OPERATE_YOY": -91.8627374955,
+              "CONSTRUCT_LONG_ASSET": 441029704.9,
+              "CONSTRUCT_LONG_ASSET_YOY": 45.4636044238
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "NETCASH_OPERATE": -342467542.86,
+              "NETCASH_OPERATE_YOY": -146.3058574213,
+              "CONSTRUCT_LONG_ASSET": 133188191.88,
+              "CONSTRUCT_LONG_ASSET_YOY": 1.2634713573
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-12 00:00:00",
+              "NETCASH_OPERATE": 731883872.91,
+              "NETCASH_OPERATE_YOY": -50.8205125604,
+              "CONSTRUCT_LONG_ASSET": 709785010.98,
+              "CONSTRUCT_LONG_ASSET_YOY": 78.1024775214
+            }
+          ]
+        },
+        {
+          "symbol": "sh603083",
+          "name": "剑桥科技",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": 46.4568290944,
+          "PARENT_NETPROFIT": 760638895.01,
+          "PARENT_NETPROFIT_YOY": 193.3510659484,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 46.4568290944,
+              "PARENT_NETPROFIT": 760638895.01,
+              "PARENT_NETPROFIT_YOY": 193.3510659484
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 32.9159651292,
+              "PARENT_NETPROFIT": 327746411.73,
+              "PARENT_NETPROFIT_YOY": 171.0789631927
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 43.9813087364,
+              "PARENT_NETPROFIT": 118328991.17,
+              "PARENT_NETPROFIT_YOY": 276.4405101293
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 32.0738925036,
+              "PARENT_NETPROFIT": 263485209.59,
+              "PARENT_NETPROFIT_YOY": 58.0773369524
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 21.5669107212,
+              "PARENT_NETPROFIT": 259293039.4,
+              "PARENT_NETPROFIT_YOY": 70.8820411189
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-19 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 15.4754821373,
+              "PARENT_NETPROFIT": 120904406.55,
+              "PARENT_NETPROFIT_YOY": 51.1231095968
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 5.1816573034,
+              "PARENT_NETPROFIT": 31433649.67,
+              "PARENT_NETPROFIT_YOY": 21.1096838254
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-08 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 18.3100880137,
+              "PARENT_NETPROFIT": 166681204.7,
+              "PARENT_NETPROFIT_YOY": 75.42029632
+            }
+          ],
+          "INVENTORY": 3781217938.87,
+          "INVENTORY_YOY": 77.3127088333,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 3781217938.87,
+              "INVENTORY_YOY": 77.3127088333
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-25 00:00:00",
+              "INVENTORY": 3197101475.74,
+              "INVENTORY_YOY": 61.6089082721
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 2474256248.25,
+              "INVENTORY_YOY": 35.8154976474
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "INVENTORY": 2375753927.22,
+              "INVENTORY_YOY": 40.9487605814
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-27 00:00:00",
+              "INVENTORY": 2132513773.97,
+              "INVENTORY_YOY": 27.3779060815
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-19 00:00:00",
+              "INVENTORY": 1978295324.14,
+              "INVENTORY_YOY": 15.213661007
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 1821777551.98,
+              "INVENTORY_YOY": 8.5112398154
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-08 00:00:00",
+              "INVENTORY": 1685544390.33,
+              "INVENTORY_YOY": 7.1238329903
+            }
+          ],
+          "NETCASH_OPERATE": -1626501737.94,
+          "NETCASH_OPERATE_YOY": -319.3969245407,
+          "CONSTRUCT_LONG_ASSET": 1154925861.65,
+          "CONSTRUCT_LONG_ASSET_YOY": 70.1441342675,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": -1626501737.94,
+              "NETCASH_OPERATE_YOY": -319.3969245407,
+              "CONSTRUCT_LONG_ASSET": 1154925861.65,
+              "CONSTRUCT_LONG_ASSET_YOY": 70.1441342675
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-25 00:00:00",
+              "NETCASH_OPERATE": -1113134302.58,
+              "NETCASH_OPERATE_YOY": -486.2675615799,
+              "CONSTRUCT_LONG_ASSET": 685260606.07,
+              "CONSTRUCT_LONG_ASSET_YOY": 109.9338386605
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": -219391482.7,
+              "NETCASH_OPERATE_YOY": -54.2857722809,
+              "CONSTRUCT_LONG_ASSET": 427661358.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 125.862140026
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "NETCASH_OPERATE": -470648364.6,
+              "NETCASH_OPERATE_YOY": -183.7498467645,
+              "CONSTRUCT_LONG_ASSET": 957566187.53,
+              "CONSTRUCT_LONG_ASSET_YOY": 212.3356169154
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-27 00:00:00",
+              "NETCASH_OPERATE": -387819185.78,
+              "NETCASH_OPERATE_YOY": -195.7130616896,
+              "CONSTRUCT_LONG_ASSET": 678792640.5,
+              "CONSTRUCT_LONG_ASSET_YOY": 271.4355281875
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-19 00:00:00",
+              "NETCASH_OPERATE": -189867967.38,
+              "NETCASH_OPERATE_YOY": -157.5058477502,
+              "CONSTRUCT_LONG_ASSET": 326417413.43,
+              "CONSTRUCT_LONG_ASSET_YOY": 187.2183485559
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -142198129.78,
+              "NETCASH_OPERATE_YOY": -349.4808252499,
+              "CONSTRUCT_LONG_ASSET": 189346190.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 167.8829809567
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-08 00:00:00",
+              "NETCASH_OPERATE": 561969224.76,
+              "NETCASH_OPERATE_YOY": 293.1438266195,
+              "CONSTRUCT_LONG_ASSET": 306582450.31,
+              "CONSTRUCT_LONG_ASSET_YOY": 50.9060523216
+            }
+          ]
+        },
+        {
+          "symbol": "sz301205",
+          "name": "联特科技",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-27",
+          "TOTAL_OPERATE_INCOME_YOY": 50.568553413,
+          "PARENT_NETPROFIT": 20110359.07,
+          "PARENT_NETPROFIT_YOY": -75.4139655928,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 50.568553413,
+              "PARENT_NETPROFIT": 20110359.07,
+              "PARENT_NETPROFIT_YOY": -75.4139655928
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 38.1007024987,
+              "PARENT_NETPROFIT": 9370709.18,
+              "PARENT_NETPROFIT_YOY": -73.0765382791
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -9.5648764936,
+              "PARENT_NETPROFIT": 3045822.79,
+              "PARENT_NETPROFIT_YOY": -83.714582732
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 41.1280406103,
+              "PARENT_NETPROFIT": 103086531.28,
+              "PARENT_NETPROFIT_YOY": 10.9022321425
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 31.7506127046,
+              "PARENT_NETPROFIT": 81795863.2,
+              "PARENT_NETPROFIT_YOY": 31.3855737789
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-27 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 15.4319717885,
+              "PARENT_NETPROFIT": 34804993.79,
+              "PARENT_NETPROFIT_YOY": 14.0228593141
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 31.015483967,
+              "PARENT_NETPROFIT": 18702761.74,
+              "PARENT_NETPROFIT_YOY": 499.9172515911
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 47.1052804236,
+              "PARENT_NETPROFIT": 92952620.78,
+              "PARENT_NETPROFIT_YOY": 250.9939725363
+            }
+          ],
+          "INVENTORY": 1251654805.67,
+          "INVENTORY_YOY": 39.3089124791,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-27 00:00:00",
+              "INVENTORY": 1251654805.67,
+              "INVENTORY_YOY": 39.3089124791
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "INVENTORY": 1085779406.76,
+              "INVENTORY_YOY": 44.8780150025
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 1122197870.85,
+              "INVENTORY_YOY": 77.8780698481
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "INVENTORY": 961677060.75,
+              "INVENTORY_YOY": 78.1824991526
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "INVENTORY": 898474321.13,
+              "INVENTORY_YOY": 92.4471153212
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-27 00:00:00",
+              "INVENTORY": 749443873,
+              "INVENTORY_YOY": 104.8351624895
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "INVENTORY": 630880395.66,
+              "INVENTORY_YOY": 83.5971620477
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "INVENTORY": 539714655.1,
+              "INVENTORY_YOY": 47.5197417308
+            }
+          ],
+          "NETCASH_OPERATE": -245069494.9,
+          "NETCASH_OPERATE_YOY": -127.0237600432,
+          "CONSTRUCT_LONG_ASSET": 290658290.64,
+          "CONSTRUCT_LONG_ASSET_YOY": 30.0957337565,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-27 00:00:00",
+              "NETCASH_OPERATE": -245069494.9,
+              "NETCASH_OPERATE_YOY": -127.0237600432,
+              "CONSTRUCT_LONG_ASSET": 290658290.64,
+              "CONSTRUCT_LONG_ASSET_YOY": 30.0957337565
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-28 00:00:00",
+              "NETCASH_OPERATE": -233554915.36,
+              "NETCASH_OPERATE_YOY": -115.0274630155,
+              "CONSTRUCT_LONG_ASSET": 188985764.9,
+              "CONSTRUCT_LONG_ASSET_YOY": 37.5335585
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": -108134645.39,
+              "NETCASH_OPERATE_YOY": -616.5494791022,
+              "CONSTRUCT_LONG_ASSET": 82408141.22,
+              "CONSTRUCT_LONG_ASSET_YOY": 97.4941231388
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-29 00:00:00",
+              "NETCASH_OPERATE": -206196445.26,
+              "NETCASH_OPERATE_YOY": -273.6786637607,
+              "CONSTRUCT_LONG_ASSET": 441415713.08,
+              "CONSTRUCT_LONG_ASSET_YOY": 158.8369648341
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-29 00:00:00",
+              "NETCASH_OPERATE": -107948830.93,
+              "NETCASH_OPERATE_YOY": -321.9342479255,
+              "CONSTRUCT_LONG_ASSET": 223418771.89,
+              "CONSTRUCT_LONG_ASSET_YOY": 64.7079278524
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-27 00:00:00",
+              "NETCASH_OPERATE": -108616319.09,
+              "NETCASH_OPERATE_YOY": -744.2174726794,
+              "CONSTRUCT_LONG_ASSET": 137410655.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 29.3115820964
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "NETCASH_OPERATE": 20934034.35,
+              "NETCASH_OPERATE_YOY": 153.0975570683,
+              "CONSTRUCT_LONG_ASSET": 41726882.76,
+              "CONSTRUCT_LONG_ASSET_YOY": -38.9533846015
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-23 00:00:00",
+              "NETCASH_OPERATE": 118722956.98,
+              "NETCASH_OPERATE_YOY": 0.1862580957,
+              "CONSTRUCT_LONG_ASSET": 170538127.49,
+              "CONSTRUCT_LONG_ASSET_YOY": -59.2372782921
+            }
+          ]
+        },
+        {
+          "symbol": "sh688205",
+          "name": "德科立",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 21.5979218975,
+          "PARENT_NETPROFIT": 66528760,
+          "PARENT_NETPROFIT_YOY": 65.8781345206,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 21.5979218975,
+              "PARENT_NETPROFIT": 66528760,
+              "PARENT_NETPROFIT_YOY": 65.8781345206
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-18 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 25.7788920906,
+              "PARENT_NETPROFIT": 98255620,
+              "PARENT_NETPROFIT_YOY": 249.7425401425
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 27.9697627449,
+              "PARENT_NETPROFIT": 19639010,
+              "PARENT_NETPROFIT_YOY": 35.0822227236
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 10.9932525041,
+              "PARENT_NETPROFIT": 71555910,
+              "PARENT_NETPROFIT_YOY": -28.7682727141
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 8.5851861659,
+              "PARENT_NETPROFIT": 40107010,
+              "PARENT_NETPROFIT_YOY": -47.4273063142
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 5.9253716607,
+              "PARENT_NETPROFIT": 28093700,
+              "PARENT_NETPROFIT_YOY": -48.1685842272
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 5.9828916345,
+              "PARENT_NETPROFIT": 14538560,
+              "PARENT_NETPROFIT_YOY": -36.8204972518
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 2.7854635756,
+              "PARENT_NETPROFIT": 100455110,
+              "PARENT_NETPROFIT_YOY": 9.0664917181
+            }
+          ],
+          "INVENTORY": 891097030,
+          "INVENTORY_YOY": 71.5204645096,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 891097030,
+              "INVENTORY_YOY": 71.5204645096
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-18 00:00:00",
+              "INVENTORY": 707240950,
+              "INVENTORY_YOY": 54.2190782482
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 576584030,
+              "INVENTORY_YOY": 38.6260795347
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "INVENTORY": 545464000,
+              "INVENTORY_YOY": 54.0590894436
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "INVENTORY": 519528111.44,
+              "INVENTORY_YOY": 39.4473265752
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-29 00:00:00",
+              "INVENTORY": 458594979.32,
+              "INVENTORY_YOY": 29.9130861933
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "INVENTORY": 415927531.05,
+              "INVENTORY_YOY": 21.5652980155
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "INVENTORY": 354061550,
+              "INVENTORY_YOY": 1.9475753121
+            }
+          ],
+          "NETCASH_OPERATE": -363500460,
+          "NETCASH_OPERATE_YOY": -838.2299887123,
+          "CONSTRUCT_LONG_ASSET": 381316150,
+          "CONSTRUCT_LONG_ASSET_YOY": 179.0441725853,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": -363500460,
+              "NETCASH_OPERATE_YOY": -838.2299887123,
+              "CONSTRUCT_LONG_ASSET": 381316150,
+              "CONSTRUCT_LONG_ASSET_YOY": 179.0441725853
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-18 00:00:00",
+              "NETCASH_OPERATE": -154817100,
+              "NETCASH_OPERATE_YOY": -696.6002100364,
+              "CONSTRUCT_LONG_ASSET": 169959880,
+              "CONSTRUCT_LONG_ASSET_YOY": 72.5951315059
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": -64230400,
+              "NETCASH_OPERATE_YOY": -371.7826767655,
+              "CONSTRUCT_LONG_ASSET": 54860360,
+              "CONSTRUCT_LONG_ASSET_YOY": 2.6894693445
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "NETCASH_OPERATE": 51923110,
+              "NETCASH_OPERATE_YOY": -75.4026578698,
+              "CONSTRUCT_LONG_ASSET": 197008940,
+              "CONSTRUCT_LONG_ASSET_YOY": 29.8947083034
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-30 00:00:00",
+              "NETCASH_OPERATE": 49239460,
+              "NETCASH_OPERATE_YOY": -68.4099606709,
+              "CONSTRUCT_LONG_ASSET": 136650820,
+              "CONSTRUCT_LONG_ASSET_YOY": 127.4059319773
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-29 00:00:00",
+              "NETCASH_OPERATE": -19434730,
+              "NETCASH_OPERATE_YOY": -266.943552286,
+              "CONSTRUCT_LONG_ASSET": 98473160,
+              "CONSTRUCT_LONG_ASSET_YOY": 160.2548211857
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "NETCASH_OPERATE": 23633000,
+              "NETCASH_OPERATE_YOY": -35.3988602651,
+              "CONSTRUCT_LONG_ASSET": 53423550,
+              "CONSTRUCT_LONG_ASSET_YOY": 111.4065235834
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-25 00:00:00",
+              "NETCASH_OPERATE": 211092360,
+              "NETCASH_OPERATE_YOY": 1111.0635474903,
+              "CONSTRUCT_LONG_ASSET": 151668180,
+              "CONSTRUCT_LONG_ASSET_YOY": 86.9253563882
+            }
+          ]
+        },
+        {
+          "symbol": "sz002902",
+          "name": "铭普光磁",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 42.2292876942,
+          "PARENT_NETPROFIT": -10684574.84,
+          "PARENT_NETPROFIT_YOY": 92.8577981142,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 42.2292876942,
+              "PARENT_NETPROFIT": -10684574.84,
+              "PARENT_NETPROFIT_YOY": 92.8577981142
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-22 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 31.8826156352,
+              "PARENT_NETPROFIT": -15394042.16,
+              "PARENT_NETPROFIT_YOY": 78.9234553428
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 34.9429375353,
+              "PARENT_NETPROFIT": -22858275.59,
+              "PARENT_NETPROFIT_YOY": 51.3317410904
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -2.5509119819,
+              "PARENT_NETPROFIT": -247792491.87,
+              "PARENT_NETPROFIT_YOY": 14.7185758842
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -1.3147291106,
+              "PARENT_NETPROFIT": -149597771.26,
+              "PARENT_NETPROFIT_YOY": -7.2659981431
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-19 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 0.8356129585,
+              "PARENT_NETPROFIT": -73038737.66,
+              "PARENT_NETPROFIT_YOY": 7.7750367887
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-22 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -10.771700265,
+              "PARENT_NETPROFIT": -46967522.78,
+              "PARENT_NETPROFIT_YOY": -106.2471377803
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-22 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -14.7903376509,
+              "PARENT_NETPROFIT": -290558576.43,
+              "PARENT_NETPROFIT_YOY": -12.0363650833
+            }
+          ],
+          "INVENTORY": 566478451.82,
+          "INVENTORY_YOY": 43.3347207844,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 566478451.82,
+              "INVENTORY_YOY": 43.3347207844
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-22 00:00:00",
+              "INVENTORY": 492882978.76,
+              "INVENTORY_YOY": 6.59252933
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-25 00:00:00",
+              "INVENTORY": 431781001.29,
+              "INVENTORY_YOY": -7.9395719867
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-25 00:00:00",
+              "INVENTORY": 439807195.61,
+              "INVENTORY_YOY": -6.9748280111
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "INVENTORY": 395213698.9,
+              "INVENTORY_YOY": -27.2198245115
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-19 00:00:00",
+              "INVENTORY": 462399177.37,
+              "INVENTORY_YOY": -9.1089574607
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-22 00:00:00",
+              "INVENTORY": 469019111.26,
+              "INVENTORY_YOY": -2.2093622549
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-22 00:00:00",
+              "INVENTORY": 472782996.48,
+              "INVENTORY_YOY": -0.1203796934
+            }
+          ],
+          "NETCASH_OPERATE": -22320479.74,
+          "NETCASH_OPERATE_YOY": 80.111854886,
+          "CONSTRUCT_LONG_ASSET": 75026732.65,
+          "CONSTRUCT_LONG_ASSET_YOY": -47.5844042459,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": -22320479.74,
+              "NETCASH_OPERATE_YOY": 80.111854886,
+              "CONSTRUCT_LONG_ASSET": 75026732.65,
+              "CONSTRUCT_LONG_ASSET_YOY": -47.5844042459
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-22 00:00:00",
+              "NETCASH_OPERATE": -104240266.07,
+              "NETCASH_OPERATE_YOY": -179.3608172156,
+              "CONSTRUCT_LONG_ASSET": 39446491.49,
+              "CONSTRUCT_LONG_ASSET_YOY": -64.4814348696
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-25 00:00:00",
+              "NETCASH_OPERATE": -62665752.35,
+              "NETCASH_OPERATE_YOY": -146.9598809546,
+              "CONSTRUCT_LONG_ASSET": 28126593.62,
+              "CONSTRUCT_LONG_ASSET_YOY": -65.1272394527
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-25 00:00:00",
+              "NETCASH_OPERATE": -66856927.4,
+              "NETCASH_OPERATE_YOY": -47.9468078617,
+              "CONSTRUCT_LONG_ASSET": 196087545.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 62.8980226861
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "NETCASH_OPERATE": -112230072.8,
+              "NETCASH_OPERATE_YOY": -19.1041927596,
+              "CONSTRUCT_LONG_ASSET": 143138185.44,
+              "CONSTRUCT_LONG_ASSET_YOY": 62.1704597566
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-19 00:00:00",
+              "NETCASH_OPERATE": -37313846.34,
+              "NETCASH_OPERATE_YOY": 54.5153026228,
+              "CONSTRUCT_LONG_ASSET": 111058797.97,
+              "CONSTRUCT_LONG_ASSET_YOY": 71.2527454561
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-22 00:00:00",
+              "NETCASH_OPERATE": -25374871.46,
+              "NETCASH_OPERATE_YOY": -1803.3416012667,
+              "CONSTRUCT_LONG_ASSET": 80654909.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 194.7742655534
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-22 00:00:00",
+              "NETCASH_OPERATE": -45189841.11,
+              "NETCASH_OPERATE_YOY": -230.9050484957,
+              "CONSTRUCT_LONG_ASSET": 120374417.52,
+              "CONSTRUCT_LONG_ASSET_YOY": 25.454569775
+            }
+          ]
+        },
+        {
+          "symbol": "sh688498",
+          "name": "源杰科技",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-31",
+          "TOTAL_OPERATE_INCOME_YOY": 319.8328512353,
+          "PARENT_NETPROFIT": 1023853592.44,
+          "PARENT_NETPROFIT_YOY": 866.8774981715,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 319.8328512353,
+              "PARENT_NETPROFIT": 1023853592.44,
+              "PARENT_NETPROFIT_YOY": 866.8774981715
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 351.4010703617,
+              "PARENT_NETPROFIT": 607072892.98,
+              "PARENT_NETPROFIT_YOY": 1212.1954082356
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 320.9399426311,
+              "PARENT_NETPROFIT": 179441968.61,
+              "PARENT_NETPROFIT_YOY": 1153.0720107745
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 138.5010643319,
+              "PARENT_NETPROFIT": 190924031.75,
+              "PARENT_NETPROFIT_YOY": 3212.6164535698
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 115.0938361371,
+              "PARENT_NETPROFIT": 105892793.49,
+              "PARENT_NETPROFIT_YOY": 19348.6456029375
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 70.5665881143,
+              "PARENT_NETPROFIT": 46263909.26,
+              "PARENT_NETPROFIT_YOY": 330.3102289192
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 40.5207571661,
+              "PARENT_NETPROFIT": 14320164.13,
+              "PARENT_NETPROFIT_YOY": 35.9298409319
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 74.6304022692,
+              "PARENT_NETPROFIT": -6133875.94,
+              "PARENT_NETPROFIT_YOY": -131.4883681133
+            }
+          ],
+          "INVENTORY": 288421615.85,
+          "INVENTORY_YOY": 138.7932441645,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "INVENTORY": 288421615.85,
+              "INVENTORY_YOY": 138.7932441645
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "INVENTORY": 207304852.33,
+              "INVENTORY_YOY": 66.5444869689
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "INVENTORY": 162234271.31,
+              "INVENTORY_YOY": 28.0231483025
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-25 00:00:00",
+              "INVENTORY": 133695531.27,
+              "INVENTORY_YOY": 8.94860004
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "INVENTORY": 120782988.17,
+              "INVENTORY_YOY": -11.3850071448
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-30 00:00:00",
+              "INVENTORY": 124474160.69,
+              "INVENTORY_YOY": -15.7905911495
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "INVENTORY": 126722607.17,
+              "INVENTORY_YOY": -14.3883281298
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "INVENTORY": 122714317.78,
+              "INVENTORY_YOY": -12.8567099073
+            }
+          ],
+          "NETCASH_OPERATE": 862812924.83,
+          "NETCASH_OPERATE_YOY": 1188.9850694566,
+          "CONSTRUCT_LONG_ASSET": 1052767177.85,
+          "CONSTRUCT_LONG_ASSET_YOY": 393.0984713693,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-31 00:00:00",
+              "NETCASH_OPERATE": 862812924.83,
+              "NETCASH_OPERATE_YOY": 1188.9850694566,
+              "CONSTRUCT_LONG_ASSET": 1052767177.85,
+              "CONSTRUCT_LONG_ASSET_YOY": 393.0984713693
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-29 00:00:00",
+              "NETCASH_OPERATE": 487674095.41,
+              "NETCASH_OPERATE_YOY": 729.6733457906,
+              "CONSTRUCT_LONG_ASSET": 659594688.27,
+              "CONSTRUCT_LONG_ASSET_YOY": 400.5107772357
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-28 00:00:00",
+              "NETCASH_OPERATE": 39650807.07,
+              "NETCASH_OPERATE_YOY": 825.9437690239,
+              "CONSTRUCT_LONG_ASSET": 296740825.99,
+              "CONSTRUCT_LONG_ASSET_YOY": 516.1446858136
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-25 00:00:00",
+              "NETCASH_OPERATE": 150235546.02,
+              "NETCASH_OPERATE_YOY": 692.3399702259,
+              "CONSTRUCT_LONG_ASSET": 409419300.57,
+              "CONSTRUCT_LONG_ASSET_YOY": 286.3958888221
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-31 00:00:00",
+              "NETCASH_OPERATE": 66937387.04,
+              "NETCASH_OPERATE_YOY": 856.6385192329,
+              "CONSTRUCT_LONG_ASSET": 213500393.73,
+              "CONSTRUCT_LONG_ASSET_YOY": 154.7142591958
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-30 00:00:00",
+              "NETCASH_OPERATE": 58779048.15,
+              "NETCASH_OPERATE_YOY": 357.5229699145,
+              "CONSTRUCT_LONG_ASSET": 131784312.8,
+              "CONSTRUCT_LONG_ASSET_YOY": 73.6503107815
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "NETCASH_OPERATE": -5461966.72,
+              "NETCASH_OPERATE_YOY": -124.3756336959,
+              "CONSTRUCT_LONG_ASSET": 48160900,
+              "CONSTRUCT_LONG_ASSET_YOY": 117.5376852007
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-26 00:00:00",
+              "NETCASH_OPERATE": 18960995.49,
+              "NETCASH_OPERATE_YOY": 208.9729076126,
+              "CONSTRUCT_LONG_ASSET": 105958503.29,
+              "CONSTRUCT_LONG_ASSET_YOY": 57.6037652789
+            }
+          ]
+        },
+        {
+          "symbol": "sz300570",
+          "name": "太辰光",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-30",
+          "TOTAL_OPERATE_INCOME_YOY": 65.3720561086,
+          "PARENT_NETPROFIT": 295068061.03,
+          "PARENT_NETPROFIT_YOY": 13.3423953674,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 65.3720561086,
+              "PARENT_NETPROFIT": 295068061.03,
+              "PARENT_NETPROFIT_YOY": 13.3423953674
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-15 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 20.8130898986,
+              "PARENT_NETPROFIT": 176314614.13,
+              "PARENT_NETPROFIT_YOY": 1.706144119
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -8.0395652687,
+              "PARENT_NETPROFIT": 65778843.71,
+              "PARENT_NETPROFIT_YOY": -17.1233600773
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 12.2614175649,
+              "PARENT_NETPROFIT": 298963613.77,
+              "PARENT_NETPROFIT_YOY": 14.432895673
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 32.5821424693,
+              "PARENT_NETPROFIT": 260333355.47,
+              "PARENT_NETPROFIT_YOY": 78.5479807442
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-15 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 62.4948439473,
+              "PARENT_NETPROFIT": 173356895.65,
+              "PARENT_NETPROFIT_YOY": 118.018229635
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 65.9583560014,
+              "PARENT_NETPROFIT": 79369583.24,
+              "PARENT_NETPROFIT_YOY": 149.9902381087
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-03-29 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 55.7251632069,
+              "PARENT_NETPROFIT": 261256705.96,
+              "PARENT_NETPROFIT_YOY": 68.4550076402
+            }
+          ],
+          "INVENTORY": 603402646.41,
+          "INVENTORY_YOY": 83.4846743183,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "INVENTORY": 603402646.41,
+              "INVENTORY_YOY": 83.4846743183
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-15 00:00:00",
+              "INVENTORY": 554829283.04,
+              "INVENTORY_YOY": 57.3015298288
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "INVENTORY": 386547791.65,
+              "INVENTORY_YOY": 5.9695768977
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "INVENTORY": 292277689.84,
+              "INVENTORY_YOY": -4.9028223667
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "INVENTORY": 328857245.79,
+              "INVENTORY_YOY": 20.3228573172
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-15 00:00:00",
+              "INVENTORY": 352717029.29,
+              "INVENTORY_YOY": 35.8089801819
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-29 00:00:00",
+              "INVENTORY": 364772421.45,
+              "INVENTORY_YOY": 49.8967061862
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-03-29 00:00:00",
+              "INVENTORY": 307346334.68,
+              "INVENTORY_YOY": 50.021273507
+            }
+          ],
+          "NETCASH_OPERATE": -13609915.47,
+          "NETCASH_OPERATE_YOY": -120.7648696586,
+          "CONSTRUCT_LONG_ASSET": 41604592.57,
+          "CONSTRUCT_LONG_ASSET_YOY": 162.0752508342,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-30 00:00:00",
+              "NETCASH_OPERATE": -13609915.47,
+              "NETCASH_OPERATE_YOY": -120.7648696586,
+              "CONSTRUCT_LONG_ASSET": 41604592.57,
+              "CONSTRUCT_LONG_ASSET_YOY": 162.0752508342
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-15 00:00:00",
+              "NETCASH_OPERATE": -72626209.38,
+              "NETCASH_OPERATE_YOY": -156.8767688621,
+              "CONSTRUCT_LONG_ASSET": 23369375.86,
+              "CONSTRUCT_LONG_ASSET_YOY": 161.2174500881
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-24 00:00:00",
+              "NETCASH_OPERATE": -92727023.56,
+              "NETCASH_OPERATE_YOY": -196.4114720446,
+              "CONSTRUCT_LONG_ASSET": 4379685.54,
+              "CONSTRUCT_LONG_ASSET_YOY": 82.9909231239
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-03-31 00:00:00",
+              "NETCASH_OPERATE": 152047743.77,
+              "NETCASH_OPERATE_YOY": -17.2341802263,
+              "CONSTRUCT_LONG_ASSET": 51829565.24,
+              "CONSTRUCT_LONG_ASSET_YOY": -7.8900728139
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-28 00:00:00",
+              "NETCASH_OPERATE": 65542985.31,
+              "NETCASH_OPERATE_YOY": -19.8706903712,
+              "CONSTRUCT_LONG_ASSET": 15875055.9,
+              "CONSTRUCT_LONG_ASSET_YOY": -41.3405758328
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-15 00:00:00",
+              "NETCASH_OPERATE": 127690462.79,
+              "NETCASH_OPERATE_YOY": 145.6600148362,
+              "CONSTRUCT_LONG_ASSET": 8946330.29,
+              "CONSTRUCT_LONG_ASSET_YOY": -12.6473440319
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-29 00:00:00",
+              "NETCASH_OPERATE": 96178412.79,
+              "NETCASH_OPERATE_YOY": 117.8470879387,
+              "CONSTRUCT_LONG_ASSET": 2393389.5,
+              "CONSTRUCT_LONG_ASSET_YOY": -62.0869134757
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-03-29 00:00:00",
+              "NETCASH_OPERATE": 183708376.46,
+              "NETCASH_OPERATE_YOY": 59.7503003016,
+              "CONSTRUCT_LONG_ASSET": 56269250.04,
+              "CONSTRUCT_LONG_ASSET_YOY": 454.6832929898
+            }
+          ]
+        },
+        {
+          "symbol": "sh688048",
+          "name": "长光华芯",
+          "report_date": "2026-09-30",
+          "notice_date": "2026-10-28",
+          "TOTAL_OPERATE_INCOME_YOY": 86.4304496837,
+          "PARENT_NETPROFIT": 52075809.36,
+          "PARENT_NETPROFIT_YOY": 148.660269065,
+          "income_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-28 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 86.4304496837,
+              "PARENT_NETPROFIT": 52075809.36,
+              "PARENT_NETPROFIT_YOY": 148.660269065
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-31 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 82.6664389648,
+              "PARENT_NETPROFIT": 30337848.85,
+              "PARENT_NETPROFIT_YOY": 238.0442653443
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 37.8098743993,
+              "PARENT_NETPROFIT": 4479634.09,
+              "PARENT_NETPROFIT_YOY": 159.7341670312
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 75.0947229075,
+              "PARENT_NETPROFIT": 21764076.48,
+              "PARENT_NETPROFIT_YOY": 121.8217043126
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 67.4172709103,
+              "PARENT_NETPROFIT": 20942553.29,
+              "PARENT_NETPROFIT_YOY": 133.0394856626
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 68.0776059118,
+              "PARENT_NETPROFIT": 8974519.6,
+              "PARENT_NETPROFIT_YOY": 121.1262675769
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": 79.6267440296,
+              "PARENT_NETPROFIT": -7499282.76,
+              "PARENT_NETPROFIT_YOY": 61.4434544909
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "TOTAL_OPERATE_INCOME_YOY": -6.0543907344,
+              "PARENT_NETPROFIT": -99735915.07,
+              "PARENT_NETPROFIT_YOY": -8.4708534864
+            }
+          ],
+          "INVENTORY": 282493007.22,
+          "INVENTORY_YOY": 45.2015484649,
+          "balance_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-28 00:00:00",
+              "INVENTORY": 282493007.22,
+              "INVENTORY_YOY": 45.2015484649
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-31 00:00:00",
+              "INVENTORY": 251569049.62,
+              "INVENTORY_YOY": 23.7804453238
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "INVENTORY": 228739392.02,
+              "INVENTORY_YOY": 30.7619562363
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "INVENTORY": 179835485.57,
+              "INVENTORY_YOY": 6.4476930766
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "INVENTORY": 194552337.91,
+              "INVENTORY_YOY": 2.5731115976
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "INVENTORY": 203238119.69,
+              "INVENTORY_YOY": 4.5056085158
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 174928089.64,
+              "INVENTORY_YOY": -15.7347822131
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "INVENTORY": 168942586.14,
+              "INVENTORY_YOY": -15.4451335765
+            }
+          ],
+          "NETCASH_OPERATE": -32581531.05,
+          "NETCASH_OPERATE_YOY": 9.957478804,
+          "CONSTRUCT_LONG_ASSET": 114591102.98,
+          "CONSTRUCT_LONG_ASSET_YOY": 166.2031093225,
+          "cashflow_history": [
+            {
+              "REPORT_DATE": "2026-09-30 00:00:00",
+              "NOTICE_DATE": "2026-10-28 00:00:00",
+              "NETCASH_OPERATE": -32581531.05,
+              "NETCASH_OPERATE_YOY": 9.957478804,
+              "CONSTRUCT_LONG_ASSET": 114591102.98,
+              "CONSTRUCT_LONG_ASSET_YOY": 166.2031093225
+            },
+            {
+              "REPORT_DATE": "2026-06-30 00:00:00",
+              "NOTICE_DATE": "2026-08-31 00:00:00",
+              "NETCASH_OPERATE": -157097905.28,
+              "NETCASH_OPERATE_YOY": -459.875206593,
+              "CONSTRUCT_LONG_ASSET": 39805740.96,
+              "CONSTRUCT_LONG_ASSET_YOY": 24.575511635
+            },
+            {
+              "REPORT_DATE": "2026-03-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "NETCASH_OPERATE": -131017635.31,
+              "NETCASH_OPERATE_YOY": -372.0149389797,
+              "CONSTRUCT_LONG_ASSET": 10682442.25,
+              "CONSTRUCT_LONG_ASSET_YOY": -50.530773998
+            },
+            {
+              "REPORT_DATE": "2025-12-31 00:00:00",
+              "NOTICE_DATE": "2026-04-18 00:00:00",
+              "NETCASH_OPERATE": 21700713.45,
+              "NETCASH_OPERATE_YOY": 132.8074303011,
+              "CONSTRUCT_LONG_ASSET": 38944971.47,
+              "CONSTRUCT_LONG_ASSET_YOY": -50.4363043211
+            },
+            {
+              "REPORT_DATE": "2025-09-30 00:00:00",
+              "NOTICE_DATE": "2025-10-25 00:00:00",
+              "NETCASH_OPERATE": -36184605.47,
+              "NETCASH_OPERATE_YOY": 23.6386151579,
+              "CONSTRUCT_LONG_ASSET": 43046493.06,
+              "CONSTRUCT_LONG_ASSET_YOY": -42.2707200251
+            },
+            {
+              "REPORT_DATE": "2025-06-30 00:00:00",
+              "NOTICE_DATE": "2025-08-23 00:00:00",
+              "NETCASH_OPERATE": -28059450.29,
+              "NETCASH_OPERATE_YOY": -437.3164440562,
+              "CONSTRUCT_LONG_ASSET": 31953102.53,
+              "CONSTRUCT_LONG_ASSET_YOY": -26.5102557026
+            },
+            {
+              "REPORT_DATE": "2025-03-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -27757095.06,
+              "NETCASH_OPERATE_YOY": -398.3076079807,
+              "CONSTRUCT_LONG_ASSET": 21594116.41,
+              "CONSTRUCT_LONG_ASSET_YOY": 66.1729769857
+            },
+            {
+              "REPORT_DATE": "2024-12-31 00:00:00",
+              "NOTICE_DATE": "2025-04-30 00:00:00",
+              "NETCASH_OPERATE": -66145727.51,
+              "NETCASH_OPERATE_YOY": -362.1120557034,
+              "CONSTRUCT_LONG_ASSET": 78575600.42,
+              "CONSTRUCT_LONG_ASSET_YOY": -84.4244511399
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "solar": {
+    "phase": "deep_pullback",
+    "date": "2026-11-27",
+    "heat": 0.0,
+    "drawdown": -0.6628733127714674,
+    "profit_growth_1y": 0.339264605298355,
+    "pb_percentile_3y": 8.333333333333332,
+    "quality_ok": false
+  },
+  "optical": {
+    "phase": "deep_pullback",
+    "date": "2026-11-27",
+    "heat": 12.7,
+    "drawdown": -0.5794883596973661,
+    "profit_growth_1y": 1.3169376607272456,
+    "pb_percentile_3y": 59.25925925925925,
+    "quality_ok": true
+  }
+}
