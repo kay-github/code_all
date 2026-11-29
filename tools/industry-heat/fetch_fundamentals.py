@@ -13,6 +13,13 @@ REPORTS = {
 
 
 def main():
+    path = DATA / "fundamentals.json"
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        generated = pd.Timestamp(existing.get("generated_at"))
+        if pd.notna(generated) and (pd.Timestamp.now(tz="Asia/Shanghai") - generated).total_seconds() < 7 * 86400:
+            print("Fundamentals are current; skipping refresh")
+            return
     cfg = json.loads((ROOT / "config/universe.json").read_text(encoding="utf-8"))
     output = {"generated_at": pd.Timestamp.now(tz="Asia/Shanghai").isoformat(), "groups": {}}
     for key, group in cfg.items():
