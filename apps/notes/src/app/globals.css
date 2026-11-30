@@ -10,13 +10,15 @@
   --brand: #216869;
   --brand-soft: #dbeceb;
   --danger: #af2b1e;
+  --note-sans: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --note-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
 @theme inline {
   --color-background: var(--bg-0);
   --color-foreground: var(--ink-0);
-  --font-sans: var(--font-noto-sans);
-  --font-mono: var(--font-source-code);
+  --font-sans: var(--note-sans);
+  --font-mono: var(--note-mono);
 }
 
 body {
@@ -26,7 +28,7 @@ body {
     radial-gradient(circle at 80% 0%, #e4f3ee, transparent 40%),
     linear-gradient(180deg, var(--bg-1), var(--bg-0));
   color: var(--ink-0);
-  font-family: var(--font-noto-sans), sans-serif;
+  font-family: var(--note-sans);
 }
 
 .panel {

@@ -23,7 +23,7 @@
       { id: 'waveTracker', category: '研究与情景', name: '指数波浪跟踪', description: '三大指数波浪情景与点位', badge: '收盘后', url: '/waves', icon: '浪', color: 'research', tone: 'cyan', kicker: '波浪', visible: true, image: '', newTab: false },
       { id: 'investment', category: '投资管理与工具', name: '333投资理论', description: '三类仓位与投资目标管理', url: '/tools/investment-theory/', icon: '333', color: 'tool', tone: 'blue', kicker: '仓位', visible: true, image: '', newTab: false },
       { id: 'grid', category: '投资管理与工具', name: '网格交易管理器', description: '网格参数与交易流水', url: '/tools/grid-trading-manager/', icon: '格', color: 'tool', tone: 'teal', kicker: '交易', visible: true, image: '', newTab: false },
-      { id: 'notes', category: '投资管理与工具', name: '临时笔记本', description: '免登录速记与复制', url: '/notes/', icon: '记', color: 'tool', tone: 'amber', kicker: '速记', visible: true, image: '', newTab: false },
+      { id: 'notes', category: '投资管理与工具', name: '临时笔记本', description: '免登录速记与复制', url: '/notes', icon: '记', color: 'tool', tone: 'amber', kicker: '速记', visible: true, image: '', newTab: false },
       { id: 'ssqTracker', category: '投资管理与工具', name: '双色球追踪', description: '下期参考与开奖核对', url: '/tools/ssq-tracker/', icon: '球', color: 'tool', tone: 'rose', kicker: '开奖', visible: true, image: '', newTab: false },
     ],
   };

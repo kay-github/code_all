@@ -3,7 +3,7 @@
   const toolPaths = {
     taoding: '/taoding',
     investment: '/tools/investment-theory/',
-    notes: '/notes/',
+    notes: '/notes',
     grid: '/tools/grid-trading-manager/',
     stocks: '/tools/stock-rebound-lab/',
     volume: '/tools/volume-lab/',
@@ -20,12 +20,14 @@
     ssqTracker: '/tools/ssq-tracker/',
   };
   const aliases = new Map([['/gjd/', 'gjd'], ['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/waves/', 'waveTracker'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
-  for (const [id, path] of Object.entries(toolPaths)) aliases.set(path, id);
+  const normalizedPath = path => path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+  for (const [id, path] of Object.entries(toolPaths)) aliases.set(normalizedPath(path), id);
 
   const byId = id => document.getElementById(id);
   const menu = byId('tool-menu');
   const menuButton = byId('menu-open');
   const panels = byId('tool-panels');
+  const home = byId('home');
   const search = byId('tool-search');
   const countLabel = byId('tool-count');
   const frames = new Map();
@@ -33,6 +35,8 @@
   let cards = [];
   let siteTitle;
   let activeFrame;
+  let homeNeedsPaint = true;
+  let menuNeedsPaint = true;
 
   function updateThemeButton() {
     const label = document.documentElement.dataset.siteTheme === 'dark' ? '浅色' : '深色';
@@ -64,8 +68,7 @@
   function toolId(url) {
     const link = new URL(url, location.origin);
     if (link.origin !== location.origin || link.search || link.hash) return null;
-    const path = link.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
-    return aliases.get(path);
+    return aliases.get(normalizedPath(link.pathname));
   }
 
   function workspaceLink(id) {
@@ -119,13 +122,19 @@
     const frame = item ? getFrame(id, item) : null;
     if (frame !== activeFrame) {
       if (activeFrame) setFrameVisible(activeFrame, false);
-      byId('home').hidden = Boolean(frame);
+      home.hidden = Boolean(frame);
       panels.hidden = !frame;
       if (frame) setFrameVisible(frame, true);
       activeFrame = frame;
     }
     byId('workspace-title').textContent = item ? item.name : '首页';
     document.title = item ? `${item.name} · ${siteTitle}` : siteTitle;
+    if (!frame && homeNeedsPaint) paint();
+    if (!menu.open) return;
+    if (menuNeedsPaint && window.ToolSiteCards) {
+      buildMenu(cards);
+      menuNeedsPaint = false;
+    }
     for (const link of menu.querySelectorAll('[data-tool]')) {
       if (link.dataset.tool === (item ? id : '')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -170,27 +179,32 @@
   }
 
   function paint() {
+    if (home.hidden || !window.ToolSiteCards) return;
     const query = search ? search.value.trim().toLowerCase() : '';
     const shown = cards.filter(entry => matches(entry, query));
     window.ToolSiteCards.render(byId('tools'), shown);
     if (countLabel) countLabel.textContent = query ? `${shown.length} 个匹配` : `${shown.length} 个`;
+    homeNeedsPaint = false;
   }
 
   function render(config) {
     const catalog = normalize(config);
     siteTitle = catalog.title;
     byId('site-title').textContent = siteTitle;
-    byId('workspace-title').textContent = '首页';
     document.querySelector('.subtitle').textContent = catalog.subtitle;
-    tools = new Map();
-    cards = catalog.items.filter(item => item.visible).map(item => {
+    const nextTools = new Map();
+    const nextCards = catalog.items.filter(item => item.visible).map(item => {
       const id = toolId(item.url);
       if (!id) return item;
-      tools.set(id, item);
+      nextTools.set(id, item);
       return { ...item, url: workspaceLink(id), newTab: false, workspaceId: id };
     });
-    buildMenu(cards);
-    paint();
+    tools = nextTools;
+    if (JSON.stringify(nextCards) !== JSON.stringify(cards)) {
+      cards = nextCards;
+      homeNeedsPaint = true;
+      menuNeedsPaint = true;
+    }
     showRoute();
   }
 
@@ -210,6 +224,7 @@
   menuButton.addEventListener('click', () => {
     menu.showModal();
     menuButton.setAttribute('aria-expanded', 'true');
+    showRoute();
   });
   menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
   menu.addEventListener('click', event => {
@@ -232,6 +247,8 @@
     if (menu.open) menu.close();
     showRoute();
   });
+  // The route can start the tool frame before the deferred card renderer executes.
+  document.addEventListener('DOMContentLoaded', showRoute, { once: true });
   render(window.ToolSiteDefaults);
   try {
     const response = await fetch('/api/site/config', { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(10000) });
