@@ -2,7 +2,7 @@
 
 import { notesApi } from "@/lib/paths";
 
-import { ClipboardEvent, FormEvent, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { ClipboardEvent, FormEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,6 +51,7 @@ export function SpaceView({
 }: Props) {
   const router = useRouter();
   const [text, setText] = useState(note);
+  const [syncedNote, setSyncedNote] = useState(note);
   const [busy, setBusy] = useState(false);
   const [password, setPassword] = useState("");
   const [toast, setToast] = useState<{ message: string; tone: ToastTone } | null>(null);
@@ -65,9 +66,7 @@ export function SpaceView({
 
   // 事件回调与轮询里需要读取最新值，用 ref 镜像
   const textRef = useRef(text);
-  textRef.current = text;
   const busyRef = useRef(pending);
-  busyRef.current = pending;
   // 已同步到本地的服务端文本，用于判断本地是否有未保存修改（dirty）
   const lastSyncedNoteRef = useRef(note);
   const prevSlugRef = useRef(slug);
@@ -76,7 +75,17 @@ export function SpaceView({
     assetCount: assets.length,
     latestAssetAt: assets[0]?.createdAt ?? null,
   });
-  const hasUnsavedChanges = text !== lastSyncedNoteRef.current;
+  const hasUnsavedChanges = text !== syncedNote;
+
+  useLayoutEffect(() => {
+    textRef.current = text;
+    busyRef.current = pending;
+  }, [text, pending]);
+
+  const markSynced = useCallback((content: string) => {
+    lastSyncedNoteRef.current = content;
+    setSyncedNote(content);
+  }, []);
 
   useEffect(() => {
     remoteStateRef.current = {
@@ -97,13 +106,13 @@ export function SpaceView({
     if (!dirty) {
       // 本地没有未保存修改，安全地同步服务端最新文本
       setText(note);
-      lastSyncedNoteRef.current = note;
+      markSynced(note);
       setBaseUpdatedAt(noteUpdatedAt);
     } else if (note !== lastSyncedNoteRef.current) {
       // 本地有未保存修改且远端已变化：保留本地文本，保存时走冲突确认
       notify("其他设备更新了文本，本地未保存的修改已保留，保存时将提示确认", "info");
     }
-  }, [note, noteUpdatedAt, slug, notify]);
+  }, [note, noteUpdatedAt, slug, notify, markSynced]);
 
   useEffect(() => {
     if (!hasUnsavedChanges) return;
@@ -307,7 +316,7 @@ export function SpaceView({
   // 保存成功后同步冲突基准与轮询基准，避免下次保存误报冲突、轮询把自己的保存当成远端更新
   async function applySaved(res: Response, content: string): Promise<void> {
     const data = (await res.json().catch(() => null)) as { updatedAt?: string } | null;
-    lastSyncedNoteRef.current = content;
+    markSynced(content);
     if (data?.updatedAt) {
       setBaseUpdatedAt(data.updatedAt);
       remoteStateRef.current = { ...remoteStateRef.current, noteUpdatedAt: data.updatedAt };
