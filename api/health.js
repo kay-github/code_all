@@ -8,6 +8,9 @@ module.exports = function handler(req, res) {
   if (req.query && req.query.tool === 'top-radar') {
     return require('../lib/topRadarApi')(req, res);
   }
+  if (req.query?.tool === 'ssq-tracker') {
+    return require('../lib/ssqTracker').handle(req, res);
+  }
 
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");

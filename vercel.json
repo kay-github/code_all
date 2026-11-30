@@ -159,6 +159,10 @@
       "dest": "/api/health?tool=top-radar"
     },
     {
+      "src": "^/api/ssq-tracker/?$",
+      "dest": "/api/health?tool=ssq-tracker"
+    },
+    {
       "handle": "filesystem"
     },
     {
