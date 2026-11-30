@@ -8,6 +8,7 @@
   <script src="/assets/site-theme.js"></script>
   <link rel="stylesheet" href="/assets/workspace-theme.css">
   <link rel="stylesheet" href="/tools/optical-cycle/style.css">
+  <script defer src="/assets/section-nav.js"></script>
   <script defer src="/tools/optical-cycle/app.js"></script>
 </head>
 <body>
@@ -17,8 +18,12 @@
       <h1>光通信周期观察</h1>
       <p>用光伏历史对照这轮大跌，跟踪股价、订单与利润是否一起转弱。</p>
     </header>
-    <nav aria-label="页内导航">
-      <a href="#watch">收盘信号</a><a href="#compare">走势对照</a><a href="#turning">公告与估值</a><a href="#evidence">产业证据</a><a href="#rules">提醒规则</a>
+    <nav class="section-nav" aria-label="报告章节" data-default-section="#watch">
+      <a href="#watch">收盘信号</a>
+      <a href="#compare">走势对照</a>
+      <a href="#turning">公告与估值</a>
+      <a href="#evidence">产业证据</a>
+      <a href="#rules">提醒规则</a>
     </nav>
     <section id="watch" class="panel" aria-labelledby="watch-title">
       <div class="section-head"><h2 id="watch-title">收盘信号</h2><span id="as-of" class="muted"></span></div>

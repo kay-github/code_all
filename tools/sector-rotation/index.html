@@ -8,6 +8,7 @@
   <script src="/assets/site-theme.js"></script>
   <link rel="stylesheet" href="/assets/workspace-theme.css">
   <link rel="stylesheet" href="/tools/sector-rotation/style.css">
+  <script src="/assets/section-nav.js" defer></script>
   <script src="/tools/sector-rotation/app.js" defer></script>
   <script src="/tools/sector-rotation/trial.js" defer></script>
 </head>
@@ -17,7 +18,7 @@
       <nav class="tool-standalone" aria-label="工具站"><a class="tool-home" href="/" target="_top">工具站</a><button id="theme" type="button">切换深浅色</button></nav>
       <h1>A 股板块轮动</h1>
       <p>跟踪 10 个 A 股行业与主题 ETF。收盘后更新因子排名，每两周确认模型入场和离场。</p>
-      <nav class="section-links" aria-label="页内导航">
+      <nav class="section-nav" aria-label="报告章节" data-default-section="#live-signals">
         <a href="#live-signals">现版信号</a>
         <a href="#forward-trial">前瞻对照</a>
       </nav>

@@ -8,14 +8,13 @@ body {
 }
 main { width: min(100% - 32px, 960px); margin: 0 auto; padding: 16px 0 40px; }
 .heading { margin-bottom: 16px; }
-.heading nav, .status, .section-head {
+.heading > .tool-standalone, .status, .section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
 }
-.heading nav a { display: inline-flex; align-items: center; min-height: 44px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 h1 { margin: 10px 0 2px; font-size: clamp(28px, 5vw, 38px); line-height: 1.24; }
 h2 { margin: 0; font-size: 20px; line-height: 1.35; }
@@ -75,16 +74,7 @@ details[open] summary { margin-bottom: 8px; }
   th, td:last-child { font-size: 12px; }
 }
 
-.heading .section-links { justify-content: flex-start; gap: 8px; margin-top: 12px; }
-.section-links a {
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  font-weight: 600;
-  text-decoration: none;
-}
-.section-links a:hover { background: var(--accent-soft); }
+.heading .section-nav { margin-top: 12px; }
 #live-signals, #forward-trial { scroll-margin-top: 12px; }
 
 #forward-trial {

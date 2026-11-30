@@ -451,10 +451,8 @@ button { font: inherit; color: inherit; }
 .wave-theory-card h4 { margin: 0 0 6px; font-size: 15px; }
 .wave-theory-card p { margin: 0 0 7px; color: var(--muted); font-size: 12px; line-height: 1.55; }
 .wave-theory-card a { color: var(--accent); font-size: 11.5px; }
-.wave-app :focus-visible, .wave-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wave-nav { display: flex; gap: 16px; flex-wrap: wrap; }
-.wave-nav a { color: var(--muted); }
-.wave-nav a:hover { color: var(--accent); }
+.wave-app :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#validation { scroll-margin-block-start: 94px; }
 @media (max-width: 900px) {
   .wave-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wave-group.wave-wide .wave-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -466,6 +464,8 @@ button { font: inherit; color: inherit; }
   .wave-alert-note { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
+  .wave-top { position: static; }
+  #validation { scroll-margin-block-start: 14px; }
   .wave-main { margin-top: 14px; }
   .wave-message { flex: 1 1 100%; }
   .wave-stamp { flex: 1 1 100%; }

@@ -85,7 +85,7 @@ footer { display: flex; gap: 10px 20px; flex-wrap: wrap; font-size: .82rem; }
   .section-head { flex-wrap: wrap; gap: 6px; }
 }
 
-.local-nav { display: flex; flex-wrap: wrap; gap: 7px 15px; padding-top: 7px; }
+.intro .section-nav { margin-top: 10px; }
 #study-time { margin-top: 9px; }
 #study-intro { margin-top: 6px; }
 .lab h2 { margin-bottom: 4px; }

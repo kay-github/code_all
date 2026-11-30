@@ -73,3 +73,53 @@ html:root[data-site-theme="dark"] {
 :is(a.tool-home[href], header > nav > a[href="/"]):hover { background-color: var(--inset); }
 :is(a.tool-home[href], header > nav > a[href="/"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 :root[data-tool-embedded] :is(.tool-standalone, header > nav > a[href="/"]) { display: none; }
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--workspace-radius);
+  background: var(--inset);
+}
+
+/* Generated reports with a tool-site link can use the controls without template changes. */
+:is(.section-nav > a:not(.tool-home), :where(header > nav:has(> a[href="/"])) > a[href^="#"]) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(9px, 2vw, 16px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 .875rem/1.2 system-ui, "Microsoft YaHei", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:is(.section-nav > a:not(.tool-home), :where(header > nav:has(> a[href="/"])) > a[href^="#"]):hover:where(:not([aria-current="location"])) {
+  border-color: var(--control-line);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.section-nav > a[aria-current="location"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+:is(.section-nav > a:not(.tool-home), :where(header > nav:has(> a[href="/"])) > a[href^="#"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .section-nav > a { flex: 1 1 auto; }
+}

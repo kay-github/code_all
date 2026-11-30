@@ -9,6 +9,7 @@
   <script src="/assets/site-theme.js"></script>
   <link rel="stylesheet" href="/assets/workspace-theme.css">
   <link rel="stylesheet" href="/tools/wave-tracker/style.css?v=5">
+  <script defer src="/assets/section-nav.js"></script>
   <script defer src="/tools/wave-tracker/app.js?v=4"></script>
   <script type="module" src="/tools/wave-tracker/lab.mjs?v=4"></script>
   <script type="module" src="/tools/wave-tracker/stocks.mjs?v=1"></script>
@@ -20,7 +21,11 @@
         <a class="tool-home tool-standalone" href="/">工具站</a>
         <h1>指数波浪跟踪</h1>
         <p>参考上海波浪玩家的公开视频与博文，逐日检验 ABC 与五浪两种解释。</p>
-        <p class="local-nav"><a id="study-link" href="#author-study">双创视频取证</a><a href="#stock-study">个股每日跟踪</a><a href="#wave-lab">分析其他标的</a></p>
+        <nav class="section-nav" aria-label="相关章节">
+          <a id="study-link" href="#author-study">双创视频取证</a>
+          <a href="#stock-study">个股每日跟踪</a>
+          <a href="#wave-lab">分析其他标的</a>
+        </nav>
       </div>
       <div class="stamp"><span>最近收盘数据</span><strong id="day">加载中</strong><small>北京时间 · 交易日盘后</small></div>
     </header>

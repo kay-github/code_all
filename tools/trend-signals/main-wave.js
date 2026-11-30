@@ -309,7 +309,7 @@
   }
 
   async function getJSON(path) {
-    const response = await fetch(path, { cache: 'no-store' });
+    const response = await fetch(`/tools/trend-signals/${path}`, { cache: 'no-store' });
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
   }
@@ -328,6 +328,7 @@
       render(snapshot, stale);
       renderValidation();
       byId('wave-content').hidden = false;
+      if (validation && location.hash === '#validation') byId('validation').scrollIntoView();
     } catch (error) {
       console.error(error);
       status.textContent = `主升浪快照暂时无法读取${error.message ? `（${error.message}）` : ''}。`;
