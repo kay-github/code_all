@@ -26,12 +26,14 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: python -m pip install -r apps/national-team-etf/market_flow/requirements-market-flow.txt
+        run: python -m pip install -r apps/etf-market-flow/requirements-market-flow.txt
+      - name: Verify Shenzhen share fallback
+        run: python -m unittest discover -s apps/etf-market-flow
       - name: Build auxiliary report
         env:
           PYTHONIOENCODING: utf-8
         run: |
-          python -X utf8 apps/national-team-etf/market_flow/market_flow_update.py \
+          python -X utf8 apps/etf-market-flow/market_flow_update.py \
             --out tools/national-team-etf/data/market_flow
       - name: Commit auxiliary data
         run: |
