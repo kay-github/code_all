@@ -1,10 +1,10 @@
 {
   "date": "2026-12-01",
   "session": "am",
-  "started_at": "2026-12-01T05:25:24+08:00",
+  "started_at": "2026-12-01T06:41:45+08:00",
   "current": null,
   "steps": [],
   "skipped": "outside_morning_window",
-  "finished_at": "2026-12-01T05:25:24+08:00",
+  "finished_at": "2026-12-01T06:41:45+08:00",
   "ok": true
 }
