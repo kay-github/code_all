@@ -93,7 +93,7 @@ async function load() {
   loading = true;
   refreshButton.disabled = true;
   try {
-    const response = await fetch('/api/ssq-tracker', { signal: AbortSignal.timeout(17_000) });
+    const response = await fetch('/api/ssq-tracker', { signal: AbortSignal.timeout(23_000) });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
     render(data);

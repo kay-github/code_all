@@ -11,7 +11,7 @@ const next = { issue: '2026138', date: '2026-12-01', red: [2, 3, 8, 12, 28, 30],
 const log = '预测时间：2026/11/29 08:00:00\n' +
   [12, 16, 4, 5, 6, 8].map((blue, index) => `第${index + 1}组：2 7 9 12 18 29 | ${blue}`).join('\n');
 
-function fetcher({ draws = [current, previous], cwl = true, github = true, stale = false } = {}) {
+function fetcher({ draws = [current, previous], cwl = true, github = true, webHistory = false, raw = true, stale = false } = {}) {
   const toJsonDraw = item => ({
     code: item.issue, date: item.date, red: item.red.join(','), blue: String(item.blue),
     fyjCount: '4', fyjMoney: '5', prizegrades: [{ type: 7, typenum: '', typemoney: '' }],
@@ -31,7 +31,15 @@ function fetcher({ draws = [current, previous], cwl = true, github = true, stale
         `<tr><td>${item.issue}</td><td>${item.date}</td><td>${[...item.red, item.blue].join(' ')}</td></tr>`).join(''));
     }
     if (url.includes('api.github.com')) return github ? Response.json(commits) : new Response(null, { status: 429 });
-    const sha = url.match(/\/([abcd]{40})\/data\//)?.[1];
+    if (url.includes('github.com/')) {
+      const data = { payload: { commitsRefRoute: { commitGroups: [{ commits: commits.map(row => ({
+        oid: row.sha, committedDate: row.commit.committer.date,
+      })) }] } } };
+      return webHistory ? new Response(`<script type="application/json" data-target="react-app.embeddedData">${JSON.stringify(data)}</script>`) :
+        new Response(null, { status: 503 });
+    }
+    if (!raw && url.includes('raw.githubusercontent.com')) return new Response(null, { status: 503 });
+    const sha = url.match(/[\/@]([abcd]{40})\/data\//)?.[1];
     assert.ok(sha);
     if (url.endsWith('ssq.txt')) return new Response(log);
     const item = sha === a || stale ? previous : current;
@@ -98,4 +106,14 @@ test('withholds forecast numbers when the pinned history is stale', async () => 
   const data = await loadTracker({ fetcher: fetcher({ stale: true }), now: stamp('2026-11-30T14:00:00') });
   assert.deepEqual(data.next.batch, { status: 'unverified' });
   assert.equal(data.latest.batch.status, 'ready');
+});
+
+test('uses GitHub web history and pinned CDN files when the API and raw host are unavailable', async () => {
+  const data = await loadTracker({
+    fetcher: fetcher({ github: false, webHistory: true, raw: false }),
+    now: stamp('2026-11-30T14:00:00'),
+  });
+  assert.match(data.next.batch.url, new RegExp(b));
+  assert.match(data.latest.batch.url, new RegExp(a));
+  assert.equal(data.next.batch.tickets.length, 6);
 });
