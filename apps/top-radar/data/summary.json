@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01 04:11",
+ "updated_at": "2026-12-01 05:21",
  "source": "remote+local",
  "escape_reference": {
   "id": "399006",
@@ -40,7 +40,7 @@
    "fib_382": 3019.5526,
    "fib_500": 3277.785,
    "fib_618": 3536.0174,
-   "ma20": 2388.8495,
+   "ma20": 2388.8495000000003,
    "ma60": 2829.5446666666667,
    "ma120": 3290.8025,
    "nearest_res": "MA60",
@@ -93,7 +93,7 @@
     "fib_382": 3019.5526,
     "fib_500": 3277.785,
     "fib_618": 3536.0174,
-    "ma20": 2388.8495,
+    "ma20": 2388.8495000000003,
     "ma60": 2829.5446666666667,
     "ma120": 3290.8025,
     "nearest_res": "MA60",
@@ -181,7 +181,7 @@
    "v2_R": 28.5,
    "v2_E": 3,
    "v2_vol20": 0.8838,
-   "v2_updated_at": "2026-12-01 04:10",
+   "v2_updated_at": "2026-12-01 05:19",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -189,7 +189,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-01 04:10"
+   "updated_at": "2026-12-01 05:19"
   },
   {
    "id": "semi_equip",
@@ -212,7 +212,7 @@
    "v2_R": 41.0,
    "v2_E": 2,
    "v2_vol20": 1.1001,
-   "v2_updated_at": "2026-12-01 04:10",
+   "v2_updated_at": "2026-12-01 05:20",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -220,7 +220,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-01 04:10"
+   "updated_at": "2026-12-01 05:20"
   },
   {
    "id": "litho_cn",
@@ -243,7 +243,7 @@
    "v2_R": 38.3,
    "v2_E": 3,
    "v2_vol20": 1.0588,
-   "v2_updated_at": "2026-12-01 04:10",
+   "v2_updated_at": "2026-12-01 05:20",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -251,7 +251,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-01 04:10"
+   "updated_at": "2026-12-01 05:20"
   },
   {
    "id": "storage",
@@ -264,7 +264,7 @@
    "tier_name": "正常",
    "action": "正常持有",
    "R": 34.0,
-   "idx": 3.5248,
+   "idx": 3.5247,
    "dd250": -0.4646,
    "coverage": 0.984,
    "stale": false,
@@ -274,7 +274,7 @@
    "v2_R": 34.0,
    "v2_E": 3,
    "v2_vol20": 0.954,
-   "v2_updated_at": "2026-12-01 04:11",
+   "v2_updated_at": "2026-12-01 05:21",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -282,7 +282,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-01 04:11"
+   "updated_at": "2026-12-01 05:21"
   }
  ]
 }
