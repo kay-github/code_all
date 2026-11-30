@@ -37,16 +37,15 @@ def render(a,folder):
     <p>规则仅使用当天及此前数据；当前回放使用事后修订日线，并未伪称保留了历史每一天的原始发布版本。新版本起保存原始快照及每次修订，之后才能检验真实发布时点的效果。</p></section>
     <section><h2>不再作为判据的旧推论</h2><ul><li>成本线以下不会卖。</li><li>上涨才派发、下跌赎回不是派发。</li><li>只盯一只ETF没有死角。</li><li>根据复权均价比推算一个系数，单边缩放历史份额。</li><li>规模变化或份额下降能够直接确认买卖主体。</li></ul></section>
     <a href="/gjd/">返回当日追踪</a></main></body></html>'''
-    (folder/'cycle.html').write_text(cycle.replace('href="#','href="/gjd/#').replace('<title>国家队观察 · ETF通道追踪 ','<title>ETF通道历史复盘 ').replace('<button id="themeToggle" aria-label="切换深浅色">深浅色</button>','<button onclick="window.ToolSiteTheme?.toggle()" aria-label="切换深浅色">深浅色</button>'),encoding='utf-8')
+    (folder/'cycle.html').write_text(cycle.replace('href="#','href="/gjd/#').replace('<title>国家队 ETF 追踪 · ','<title>ETF通道历史复盘 ').replace('<button id="themeToggle"','<button onclick="window.ToolSiteTheme?.toggle()"'),encoding='utf-8')
     segmeta=json.dumps(dict(build_id=a['build_id'],end=a['end'],
         members=[dict(code=c,name=a['instruments'][c]['name'],family=a['instruments'][c]['family'])
                  for c in a['pools']['core15']['members']]),
         ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     head=(page.split('<main>')[0]
-          .replace('<title>国家队观察 · ETF通道追踪 ','<title>分段活跃度 · ETF通道追踪 ')
+          .replace('<title>国家队 ETF 追踪 · ','<title>分段活跃度 · ETF通道追踪 ')
           .replace('href="#','href="/gjd/#')
-          .replace('<button id="themeToggle" aria-label="切换深浅色">深浅色</button>',
-                   '<button onclick="window.ToolSiteTheme?.toggle()" aria-label="切换深浅色">深浅色</button>')
+          .replace('<button id="themeToggle"','<button onclick="window.ToolSiteTheme?.toggle()"')
           .replace('</style></head>',SEGMENTS_CSS+'</style></head>'))
     segments=(head+'<main>'+SEGMENTS_BODY.replace('__BUILD__',html.escape(a['build_id']))
               .replace('__END__',html.escape(a['end']))+'</main>'
@@ -54,45 +53,64 @@ def render(a,folder):
               +'<script>'+SEGMENTS_JS+'</script></body></html>')
     (folder/'segments.html').write_text(segments,encoding='utf-8')
 
-FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="focusHeadline">
-<div class="statusline focus-status">
-<time class="focus-date mono" datetime="__END__">__END__</time><span class="pill" id="focusStage">交易所正式份额</span>
+FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productTitle">
+<div class="dashboard-intro">
+<div><h1 id="productTitle">国家队 ETF 追踪</h1><p class="lead">观察 15 只核心宽基 ETF 的资金进出与份额变化</p></div>
+<div class="statusline focus-status"><span>正式数据截至</span><time class="focus-date mono" datetime="__END__">__END__</time></div>
 </div>
-<h1 id="focusHeadline"><span id="focusDirection">正式份额加载中</span> <span class="focus-amount" id="focusAmount"></span></h1>
-<p class="lead" id="focusSubline"></p>
-<details id="interpretation" class="focus-insight"><summary>指数净申赎明细</summary><ul id="interpretationRows"></ul></details>
 <div class="focus-grid">
-<section id="focusMovers" class="focus-card" aria-labelledby="focusMoversTitle">
-<div class="focus-card-head"><h2 id="focusMoversTitle">净申购与净赎回排行</h2><a class="focus-more" href="#official">全部 15 只 →</a></div>
-<div class="scroll desktop-core"><table><thead><tr><th>ETF / 家族</th><th>今日净申赎 / 亿</th><th>前日 / 亿</th><th>5日累计 / 亿</th><th>份额变化%</th><th>连续</th></tr></thead><tbody id="focusRows"></tbody></table></div>
-<div id="focusMobile" class="mobile-cards"></div>
+<section class="focus-card flow-overview" aria-labelledby="focusHeadline">
+<div class="focus-card-head"><h2 id="focusHeadline">核心 ETF 净申赎</h2><span class="pill" id="focusStage">交易所正式份额</span></div>
+<div class="headline-metric"><span id="focusDirection">正式份额加载中</span><strong class="focus-amount" id="focusAmount"></strong></div>
+<p class="lead" id="focusSubline"></p>
+<figure aria-labelledby="flowTrendTitle">
+<figcaption id="flowTrendTitle">最近 15 个交易日 <span>估算净申赎 · 亿元</span></figcaption>
+<div class="dashboard-chart" id="flowTrend"></div>
+<div class="trend-legend flow-legend"><span><i></i>净申购</span><span><i></i>净赎回</span></div>
+</figure>
 </section>
 <section id="inventory" class="focus-card" aria-labelledby="inventoryTitle">
-<div class="statusline"><span class="pill risk">ETF通道估算 · 非国家队实名仓位</span></div>
-<h2 id="inventoryTitle">本轮刻度 <span class="note inventory-unit">单位：份</span></h2>
-<p id="inventorySummary" class="lead"></p>
+<div class="focus-card-head"><h2 id="inventoryTitle">本轮存量刻度</h2><span class="pill">上一轮基准 = 10 份</span></div>
 <div class="inventory-dual" id="inventoryDual" aria-label="标准刻度与正式修正刻度"></div>
+<figure aria-labelledby="inventoryTrendTitle">
+<figcaption id="inventoryTrendTitle">本轮走势 <span>恒价折算 · 份</span></figcaption>
+<div class="dashboard-chart" id="inventoryTrend"></div>
+<div class="trend-legend"><span><i></i>标准刻度</span><span><i></i>正式修正</span></div>
+</figure>
+<details><summary>起点、净增与计算口径</summary>
+<p id="inventorySummary" class="lead"></p>
 <div class="inventory-kpis" id="inventoryKpis"></div>
 <div id="inventoryGauge" class="inventory-gauge"></div>
 <p id="inventoryStage" class="focus-stage"></p>
 <p class="note" id="inventoryBasis"></p>
-<a class="focus-more inventory-mix-link" href="#inventoryMixCard">查看 ETF 构成 ↓</a>
-<details><summary>基准、估算边界与上一轮峰值对照</summary><div id="inventoryMethod"></div>
+<div id="inventoryMethod"></div>
 <p class="note">“份”为归一化刻度。本轮净新增＝当前总存量减起点存量，已计入净减少。</p></details>
 <details><summary>最近交易日的存量刻度</summary><div class="scroll"><table><thead><tr><th>业务日</th><th>标准刻度 / 份</th><th>正式修正 / 份</th><th>本轮净新增 / 份</th><th>相对上一轮</th></tr></thead><tbody id="inventoryDays"></tbody></table></div>
 <p class="note">标准刻度为换手率反推历史序列；正式修正只在 15 只交易所正式份额齐全的日期显示，不插值、不并入标准序列。</p>
 <p class="note"><a href="/tools/national-team-etf/data/inventory.csv" download>下载存量 CSV</a></p></details>
 </section>
+</div>
+<div class="focus-grid focus-breakdown">
+<section id="focusMovers" class="focus-card" aria-labelledby="focusMoversTitle">
+<div class="focus-card-head"><h2 id="focusMoversTitle">哪些 ETF 贡献最大</h2><a class="focus-more" href="#official">全部 15 只</a></div>
+<p class="note">当日净申购与净赎回各取前三 · 亿元</p>
+<div id="focusBars"></div>
+<details id="interpretation" class="focus-insight"><summary>指数净申赎明细</summary><ul id="interpretationRows"></ul></details>
+<details><summary>前日、近 5 日与份额变化</summary>
+<div class="scroll desktop-core"><table><thead><tr><th>ETF / 家族</th><th>当日 / 亿</th><th>前日 / 亿</th><th>5日累计 / 亿</th><th>份额变化%</th><th>连续</th></tr></thead><tbody id="focusRows"></tbody></table></div>
+<div id="focusMobile" class="mobile-cards"></div></details>
+</section>
 <section id="inventoryMixCard" class="focus-card inventory-mix" aria-labelledby="inventoryMixTitle">
-<div class="focus-card-head"><h2 id="inventoryMixTitle">核心 ETF 构成</h2><span class="note mix-date">业务日 __END__</span></div>
+<div class="focus-card-head"><h2 id="inventoryMixTitle">核心 ETF 存量构成</h2><span class="note mix-date">恒价口径</span></div>
 <div id="inventoryMix"></div>
 </section>
 </div>
+<p class="note dashboard-scope">ETF通道估算 · 非国家队实名仓位</p>
 </section>'''
 
 TEMPLATE=r'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="gjd-build-id" content="__BUILD__"><title>国家队观察 · ETF通道追踪 __END__</title>
+<meta name="gjd-build-id" content="__BUILD__"><title>国家队 ETF 追踪 · __END__</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e639c'/%3E%3Cpath d='M6 23l6-7 4 4 9-11' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <script src="/assets/site-theme.js"></script><link rel="stylesheet" href="/assets/workspace-theme.css">
 <style>
@@ -335,84 +353,123 @@ footer{margin-top:var(--s6);padding:var(--s5) 0 var(--s7);border-top:1px solid v
 .stage-desc{font-size:12px;color:var(--text);line-height:1.5}
 @media(max-width:760px){.stage-grid{grid-template-columns:1fr;gap:var(--s2)}
   .stage-card{padding:var(--s3)}}
-/* ==== 焦点首屏：结论、分品种、刻度 ==== */
-.focus-hero{background:transparent;border:0;box-shadow:none;padding:0;margin:var(--s4) 0 var(--s5)}
-.focus-hero h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4em;font-size:clamp(28px,4.2vw,42px);line-height:1.2;letter-spacing:-.8px;margin:var(--s3) 0 var(--s2)}
-.focus-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 概览与图表 */
+header.product-header{gap:12px}
+.product-brand{display:flex;gap:9px;align-items:center;color:var(--text);font-weight:750;text-decoration:none;white-space:nowrap}
+.product-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--group-bg);color:var(--group-text)}
+.product-mark svg{width:17px;height:17px}
+.product-actions{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.product-home{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:13px;text-decoration:none}
+.product-home:hover{color:var(--accent)}
+.product-header nav a{min-height:40px}
+.product-header #themeToggle,.product-actions button{position:static;margin:0;min-height:40px;padding:5px 10px}
+.focus-hero{background:none;border:0;box-shadow:none;padding:0;margin:28px 0 24px}
+.dashboard-intro{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-bottom:20px}
+.dashboard-intro h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.04em;margin:0 0 8px}
+.dashboard-intro .lead{margin:0;font-size:15px}
+.focus-status{margin:0;color:var(--muted);font-size:13px}
+.focus-date{color:var(--text);font-weight:700}
+.focus-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start}
+.focus-breakdown{margin-top:16px}
+.focus-card,.focus-grid #inventory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:20px;margin:0;min-width:0}
+.focus-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.focus-card-head h2{margin:0;font-size:19px}
+#inventoryTitle{font-size:19px;line-height:1.4;margin:0}
+.focus-more{display:inline-flex;align-items:center;min-height:32px;font-size:13px;text-decoration:none}
+.focus-more:hover{text-decoration:underline}
+.headline-metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 4px;font-size:15px}
+.focus-amount{font-size:clamp(34px,4vw,56px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .focus-amount:empty{display:none}
-.focus-date{font-size:12px;color:var(--muted)}
-.focus-hero #focusSubline{margin-bottom:var(--s3)}
-.focus-status{margin:var(--s3) 0 var(--s2)}
-#interpretation{margin:0 0 var(--s4)}
-#interpretation[hidden]{display:none}
-.focus-insight ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--s4);padding:0;list-style:none}
-.focus-insight li{padding:4px 0;color:var(--muted);font-size:12.5px}
-.focus-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--s4);align-items:stretch}
-.focus-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:var(--s4);margin:0;min-width:0}
-.focus-card>h2{font-size:17px;margin:0 0 var(--s2)}
-.focus-card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s2)}
-.focus-card-head h2{margin:0;font-size:17px}
-.focus-more{font-size:12px;text-decoration:none;white-space:nowrap}
+#focusSubline{margin:12px 0 18px;font-size:13px}
+.focus-card figure{margin:0;padding:12px;background:var(--inset);border-radius:10px}
+.focus-card figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:700}
+.focus-card figcaption span{font-weight:500;color:var(--muted)}
+.dashboard-chart svg{width:100%;height:auto}
+.dashboard-chart text{fill:var(--muted);font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dashboard-chart .gridline{stroke:var(--line);stroke-width:1}
+.dashboard-chart .zero-line{stroke:var(--muted);stroke-width:1}
+.dashboard-chart .inflow{fill:var(--red)}
+.dashboard-chart .outflow{fill:var(--green)}
+.dashboard-chart .neutral{fill:var(--muted)}
+.dashboard-chart .latest-bar{stroke:var(--text);stroke-width:1.25}
+.dashboard-chart .trend-line{stroke:var(--accent);fill:none;stroke-width:2.4}
+.dashboard-chart .trend-area{fill:var(--accent);opacity:.10}
+.dashboard-chart .trend-point{fill:var(--amber);stroke:var(--inset);stroke-width:1}
+.dashboard-chart .trend-last{fill:var(--accent);stroke:var(--inset);stroke-width:1.5}
+.trend-legend{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.trend-legend i{display:inline-block;width:13px;height:2px;vertical-align:middle;margin-right:6px;background:var(--accent)}
+.trend-legend span+span i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.flow-legend i,.flow-legend span+span i{width:7px;height:7px;border-radius:2px;background:var(--red)}
+.flow-legend span+span i{background:var(--green)}
+.chart-empty{padding:32px 0;margin:0;text-align:center;color:var(--muted)}
+.inventory-dual{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.inventory-dual .dual-item{padding:8px 10px;border-radius:8px}
+.inventory-dual .dual-value{font-size:25px;letter-spacing:-.5px}
+.inventory-dual .dual-note{font-size:11.5px}
 .focus-card table{font-size:12.5px}
-.focus-card th,.focus-card td{padding:8px}
-.focus-card .scroll{max-height:430px;border:1px solid var(--line);border-radius:9px}
-.focus-stage{font-size:12.5px;line-height:1.6;margin:var(--s2) 0;color:var(--text)}
-.focus-stage b{font-size:14px}
-.inventory-gauge{margin:var(--s3) 0 var(--s1)}
+.focus-card .scroll{max-height:50vh;border:1px solid var(--line);border-radius:8px}
+.focus-card details{margin:8px 0 0}
+.focus-card details>summary{font-size:13px}
+.focus-insight ul{margin:0;padding:0 14px 10px 30px;color:var(--muted);font-size:13px}
+.focus-stage{font-size:13px;margin:8px 0}
+.inventory-gauge{margin:12px 0}
 .gauge-track{position:relative;height:10px;background:var(--inset);border-radius:999px;border:1px solid var(--line)}
-.gauge-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-line),var(--accent));max-width:100%}
+.gauge-fill{height:100%;border-radius:999px;background:var(--accent)}
 .gauge-start,.gauge-now{position:absolute;top:-4px;width:2px;height:18px;background:var(--muted)}
-.gauge-start{opacity:.45}
 .gauge-now{background:var(--accent);width:3px}
-.gauge-labels{position:relative;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+.gauge-labels{position:relative;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
 .gauge-origin{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.inventory-mix{grid-column:1/-1}
-.inventory-mix-link{display:inline-flex;align-items:center;min-height:32px}
 .mix-date{margin:0}
-.mix-context{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 var(--s3)}
-.mix-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:0;padding:0;list-style:none}
-.mix-row{display:flex;flex-direction:column;gap:8px;min-width:0;padding:var(--s3);background:var(--inset);border:1px solid var(--line);border-radius:9px}
-.mix-label{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline}
-.mix-name{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:650}
-.mix-percent{font-size:14px;text-align:right}
-.mix-code,.mix-units{font-size:11px;color:var(--muted)}
-.mix-units{text-align:right;white-space:nowrap}
-.mix-track{height:5px;margin-top:auto;background:var(--line);border-radius:999px}
-.mix-track span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
-.inventory-mix details{margin:var(--s3) 0 0;background:var(--surface-2)}
-.inventory-mix details>summary{min-height:44px}
-.inventory-mix details .mix-list{margin:var(--s3)}
-@media(max-width:1000px){.mix-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){
-  .mix-list{grid-template-columns:minmax(0,1fr)}
-  .inventory-mix-link{min-height:44px}
-  .inventory-mix details .mix-list{margin:var(--s2)}
+.mix-context{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 10px}
+.mix-list,.mover-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.mix-row,.mover-row{padding:7px 0;border-top:1px solid var(--line)}
+.mix-label,.mover-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mix-name,.mover-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.mix-percent,.mover-label strong{font-size:14px;white-space:nowrap}
+.mix-code,.mix-units,.mover-code{font-size:11px;color:var(--muted)}
+.mix-track,.mover-track{height:5px;background:var(--inset);border-radius:999px;margin-top:3px}
+.mix-track span,.mover-track span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.mover-track{position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--muted) calc(50% - .5px),var(--muted) calc(50% + .5px),transparent calc(50% + .5px)),var(--inset)}
+.mover-track span{position:absolute;left:50%;background:var(--red)}
+.mover-track span.outflow{left:auto;right:50%;background:var(--green)}
+.mover-scale{display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;color:var(--muted);margin:3px 0 0}
+.mover-scale span:nth-child(2){text-align:center}
+.mover-scale span:last-child{text-align:right}
+.inventory-mix details .mix-list{margin:0 12px}
+.dashboard-scope{margin:10px 2px 0}
+.detail-group-title{margin:28px 0 0;font-size:21px}
+.stage-card{position:relative;border-left:1px solid var(--line);padding-top:14px}
+.stage-card.is-active{border-color:var(--accent-line)}
+.stage-card:not(:last-child)::after{content:"";position:absolute;left:100%;top:28px;width:13px;border-top:1px solid var(--control-line)}
+@media(max-width:900px){
+  .focus-grid{grid-template-columns:minmax(0,1fr)}
+  .focus-card,.focus-grid #inventory{padding:16px}
 }
-.focus-grid #inventory{margin:0;min-width:0;border-top:1px solid var(--line);box-shadow:var(--shadow-sm);padding:var(--s4);border-radius:var(--r-card)}
-.focus-grid #inventory>h2{font-size:19px;letter-spacing:-.4px;margin:var(--s2) 0}
-.focus-grid #inventory .inventory-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:var(--s3) 0}
-.focus-grid #inventory .inventory-dual{gap:var(--s2);margin:var(--s3) 0}
-.focus-grid #inventory .inventory-dual .dual-item{padding:10px;border-radius:9px}
-.focus-grid #inventory .inventory-dual .dual-value{font-size:22px;letter-spacing:-.5px}
-.focus-grid #inventory .inventory-kpis .kpi{padding:10px;border-radius:9px}
-.focus-grid #inventory .inventory-kpis .value{font-size:22px;letter-spacing:-.5px}
-.focus-grid #inventory .inventory-kpis .kpi:first-child{grid-column:auto}
-.inventory-unit{margin:0 0 0 auto;font-weight:500}
-.focus-grid #inventory .lead{margin-bottom:var(--s2)}
-@media(max-width:860px){
-  .focus-grid{grid-template-columns:1fr}
-  .focus-grid #inventory,.focus-grid .inventory-mix{order:-1}
-  .focus-hero h1{font-size:clamp(21px,5.8vw,32px)}
-  .focus-insight ul{grid-template-columns:1fr}
-  .focus-card .scroll{max-height:52vh}
-  .focus-grid #inventory .inventory-kpis .kpi{padding:8px}
-  .focus-grid #inventory .inventory-kpis .value{font-size:clamp(16px,4.8vw,22px)}
+@media(max-width:760px){
+  :root{--header-h:104px}
+  header.product-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+  .product-header nav{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2px}
+  .product-header nav a{font-size:12px;min-height:44px}
+  .product-header #themeToggle,.product-actions button{min-height:44px}
+  .focus-hero{margin-top:22px}
+  .dashboard-intro{margin-bottom:14px}
+  .focus-more{min-height:44px}
+  .stage-grid{gap:10px}
+  .stage-card:not(:last-child)::after{left:27px;top:100%;width:0;height:11px;border-top:0;border-left:1px solid var(--control-line)}
+}
+@media(max-width:360px){
+  header,main{padding-inline:12px}
+  .focus-card,.focus-grid #inventory{padding:12px}
+  .focus-card figure{padding:9px}
+  .focus-card-head h2,#inventoryTitle{font-size:17px}
+  .inventory-dual .dual-item{padding:6px 8px}
+  .product-brand{font-size:13px}
+  .product-actions{gap:6px}
 }
 @media(max-width:300px){
-  :root{--header-h:112px}
-  header nav{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .focus-grid #inventory .inventory-kpis{grid-template-columns:minmax(0,1fr)}
-  .focus-grid #inventory .inventory-kpis .kpi{flex-direction:row;align-items:baseline;justify-content:space-between;gap:4px}
+  :root{--header-h:150px}
+  .product-header nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .product-mark{display:none}
 }
 .market-flow-core td{background:var(--accent-soft);font-weight:600}
 .market-flow-core td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
@@ -422,11 +479,15 @@ footer{margin-top:var(--s6);padding:var(--s5) 0 var(--s7);border-top:1px solid v
 @media(max-width:760px){.market-flow-kpis{grid-template-columns:1fr}}
 </style></head><body>
 <button id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
-<header><strong>国家队观察</strong><nav><a href="#focus">最新一日</a><a href="#inventory">本轮刻度</a><a href="#official">全部明细</a><a href="#marketFlow">全市场背景</a><a href="/gjd/cycle">历史复盘</a><a href="/tools/national-team-etf/segments.html">分段成交</a><button id="themeToggle" aria-label="切换深浅色">深浅色</button></nav></header>
+<header class="product-header">
+<a class="product-brand" href="/gjd/"><span class="product-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 15v-4m6 4V5m6 10V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>国家队 ETF 追踪</a>
+<nav aria-label="ETF 追踪导航"><a href="#focus">总览</a><a href="#inventory">本轮刻度</a><a href="#stages">数据进度</a><a href="/gjd/cycle">历史复盘</a><a href="/tools/national-team-etf/segments.html">分段成交</a></nav>
+<div class="product-actions"><a class="product-home" href="/">工具站</a><button id="themeToggle" aria-label="切换深浅色">主题</button></div></header>
 <main>
 __FOCUS_BLOCK__
-<section id="stages" aria-labelledby="stagesTitle"><h2 id="stagesTitle">数据版本</h2>
+<section id="stages" aria-labelledby="stagesTitle"><h2 id="stagesTitle">数据版本与披露进度</h2>
 <div class="stage-grid" id="stageCards"></div></section>
+<h2 class="detail-group-title">数据明细</h2>
 <section id="intraday"><h2>盘中观察</h2>
 <details><summary>行情与通道线索</summary>
 <div class="statusline"><span class="pill" id="intradayStage">等待行情</span><span class="intraday-meta" id="intradayStatus"></span></div>
@@ -502,12 +563,12 @@ function renderInventoryDual(r,ok){
  const standardDate=ok?r.date:null;
  const delta=ocOk&&Number.isFinite(oc.delta_units)?oc.delta_units:null;
  const revisedNote=oc?(
-  ocOk?`正式份额 ${oc.valid_members}/${oc.expected_members} · ${esc(oc.date)} · 每日追加修正`
+  ocOk?`交易所份额 · ${esc(oc.date)}`
       :`正式份额 ${oc.valid_members}/${oc.expected_members} · 未齐不补`
  ):`正式份额待核对`;
  $('inventoryDual').innerHTML=`
-  <div class="dual-item"><div class="dual-label">标准刻度（之前标准最新）</div><div class="dual-value">${ip(standard)}</div><div class="dual-note">换手率反推 · ${standardDate?esc(standardDate):'待核对'} · 保持历史可比</div></div>
-  <div class="dual-item revised"><div class="dual-label">正式修正刻度（最新一日）</div><div class="dual-value">${ocOk?ip(oc.units):'—'}</div><div class="dual-note">${revisedNote}${delta!==null?` · 同日较标准 <b>${num(delta,2)} 份</b>`:''}</div></div>`;
+  <div class="dual-item"><div class="dual-label">标准刻度</div><div class="dual-value">${ip(standard)}</div><div class="dual-note">换手率反推 · ${standardDate?esc(standardDate):'待核对'}</div></div>
+  <div class="dual-item revised"><div class="dual-label">正式修正刻度</div><div class="dual-value">${ocOk?ip(oc.units):'—'}</div><div class="dual-note">${revisedNote}${delta!==null?` · <b>${num(delta,2)} 份</b>`:''}</div></div>`;
 }
 function renderInventory(){
  const r=I?.latest,ok=I?.complete&&r?.complete&&r.date===D.end;
@@ -540,6 +601,86 @@ function renderInventory(){
 renderInventory();
 const core=D.pools.core15.latest,ev=D.pools.core15.evaluation;
 const O=D.exchange,of=O.latest;
+
+function chartFrame(el,dates,min,max,step,centerTicks=false){
+ const width=el.clientWidth||480,height=156,left=38,right=width-8,top=13,bottom=130;
+ const y=value=>bottom-(value-min)/(max-min)*(bottom-top);
+ const x=index=>left+(index+(centerTicks ? 0.5 : 0))/(centerTicks?dates.length:Math.max(1,dates.length-1))*(right-left);
+ let guides='';
+ for(let tick=min;tick<=max;tick+=step){
+  const yy=y(tick);
+  guides+=`<line class="${Math.abs(tick)<step/100?'zero-line':'gridline'}" x1="${left}" x2="${right}" y1="${yy}" y2="${yy}"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${Number(tick.toPrecision(8))}</text>`;
+ }
+ const last=dates.length-1;
+ const labels=new Set([0,Math.floor(last/2),last]);
+ for(const index of labels){
+  const anchor=index===0?'start':index===last?'end':'middle';
+  const xx=index===0?left:index===last?right:x(index);
+  guides+=`<text x="${xx}" y="151" text-anchor="${anchor}">${esc(dates[index].slice(5))}</text>`;
+ }
+ return {x,y,stepX:(right-left)/dates.length,draw(label,marks){
+  el.innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">${guides}${marks}</svg>`;
+ }};
+}
+
+function drawFlowTrend(){
+ const el=$('flowTrend'),dates=D.calendar.filter(d=>d<=D.end).slice(-15);
+ const byDate=new Map((O.series||[]).filter(r=>r.complete&&Number.isFinite(r.net_estimate)).map(r=>[r.date,r.net_estimate]));
+ const values=dates.map(d=>byDate.get(d)),known=values.filter(Number.isFinite);
+ if(!known.length){el.innerHTML='<p class="chart-empty">近期暂无完整的正式份额数据。</p>';return;}
+ const low=Math.min(0,...known),high=Math.max(0,...known);
+ const magnitude=10**Math.floor(Math.log10((high-low||1)/4));
+ const step=([1,2,2.5,5,10].find(n=>n*magnitude>=(high-low||1)/5)||10)*magnitude;
+ const frame=chartFrame(el,dates,Math.floor(low/step)*step,Math.max(step,Math.ceil(high/step)*step),step,true);
+ const zero=frame.y(0),bar=Math.max(2,frame.stepX*.65);
+ const marks=values.map((v,i)=>{
+  if(!Number.isFinite(v))return '';
+  const yy=frame.y(v);
+  const tone=v>0?'inflow':v<0?'outflow':'neutral';
+  return `<rect class="${tone}${dates[i]===D.end?' latest-bar':''}" x="${frame.x(i)-bar/2}" y="${Math.min(zero,yy)}" width="${bar}" height="${Math.max(1,Math.abs(zero-yy))}" rx="1"><title>${esc(dates[i])} · ${num(v)} 亿元</title></rect>`;
+ }).join('');
+ frame.draw(`最近 ${dates.length} 个交易日的正式份额估算净申赎（亿元），红色为净申购，绿色为净赎回，缺失数据留空。`,marks);
+}
+
+function drawInventoryTrend(){
+ const el=$('inventoryTrend'),series=I?.series??[];
+ const values=series.map(r=>r.complete&&Number.isFinite(r.total_units)?r.total_units:null);
+ const corrected=new Map((I?.official_correction?.series??[]).filter(r=>r.complete&&Number.isFinite(r.units)).map(r=>[r.date,r.units]));
+ const known=[...values.filter(Number.isFinite),...corrected.values()];
+ if(!series.length||!known.length){el.innerHTML='<p class="chart-empty">暂无完整的存量刻度数据。</p>';return;}
+ const max=Math.max(I.baseline_units,...known);
+ const step=Math.max(1,Math.ceil(max/5));
+ const frame=chartFrame(el,series.map(r=>r.date),0,Math.ceil(max/step)*step,step);
+ const bottom=frame.y(0),segments=[];
+ let points=[];
+ values.forEach((v,i)=>{
+  if(Number.isFinite(v)){points.push([frame.x(i),frame.y(v),i]);}
+  else if(points.length){segments.push(points);points=[];}
+ });
+ if(points.length)segments.push(points);
+ const standard=segments.map(segment=>{
+  const coords=segment.map(([x,y])=>`${x},${y}`).join(' ');
+  const [first]=segment,[last,y,index]=segment.at(-1);
+  return `<polygon class="trend-area" points="${first[0]},${bottom} ${coords} ${last},${bottom}"/><polyline class="trend-line" points="${coords}"/><circle class="trend-last" cx="${last}" cy="${y}" r="3.5"><title>${esc(series[index].date)} · 标准刻度 ${ip(values[index])} 份</title></circle>`;
+ }).join('');
+ const revisions=series.map((r,i)=>{
+  const value=corrected.get(r.date);
+  return Number.isFinite(value)?`<circle class="trend-point" cx="${frame.x(i)}" cy="${frame.y(value)}" r="2.8"><title>${esc(r.date)} · 正式修正 ${ip(value)} 份</title></circle>`:'';
+ }).join('');
+ frame.draw('本轮 ETF 通道存量走势（份）。曲线为换手率反推的标准刻度，圆点为同期交易所份额修正值。',standard+revisions);
+}
+
+function drawDashboardCharts(){drawFlowTrend();drawInventoryTrend();}
+drawDashboardCharts();
+window.addEventListener('resize',drawDashboardCharts);
+
+function renderMoverBars(rows){
+ const el=$('focusBars'),max=Math.ceil(Math.max(0,...rows.map(r=>Math.abs(r.net)))/10)*10;
+ if(!max){el.innerHTML='<p class="note">当日暂无净申购或净赎回排名。</p>';return;}
+ el.innerHTML=`<ol class="mover-list" role="list">${rows.map(r=>`<li class="mover-row"><div class="mover-label"><span class="mover-name">${esc(r.x.name)} <span class="mover-code mono">${esc(r.x.code)}</span></span><strong>${val(r.net)}</strong></div><div class="mover-track" aria-hidden="true"><span class="${r.net<0?'outflow':'inflow'}" style="width:${Math.abs(r.net)/max*50}%"></span></div></li>`).join('')}</ol>
+ <div class="mover-scale mono" aria-hidden="true"><span>−${max}</span><span>0</span><span>+${max}</span></div>`;
+}
+
 function renderFocus(){
  const complete=!!(of&&of.complete&&Number.isFinite(of.net_estimate)&&of.valid_members===of.expected_members);
  const state=O.tracking?.latest?.risk.state;
@@ -550,6 +691,7 @@ function renderFocus(){
   $('focusSubline').textContent=`覆盖 ${of?.valid_members??0}/${of?.expected_members??15}，暂不展示合计。`;
   $('focusRows').innerHTML='<tr><td colspan="6">已取得的逐只数据见「全部 15 只」。</td></tr>';
   $('focusMobile').innerHTML='<div class="empty">已取得的逐只数据见「全部 15 只」。</div>';
+  $('focusBars').textContent='正式份额未齐全，已披露数据可在全部明细中查看。';
   $('interpretation').hidden=true;
   return;
  }
@@ -567,6 +709,7 @@ function renderFocus(){
  const buys=rows.filter(r=>r.net>0).slice(0,3);
  const sells=rows.filter(r=>r.net<0).slice(-3).reverse();
  const show=[...buys,...sells];
+ renderMoverBars(show);
  const fmtPct=v=>v===null||v===undefined?'—':(v>0?'+':'')+v.toFixed(2)+'%';
  const streakText=(n,sign)=>n>=2?(sign>0?`连续${n}日净申购`:`连续${n}日净赎回`):'—';
  const rowHtml=r=>`<tr><td class="name"><b>${esc(r.x.name)}</b><small>${r.x.code} · ${esc(r.x.family)}</small></td><td>${val(r.net)}</td><td>${val(r.prev)}</td><td>${val(r.w5)}</td><td>${fmtPct(r.pct)}</td><td>${streakText(r.streak,Math.sign(r.net))}</td></tr>`;
@@ -575,6 +718,7 @@ function renderFocus(){
  const dir=of.net_estimate>0?'净申购':of.net_estimate<0?'净赎回':'基本持平';
  $('focusDirection').textContent=`ETF 通道${dir}`;
  $('focusAmount').textContent=of.net_estimate===0?'':`${num(Math.abs(of.net_estimate)).slice(1)} 亿`;
+ $('focusAmount').className=`focus-amount${of.net_estimate>0?' up':of.net_estimate<0?' dn':''}`;
  $('focusSubline').textContent=`${of.expected_members}只中 ${of.inflow_count}只增加、${of.outflow_count}只减少${O.w5?.complete?` · 近5日 ${num(O.w5.net_estimate)} 亿`:''} · 买卖主体未确认（I0）`;
  const fams=Object.entries(O.families||{}).map(([name,f])=>{
   const net=Number.isFinite(f?.latest?.net)?f.latest.net:null;

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="gjd-build-id" content="20261128T104247_0800_be72bf7ba9"><title>分段活跃度 · ETF通道追踪 2026-11-27</title>
+<meta name="gjd-build-id" content="20261130T193634_0800_bce4a9b43d"><title>分段活跃度 · ETF通道追踪 2026-11-27</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e639c'/%3E%3Cpath d='M6 23l6-7 4 4 9-11' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <script src="/assets/site-theme.js"></script><link rel="stylesheet" href="/assets/workspace-theme.css">
 <style>
@@ -243,84 +243,123 @@ footer{margin-top:var(--s6);padding:var(--s5) 0 var(--s7);border-top:1px solid v
 .stage-desc{font-size:12px;color:var(--text);line-height:1.5}
 @media(max-width:760px){.stage-grid{grid-template-columns:1fr;gap:var(--s2)}
   .stage-card{padding:var(--s3)}}
-/* ==== 焦点首屏：结论、分品种、刻度 ==== */
-.focus-hero{background:transparent;border:0;box-shadow:none;padding:0;margin:var(--s4) 0 var(--s5)}
-.focus-hero h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4em;font-size:clamp(28px,4.2vw,42px);line-height:1.2;letter-spacing:-.8px;margin:var(--s3) 0 var(--s2)}
-.focus-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 概览与图表 */
+header.product-header{gap:12px}
+.product-brand{display:flex;gap:9px;align-items:center;color:var(--text);font-weight:750;text-decoration:none;white-space:nowrap}
+.product-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--group-bg);color:var(--group-text)}
+.product-mark svg{width:17px;height:17px}
+.product-actions{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.product-home{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:13px;text-decoration:none}
+.product-home:hover{color:var(--accent)}
+.product-header nav a{min-height:40px}
+.product-header #themeToggle,.product-actions button{position:static;margin:0;min-height:40px;padding:5px 10px}
+.focus-hero{background:none;border:0;box-shadow:none;padding:0;margin:28px 0 24px}
+.dashboard-intro{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-bottom:20px}
+.dashboard-intro h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.04em;margin:0 0 8px}
+.dashboard-intro .lead{margin:0;font-size:15px}
+.focus-status{margin:0;color:var(--muted);font-size:13px}
+.focus-date{color:var(--text);font-weight:700}
+.focus-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start}
+.focus-breakdown{margin-top:16px}
+.focus-card,.focus-grid #inventory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:20px;margin:0;min-width:0}
+.focus-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.focus-card-head h2{margin:0;font-size:19px}
+#inventoryTitle{font-size:19px;line-height:1.4;margin:0}
+.focus-more{display:inline-flex;align-items:center;min-height:32px;font-size:13px;text-decoration:none}
+.focus-more:hover{text-decoration:underline}
+.headline-metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 4px;font-size:15px}
+.focus-amount{font-size:clamp(34px,4vw,56px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .focus-amount:empty{display:none}
-.focus-date{font-size:12px;color:var(--muted)}
-.focus-hero #focusSubline{margin-bottom:var(--s3)}
-.focus-status{margin:var(--s3) 0 var(--s2)}
-#interpretation{margin:0 0 var(--s4)}
-#interpretation[hidden]{display:none}
-.focus-insight ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--s4);padding:0;list-style:none}
-.focus-insight li{padding:4px 0;color:var(--muted);font-size:12.5px}
-.focus-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--s4);align-items:stretch}
-.focus-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:var(--s4);margin:0;min-width:0}
-.focus-card>h2{font-size:17px;margin:0 0 var(--s2)}
-.focus-card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s2)}
-.focus-card-head h2{margin:0;font-size:17px}
-.focus-more{font-size:12px;text-decoration:none;white-space:nowrap}
+#focusSubline{margin:12px 0 18px;font-size:13px}
+.focus-card figure{margin:0;padding:12px;background:var(--inset);border-radius:10px}
+.focus-card figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:700}
+.focus-card figcaption span{font-weight:500;color:var(--muted)}
+.dashboard-chart svg{width:100%;height:auto}
+.dashboard-chart text{fill:var(--muted);font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dashboard-chart .gridline{stroke:var(--line);stroke-width:1}
+.dashboard-chart .zero-line{stroke:var(--muted);stroke-width:1}
+.dashboard-chart .inflow{fill:var(--red)}
+.dashboard-chart .outflow{fill:var(--green)}
+.dashboard-chart .neutral{fill:var(--muted)}
+.dashboard-chart .latest-bar{stroke:var(--text);stroke-width:1.25}
+.dashboard-chart .trend-line{stroke:var(--accent);fill:none;stroke-width:2.4}
+.dashboard-chart .trend-area{fill:var(--accent);opacity:.10}
+.dashboard-chart .trend-point{fill:var(--amber);stroke:var(--inset);stroke-width:1}
+.dashboard-chart .trend-last{fill:var(--accent);stroke:var(--inset);stroke-width:1.5}
+.trend-legend{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.trend-legend i{display:inline-block;width:13px;height:2px;vertical-align:middle;margin-right:6px;background:var(--accent)}
+.trend-legend span+span i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.flow-legend i,.flow-legend span+span i{width:7px;height:7px;border-radius:2px;background:var(--red)}
+.flow-legend span+span i{background:var(--green)}
+.chart-empty{padding:32px 0;margin:0;text-align:center;color:var(--muted)}
+.inventory-dual{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.inventory-dual .dual-item{padding:8px 10px;border-radius:8px}
+.inventory-dual .dual-value{font-size:25px;letter-spacing:-.5px}
+.inventory-dual .dual-note{font-size:11.5px}
 .focus-card table{font-size:12.5px}
-.focus-card th,.focus-card td{padding:8px}
-.focus-card .scroll{max-height:430px;border:1px solid var(--line);border-radius:9px}
-.focus-stage{font-size:12.5px;line-height:1.6;margin:var(--s2) 0;color:var(--text)}
-.focus-stage b{font-size:14px}
-.inventory-gauge{margin:var(--s3) 0 var(--s1)}
+.focus-card .scroll{max-height:50vh;border:1px solid var(--line);border-radius:8px}
+.focus-card details{margin:8px 0 0}
+.focus-card details>summary{font-size:13px}
+.focus-insight ul{margin:0;padding:0 14px 10px 30px;color:var(--muted);font-size:13px}
+.focus-stage{font-size:13px;margin:8px 0}
+.inventory-gauge{margin:12px 0}
 .gauge-track{position:relative;height:10px;background:var(--inset);border-radius:999px;border:1px solid var(--line)}
-.gauge-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-line),var(--accent));max-width:100%}
+.gauge-fill{height:100%;border-radius:999px;background:var(--accent)}
 .gauge-start,.gauge-now{position:absolute;top:-4px;width:2px;height:18px;background:var(--muted)}
-.gauge-start{opacity:.45}
 .gauge-now{background:var(--accent);width:3px}
-.gauge-labels{position:relative;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+.gauge-labels{position:relative;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
 .gauge-origin{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.inventory-mix{grid-column:1/-1}
-.inventory-mix-link{display:inline-flex;align-items:center;min-height:32px}
 .mix-date{margin:0}
-.mix-context{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 var(--s3)}
-.mix-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:0;padding:0;list-style:none}
-.mix-row{display:flex;flex-direction:column;gap:8px;min-width:0;padding:var(--s3);background:var(--inset);border:1px solid var(--line);border-radius:9px}
-.mix-label{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline}
-.mix-name{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:650}
-.mix-percent{font-size:14px;text-align:right}
-.mix-code,.mix-units{font-size:11px;color:var(--muted)}
-.mix-units{text-align:right;white-space:nowrap}
-.mix-track{height:5px;margin-top:auto;background:var(--line);border-radius:999px}
-.mix-track span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
-.inventory-mix details{margin:var(--s3) 0 0;background:var(--surface-2)}
-.inventory-mix details>summary{min-height:44px}
-.inventory-mix details .mix-list{margin:var(--s3)}
-@media(max-width:1000px){.mix-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){
-  .mix-list{grid-template-columns:minmax(0,1fr)}
-  .inventory-mix-link{min-height:44px}
-  .inventory-mix details .mix-list{margin:var(--s2)}
+.mix-context{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 10px}
+.mix-list,.mover-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.mix-row,.mover-row{padding:7px 0;border-top:1px solid var(--line)}
+.mix-label,.mover-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mix-name,.mover-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.mix-percent,.mover-label strong{font-size:14px;white-space:nowrap}
+.mix-code,.mix-units,.mover-code{font-size:11px;color:var(--muted)}
+.mix-track,.mover-track{height:5px;background:var(--inset);border-radius:999px;margin-top:3px}
+.mix-track span,.mover-track span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.mover-track{position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--muted) calc(50% - .5px),var(--muted) calc(50% + .5px),transparent calc(50% + .5px)),var(--inset)}
+.mover-track span{position:absolute;left:50%;background:var(--red)}
+.mover-track span.outflow{left:auto;right:50%;background:var(--green)}
+.mover-scale{display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;color:var(--muted);margin:3px 0 0}
+.mover-scale span:nth-child(2){text-align:center}
+.mover-scale span:last-child{text-align:right}
+.inventory-mix details .mix-list{margin:0 12px}
+.dashboard-scope{margin:10px 2px 0}
+.detail-group-title{margin:28px 0 0;font-size:21px}
+.stage-card{position:relative;border-left:1px solid var(--line);padding-top:14px}
+.stage-card.is-active{border-color:var(--accent-line)}
+.stage-card:not(:last-child)::after{content:"";position:absolute;left:100%;top:28px;width:13px;border-top:1px solid var(--control-line)}
+@media(max-width:900px){
+  .focus-grid{grid-template-columns:minmax(0,1fr)}
+  .focus-card,.focus-grid #inventory{padding:16px}
 }
-.focus-grid #inventory{margin:0;min-width:0;border-top:1px solid var(--line);box-shadow:var(--shadow-sm);padding:var(--s4);border-radius:var(--r-card)}
-.focus-grid #inventory>h2{font-size:19px;letter-spacing:-.4px;margin:var(--s2) 0}
-.focus-grid #inventory .inventory-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:var(--s3) 0}
-.focus-grid #inventory .inventory-dual{gap:var(--s2);margin:var(--s3) 0}
-.focus-grid #inventory .inventory-dual .dual-item{padding:10px;border-radius:9px}
-.focus-grid #inventory .inventory-dual .dual-value{font-size:22px;letter-spacing:-.5px}
-.focus-grid #inventory .inventory-kpis .kpi{padding:10px;border-radius:9px}
-.focus-grid #inventory .inventory-kpis .value{font-size:22px;letter-spacing:-.5px}
-.focus-grid #inventory .inventory-kpis .kpi:first-child{grid-column:auto}
-.inventory-unit{margin:0 0 0 auto;font-weight:500}
-.focus-grid #inventory .lead{margin-bottom:var(--s2)}
-@media(max-width:860px){
-  .focus-grid{grid-template-columns:1fr}
-  .focus-grid #inventory,.focus-grid .inventory-mix{order:-1}
-  .focus-hero h1{font-size:clamp(21px,5.8vw,32px)}
-  .focus-insight ul{grid-template-columns:1fr}
-  .focus-card .scroll{max-height:52vh}
-  .focus-grid #inventory .inventory-kpis .kpi{padding:8px}
-  .focus-grid #inventory .inventory-kpis .value{font-size:clamp(16px,4.8vw,22px)}
+@media(max-width:760px){
+  :root{--header-h:104px}
+  header.product-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+  .product-header nav{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2px}
+  .product-header nav a{font-size:12px;min-height:44px}
+  .product-header #themeToggle,.product-actions button{min-height:44px}
+  .focus-hero{margin-top:22px}
+  .dashboard-intro{margin-bottom:14px}
+  .focus-more{min-height:44px}
+  .stage-grid{gap:10px}
+  .stage-card:not(:last-child)::after{left:27px;top:100%;width:0;height:11px;border-top:0;border-left:1px solid var(--control-line)}
+}
+@media(max-width:360px){
+  header,main{padding-inline:12px}
+  .focus-card,.focus-grid #inventory{padding:12px}
+  .focus-card figure{padding:9px}
+  .focus-card-head h2,#inventoryTitle{font-size:17px}
+  .inventory-dual .dual-item{padding:6px 8px}
+  .product-brand{font-size:13px}
+  .product-actions{gap:6px}
 }
 @media(max-width:300px){
-  :root{--header-h:112px}
-  header nav{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .focus-grid #inventory .inventory-kpis{grid-template-columns:minmax(0,1fr)}
-  .focus-grid #inventory .inventory-kpis .kpi{flex-direction:row;align-items:baseline;justify-content:space-between;gap:4px}
+  :root{--header-h:150px}
+  .product-header nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .product-mark{display:none}
 }
 .market-flow-core td{background:var(--accent-soft);font-weight:600}
 .market-flow-core td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
@@ -338,8 +377,11 @@ footer{margin-top:var(--s6);padding:var(--s5) 0 var(--s7);border-top:1px solid v
 .seg-bar.weak{fill:var(--line-strong)}
 </style></style></head><body>
 <button id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
-<header><strong>国家队观察</strong><nav><a href="/gjd/#focus">最新一日</a><a href="/gjd/#inventory">本轮刻度</a><a href="/gjd/#official">全部明细</a><a href="/gjd/#marketFlow">全市场背景</a><a href="/gjd/cycle">历史复盘</a><a href="/tools/national-team-etf/segments.html">分段成交</a><button onclick="window.ToolSiteTheme?.toggle()" aria-label="切换深浅色">深浅色</button></nav></header>
-<main><main><div class="eyebrow">盘中线索的补充视角 · 与当日追踪共用构建 20261128T104247_0800_be72bf7ba9</div>
+<header class="product-header">
+<a class="product-brand" href="/gjd/"><span class="product-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 15v-4m6 4V5m6 10V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>国家队 ETF 追踪</a>
+<nav aria-label="ETF 追踪导航"><a href="/gjd/#focus">总览</a><a href="/gjd/#inventory">本轮刻度</a><a href="/gjd/#stages">数据进度</a><a href="/gjd/cycle">历史复盘</a><a href="/tools/national-team-etf/segments.html">分段成交</a></nav>
+<div class="product-actions"><a class="product-home" href="/">工具站</a><button onclick="window.ToolSiteTheme?.toggle()" aria-label="切换深浅色">主题</button></div></header>
+<main><main><div class="eyebrow">盘中线索的补充视角 · 与当日追踪共用构建 20261130T193634_0800_bce4a9b43d</div>
 <h1>15 分钟分段活跃度</h1>
 <p class="lead">把最近一个交易日的成交额拆成 16 个已收齐的 15 分钟整段，与近 20 个交易日同段中位数对比。它回答「这一段有多活跃」，不回答「谁在买」。</p>
 <div class="notice">成交活跃度 ≠ 份额变化 ≠ 国家队买入。二级市场换手可能不改变总份额；买卖身份默认 I0，未确认。分段缺失不补 0。</div>
@@ -360,8 +402,8 @@ footer{margin-top:var(--s6);padding:var(--s5) 0 var(--s7);border-top:1px solid v
 <p>15:00 段包含收盘集合竞价（14:57–15:00），大额收盘成交会把该段倍数显著抬高；它不是连续竞价时段的可比活跃度，也不能据此判断买卖主体。</p>
 <p>页面在浏览器端额外抓取当日 5 分钟 K。若当日日期未晚于基线日，则退回展示基线样本最后一日，并明确标注「样本内回看」，不用于前视判断。基线由本机盘后任务刷新，随下一次正式发布同步到线上。</p>
 <p>本页不输出国家队概率、盘中买入金额或份额结论；份额与净申赎请看 <a href="/gjd/#official">正式份额</a> 与 <a href="/gjd/#postclose">盘后初值</a>。</p>
-<p class="note">构建 <span class="mono">20261128T104247_0800_be72bf7ba9</span> · 业务日 2026-11-27 · 页面脚本直接读取供应商 JSONP，不产生 Git 提交</p></section>
-<a href="/gjd/">返回当日追踪</a></main></main><script type="application/json" id="segmeta">{"build_id":"20261128T104247_0800_be72bf7ba9","end":"2026-11-27","members":[{"code":"159338","name":"中证A500ETF国泰","family":"中证A500"},{"code":"159845","name":"中证1000ETF华夏","family":"中证1000"},{"code":"159915","name":"创业板ETF易方达","family":"创业板"},{"code":"159919","name":"沪深300ETF嘉实","family":"沪深300"},{"code":"159949","name":"创业板50ETF华安","family":"创业板50"},{"code":"510050","name":"上证50ETF华夏","family":"上证50"},{"code":"510300","name":"沪深300ETF华泰柏瑞","family":"沪深300"},{"code":"510310","name":"沪深300ETF易方达","family":"沪深300"},{"code":"510330","name":"沪深300ETF华夏","family":"沪深300"},{"code":"510500","name":"中证500ETF南方","family":"中证500"},{"code":"512050","name":"A500ETF华夏","family":"中证A500"},{"code":"512100","name":"中证1000ETF南方","family":"中证1000"},{"code":"563360","name":"A500ETF华泰柏瑞","family":"中证A500"},{"code":"588000","name":"科创50ETF华夏","family":"科创50"},{"code":"588080","name":"科创50ETF易方达","family":"科创50"}]}</script><script>(function(){
+<p class="note">构建 <span class="mono">20261130T193634_0800_bce4a9b43d</span> · 业务日 2026-11-27 · 页面脚本直接读取供应商 JSONP，不产生 Git 提交</p></section>
+<a href="/gjd/">返回当日追踪</a></main></main><script type="application/json" id="segmeta">{"build_id":"20261130T193634_0800_bce4a9b43d","end":"2026-11-27","members":[{"code":"159338","name":"中证A500ETF国泰","family":"中证A500"},{"code":"159845","name":"中证1000ETF华夏","family":"中证1000"},{"code":"159915","name":"创业板ETF易方达","family":"创业板"},{"code":"159919","name":"沪深300ETF嘉实","family":"沪深300"},{"code":"159949","name":"创业板50ETF华安","family":"创业板50"},{"code":"510050","name":"上证50ETF华夏","family":"上证50"},{"code":"510300","name":"沪深300ETF华泰柏瑞","family":"沪深300"},{"code":"510310","name":"沪深300ETF易方达","family":"沪深300"},{"code":"510330","name":"沪深300ETF华夏","family":"沪深300"},{"code":"510500","name":"中证500ETF南方","family":"中证500"},{"code":"512050","name":"A500ETF华夏","family":"中证A500"},{"code":"512100","name":"中证1000ETF南方","family":"中证1000"},{"code":"563360","name":"A500ETF华泰柏瑞","family":"中证A500"},{"code":"588000","name":"科创50ETF华夏","family":"科创50"},{"code":"588080","name":"科创50ETF易方达","family":"科创50"}]}</script><script>(function(){
   const metaEl=document.getElementById('segmeta');
   if(!metaEl)return;
   const META=JSON.parse(metaEl.textContent);

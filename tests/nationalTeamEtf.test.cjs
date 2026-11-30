@@ -92,7 +92,7 @@ test('inventory mix shows all core components with matching percentages and scal
  const expected=point.components.slice().sort((a,b)=>b.current_yi-a.current_yi);
  const rows=[...chart.matchAll(/data-etf="(\d+)">[\s\S]*?class="mix-percent mono">([\d.]+)%[\s\S]*?折合 ([\d.]+) 份/g)];
  assert.equal(rows.length,15);
- assert.match(page,/id="inventory"[^>]*>[\s\S]*?<\/section>\s*<section id="inventoryMixCard"/);
+ assert.ok(page.indexOf('id="inventory"')<page.indexOf('id="inventoryMixCard"'));
  assert.match(chart,/<details><summary>展开其余 9 只 ETF<\/summary>/);
  assert.equal(chart.slice(0,chart.indexOf('<details>')).match(/data-etf=/g).length,6);
  for(const [i,row] of rows.entries()){
@@ -142,6 +142,29 @@ test('focus first screen answers latest-day movers, 10-part scale, and a data-dr
  assert.match(nodes.inventoryGauge.innerHTML,/gauge-now/);
  assert.ok(page.indexOf('id="focus"')<page.indexOf('id="stages"'));
  assert.ok(page.indexOf('id="focus"')<page.indexOf('id="intraday"'));
+});
+
+test('dashboard charts show only complete observations and preserve their units',()=>{
+ const sample=structuredClone(data);
+ const dates=sample.calendar.slice(-15);
+ sample.exchange.series=dates.slice(-3).map((date,i)=>({ date, complete:i!==1, net_estimate:[120,500,-40][i] }));
+ sample.exchange.instruments['510300'].latest.net_estimate=-40;
+ const inventoryDates=new Set(sample.inventory.series.map(x=>x.date));
+ const revised=sample.inventory.official_correction.series.filter(x=>x.complete&&inventoryDates.has(x.date)).length;
+ const {nodes}=render(320,sample);
+ assert.match(nodes.flowTrend.innerHTML,/class="inflow"/);
+ assert.match(nodes.flowTrend.innerHTML,/class="outflow latest-bar"/);
+ assert.match(nodes.flowTrend.innerHTML,/\+120\.0 亿元/);
+ assert.doesNotMatch(nodes.flowTrend.innerHTML,/\+500\.0 亿元/);
+ assert.equal((nodes.flowTrend.innerHTML.match(/<rect /g)||[]).length,2);
+ assert.equal((nodes.inventoryTrend.innerHTML.match(/class="trend-point"/g)||[]).length,revised);
+ assert.match(nodes.inventoryTrend.innerHTML,/标准刻度.*份/);
+ assert.ok(nodes.focusBars.innerHTML.includes('class="outflow"'));
+ sample.exchange.series=[];
+ sample.inventory.series=[];
+ const empty=render(320,sample).nodes;
+ assert.match(empty.flowTrend.innerHTML,/暂无完整的正式份额/);
+ assert.match(empty.inventoryTrend.innerHTML,/暂无完整的存量刻度/);
 });
 
 test('focus headline follows the sign of the official net estimate',()=>{

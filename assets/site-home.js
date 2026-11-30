@@ -8,7 +8,6 @@
     stocks: '/tools/stock-rebound-lab/',
     volume: '/tools/volume-lab/',
     optical: '/tools/optical-decline-board/',
-    gjd: '/tools/national-team-etf/',
     fundRecovery: '/tools/fund-dragon-recovery/',
     waveTracker: '/waves',
     marketPulse: '/pulse',
@@ -19,7 +18,7 @@
     waveDiscovery: '/wave',
     ssqTracker: '/tools/ssq-tracker/',
   };
-  const aliases = new Map([['/gjd/', 'gjd'], ['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/waves/', 'waveTracker'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
+  const aliases = new Map([['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/waves/', 'waveTracker'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
   const normalizedPath = path => path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
   for (const [id, path] of Object.entries(toolPaths)) aliases.set(normalizedPath(path), id);
 
@@ -194,6 +193,7 @@
     document.querySelector('.subtitle').textContent = catalog.subtitle;
     const nextTools = new Map();
     const nextCards = catalog.items.filter(item => item.visible).map(item => {
+      if (item.url === '/tools/national-team-etf/') return { ...item, url: '/gjd/' };
       const id = toolId(item.url);
       if (!id) return item;
       nextTools.set(id, item);
