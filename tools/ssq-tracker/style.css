@@ -2,17 +2,17 @@
   font: 16px/1.55 system-ui, "Microsoft YaHei", sans-serif;
   --page-width: 1080px;
   --gutter: clamp(12px, 3vw, 30px);
-  --red-ink: #a32845;
-  --red-fill: #faedf0;
-  --blue-ink: #284fc0;
-  --blue-fill: #edf1fd;
+  --red-ink: #a53d34;
+  --red-fill: #fae9e1;
+  --blue-ink: #2c5389;
+  --blue-fill: #e7eff9;
 }
 
 :root[data-site-theme="dark"] {
-  --red-ink: #f1a7b8;
-  --red-fill: #39272e;
-  --blue-ink: #adc1ff;
-  --blue-fill: #29324c;
+  --red-ink: #f5b2a2;
+  --red-fill: #462b26;
+  --blue-ink: #afd1f9;
+  --blue-fill: #25384c;
 }
 
 * { box-sizing: border-box; }

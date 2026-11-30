@@ -1,17 +1,29 @@
 :root {
-  --green: #0f8f60;
-  --green-soft: #e9f8f0;
-  --orange: #c76a14;
-  --orange-soft: #fff4e6;
   --radius: 8px;
-  --board: #c2410c;
-  --board-soft: #ffefe4;
-  --flow: #0f766e;
-  --flow-soft: #e4f7f3;
-  --research: #5b21b6;
-  --research-soft: #f1ebfe;
+  --board: #895337;
+  --board-soft: #f1e5d8;
+  --flow: #38695c;
+  --flow-soft: #e0eae1;
+  --research: #575d86;
+  --research-soft: #e8e8f0;
   --tool: var(--muted);
   --tool-soft: var(--inset);
+  --tone-ember: var(--board);
+  --tone-ember-soft: var(--board-soft);
+  --tone-amber: #795b28;
+  --tone-amber-soft: #f1e8d0;
+  --tone-rose: #913f43;
+  --tone-rose-soft: #f3e2dc;
+  --tone-teal: var(--flow);
+  --tone-teal-soft: var(--flow-soft);
+  --tone-cyan: #3b6270;
+  --tone-cyan-soft: #dde9e7;
+  --tone-blue: #3e5c82;
+  --tone-blue-soft: #e1e9f0;
+  --tone-indigo: var(--research);
+  --tone-indigo-soft: var(--research-soft);
+  --tone-violet: #725673;
+  --tone-violet-soft: #eee5eb;
 }
 
 * {
@@ -361,62 +373,23 @@ button:focus-visible {
   overflow: hidden;
 }
 
-:root[data-site-theme="light"] {
-  --green: #28654d;
-  --green-soft: #d7e7df;
-  --orange: #8a552a;
-  --orange-soft: #ede1d4;
-  --board: #a63f13;
-  --board-soft: #f4e2d6;
-  --flow: #1d6b63;
-  --flow-soft: #d9ebe7;
-  --research: #55319c;
-  --research-soft: #e4dcf3;
-  --tone-ember: #c2410c;
-  --tone-ember-soft: #fbe4d8;
-  --tone-amber: #a16207;
-  --tone-amber-soft: #f7ecd0;
-  --tone-rose: #be123c;
-  --tone-rose-soft: #fbe1e7;
-  --tone-teal: #0f766e;
-  --tone-teal-soft: #d9ece9;
-  --tone-cyan: #0e7490;
-  --tone-cyan-soft: #d9ebf0;
-  --tone-blue: #1d4ed8;
-  --tone-blue-soft: #dde6fa;
-  --tone-indigo: #4338ca;
-  --tone-indigo-soft: #e2e2fb;
-  --tone-violet: #6d28d9;
-  --tone-violet-soft: #ece1fa;
-}
-
 :root[data-site-theme="dark"] {
-  --green: #a1d7ba;
-  --green-soft: #254438;
-  --orange: #e9bd91;
-  --orange-soft: #493927;
-  --board: #fdba74;
-  --board-soft: #3b2718;
-  --flow: #5eead4;
-  --flow-soft: #103029;
-  --research: #c4b5fd;
-  --research-soft: #2a2145;
-  --tone-ember: #fdba74;
-  --tone-ember-soft: #3b2718;
-  --tone-amber: #fcd34d;
-  --tone-amber-soft: #3a2f16;
-  --tone-rose: #fda4af;
-  --tone-rose-soft: #3a1c24;
-  --tone-teal: #5eead4;
-  --tone-teal-soft: #103029;
-  --tone-cyan: #67e8f9;
-  --tone-cyan-soft: #0f2c35;
-  --tone-blue: #93c5fd;
-  --tone-blue-soft: #1b2c45;
-  --tone-indigo: #a5b4fc;
-  --tone-indigo-soft: #252347;
-  --tone-violet: #c4b5fd;
-  --tone-violet-soft: #2a2145;
+  --board: #deb294;
+  --board-soft: #423229;
+  --flow: #9ecab5;
+  --flow-soft: #293e35;
+  --research: #babfe2;
+  --research-soft: #34394a;
+  --tone-amber: #dec286;
+  --tone-amber-soft: #403926;
+  --tone-rose: #e2ada7;
+  --tone-rose-soft: #472e2d;
+  --tone-cyan: #a2c7cc;
+  --tone-cyan-soft: #2a3e42;
+  --tone-blue: #adc3e0;
+  --tone-blue-soft: #303d4c;
+  --tone-violet: #d9bad6;
+  --tone-violet-soft: #403546;
 }
 
 .site-workspace .page {
@@ -533,7 +506,7 @@ button:focus-visible {
   border: 0;
   background: var(--panel);
   color: var(--text);
-  box-shadow: 8px 0 32px rgb(24 32 47 / 16%);
+  box-shadow: 8px 0 32px rgb(23 34 27 / 16%);
 }
 
 .tool-menu::backdrop {
