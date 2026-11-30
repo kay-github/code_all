@@ -1,11 +1,4 @@
 :root {
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --text: #18202f;
-  --muted: #697386;
-  --line: #e3e7ee;
-  --accent: #1677ff;
-  --accent-soft: #eaf3ff;
   --green: #0f8f60;
   --green-soft: #e9f8f0;
   --orange: #c76a14;
@@ -17,8 +10,8 @@
   --flow-soft: #e4f7f3;
   --research: #5b21b6;
   --research-soft: #f1ebfe;
-  --tool: #475569;
-  --tool-soft: #eef2f6;
+  --tool: var(--muted);
+  --tool-soft: var(--inset);
 }
 
 * {
@@ -369,14 +362,6 @@ button:focus-visible {
 }
 
 :root[data-site-theme="light"] {
-  color-scheme: light;
-  --bg: #dce5ea;
-  --panel: #eef3f6;
-  --text: #1d2a35;
-  --muted: #4e6070;
-  --line: #c3d0d9;
-  --accent: #255d9b;
-  --accent-soft: #d7e4ef;
   --green: #28654d;
   --green-soft: #d7e7df;
   --orange: #8a552a;
@@ -387,8 +372,6 @@ button:focus-visible {
   --flow-soft: #d9ebe7;
   --research: #55319c;
   --research-soft: #e4dcf3;
-  --tool: #46586b;
-  --tool-soft: #dde5ec;
   --tone-ember: #c2410c;
   --tone-ember-soft: #fbe4d8;
   --tone-amber: #a16207;
@@ -408,14 +391,6 @@ button:focus-visible {
 }
 
 :root[data-site-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121a24;
-  --panel: #1c2734;
-  --text: #e1eaf1;
-  --muted: #a4b5c4;
-  --line: #354557;
-  --accent: #9bc5ee;
-  --accent-soft: #2b4159;
   --green: #a1d7ba;
   --green-soft: #254438;
   --orange: #e9bd91;
@@ -426,8 +401,6 @@ button:focus-visible {
   --flow-soft: #103029;
   --research: #c4b5fd;
   --research-soft: #2a2145;
-  --tool: #cbd5e1;
-  --tool-soft: #233042;
   --tone-ember: #fdba74;
   --tone-ember-soft: #3b2718;
   --tone-amber: #fcd34d;
@@ -477,13 +450,12 @@ button:focus-visible {
 
 @media (max-width: 420px) {
   .workspace-bar { gap: 8px; }
-  .bar-actions .home-link { padding-inline: 5px; }
+  .bar-actions .tool-home[href] { padding-inline: .5rem; }
 }
 
-.menu-button,
-.home-link {
+.menu-button {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 7px;
@@ -503,7 +475,6 @@ button:focus-visible {
 }
 
 .menu-button:hover,
-.home-link:hover,
 .menu-link:hover {
   background: var(--bg);
 }

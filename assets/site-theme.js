@@ -2,6 +2,7 @@
   const key = 'tool-site:theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
+  if (window.frameElement?.classList.contains('tool-frame')) root.dataset.toolEmbedded = '';
   const valid = value => value === 'dark' || value === 'light' ? value : null;
   let preference = null;
   try { preference = valid(localStorage.getItem(key)); } catch { /* Use system appearance. */ }

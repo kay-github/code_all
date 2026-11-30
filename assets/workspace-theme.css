@@ -1,40 +1,74 @@
-:root {
+/* Match the active theme above the legacy variables in generated reports. */
+:root,
+html:root[data-site-theme="light"] {
   color-scheme: light;
-  --bg: #dce5ea;
-  --surface: #e9eff2;
-  --inset: #e0e8ed;
-  --text: #1d2a35;
-  --muted: #4e6070;
-  --line: #c3d0d9;
-  --control-line: #76899a;
-  --accent: #255d9b;
-  --accent-soft: #d7e4ef;
-  --group-bg: #cfdeea;
-  --group-text: #244b70;
-  --positive: #a12e3c;
-  --negative: #146347;
-  --bar: #5782af;
-  --primary: #2b5e90;
-  --primary-hover: #234e78;
-  --primary-ink: #edf5fc;
+  --bg: #f5f5f6;
+  --surface: #ffffff;
+  --panel: var(--surface);
+  --inset: #eeedf0;
+  --text: #202027;
+  --muted: #62616c;
+  --line: #dfdee4;
+  --control-line: #84828e;
+  --accent: #4d43a2;
+  --accent-soft: #ece9fa;
+  --group-bg: #f0eff5;
+  --group-text: #39344e;
+  --positive: #a32f49;
+  --negative: #196449;
+  --bar: #6b61aa;
+  --primary: #5146a4;
+  --primary-hover: #413788;
+  --primary-ink: #fff;
+  --workspace-radius: 12px;
+  --workspace-shadow: 0 1px 2px #201d3910, 0 8px 24px #201d3906;
 }
 
-:root[data-site-theme="dark"] {
+html:root[data-site-theme="dark"] {
   color-scheme: dark;
-  --bg: #121a24;
-  --surface: #1c2734;
-  --inset: #233141;
-  --text: #e1eaf1;
-  --muted: #a4b5c4;
-  --line: #354557;
-  --control-line: #71869a;
-  --accent: #9bc5ee;
-  --accent-soft: #2b4159;
-  --group-bg: #2d435a;
-  --group-text: #c6def4;
-  --positive: #f3a0a9;
-  --negative: #86d0ae;
-  --bar: #6d9ac7;
-  --primary: #3d6993;
-  --primary-hover: #456f99;
+  --bg: #141416;
+  --surface: #1c1c20;
+  --inset: #26252b;
+  --text: #f1eff4;
+  --muted: #acabb5;
+  --line: #36353e;
+  --control-line: #777582;
+  --accent: #c3baff;
+  --accent-soft: #302849;
+  --group-bg: #2b2834;
+  --group-text: #e1d8f6;
+  --positive: #f1a1af;
+  --negative: #8ad0ab;
+  --bar: #ab9ee9;
+  --primary: #6557b2;
+  --primary-hover: #7163bd;
+  --workspace-shadow: 0 1px 2px #0003, 0 8px 24px #0002;
 }
+
+:is(a.tool-home[href], header > nav > a[href="/"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: 0 .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 650 .875rem/1.2 system-ui, "Microsoft YaHei", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:is(a.tool-home[href], header > nav > a[href="/"])::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--accent);
+  background: radial-gradient(circle, currentColor 48%, transparent 52%) 0 0 / 6px 6px;
+}
+
+:is(a.tool-home[href], header > nav > a[href="/"]):hover { background-color: var(--inset); }
+:is(a.tool-home[href], header > nav > a[href="/"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:root[data-tool-embedded] :is(.tool-standalone, header > nav > a[href="/"]) { display: none; }

@@ -11,19 +11,22 @@
   <script type="module" src="/tools/ssq-tracker/app.mjs"></script>
 </head>
 <body>
+  <nav class="tool-context tool-standalone" aria-label="工具导航">
+    <a class="tool-home" href="/">工具站</a>
+    <button id="ssq-theme" class="quiet-button" type="button">切换深浅色</button>
+  </nav>
   <main class="page">
     <header class="mast">
       <div>
-        <a class="home" href="/">工具首页</a>
         <h1>双色球追踪</h1>
+        <p id="status" class="status" role="status">正在同步公开参考和官方开奖…</p>
       </div>
-      <button id="refresh" type="button">刷新数据</button>
+      <button id="refresh" class="quiet-button" type="button">刷新数据</button>
     </header>
-    <p id="status" class="status" role="status">正在同步公开参考和官方开奖…</p>
     <noscript><p class="status">需要启用 JavaScript 才能同步数据。</p></noscript>
 
-    <div id="draws" class="draws" hidden>
-      <section class="panel next" aria-labelledby="next-title">
+    <div id="draws" class="board" hidden>
+      <section class="draw next" aria-labelledby="next-title">
         <header class="panel-head">
           <h2 id="next-title">下一期参考</h2>
           <span id="next-phase" class="tag"></span>
@@ -37,7 +40,7 @@
         <p class="meta"><a id="next-source" target="_blank" rel="noopener noreferrer" hidden>查看提交快照</a><span id="next-updated"></span></p>
       </section>
 
-      <section class="panel latest" aria-labelledby="last-title">
+      <section class="draw latest" aria-labelledby="last-title">
         <header class="panel-head">
           <h2 id="last-title">最近开奖</h2>
           <span id="last-date" class="muted"></span>
@@ -48,15 +51,15 @@
         </div>
         <div id="winning-balls" class="official-balls"></div>
         <p id="last-result" class="result"></p>
-        <details id="ticket-details" hidden>
-          <summary>逐注核对</summary>
-          <ol id="last-tickets" class="tickets" aria-label="最近一期逐注结果"></ol>
-          <p class="meta"><a id="last-snapshot" target="_blank" rel="noopener noreferrer">停售前提交快照</a></p>
-        </details>
       </section>
+      <details id="ticket-details" class="board-details" hidden>
+        <summary>逐注核对</summary>
+        <ol id="last-tickets" class="tickets" aria-label="最近一期逐注结果"></ol>
+        <p class="meta"><a id="last-snapshot" target="_blank" rel="noopener noreferrer">停售前提交快照</a></p>
+      </details>
     </div>
 
-    <details class="panel sources">
+    <details class="sources">
       <summary>来源与核对逻辑</summary>
       <ul>
         <li>参考号码来自 <a href="https://github.com/gudaoxuri/lottery_history" target="_blank" rel="noopener noreferrer">lottery_history</a> 的公开日志。每期使用上期开奖后、北京时间 20:00 停售前的最新一批 6 注，并校验该提交内的开奖数据截至上一期。</li>

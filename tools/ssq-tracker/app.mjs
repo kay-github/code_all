@@ -13,6 +13,7 @@ const pendingLabels = {
   unverified: '参考批次的开奖底稿尚未与官方上一期对齐。',
 };
 const refreshButton = get('refresh');
+const themeButton = get('ssq-theme');
 let loading = false;
 let hasData = false;
 
@@ -110,6 +111,12 @@ async function load() {
 }
 
 refreshButton.addEventListener('click', load);
+function updateThemeLabel() {
+  themeButton.textContent = document.documentElement.dataset.siteTheme === 'dark' ? '浅色外观' : '深色外观';
+}
+themeButton.addEventListener('click', () => window.ToolSiteTheme.toggle());
+document.addEventListener('sitethemechange', updateThemeLabel);
+updateThemeLabel();
 document.addEventListener('visibilitychange', load);
 document.addEventListener('toolvisibilitychange', load);
 setInterval(load, 180_000);
