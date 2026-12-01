@@ -61,7 +61,7 @@ test('official total and five-day amount reconcile; unsupported windows stay inc
 function render(width,dataset=data){
  const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  const nodes=Object.fromEntries(ids.map(id=>[id,{innerHTML:'',textContent:'',value:'',checked:false,clientWidth:width,
-  handlers:{},addEventListener(k,f){this.handlers[k]=f;}}]));
+  handlers:{},attributes:{},addEventListener(k,f){this.handlers[k]=f;},setAttribute(k,v){this.attributes[k]=v;}}]));
  nodes.dataset.textContent=JSON.stringify(dataset);nodes.pool.value='core';nodes.direction.value='out';
  const document={getElementById:id=>nodes[id],documentElement:{dataset:{}}};
  const context={document,window:{addEventListener(){}},setTimeout};vm.runInNewContext(script,context);
@@ -162,9 +162,35 @@ test('dashboard charts show only complete observations and preserve their units'
  assert.ok(nodes.focusBars.innerHTML.includes('class="outflow"'));
  sample.exchange.series=[];
  sample.inventory.series=[];
+ sample.inventory.history.series=[];
  const empty=render(320,sample).nodes;
  assert.match(empty.flowTrend.innerHTML,/暂无完整的正式份额/);
  assert.match(empty.inventoryTrend.innerHTML,/暂无完整的存量刻度/);
+});
+
+test('inventory chart defaults to 924 history and can zoom to the current cycle on the same scale',()=>{
+ const {nodes}=render(320);
+ const chart=nodes.inventoryTrend,full=chart.innerHTML;
+ const axis=html=>html.match(/class="trend-reference"[^>]+/)[0];
+ assert.match(page,/id="inventoryHistoryButton"[^>]*aria-pressed="true"/);
+ assert.match(full,/aria-label="924 至今/);
+ assert.match(full,/class="trend-cycle"/);
+ const history=data.inventory.history;
+ assert.equal(history.start,'2024-09-24');
+ const first=history.series.find(r=>r.total_units!==null);
+ assert.ok(first.date>history.start);
+ assert.ok(Math.abs(history.series.find(r=>r.date===data.inventory.reference_date).total_units-data.inventory.baseline_units)<1e-9);
+ assert.match(full,/class="trend-gap"/);
+ assert.ok(nodes.inventoryTrendNote.textContent.includes(first.date));
+ nodes.inventoryCycleButton.handlers.click();
+ assert.equal(nodes.inventoryCycleButton.attributes['aria-pressed'],'true');
+ assert.equal(nodes.inventoryHistoryButton.attributes['aria-pressed'],'false');
+ assert.match(chart.innerHTML,/aria-label="仅看本轮/);
+ assert.doesNotMatch(chart.innerHTML,/class="trend-gap"|class="trend-cycle"/);
+ assert.equal(axis(full),axis(chart.innerHTML));
+ assert.match(chart.innerHTML,/正式修正 .* 份/);
+ nodes.inventoryHistoryButton.handlers.click();
+ assert.equal(chart.innerHTML,full);
 });
 
 test('focus headline follows the sign of the official net estimate',()=>{

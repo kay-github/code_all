@@ -2,6 +2,8 @@
 from __future__ import annotations
 import math
 
+HISTORY_START = '2024-09-24'
+
 
 def convert_units(code,shares,day,target,actions):
     """Convert native shares into target-date units, including later consolidations."""
@@ -38,7 +40,8 @@ def summarize(series,calendar,end,actions,config,expected_members):
         reference+=ref;initial+=start;alternative+=alt
         components.append(dict(code=c,name=v['name'],reference_yi=ref,cycle_start_yi=start))
     by={c:{r['date']:r for r in series.get(c,[])} for c in members}
-    def point(day):
+    action_start=min(config['reference_date'],config['alternative_reference_date'])
+    def point(day,check_from=action_start):
         values=[];missing=[]
         for c in members:
             r=by[c].get(day)
@@ -48,7 +51,7 @@ def summarize(series,calendar,end,actions,config,expected_members):
                 if r.get('share_source')!='vendor_turnover_estimate':raise ValueError('不得混入不同份额口径')
                 # Unresolved actions contaminate later levels too, not only that day's flow.
                 if any('unregistered_share_action_quarantined' in x.get('flags',[]) for d,x in by[c].items()
-                       if min(config['reference_date'],config['alternative_reference_date'])<=d<=day):raise ValueError('未解决的份额行动')
+                       if check_from<=d<=day):raise ValueError('未解决的份额行动')
                 sh=float(r['shares'])
                 if not math.isfinite(sh) or sh<=0:raise ValueError('份额无效')
                 val=convert_units(c,sh,day,config['price_date'],actions)*prices[c]/1e8
@@ -65,12 +68,15 @@ def summarize(series,calendar,end,actions,config,expected_members):
     days=[d for d in calendar if config['cycle_start']<=d<=end]
     points=[point(d) for d in days]
     latest=points[-1] if points and points[-1]['date']==end else point(end)
+    history=[dict(date=d,total_units=point(d,HISTORY_START)['total_units']) for d in calendar
+             if HISTORY_START<=d<config['cycle_start'] and d<=end]
     return dict(version=config['version'],date=end,complete=latest['complete'],latest=latest,
         baseline_units=units,reference_date=config['reference_date'],reference_label=config['reference_label'],
         cycle_start=config['cycle_start'],cycle_anchor_date=config['cycle_anchor_date'],price_date=config['price_date'],
         alternative_reference_date=config['alternative_reference_date'],alternative_label=config['alternative_label'],
         reference_yi=reference,cycle_start_yi=initial,cycle_start_units=initial/reference*units,
         alternative_reference_yi=alternative,members=members,components=components,series=points,
+        history=dict(start=HISTORY_START,series=history),
         source_kind=config['source_kind'],identity=config['identity'],provenance=config['provenance'],
         method='固定参考份额、固定价格权重；当日同源反推份额归一为上一轮10份',
         limitations=['ETF全部持有人通道存量，不能归属于国家队实名账户',

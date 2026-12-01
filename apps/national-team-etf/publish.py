@@ -68,7 +68,7 @@ def stage():
         for src in sorted(reports.glob('etf_flow_*')):
             if src.is_file():
                 files.append(copy(src,DEST/'data/market_flow/reports'/src.name))
-    inventory={k:v for k,v in a['inventory'].items() if k not in {'series','components','provenance'}}
+    inventory={k:v for k,v in a['inventory'].items() if k not in {'series','history','components','provenance'}}
     public=dict(version=a['version'],build_id=a['build_id'],business_date=a['end'],built_at=a['built_at'],
         data_stage=a['exchange']['stage'],core_members=a['pools']['core15']['members'],
         latest=a['exchange']['latest'],w5=a['exchange']['w5'],unit='亿元；份额为原生份额',

@@ -73,9 +73,14 @@ FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productT
 <div class="focus-card-head"><h2 id="inventoryTitle">本轮存量刻度</h2><span class="pill">上一轮基准 = 10 份</span></div>
 <div class="inventory-dual" id="inventoryDual" aria-label="标准刻度与正式修正刻度"></div>
 <figure aria-labelledby="inventoryTrendTitle">
-<figcaption id="inventoryTrendTitle">本轮走势 <span>恒价折算 · 份</span></figcaption>
+<figcaption class="inventory-trend-head"><span id="inventoryTrendTitle">ETF 通道存量走势 <small>恒价折算 · 份</small></span>
+<span class="inventory-periods" role="group" aria-label="存量走势区间">
+<button type="button" id="inventoryHistoryButton" aria-controls="inventoryTrend" aria-pressed="true">924 至今</button>
+<button type="button" id="inventoryCycleButton" aria-controls="inventoryTrend" aria-pressed="false">仅看本轮</button>
+</span></figcaption>
 <div class="dashboard-chart" id="inventoryTrend"></div>
-<div class="trend-legend"><span><i></i>标准刻度</span><span><i></i>正式修正</span></div>
+<div class="trend-legend inventory-trend-legend"><span><i></i>标准刻度</span><span><i></i>正式修正</span><span><i></i>2025 年末 = 10 份</span></div>
+<p class="note inventory-trend-note" id="inventoryTrendNote" aria-live="polite"></p>
 </figure>
 <details><summary>起点、净增与计算口径</summary>
 <p id="inventorySummary" class="lead"></p>
@@ -392,13 +397,25 @@ header.product-header{gap:12px}
 .dashboard-chart .outflow{fill:var(--green)}
 .dashboard-chart .neutral{fill:var(--muted)}
 .dashboard-chart .latest-bar{stroke:var(--text);stroke-width:1.25}
-.dashboard-chart .trend-line{stroke:var(--accent);fill:none;stroke-width:2.4}
-.dashboard-chart .trend-area{fill:var(--accent);opacity:.10}
+.dashboard-chart .trend-line{stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dashboard-chart .trend-point{fill:var(--amber);stroke:var(--inset);stroke-width:1}
 .dashboard-chart .trend-last{fill:var(--accent);stroke:var(--inset);stroke-width:1.5}
+.dashboard-chart .trend-gap{fill:var(--line);opacity:.52}
+.dashboard-chart .trend-cycle{fill:var(--accent);opacity:.07}
+.dashboard-chart .trend-reference{stroke:var(--muted);stroke-dasharray:4 4;opacity:.75}
+.dashboard-chart .trend-label{fill:var(--text);font-weight:700}
+.dashboard-chart .trend-axis-label{font-size:11px}
+.focus-card .inventory-trend-head{align-items:center;gap:6px 10px}
+#inventoryTrendTitle{color:var(--text);font-weight:700}
+#inventoryTrendTitle small{font-size:12px;font-weight:400;color:var(--muted)}
+.inventory-periods{display:flex;gap:4px}
+.inventory-periods button{font-size:12px;min-height:32px;padding:4px 8px;white-space:nowrap}
+.inventory-periods button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.inventory-trend-note{margin:5px 0 0;min-height:1.65em}
 .trend-legend{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .trend-legend i{display:inline-block;width:13px;height:2px;vertical-align:middle;margin-right:6px;background:var(--accent)}
 .trend-legend span+span i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.inventory-trend-legend span:last-child i{width:13px;height:0;border-radius:0;border-top:1px dashed var(--muted);background:none}
 .flow-legend i,.flow-legend span+span i{width:7px;height:7px;border-radius:2px;background:var(--red)}
 .flow-legend span+span i{background:var(--green)}
 .chart-empty{padding:32px 0;margin:0;text-align:center;color:var(--muted)}
@@ -454,6 +471,7 @@ header.product-header{gap:12px}
   .focus-hero{margin-top:22px}
   .dashboard-intro{margin-bottom:14px}
   .focus-more{min-height:44px}
+  .inventory-periods button{min-height:44px}
   .stage-grid{gap:10px}
   .stage-card:not(:last-child)::after{left:27px;top:100%;width:0;height:11px;border-top:0;border-left:1px solid var(--control-line)}
 }
@@ -642,34 +660,107 @@ function drawFlowTrend(){
  frame.draw(`最近 ${dates.length} 个交易日的正式份额估算净申赎（亿元），红色为净申购，绿色为净赎回，缺失数据留空。`,marks);
 }
 
+let showInventoryHistory=true;
 function drawInventoryTrend(){
- const el=$('inventoryTrend'),series=I?.series??[];
- const values=series.map(r=>r.complete&&Number.isFinite(r.total_units)?r.total_units:null);
- const corrected=new Map((I?.official_correction?.series??[]).filter(r=>r.complete&&Number.isFinite(r.units)).map(r=>[r.date,r.units]));
- const known=[...values.filter(Number.isFinite),...corrected.values()];
- if(!series.length||!known.length){el.innerHTML='<p class="chart-empty">暂无完整的存量刻度数据。</p>';return;}
- const max=Math.max(I.baseline_units,...known);
- const step=Math.max(1,Math.ceil(max/5));
- const frame=chartFrame(el,series.map(r=>r.date),0,Math.ceil(max/step)*step,step);
- const bottom=frame.y(0),segments=[];
- let points=[];
- values.forEach((v,i)=>{
-  if(Number.isFinite(v)){points.push([frame.x(i),frame.y(v),i]);}
-  else if(points.length){segments.push(points);points=[];}
- });
- if(points.length)segments.push(points);
- const standard=segments.map(segment=>{
-  const coords=segment.map(([x,y])=>`${x},${y}`).join(' ');
-  const [first]=segment,[last,y,index]=segment.at(-1);
-  return `<polygon class="trend-area" points="${first[0]},${bottom} ${coords} ${last},${bottom}"/><polyline class="trend-line" points="${coords}"/><circle class="trend-last" cx="${last}" cy="${y}" r="3.5"><title>${esc(series[index].date)} · 标准刻度 ${ip(values[index])} 份</title></circle>`;
- }).join('');
- const revisions=series.map((r,i)=>{
-  const value=corrected.get(r.date);
-  return Number.isFinite(value)?`<circle class="trend-point" cx="${frame.x(i)}" cy="${frame.y(value)}" r="2.8"><title>${esc(r.date)} · 正式修正 ${ip(value)} 份</title></circle>`:'';
- }).join('');
- frame.draw('本轮 ETF 通道存量走势（份）。曲线为换手率反推的标准刻度，圆点为同期交易所份额修正值。',standard+revisions);
+ const el=$('inventoryTrend'),note=$('inventoryTrendNote'),current=I?.series??[];
+ const history=I?.history?.series??[],all=[...history,...current];
+ const series=showInventoryHistory?all:current;
+ const revised=new Map((I?.official_correction?.series??[]).filter(r=>r.complete&&Number.isFinite(r.units)).map(r=>[r.date,r.units]));
+ const usable=r=>r.complete!==false&&Number.isFinite(r.total_units);
+ const known=all.flatMap(r=>[usable(r)?r.total_units:null,revised.get(r.date)]).filter(Number.isFinite);
+ if(!series.some(r=>usable(r)||revised.has(r.date))){
+  el.innerHTML='<p class="chart-empty">该区间暂无完整的存量刻度数据。</p>';note.textContent='';return;
+ }
+ const width=el.clientWidth||480,compact=width<390,height=compact?198:216;
+ const left=30,right=width-10,top=22,bottom=height-28;
+ const first=showInventoryHistory?(I.history?.start??series[0].date):I.cycle_start;
+ const last=series.at(-1).date;
+ const firstDay=Date.parse(first),span=Date.parse(last)-firstDay||1;
+ const x=date=>left+(Date.parse(date)-firstDay)/span*(right-left);
+ const step=Math.max(1,Math.ceil(Math.max(I.baseline_units,...known)/6));
+ const ceiling=Math.ceil(Math.max(I.baseline_units,...known)/step)*step;
+ const y=value=>bottom-(bottom-top)*value/ceiling;
+ const line=(cls,x1,y1,x2,y2)=>`<line class="${cls}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
+ const label=(xx,yy,value,anchor='start',cls='trend-axis-label')=>
+  `<text class="${cls}" x="${xx}" y="${yy}" text-anchor="${anchor}">${esc(value)}</text>`;
+ const band=(cls,from,to)=>`<rect class="${cls}" x="${x(from)}" y="${top}" width="${x(to)-x(from)}" height="${bottom-top}"/>`;
+ const marker=(date,value,cls,radius,name)=>
+  `<circle class="${cls}" cx="${x(date)}" cy="${y(value)}" r="${radius}"><title>${esc(date)} · ${name} ${ip(value)} 份</title></circle>`;
+ const short=date=>date.slice(5).replace('-','/');
+ const firstStandard=series.find(usable),latest=series.findLast(usable);
+ const boundary=showInventoryHistory&&first<I.cycle_start&&I.cycle_start<=last;
+ const hasGap=showInventoryHistory&&firstStandard&&firstStandard.date>first;
+ let marks=hasGap?band('trend-gap',first,firstStandard.date):'';
+ if(boundary)marks+=band('trend-cycle',I.cycle_start,last);
+ for(let tick=0;tick<=ceiling;tick+=step){
+  if(tick!==I.baseline_units)marks+=line(tick===0?'zero-line':'gridline',left,y(tick),right,y(tick));
+  marks+=label(left-6,y(tick)+4,tick,'end');
+ }
+ marks+=line('trend-reference',left,y(I.baseline_units),right,y(I.baseline_units));
+ if(boundary){
+  const split=x(I.cycle_start);
+  marks+=line('trend-reference',split,top,split,bottom);
+  marks+=label((left+split)/2,14,'上轮与回落','middle')+label((split+right)/2,14,'本轮','middle');
+ }else if(!showInventoryHistory)marks+=label(left,14,`本轮 · ${I.cycle_start} 起`);
+ const tickY=height-8;
+ marks+=label(left,tickY,showInventoryHistory?first.slice(2).replaceAll('-','/'):short(first));
+ if(showInventoryHistory){
+  if(first<I.reference_date&&I.reference_date<last){
+   const reference=I.reference_date.endsWith('12-31')?`${I.reference_date.slice(2,4)}年末`:short(I.reference_date);
+   marks+=label(x(I.reference_date),tickY,reference,'middle');
+  }
+  if(boundary){
+   const tick=compact?`${Number(I.cycle_start.slice(5,7))}月`:I.cycle_start.slice(2,7).replace('-','/');
+   marks+=label(x(I.cycle_start)-(compact?4:0),tickY,tick,compact?'end':'middle');
+  }
+ }else if(series.length>4){
+  const middle=series[Math.floor(series.length/2)].date;
+  marks+=label(x(middle),tickY,short(middle),'middle');
+ }
+ if(first!==last)marks+=label(right,tickY,short(last),'end');
+ let path='',move=true;
+ for(const row of series){
+  if(!usable(row)){move=true;continue;}
+  path+=`${move?'M':'L'}${x(row.date).toFixed(2)},${y(row.total_units).toFixed(2)} `;
+  move=false;
+ }
+ if(path)marks+=`<path class="trend-line" d="${path.trim()}"/>`;
+ if(boundary){
+  let peak=null,low=null;
+  for(const r of history){
+   if(!usable(r))continue;
+   if(!peak||r.total_units>peak.total_units)peak=r;
+   if(r.date>=I.reference_date&&(!low||r.total_units<low.total_units))low=r;
+  }
+  if(peak)marks+=marker(peak.date,peak.total_units,'trend-last',3.5,'上轮高点')+
+    label(x(peak.date),y(peak.total_units)-9,ip(peak.total_units),'middle','trend-label');
+  if(low&&low.date!==peak?.date)marks+=marker(low.date,low.total_units,'trend-last',3.5,'本轮前低点')+
+    label(x(low.date)-5,y(low.total_units)+16,ip(low.total_units),'end','trend-label');
+ }
+ if(latest)marks+=marker(latest.date,latest.total_units,'trend-last',3.5,'标准刻度')+
+   label(x(latest.date)-5,y(latest.total_units)-11,ip(latest.total_units),'end','trend-label');
+ for(const row of series){
+  const value=revised.get(row.date);
+  if(Number.isFinite(value))marks+=marker(row.date,value,'trend-point',showInventoryHistory?2.4:2.9,'正式修正');
+ }
+ const range=showInventoryHistory?'924 至今':'仅看本轮';
+ el.innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${range}的 ETF 通道存量走势（份），折线为标准刻度，圆点为正式修正">${marks}</svg>`;
+ const correction=I.official_correction?.latest;
+ const message=showInventoryHistory
+  ? `${hasGap?`${firstStandard.date} 起核心样本齐全 · `:''}数据截至 ${last}`
+  : `数据截至 ${last}${latest?` · 标准 ${ip(latest.total_units)} 份`:''}${correction?.complete?` · 正式修正 ${ip(correction.units)} 份${correction.date!==last?`（${correction.date}）`:''}`:''}`;
+ if(note.textContent!==message)note.textContent=message;
 }
 
+const historyButton=$('inventoryHistoryButton'),cycleButton=$('inventoryCycleButton');
+function selectInventoryPeriod(all){
+ showInventoryHistory=all;
+ historyButton.setAttribute('aria-pressed',String(all));
+ cycleButton.setAttribute('aria-pressed',String(!all));
+ drawInventoryTrend();
+}
+historyButton.addEventListener('click',()=>selectInventoryPeriod(true));
+cycleButton.addEventListener('click',()=>selectInventoryPeriod(false));
 function drawDashboardCharts(){drawFlowTrend();drawInventoryTrend();}
 drawDashboardCharts();
 window.addEventListener('resize',drawDashboardCharts);

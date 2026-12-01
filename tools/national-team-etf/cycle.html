@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="gjd-build-id" content="20261130T193634_0800_bce4a9b43d"><title>ETF通道历史复盘 2026-11-27</title>
+<meta name="gjd-build-id" content="20261201T095733_0800_8631dad1e8"><title>ETF通道历史复盘 2026-11-27</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e639c'/%3E%3Cpath d='M6 23l6-7 4 4 9-11' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <script src="/assets/site-theme.js"></script><link rel="stylesheet" href="/assets/workspace-theme.css">
 <style>
@@ -282,13 +282,25 @@ header.product-header{gap:12px}
 .dashboard-chart .outflow{fill:var(--green)}
 .dashboard-chart .neutral{fill:var(--muted)}
 .dashboard-chart .latest-bar{stroke:var(--text);stroke-width:1.25}
-.dashboard-chart .trend-line{stroke:var(--accent);fill:none;stroke-width:2.4}
-.dashboard-chart .trend-area{fill:var(--accent);opacity:.10}
+.dashboard-chart .trend-line{stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dashboard-chart .trend-point{fill:var(--amber);stroke:var(--inset);stroke-width:1}
 .dashboard-chart .trend-last{fill:var(--accent);stroke:var(--inset);stroke-width:1.5}
+.dashboard-chart .trend-gap{fill:var(--line);opacity:.52}
+.dashboard-chart .trend-cycle{fill:var(--accent);opacity:.07}
+.dashboard-chart .trend-reference{stroke:var(--muted);stroke-dasharray:4 4;opacity:.75}
+.dashboard-chart .trend-label{fill:var(--text);font-weight:700}
+.dashboard-chart .trend-axis-label{font-size:11px}
+.focus-card .inventory-trend-head{align-items:center;gap:6px 10px}
+#inventoryTrendTitle{color:var(--text);font-weight:700}
+#inventoryTrendTitle small{font-size:12px;font-weight:400;color:var(--muted)}
+.inventory-periods{display:flex;gap:4px}
+.inventory-periods button{font-size:12px;min-height:32px;padding:4px 8px;white-space:nowrap}
+.inventory-periods button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.inventory-trend-note{margin:5px 0 0;min-height:1.65em}
 .trend-legend{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .trend-legend i{display:inline-block;width:13px;height:2px;vertical-align:middle;margin-right:6px;background:var(--accent)}
 .trend-legend span+span i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.inventory-trend-legend span:last-child i{width:13px;height:0;border-radius:0;border-top:1px dashed var(--muted);background:none}
 .flow-legend i,.flow-legend span+span i{width:7px;height:7px;border-radius:2px;background:var(--red)}
 .flow-legend span+span i{background:var(--green)}
 .chart-empty{padding:32px 0;margin:0;text-align:center;color:var(--muted)}
@@ -344,6 +356,7 @@ header.product-header{gap:12px}
   .focus-hero{margin-top:22px}
   .dashboard-intro{margin-bottom:14px}
   .focus-more{min-height:44px}
+  .inventory-periods button{min-height:44px}
   .stage-grid{gap:10px}
   .stage-card:not(:last-child)::after{left:27px;top:100%;width:0;height:11px;border-top:0;border-left:1px solid var(--control-line)}
 }
@@ -374,7 +387,7 @@ header.product-header{gap:12px}
 <nav aria-label="ETF 追踪导航"><a href="/gjd/#focus">总览</a><a href="/gjd/#inventory">本轮刻度</a><a href="/gjd/#stages">数据进度</a><a href="/gjd/cycle">历史复盘</a><a href="/tools/national-team-etf/segments.html">分段成交</a></nav>
 <div class="product-actions"><a class="product-home" href="/">工具站</a><button onclick="window.ToolSiteTheme?.toggle()" aria-label="切换深浅色">主题</button></div></header>
 <main>
-    <div class="eyebrow">历史复盘 · 与当日追踪共用构建 20261130T193634_0800_bce4a9b43d</div>
+    <div class="eyebrow">历史复盘 · 与当日追踪共用构建 20261201T095733_0800_8631dad1e8</div>
     <h1>ETF 通道变化的历史底稿</h1><p class="lead">截至 2026-11-27，当前核心15只回溯；区间名称仅供展示，不作为状态引擎的先验。</p>
     <div class="notice">旧版“国家队成本、浮亏、实现收益”已撤回。份额净变化无法还原同一账户的库存与成交批次，也看不到全部二级市场换手。</div>
     <section><h2>统一口径后的区间估算</h2><div class="scroll"><table><thead><tr><th>区间</th><th>起点</th><th>终点</th><th>有效观测净申赎估算</th><th>有效/预期基金日</th></tr></thead><tbody><tr><td>早期区间</td><td>2024-06-03</td><td>2025-12-31</td><td>+4,723.6 亿</td><td>5514/5517</td></tr><tr><td>2026上半年区间</td><td>2026-01-05</td><td>2026-07-15</td><td>-15,736.5 亿</td><td>1905/1905</td></tr><tr><td>7月中旬以来</td><td>2026-07-16</td><td>2026-11-27</td><td>+8,669.7 亿</td><td>1365/1365</td></tr></tbody></table></div>

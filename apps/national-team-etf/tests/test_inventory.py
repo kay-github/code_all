@@ -41,6 +41,22 @@ class Inventory(unittest.TestCase):
         self.assertFalse(x['complete']);self.assertIsNone(x['latest']['total_units']);self.assertIsNone(x['latest']['net_added_units'])
         self.assertEqual(x['latest']['valid_members'],1)
 
+    def test_924_history_keeps_incomplete_days_and_reuses_the_fixed_scale(self):
+        cfg,data=case()
+        for date in ['2024-09-24', '2024-11-15', cfg['reference_date']]:
+            data['a'].append(dict(date=date,shares=100,share_source='vendor_turnover_estimate'))
+        for date in ['2024-11-15', cfg['reference_date']]:
+            data['b'].append(dict(date=date,shares=50,share_source='vendor_turnover_estimate'))
+        days=['2024-09-23','2024-09-24','2024-11-15',cfg['reference_date'],END]
+        result=summarize(data,days,END,[],cfg,['a','b'])
+        self.assertEqual(result['history']['start'],'2024-09-24')
+        self.assertEqual(result['history']['series'],[
+            dict(date='2024-09-24',total_units=None),
+            dict(date='2024-11-15',total_units=10),
+            dict(date=cfg['reference_date'],total_units=10),
+        ])
+        self.assertEqual(result['series'],[result['latest']])
+
     def test_known_future_split_preserves_inventory(self):
         cfg,data=case();old=self.run_case(cfg,data);end='2026-11-16'
         for rows in data.values():rows[0]['date']=end
