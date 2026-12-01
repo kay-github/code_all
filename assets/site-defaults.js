@@ -19,7 +19,6 @@
       { id: 'industryHeat', category: '研究与情景', name: '产业温度计', description: '光伏与光通信周期风险监测', badge: '收盘后更新', url: '/industry-heat', icon: '温', color: 'research', tone: 'amber', kicker: '产业周期', visible: true, image: '', newTab: false },
       { id: 'opticalCycle', category: '研究与情景', name: '光通信周期观察', description: '比对光伏历史与光模块拐点', badge: '每日收盘后', url: '/tools/optical-cycle/', icon: '光', color: 'research', tone: 'teal', kicker: '产业观察', visible: true, image: '', newTab: false },
       { id: 'cycleMirror', category: '研究与情景', name: '周期镜像', description: '5·19 与 9·24 走势叠加追踪', badge: '每日 15:20', url: '/mirror', icon: '镜', color: 'research', tone: 'indigo', kicker: '周期', visible: true, image: '', newTab: false },
-      { id: 'waveTracker', category: '研究与情景', name: '指数波浪跟踪', description: '三大指数波浪情景与点位', badge: '收盘后', url: '/waves', icon: '浪', color: 'research', tone: 'cyan', kicker: '波浪', visible: true, image: '', newTab: false },
       { id: 'investment', category: '投资管理与工具', name: '333投资理论', description: '三类仓位与投资目标管理', url: '/tools/investment-theory/', icon: '333', color: 'tool', tone: 'blue', kicker: '仓位', visible: true, image: '', newTab: false },
       { id: 'grid', category: '投资管理与工具', name: '网格交易管理器', description: '网格参数与交易流水', url: '/tools/grid-trading-manager/', icon: '格', color: 'tool', tone: 'teal', kicker: '交易', visible: true, image: '', newTab: false },
       { id: 'notes', category: '投资管理与工具', name: '临时笔记本', description: '免登录速记与复制', url: '/notes', icon: '记', color: 'tool', tone: 'amber', kicker: '速记', visible: true, image: '', newTab: true },

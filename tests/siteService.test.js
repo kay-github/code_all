@@ -109,7 +109,7 @@ test('existing configs infer built-in categories without a database rewrite', as
 
 test('retired tool entries are removed from old configurations and subsequent saves', async () => {
   const { site, store } = setup();
-  assert.ok(defaults.items.every(item => !['ssqTracker', 'stocks'].includes(item.id)));
+  assert.ok(defaults.items.every(item => !['ssqTracker', 'stocks', 'waveTracker'].includes(item.id)));
   const active = defaults.items[0];
   const shared = { ...active, id: 'shared-market-data', url: '/api/stock' };
   const external = { ...active, id: 'external-stock-tool', url: 'https://example.com/tools/stock-rebound-lab/' };
@@ -122,6 +122,11 @@ test('retired tool entries are removed from old configurations and subsequent sa
     { ...active, id: 'stocks', url: '/tools/stock-rebound-lab/' },
     { ...active, id: 'old-stock-page', url: 'https://1.688680.xyz/tools/stock-rebound-lab/index.html' },
     { ...active, id: 'old-stock-workspace', url: '/?tool=stocks' },
+    { ...active, id: 'waveTracker', url: '/waves' },
+    { ...active, id: 'old-wave-alias', url: 'https://1.688680.xyz/waves' },
+    { ...active, id: 'old-wave-page', url: 'https://1.688680.xyz/tools/wave-tracker/index.html' },
+    { ...active, id: 'old-wave-data', url: 'https://1.688680.xyz/tools/wave-tracker/data/latest.json' },
+    { ...active, id: 'old-wave-workspace', url: '/?tool=waveTracker' },
   ];
   const saved = { ...defaults, items: entries, version: 4 };
   await store.write(CONFIG_KEY, saved, null);

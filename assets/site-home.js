@@ -1,5 +1,6 @@
 (async function () {
   // Only embed reviewed tools. Admin-configured links to other pages keep their link behavior.
+  const RETIRED_TOOL_IDS = new Set(['ssqTracker', 'stocks', 'waveTracker']);
   const toolPaths = {
     taoding: '/taoding',
     investment: '/tools/investment-theory/',
@@ -8,7 +9,6 @@
     volume: '/tools/volume-lab/',
     optical: '/tools/optical-decline-board/',
     fundRecovery: '/tools/fund-dragon-recovery/',
-    waveTracker: '/waves',
     marketPulse: '/pulse',
     marketPulseHistory: '/pulse/history',
     industryHeat: '/industry-heat',
@@ -16,7 +16,7 @@
     trendSignals: '/trend',
     waveDiscovery: '/wave',
   };
-  const aliases = new Map([['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/waves/', 'waveTracker'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
+  const aliases = new Map([['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
   const normalizedPath = path => path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
   for (const [id, path] of Object.entries(toolPaths)) aliases.set(normalizedPath(path), id);
 
@@ -51,13 +51,14 @@
     const configured = Array.isArray(config?.items) ? config.items : [];
     const key = value => String(value || '').replace(/\/+$/, '');
     const byUrl = new Map(configured.filter(item => item && item.url).map(item => [key(item.url), item]));
-    const items = base.items.map(item => {
+    const items = base.items.filter(item => !RETIRED_TOOL_IDS.has(item.id)).map(item => {
       const remote = byUrl.get(key(item.url));
       return remote && typeof remote.visible === 'boolean' ? { ...item, visible: remote.visible } : { ...item };
     });
-    const known = new Set(base.items.map(item => key(item.url)));
+    const known = new Set(items.map(item => key(item.url)));
     for (const item of configured) {
-      if (item && item.url && !known.has(key(item.url))) items.push({ color: 'tool', visible: true, ...item });
+      if (!item || !item.url || RETIRED_TOOL_IDS.has(item.id) || known.has(key(item.url))) continue;
+      items.push({ color: 'tool', visible: true, ...item });
     }
     return { title: base.title, subtitle: base.subtitle, items };
   }
@@ -115,7 +116,7 @@
 
   function showRoute() {
     const id = new URLSearchParams(location.search).get('tool');
-    if (id === 'ssqTracker' || id === 'stocks') history.replaceState(history.state, '', workspaceLink());
+    if (RETIRED_TOOL_IDS.has(id)) history.replaceState(history.state, '', workspaceLink());
     const item = tools.get(id);
     const frame = item ? getFrame(id, item) : null;
     if (frame !== activeFrame) {

@@ -6,6 +6,8 @@
 
 ## 功能下线记录
 
+2026-12-01，站点维护者下线了「指数波浪跟踪」独立页。首页和工具列表已移除入口，旧工作区链接 `/?tool=waveTracker` 会回到工具站首页，原独立页 `/waves` 和 `/tools/wave-tracker/` 返回 `410 Gone`。原定每日更新和个股快照的两个 workflow 已移除，源码与研究数据保留在 `apps/wave-tracker/` 和 `tools/wave-tracker/data/`，仅供本地研究；见 [项目进度记录](docs/project-status.md#2026-12-01-下线指数波浪跟踪)。
+
 2026-12-01，站点维护者下线了「股票回撤研究室」独立页。首页和工具列表已移除入口，旧工作区书签会打开首页，原独立页返回 `410 Gone`。首页静态资源已加版本号，避免旧缓存继续显示入口；见 [项目进度记录](docs/project-status.md#2026-12-01-下线股票回撤研究室)。
 
 2026-12-01，站点维护者主动下线并关闭了「双色球追踪」独立功能页。首页和工具列表已移除入口，原独立页及其开奖接口返回 `410 Gone`。旧工作区书签会回到工具站首页。见 [项目进度记录](docs/project-status.md#2026-12-01-主动下线双色球追踪)。
@@ -51,6 +53,10 @@
 ## 股票回撤研究室（本地维护）
 
 独立页已下线。源码和本地运行仍可使用，运行命令为 `npm run dev:stocks`，测试命令为 `npm run test:stocks`。本地启动与算法说明见 [股票回撤研究室文档](tools/stock-rebound-lab/README.md)。
+
+## 指数波浪跟踪（本地维护）
+
+独立页已下线，不再提供线上每日更新。研究脚本保留在 [apps/wave-tracker](apps/wave-tracker/README.md)，历史快照在 `tools/wave-tracker/data/`；原 `wave-tracker-daily` 和 `stock-wave-daily` workflow 已移除，避免继续为空页面推送数据。
 
 ## 错别字校对
 

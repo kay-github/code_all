@@ -1,7 +1,7 @@
 (function () {
   const CATEGORY_META = {
     盯盘与资金: { color: 'board', hint: '盘中异动、资金流向与仓位变化' },
-    研究与情景: { color: 'research', hint: '回撤、周期与波浪推演' },
+    研究与情景: { color: 'research', hint: '回撤、周期与产业推演' },
     投资管理与工具: { color: 'tool', hint: '仓位计划、交易流水与速记' },
   };
   const FALLBACK = { color: 'tool', hint: '' };

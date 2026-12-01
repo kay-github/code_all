@@ -118,6 +118,15 @@
       "dest": "/tools/national-team-etf/index.html"
     },
     {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        { "type": "host", "value": "1.688680.xyz" },
+        { "type": "query", "key": "tool", "value": "^waveTracker$" }
+      ],
+      "status": 302,
+      "headers": { "Location": "/" }
+    },
+    {
       "src": "^/333/?$",
       "has": [
         {
@@ -183,6 +192,11 @@
       "headers": { "Cache-Control": "no-store" }
     },
     {
+      "src": "^/(?:tools/wave-tracker(?:/.*)?|waves(?:/.*)?)$",
+      "status": 410,
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -223,10 +237,6 @@
       "headers": {
         "Cache-Control": "no-store"
       }
-    },
-    {
-      "src": "^/waves/?$",
-      "dest": "/tools/wave-tracker/index.html"
     },
     {
       "src": "^/trend/?$",
