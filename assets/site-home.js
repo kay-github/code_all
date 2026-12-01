@@ -116,6 +116,7 @@
 
   function showRoute() {
     const id = new URLSearchParams(location.search).get('tool');
+    if (id === 'ssqTracker') history.replaceState(history.state, '', workspaceLink());
     const item = tools.get(id);
     const frame = item ? getFrame(id, item) : null;
     if (frame !== activeFrame) {

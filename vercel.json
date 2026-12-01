@@ -106,12 +106,6 @@
     },
     {
       "src": "^/(?:index\\.html)?$",
-      "has": [{ "type": "query", "key": "tool", "value": "^ssqTracker$" }],
-      "status": 302,
-      "headers": { "Location": "/", "Cache-Control": "no-store" }
-    },
-    {
-      "src": "^/(?:index\\.html)?$",
       "has": [
         { "type": "host", "value": "1.688680.xyz" },
         { "type": "query", "key": "tool", "value": "^gjd$" }
