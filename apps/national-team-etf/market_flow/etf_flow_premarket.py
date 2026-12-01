@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate a pre-market ETF subscription/redemption report.
 
-All data is fetched through AkShare. ETF shares come from the Shanghai and
-Shenzhen exchanges; the calendar, classification, NAV, and market-price inputs
-come from AkShare's public-source adapters. Money-market ETFs are excluded.
+ETF shares come from the Shanghai and Shenzhen exchanges. Shenzhen's daily
+shares are downloaded directly from its official export. The remaining inputs
+use AkShare's public-source adapters. Money-market ETFs are excluded.
 Estimated cash flow is share change multiplied by the latest unit NAV, with
 the latest market price used only when NAV is unavailable.
 """
@@ -14,15 +14,20 @@ import argparse
 import json
 import math
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
+from zipfile import BadZipFile
 
 import pandas as pd
 import akshare as ak
+import requests
 
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
+SZSE_EXPORT_HOSTS = ("fund.szse.cn", "www.szse.cn")
+SZSE_SHARE_PAGE = "https://www.szse.cn/market/fund/volume/etf/index.html"
 
 
 def parse_args() -> argparse.Namespace:
@@ -145,11 +150,56 @@ def normalize_szse(frame: pd.DataFrame, trade_date: str) -> pd.DataFrame:
         raise RuntimeError(f"SZSE ETF response has no rows for {trade_date}")
     result["ts_code"] = result["基金代码"].astype(str).str.zfill(6) + ".SZ"
     result["exchange_name"] = result["基金简称"].astype(str)
-    result["share_wan"] = pd.to_numeric(result["基金份额"], errors="coerce") / 10000
+    result["share_wan"] = numeric(result["基金份额"]) / 10000
     result["exchange"] = "SZSE"
-    if result["ts_code"].duplicated().any() or result["share_wan"].isna().any():
+    if (result["ts_code"].duplicated().any()
+        or not result["ts_code"].str.fullmatch(r"1\d{5}\.SZ").all()
+        or not result["share_wan"].map(math.isfinite).all()
+        or result["share_wan"].lt(0).any()):
         raise RuntimeError(f"Invalid or duplicate SZSE ETF shares for {trade_date}")
     return result[["ts_code", "exchange_name", "trade_date", "share_wan", "exchange"]]
+
+
+def download_szse_shares(host: str, previous_date: str, target_date: str) -> pd.DataFrame:
+    params = {
+        "SHOWTYPE": "xlsx",
+        "CATALOGID": "scsj_fund_jjgm",
+        "TABKEY": "tab1",
+        "jjlb": "ETF",
+        "txtStart": datetime.strptime(previous_date, "%Y%m%d").date().isoformat(),
+        "txtEnd": datetime.strptime(target_date, "%Y%m%d").date().isoformat(),
+    }
+    response = requests.get(
+        f"https://{host}/api/report/ShowReport",
+        params=params,
+        headers={"Referer": SZSE_SHARE_PAGE, "User-Agent": "Mozilla/5.0"},
+        timeout=(8, 20),
+    )
+    response.raise_for_status()
+    if not response.content.startswith(b"PK\x03\x04"):
+        raise RuntimeError("SZSE daily share export is not an XLSX workbook")
+    raw = pd.read_excel(BytesIO(response.content), dtype=str, engine="openpyxl").dropna(how="all")
+    if "基金规模(份)" not in raw or "日期" not in raw:
+        raise RuntimeError("SZSE export does not confirm date and share units")
+    dates = set(pd.to_datetime(raw["日期"]).dt.strftime("%Y%m%d"))
+    if dates != {previous_date, target_date}:
+        raise RuntimeError(f"SZSE export dates {sorted(map(str, dates))} do not match the requested trading days")
+    raw = raw.rename(columns={"基金规模(份)": "基金份额"})
+    return pd.concat([normalize_szse(raw, day) for day in (previous_date, target_date)], ignore_index=True)
+
+
+def fetch_szse_shares(previous_date: str, target_date: str, health: list[dict[str, Any]]) -> pd.DataFrame:
+    for host in SZSE_EXPORT_HOSTS:
+        try:
+            return fetch_component(
+                health, f"szse_etf_share_{previous_date}_{target_date}",
+                f"SZSE official XLSX / {host}",
+                lambda: download_szse_shares(host, previous_date, target_date),
+            )
+        except (requests.RequestException, BadZipFile, ValueError, RuntimeError):
+            continue
+    errors = "; ".join(f"{row['source']}: {row['error']}" for row in health[-len(SZSE_EXPORT_HOSTS):])
+    raise RuntimeError(f"SZSE daily ETF shares unavailable for {previous_date} and {target_date}: {errors}")
 
 
 def fetch_exchange_shares(
@@ -167,20 +217,13 @@ def fetch_exchange_shares(
         "AkShare.fund_etf_scale_sse / SSE",
         lambda: ak.fund_etf_scale_sse(date=target_date),
     )
-    szse_raw = fetch_component(
-        health,
-        f"szse_etf_share_{previous_date}_{target_date}",
-        "AkShare.fund_scale_daily_szse / SZSE",
-        lambda: ak.fund_scale_daily_szse(
-            start_date=previous_date, end_date=target_date, symbol="ETF"
-        ),
-    )
+    szse = fetch_szse_shares(previous_date, target_date, health)
     previous = pd.concat(
-        [normalize_sse(sse_previous_raw, previous_date), normalize_szse(szse_raw, previous_date)],
+        [normalize_sse(sse_previous_raw, previous_date), szse[szse["trade_date"] == previous_date]],
         ignore_index=True,
     )
     current = pd.concat(
-        [normalize_sse(sse_current_raw, target_date), normalize_szse(szse_raw, target_date)],
+        [normalize_sse(sse_current_raw, target_date), szse[szse["trade_date"] == target_date]],
         ignore_index=True,
     )
     return previous, current
@@ -526,7 +569,7 @@ def main() -> int:
     report = {
         "generated_at": generated_at.isoformat(),
         "akshare_version": ak.__version__,
-        "source_policy": "AkShare only; SSE/SZSE shares, Sina calendar, THS/Eastmoney classification and NAV; money ETFs excluded",
+        "source_policy": "Official SSE/SZSE shares; direct SZSE export, AkShare calendar, classification and NAV; money ETFs excluded",
         "methodology": "Change in exchange-reported ETF outstanding shares; estimated cash flow uses AkShare NAV, then AkShare market price as fallback",
         "trade_date": target_date,
         "previous_trade_date": previous_date,

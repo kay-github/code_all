@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-11-24T18:41:07+08:00",
-  "business_date": "2026-11-24",
+  "generated_at": "2026-11-27T22:37:12+08:00",
+  "business_date": "2026-11-27",
   "disclosure_stage": "初值或不完整",
   "pending_review": true,
-  "coverage": 0,
+  "coverage": 10,
   "expected": 15,
   "complete": false,
   "complete_total_policy": "覆盖不足时不展示核心15只完整合计，缺口不补0",
   "note": "深交所T日晚间初值仅供参考，以T+1早间更新为准；本文件不覆盖生产页、不作为正式发布依据",
-  "next_step": "19:30 交易所T日份额披露后重跑晚间值；次晨复核后发布权威版本",
+  "next_step": "等待 SZSE 5只披露后重跑晚间值；次晨正式复核",
   "retries_exhausted": null
 }

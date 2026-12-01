@@ -57,17 +57,7 @@ def stage():
         files.append(copy(path/src,DEST/dst))
     files.append(copy(path/'official_flow.csv',DEST/'data/official_flow.csv'))
     files.append(copy(path/'inventory.csv',DEST/'data/inventory.csv'))
-    # 全市场非货币 ETF 辅助报告：只做背景，不进入正式 release_gate。
-    flow_dir=ROOT/'data/market_flow'
-    for rel in ('latest.json','latest.md','history.csv'):
-        src=flow_dir/rel
-        if src.exists():
-            files.append(copy(src,DEST/'data/market_flow'/rel))
-    reports=flow_dir/'reports'
-    if reports.exists():
-        for src in sorted(reports.glob('etf_flow_*')):
-            if src.is_file():
-                files.append(copy(src,DEST/'data/market_flow/reports'/src.name))
+    # The auxiliary ETF workflow publishes its own data independently.
     inventory={k:v for k,v in a['inventory'].items() if k not in {'series','history','components','provenance'}}
     public=dict(version=a['version'],build_id=a['build_id'],business_date=a['end'],built_at=a['built_at'],
         data_stage=a['exchange']['stage'],core_members=a['pools']['core15']['members'],
@@ -118,9 +108,6 @@ def stage():
         for file in (ROOT/sub).rglob('*'):
             if file.is_file() and '__pycache__' not in file.parts and file.suffix in {'.py','.json','.gz','.cjs','.txt','.md'}:
                 files.append(copy(file,SOURCE/file.relative_to(ROOT)))
-    workflow=ROOT/'market_flow/etf-market-flow.yml'
-    if workflow.exists():
-        files.append(copy(workflow,REPO/'.github/workflows/etf-market-flow.yml'))
     for name in DOCUMENTS:
         original=ROOT/'docs'/name if (ROOT/'docs'/name).exists() else ROOT.parent/name
         target=SOURCE/'docs'/name
