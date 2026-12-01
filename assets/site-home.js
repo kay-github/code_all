@@ -5,7 +5,6 @@
     investment: '/tools/investment-theory/',
     notes: '/notes',
     grid: '/tools/grid-trading-manager/',
-    stocks: '/tools/stock-rebound-lab/',
     volume: '/tools/volume-lab/',
     optical: '/tools/optical-decline-board/',
     fundRecovery: '/tools/fund-dragon-recovery/',
@@ -116,7 +115,7 @@
 
   function showRoute() {
     const id = new URLSearchParams(location.search).get('tool');
-    if (id === 'ssqTracker') history.replaceState(history.state, '', workspaceLink());
+    if (id === 'ssqTracker' || id === 'stocks') history.replaceState(history.state, '', workspaceLink());
     const item = tools.get(id);
     const frame = item ? getFrame(id, item) : null;
     if (frame !== activeFrame) {

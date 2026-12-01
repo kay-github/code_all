@@ -173,6 +173,16 @@
       "headers": { "Cache-Control": "no-store" }
     },
     {
+      "src": "^/tools/stock-rebound-lab/sw\\.js$",
+      "dest": "/assets/retired-stock-lab-sw.js",
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
+      "src": "^/tools/stock-rebound-lab(?:/.*)?$",
+      "status": 410,
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
       "handle": "filesystem"
     },
     {
