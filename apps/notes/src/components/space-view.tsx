@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { TopToast, ToastTone } from "@/components/top-toast";
 import { SpaceQr } from "@/components/space-qr";
-import { upload } from "@vercel/blob/client";
 
 type AssetItem = {
   id: string;
@@ -35,6 +34,66 @@ function fmtSize(size: number): string {
   if (size < 1024) return `${size} B`;
   if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
   return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function AssetImage({ url, name }: { url: string; name: string }) {
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const [inView, setInView] = useState(false);
+  const [previewFailed, setPreviewFailed] = useState(false);
+
+  useEffect(() => {
+    const link = linkRef.current;
+    if (!link) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setInView(true);
+      observer.disconnect();
+    });
+    observer.observe(link);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <a ref={linkRef} aria-label={`打开原图 ${name}`} className="block rounded-lg" href={url} target="_blank" rel="noreferrer">
+      {previewFailed || !inView ? (
+        <span className="grid h-44 place-items-center rounded-lg bg-[var(--brand-soft)] text-sm">
+          {previewFailed && "点击打开原图"}
+        </span>
+      ) : (
+        <Image
+          alt={name}
+          className="h-44 w-full rounded-lg object-cover"
+          src={`${url}?variant=thumbnail`}
+          width={640}
+          height={352}
+          loading="lazy"
+          fetchPriority="low"
+          unoptimized
+          onError={() => setPreviewFailed(true)}
+        />
+      )}
+    </a>
+  );
+}
+
+function AssetVideo({ url, name }: { url: string; name: string }) {
+  const [play, setPlay] = useState(false);
+  return play ? (
+    <video
+      aria-label={name}
+      className="h-48 w-full rounded-lg bg-black object-contain"
+      autoPlay
+      controls
+      playsInline
+      src={url}
+    />
+  ) : (
+    <div className="grid h-48 place-items-center rounded-lg bg-[var(--brand-soft)]">
+      <button aria-label={`播放视频 ${name}`} className="btn btn-primary" onClick={() => setPlay(true)} type="button">
+        播放视频
+      </button>
+    </div>
+  );
 }
 
 export function SpaceView({
@@ -124,61 +183,57 @@ export function SpaceView({
     return () => window.removeEventListener("beforeunload", warnBeforeUnload);
   }, [hasUnsavedChanges]);
 
-  // 跨设备同步：定时 + 页面重新聚焦时查询轻量状态接口，内容有变化才整页刷新
-  const checkRemoteUpdates = useCallback(async () => {
-    if (busyRef.current) return;
-    if (typeof document !== "undefined" && (document.visibilityState !== "visible" || window.frameElement?.hasAttribute("hidden"))) return;
-    try {
-      const res = await fetch(notesApi(`spaces/${slug}/state`), { cache: "no-store" });
-      if (res.status === 401) {
-        notify("访问权限已过期，请重新验证；本地未保存文本仍会保留", "info");
-        startRefresh(() => router.refresh());
-        return;
-      }
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        noteUpdatedAt: string | null;
-        assetCount: number;
-        latestAssetAt: string | null;
-      };
-      const current = remoteStateRef.current;
-      if (
-        data.noteUpdatedAt !== current.noteUpdatedAt ||
-        data.assetCount !== current.assetCount ||
-        data.latestAssetAt !== current.latestAssetAt
-      ) {
-        startRefresh(() => {
-          router.refresh();
-        });
-      }
-    } catch {
-      // 网络抖动忽略，等待下一轮
-    }
-  }, [slug, router, startRefresh, notify]);
-
   useEffect(() => {
     if (!canRead) return;
-    const timer = setInterval(() => {
-      void checkRemoteUpdates();
-    }, 25 * 1000);
-    const onFocus = () => {
-      void checkRemoteUpdates();
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") {
-        void checkRemoteUpdates();
+    let request: AbortController | null = null;
+    let nextCheckAt = 0;
+
+    async function checkRemoteUpdates() {
+      if (request || performance.now() < nextCheckAt || busyRef.current) return;
+      if (document.visibilityState !== "visible" || window.frameElement?.hasAttribute("hidden")) return;
+      const controller = new AbortController();
+      request = controller;
+      // Focus, visibility and the timer can fire together when switching back to the space.
+      nextCheckAt = performance.now() + 1000;
+      try {
+        const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]);
+        const res = await fetch(notesApi(`spaces/${slug}/state`), { cache: "no-store", signal });
+        if (signal.aborted || busyRef.current) return;
+        if (res.status === 401) {
+          notify("访问权限已过期，请重新验证；本地未保存文本仍会保留", "info");
+          startRefresh(() => router.refresh());
+          return;
+        }
+        if (!res.ok) return;
+        const data = (await res.json()) as typeof remoteStateRef.current;
+        if (signal.aborted || busyRef.current) return;
+        const current = remoteStateRef.current;
+        if (
+          data.noteUpdatedAt !== current.noteUpdatedAt ||
+          data.assetCount !== current.assetCount ||
+          data.latestAssetAt !== current.latestAssetAt
+        ) {
+          startRefresh(() => router.refresh());
+        }
+      } catch {
+        // The next trigger can retry a network failure.
+      } finally {
+        request = null;
       }
-    };
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibility);
-    document.addEventListener("toolvisibilitychange", onVisibility);
+    }
+
+    const timer = setInterval(checkRemoteUpdates, 25_000);
+    window.addEventListener("focus", checkRemoteUpdates);
+    document.addEventListener("visibilitychange", checkRemoteUpdates);
+    document.addEventListener("toolvisibilitychange", checkRemoteUpdates);
     return () => {
       clearInterval(timer);
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibility);
-      document.removeEventListener("toolvisibilitychange", onVisibility);
+      request?.abort();
+      window.removeEventListener("focus", checkRemoteUpdates);
+      document.removeEventListener("visibilitychange", checkRemoteUpdates);
+      document.removeEventListener("toolvisibilitychange", checkRemoteUpdates);
     };
-  }, [canRead, checkRemoteUpdates]);
+  }, [canRead, slug, router, startRefresh, notify]);
 
   const images = useMemo(() => assets.filter((v) => v.mimeType.startsWith("image/")), [assets]);
   const videos = useMemo(() => assets.filter((v) => v.mimeType.startsWith("video/")), [assets]);
@@ -226,6 +281,7 @@ export function SpaceView({
     const name = originalName || file.name;
     let blobUploaded = false;
     try {
+      const { upload } = await import("@vercel/blob/client");
       const blob = await upload(name, file, {
         access: "private",
         handleUploadUrl: notesApi("blob/upload"),
@@ -664,14 +720,7 @@ export function SpaceView({
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {images.map((asset) => (
                 <div className="rounded-xl border border-[var(--line)] bg-white p-2" key={asset.id}>
-                  <Image
-                    alt={asset.name}
-                    className="h-44 w-full rounded-lg object-cover"
-                    src={notesApi(`spaces/${slug}/assets/${asset.id}`)}
-                    width={320}
-                    height={176}
-                    unoptimized
-                  />
+                  <AssetImage name={asset.name} url={notesApi(`spaces/${slug}/assets/${asset.id}`)} />
                   <p className="mt-2 truncate text-xs">{asset.name}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <a
@@ -680,7 +729,7 @@ export function SpaceView({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      打开
+                      打开原图
                     </a>
                     {canWrite && (
                       <button
@@ -703,12 +752,7 @@ export function SpaceView({
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {videos.map((asset) => (
                 <div className="rounded-xl border border-[var(--line)] bg-white p-2" key={asset.id}>
-                  <video
-                    className="h-48 w-full rounded-lg bg-black object-contain"
-                    controls
-                    preload="metadata"
-                    src={notesApi(`spaces/${slug}/assets/${asset.id}`)}
-                  />
+                  <AssetVideo name={asset.name} url={notesApi(`spaces/${slug}/assets/${asset.id}`)} />
                   <p className="mt-2 truncate text-xs">{asset.name}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <a

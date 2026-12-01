@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { del, get } from "@vercel/blob";
 import { canReadSpace, canWriteSpace } from "@/lib/space-permission";
 import { prisma } from "@/lib/prisma";
+import { MAX_FILE_SIZE } from "@/lib/config";
 import { getClientIp } from "@/lib/request";
 import { writeAudit } from "@/lib/audit";
 import { decryptBytes } from "@/lib/crypto";
@@ -31,7 +32,7 @@ async function proxyBlobDownload(blobUrl: string, name: string, mimeType: string
   });
 }
 
-export async function GET(_: Request, { params }: Context) {
+export async function GET(request: Request, { params }: Context) {
   const { slug, assetId } = await params;
 
   const space = await prisma.space.findUnique({ where: { slug } });
@@ -43,12 +44,42 @@ export async function GET(_: Request, { params }: Context) {
     return new NextResponse("Read permission required", { status: 401 });
   }
 
+  const where = { id: assetId, spaceId: space.id };
+  const thumbnail = new URL(request.url).searchParams.get("variant") === "thumbnail";
   const asset = await prisma.asset.findFirst({
-    where: { id: assetId, spaceId: space.id },
+    where,
+    select: { name: true, mimeType: true, size: true, storage: true, blobUrl: true, data: !thumbnail },
   });
 
   if (!asset) {
     return new NextResponse("Asset not found", { status: 404 });
+  }
+
+  if (thumbnail) {
+    const { canThumbnailAsset, getAssetThumbnail } = await import("@/lib/asset-thumbnail");
+    const payload = canThumbnailAsset(asset.mimeType, asset.size)
+      ? await getAssetThumbnail(assetId, async () => {
+        if (asset.storage === "blob" && asset.blobUrl) {
+          const trustedUrl = parseTrustedBlobUrl(asset.blobUrl);
+          if (!trustedUrl) return null;
+          const blob = await get(trustedUrl.toString(), { access: "private" });
+          if (!blob || blob.statusCode !== 200) return null;
+          if (blob.blob.size > MAX_FILE_SIZE) {
+            await blob.stream.cancel();
+            return null;
+          }
+          return Buffer.from(await new Response(blob.stream).arrayBuffer());
+        }
+        const original = await prisma.asset.findFirst({ where, select: { data: true } });
+        return original?.data ? decryptBytes(original.data) : null;
+      })
+      : null;
+    if (!payload) {
+      return new NextResponse("Thumbnail unavailable", { status: 404, headers: { "Cache-Control": "private, no-store" } });
+    }
+    return new NextResponse(new Uint8Array(payload), {
+      headers: safeAssetHeaders(`${asset.name}.webp`, "image/webp", payload.length),
+    });
   }
 
   if (asset.storage === "blob" && asset.blobUrl) {

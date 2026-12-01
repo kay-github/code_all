@@ -197,6 +197,7 @@
       const id = toolId(item.url);
       if (!id) return item;
       nextTools.set(id, item);
+      if (id === 'notes') return item;
       return { ...item, url: workspaceLink(id), newTab: false, workspaceId: id };
     });
     tools = nextTools;
