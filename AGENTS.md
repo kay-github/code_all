@@ -3,7 +3,7 @@
 ## Project Overview
 
 - 项目名称：大杂烩工具站。
-- 当前核心功能：首页当前 16 个工具入口，以 A 股投研看板为主（入口以 `assets/site-defaults.js` 为准）；网格交易管理器和临时笔记本保留。指数波浪跟踪已下线（`/waves` 返回 `410`），错别字校对已下线（`/api/proofread` 返回 `410`），相关代码和文档仅作历史保留。
+- 当前核心功能：首页当前 15 个工具入口，以 A 股投研看板为主（入口以 `assets/site-defaults.js` 为准）；网格交易管理器和临时笔记本保留。资金面历史档案只在每日盘面数据内页保留链接，首页不展示。指数波浪跟踪已下线（`/waves` 返回 `410`），错别字校对已下线（`/api/proofread` 返回 `410`），相关代码和文档仅作历史保留。
 - 前端入口：`index.html`、`tools/grid-trading-manager/index.html`；行情页面按 `assets/site-defaults.js` 注册。
 - 网格交易源码：`apps/grid-trading-manager/`；构建产物复制到 `tools/grid-trading-manager/index.html`。
 - 线上 API：Vercel Serverless Functions，包括 `api/stock.js`、`api/volume.js`、`api/investment-market.js`、`api/health.js`、`api/grid/*`、`api/site/*`。

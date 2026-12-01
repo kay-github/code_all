@@ -9,7 +9,7 @@
 - 数据：`/tools/market-pulse/data/latest.json`（收盘）、`/data/am/latest.json`（午盘）
 - 历史索引：`/tools/market-pulse/data/index.json`
 - 单日归档：`/data/archive/YYYY-MM-DD.json`、`/data/am/archive/YYYY-MM-DD.json`
-- 根站卡片：`assets/site-defaults.js` 的 `marketPulse`、`marketPulseHistory`
+- 根站卡片：`assets/site-defaults.js` 的 `marketPulse`、`marketPulseHistory`；历史档案记录保留但 `visible: false`，首页不展示，入口只在每日盘面数据内页。
 
 ## 自动更新（不依赖本机）
 
