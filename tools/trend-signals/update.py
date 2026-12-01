@@ -25,16 +25,21 @@ try:
 except ImportError:
     main_wave_v2 = None
 
+try:
+    import holding
+except ImportError:
+    holding = None
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 HIST = os.path.join(DATA, "history")
 BJ = timezone(timedelta(hours=8))
 
 INDICES = [
+    ("sz399006", "0.399006", "创业板指"),
     ("sh000300", "1.000300", "沪深300"),
     ("sh000905", "1.000905", "中证500"),
     ("sh000852", "1.000852", "中证1000"),
-    ("sz399006", "0.399006", "创业板指"),
     ("sh000688", "1.000688", "科创50"),
 ]
 PARAMS = dict(entry_n=25, exit_n=22, atr_mult=3.0, ma=250, buf=0.005, hard_stop_n=2.0, cost=0.0005)
@@ -292,7 +297,7 @@ def build_index(code, name, rows):
     ma_up = bool(ma[t] is not None and t >= 60 and ma[t - 60] is not None and ma[t] > ma[t - 60])
     buy_trigger = ind2["hh25"][t - 1] * (1 + PARAMS["buf"]) if ind2["hh25"][t - 1] is not None else None
     stop_eff = max(st["stop"], st["hard"]) if st["pos"] == 1 else None
-    return {
+    info = {
         "code": code, "name": name, "start": rows[0]["date"], "end": rows[t]["date"], "bars": len(rows),
         "state": {"pos": st["pos"],
                   "entry_date": rows[st["entry_i"]]["date"] if st["pos"] == 1 else None,
@@ -314,6 +319,12 @@ def build_index(code, name, rows):
                   "dist_ma250": round(c[t] / ma[t] - 1, 4) if ma[t] else None},
         "events": events,
     }
+    if holding:
+        try:
+            info["holding"] = holding.build(rows)
+        except Exception as e:
+            log(code, "holding model failed:", e)
+    return info
 
 
 def push_plus(title, content):

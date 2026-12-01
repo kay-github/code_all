@@ -21,7 +21,7 @@
 
   const APP = {
     meta: null, sig: null, val: null,
-    code: 'sh000300', period: 'day',
+    code: 'sz399006', period: 'day', mode: 'holding',
     raw: null, bars: null, ind: null,
     events: [], state: null,
     view: { count: 180, end: 0 },
@@ -166,7 +166,7 @@
       renderValidation();
       const params = new URLSearchParams(location.search);
       const wantCode = params.get('code'), wantTab = params.get('tab');
-      await selectIndex(wantCode && APP.sig.indices[wantCode] ? wantCode : 'sh000300', false);
+      await selectIndex(wantCode && APP.sig.indices[wantCode] ? wantCode : 'sz399006', false);
       if (wantTab) {
         const btn = $(`#tabs [data-tab="${wantTab}"]`);
         if (btn) btn.click();
@@ -216,6 +216,8 @@
       renderHeader();
       renderState();
       renderPanels();
+      renderChart();
+      renderHoldingCard();
       if (fromHash) history.replaceState(null, '', '?code=' + code);
     } catch (e) {
       console.error(e);
@@ -255,7 +257,9 @@
   }
 
   function renderState() {
-    const info = currentInfo(), lv = info.levels, st = info.state, s = info.stats;
+    const info = currentInfo();
+    if (APP.mode === 'holding' && info.holding) { renderHoldingState(info); return; }
+    const lv = info.levels, st = info.state, s = info.stats;
     const pill = $('#statePill'), title = $('#stateTitle'), sub = $('#stateSub');
     const lastEvent = APP.events[APP.events.length - 1];
     let cls = 'flat', label = '空仓';
@@ -302,6 +306,49 @@
       if (st.pending === 'SELL') $('#nextTrigger').innerHTML = '<b>卖出已触发</b><br>下一交易日开盘执行';
       else $('#nextTrigger').innerHTML = `<b>收盘跌破 ${num(st.stop)} 卖出</b><br>持有 ${hold ?? '—'} 个交易日`;
     }
+  }
+
+  function renderHoldingState(info) {
+    const h = info.holding, lv = info.levels, pill = $('#statePill'), title = $('#stateTitle'), sub = $('#stateSub');
+    const totalW = Math.round(h.total * 100), baseW = Math.round(h.base * 100), trendW = Math.max(0, totalW - baseW);
+    pill.className = 'state-pill long';
+    pill.textContent = '持仓';
+    title.textContent = `${info.name} · 策略仓位 ${totalW}%`;
+    sub.textContent = `风险预算底仓 ${baseW}% · 趋势仓 ${trendW}% · 60日波动 ${pct(h.vol60, 1)}`;
+    const next = h.addons.find(a => !a.on && a.level);
+    const aboveMa20 = lv.close > h.levels.ma20;
+    $('#conditions').innerHTML = [
+      `<span class="cond pass">底仓 ${baseW}%<em>风险预算</em></span>`,
+      `<span class="cond ${h.raw_tactical > 0 ? 'pass' : 'fail'}">趋势仓 ${trendW}%<em>${h.raw_tactical > 0 ? '已开启' : '等待触发'}</em></span>`,
+      `<span class="cond ${aboveMa20 ? 'pass' : 'fail'}">减仓线 ${num(h.levels.ma20)}<em>${aboveMa20 ? '上方' : '已跌破'}</em></span>`
+    ].join('');
+    if (next) {
+      $('#nextTrigger').innerHTML = `<b>加仓未触发</b><br>${next.label} ${num(next.level)} 加 ${pct(next.value, 0)}<br>跌破 ${num(h.levels.ma20)} 先减趋势仓，${num(h.levels.hard_stop)} 只留底仓`;
+    } else {
+      $('#nextTrigger').innerHTML = `<b>趋势仓已开启</b><br>减仓看 MA20 ${num(h.levels.ma20)}<br>趋势止损 ${num(h.levels.hard_stop)}`;
+    }
+  }
+
+  function renderHoldingCard() {
+    const el = $('#holdingCard'), info = currentInfo(), h = info.holding;
+    if (!h) { el.hidden = true; return; }
+    el.hidden = false;
+    const bt = h.backtest?.full || {}, pure = info.backtest?.full || {};
+    const startY = (h.backtest?.start || '').slice(0, 4);
+    const first = h.addons.find(a => !a.on && a.level);
+    const second = h.addons.filter(a => !a.on && a.level)[1];
+    el.innerHTML = `<div class="holding-top">
+      <div class="holding-big"><span>策略目标仓位</span><strong>${pct(h.total, 0)}</strong><small>底仓 ${pct(h.base, 0)} · 趋势 ${pct(Math.max(0, h.total - h.base), 0)}</small></div>
+      <div class="holding-block"><b>为什么不是空仓</b><p>目标组合波动 18% ÷ 当前 60 日波动 ${pct(h.vol60, 1)} = ${pct(h.base, 0)} 底仓；底仓是风险预算，不是方向预测。</p><p>当前距 250 日高点 ${pct(h.drawdown52, 1)}，20 日 ${signed(h.ret20)}；深度回撤后保留底仓，等趋势修复再加。</p></div>
+      <div class="holding-block"><b>${startY}–2026 回测（研究口径）</b><p>年化 ${pct(bt.cagr, 1)} · 最大回撤 ${pct(bt.maxdd, 1)} · 平均仓位 ${pct(bt.exposure, 0)}<br>纯趋势同区间：${pct(pure.cagr, 1)} / ${pct(pure.maxdd, 1)} / ${pct(pure.exposure, 0)}</p><p>持有型用更大的回撤换参与度；不是收益更高的保证。</p></div>
+    </div>
+    <div class="holding-triggers">
+      <span class="cond pass">底仓 ${pct(h.base, 0)}</span>
+      ${first ? `<span class="cond hot">加仓：${first.label} ${num(first.level)} +${pct(first.value, 0)}</span>` : ''}
+      ${second ? `<span class="cond">再上：${second.label} ${num(second.level)} +${pct(second.value, 0)}</span>` : ''}
+      <span class="cond">减仓线 MA20 ${num(h.levels.ma20)}</span>
+      <span class="cond">趋势止损 ${num(h.levels.hard_stop)}</span>
+    </div>`;
   }
 
   /* ---------- 画布基础 ---------- */
@@ -665,6 +712,12 @@
       $$('#tradeFilter button').forEach(x => x.classList.remove('on')); b.classList.add('on');
       renderTrades(b.dataset.f);
     }));
+    $$('#modeSwitch button').forEach(b => b.addEventListener('click', () => {
+      APP.mode = b.dataset.mode;
+      $$('#modeSwitch button').forEach(x => x.classList.toggle('on', x === b));
+      renderState();
+      renderKPI();
+    }));
     bindChartEvents();
     const ro = new ResizeObserver(() => { if (APP.ready) scheduleChart(); });
     ro.observe($('#chartShell'));
@@ -876,13 +929,15 @@
   function renderKPI() {
     const info = currentInfo(), bt = info.backtest || {}, full = bt.full || {}, bh = bt.bh || {}, oos = (bt.OOS || {}).strategy || {};
     const box = $('#kpiGrid');
+    const hold = info.holding, hb = (hold && hold.backtest && hold.backtest.full) || {}, ho = (hold && hold.backtest && hold.backtest.oos) || {};
+    const showHold = APP.mode === 'holding' && hold;
     box.innerHTML = [
-      kpiCard('全样本年化', pct(full.cagr), `${info.start} 起 · ${full.trades || 0} 笔`, full.cagr >= 0 ? 'up' : 'dn'),
-      kpiCard('全样本最大回撤', pct(full.maxdd), `买入持有 ${pct(bh.maxdd)}`, 'dn'),
-      kpiCard('全样本夏普', num(full.sharpe), `持仓占比 ${pct(full.exposure, 0)}`),
-      kpiCard('样本外年化', pct(oos.cagr), `2019 起 · ${oos.trades || 0} 笔`, oos.cagr >= 0 ? 'up' : 'dn'),
-      kpiCard('样本外最大回撤', pct(oos.maxdd), `买入持有 ${pct((bt.OOS || {}).bh && bt.OOS.bh.maxdd)}`, 'dn'),
-      kpiCard('当前状态', info.state.pos ? '持仓' : '空仓', info.state.pos ? `成本 ${num(info.state.entry_px)}` : `等待 ${num(info.levels.buy_trigger)} 突破`, info.state.pos ? 'up' : 'muted')
+      kpiCard(showHold ? '持有型年化' : '全样本年化', pct(showHold ? hb.cagr : full.cagr), `${info.start} 起 · ${showHold ? '日频近似' : (full.trades || 0) + ' 笔'}`, (showHold ? hb.cagr : full.cagr) >= 0 ? 'up' : 'dn'),
+      kpiCard(showHold ? '持有型最大回撤' : '全样本最大回撤', pct(showHold ? hb.maxdd : full.maxdd), `买入持有 ${pct(bh.maxdd)}`, 'dn'),
+      kpiCard(showHold ? '持有型平均仓位' : '全样本夏普', showHold ? pct(hb.exposure, 0) : num(full.sharpe), showHold ? `底仓 ${pct(hold.base, 0)} · 目标波动 18%` : `持仓占比 ${pct(full.exposure, 0)}`),
+      kpiCard(showHold ? '持有型样本外' : '样本外年化', pct(showHold ? ho.cagr : oos.cagr), showHold ? '2019 起 · 日频近似' : `2019 起 · ${oos.trades || 0} 笔`, (showHold ? ho.cagr : oos.cagr) >= 0 ? 'up' : 'dn'),
+      kpiCard(showHold ? '持有型样本外回撤' : '样本外最大回撤', pct(showHold ? ho.maxdd : oos.maxdd), showHold ? `平均仓位 ${pct(ho.exposure, 0)}` : `买入持有 ${pct((bt.OOS || {}).bh && bt.OOS.bh.maxdd)}`, 'dn'),
+      kpiCard('当前状态', showHold ? '持仓 ' + pct(hold.total, 0) : (info.state.pos ? '持仓' : '空仓'), showHold ? `底仓 ${pct(hold.base, 0)} · 趋势 ${pct(hold.tactical, 0)}` : (info.state.pos ? `成本 ${num(info.state.entry_px)}` : `等待 ${num(info.levels.buy_trigger)} 突破`), showHold || info.state.pos ? 'up' : 'muted')
     ].join('');
   }
 
@@ -1018,6 +1073,16 @@
         <h2>一套只做“顺势”的规则，不做预测</h2>
         <p>这套系统不猜底、不猜顶。它只回答两个问题：<b>趋势有没有成立？</b> 成立就买，跌破跟踪止损就卖。所有参数在 2005–2018 年样本内确定，2019 年以后作为样本外验证，不重新调参。</p>
       </div>
+      <div class="rule-card">
+        <div class="sub-head"><h2>持有视角：先有底仓，再谈趋势买卖点</h2><span>本页默认</span></div>
+        <div class="rule-grid">
+          <div><label>底仓 · 风险预算</label><code>目标波动 18% ÷ 60日已实现波动，夹在 25%–45%</code></div>
+          <div><label>趋势加仓 · 分段</label><code>MA20 转向上 +10% · MA60 +10% · MA250 +20% · 突破前25日高 +10%</code></div>
+          <div><label>减仓 · 先卖趋势仓</label><code>跌破前20日低点，趋势仓清零；底仓按风险预算保留</code></div>
+          <div><label>熊市上限</label><code>年线向下且深度回撤时，总仓位上限 40%–50%</code></div>
+        </div>
+        <div class="rule-note"><b>为什么不是空仓等完美信号？</b> 纯趋势是 0/1 开关，跌破年线就空仓，容易错过深度回撤后的第一段修复。持有视角把“底仓”与“趋势仓”分开：底仓由波动预算决定，趋势仓只负责在确认后加、在破位后减。代价是回撤会比纯趋势大，不能把“有底仓”理解成不会跌。</div>
+      </div>
       <div class="theory-grid">
         <article><span class="theory-no">01</span><h3>海龟法则 · 唐奇安突破</h3><p>25 日高点突破入场，把“新高”当作趋势成立的客观证据；入场即设 2N（2×ATR）硬止损，先控制单笔风险，再谈收益。</p><em>Richard Dennis / Turtle Rules</em></article>
         <article><span class="theory-no">02</span><h3>Faber · 年线战术配置</h3><p>收盘价在 250 日年线之上才允许做多，年线本身还要高于 60 个交易日前，避免在长期下行趋势里反复接飞刀。</p><em>Meb Faber, A Quantitative Approach to Tactical Asset Allocation</em></article>
@@ -1096,7 +1161,7 @@
           <li><b>沪深300 样本外年化只有 +2.0%。</b>2019–2026 大盘震荡，趋势策略跑输买入持有约 2pp/年，但回撤从 −45.6% 压到 −14.4%。它的价值是防守，不是进攻。</li>
           <li><b>科创50 没有真正的样本内。</b>指数 2019-12-31 才有数据，等于全程样本外；只有 7 笔交易，年化 +5.5%、回撤 −13.4%，只能当观察，不能当作和沪深300 同等级的验证。</li>
           <li><b>信号滞后。</b>T 日收盘才确认，T+1 开盘才成交；跳空、涨跌停、ETF 跟踪误差都会让实盘偏离回测。</li>
-          <li><b>只做多。</b>卖出后空仓，不做空；空仓期没有收益，也可能错过 V 型反转的第一段。</li>
+          <li><b>纯趋势模式只做多。</b>卖出后空仓，不做空；空仓期没有收益，也可能错过 V 型反转的第一段。持有视角保留底仓，但回撤会明显大于纯趋势。</li>
         </ul>
       </div>`;
     const p = v.portfolio || {}, ps = p.strategy || {}, pb = p.bh || {};

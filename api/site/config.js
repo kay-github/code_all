@@ -2,7 +2,7 @@ const { SiteError } = require('../../lib/siteService');
 const { token, adminHost, sameOrigin, jsonBody, sendJson, handleError, service } = require('../../lib/siteHttp');
 
 function isPublicEntry(item) {
-  if (!item.visible || item.id === 'proofreader' || item.id === 'shooter') return false;
+  if (!item.visible || item.id === 'proofreader' || item.id === 'shooter' || item.id === 'marketPulseHistory') return false;
   const url = new URL(item.url, 'https://1.688680.xyz');
   return url.hostname !== '1.688680.xyz' ||
     !/^\/(?:tools\/typo-proofreader(?:\/.*)?|cbz\/?|shooter(?:\.html)?\/?)$/i.test(url.pathname);

@@ -62,7 +62,7 @@
   </section>
 
   <section class="state-strip" id="stateStrip">
-    <div class="state-main"><span class="state-pill" id="statePill">—</span><div><b id="stateTitle">—</b><small id="stateSub">—</small></div></div>
+    <div class="state-main"><span class="state-pill" id="statePill">—</span><div><b id="stateTitle">—</b><small id="stateSub">—</small></div><div class="mode-switch" id="modeSwitch"><button data-mode="holding" class="on">持有视角</button><button data-mode="pure">纯趋势</button></div></div>
     <div class="conditions" id="conditions"></div>
     <div class="next-trigger" id="nextTrigger">—</div>
   </section>
@@ -78,9 +78,10 @@
 
     <div class="panel on" id="panel-overview">
       <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="sub-card holding-card" id="holdingCard"></div>
       <div class="overview-grid">
         <div class="sub-card">
-          <div class="sub-head"><h2>策略净值 vs 买入持有</h2><span id="equityNote">含 5bp 单边成本，T+1 开盘成交</span></div>
+          <div class="sub-head"><h2>纯趋势净值 vs 买入持有</h2><span id="equityNote">含 5bp 单边成本，T+1 开盘成交</span></div>
           <canvas id="equityChart" class="equity-canvas"></canvas>
           <div class="equity-legend"><span class="lg-strategy" id="eqStrategy">趋势策略</span><span class="lg-bh" id="eqBh">买入持有</span></div>
         </div>
