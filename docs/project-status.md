@@ -8,6 +8,8 @@
 
 站点维护者下线了「股票回撤研究室」独立页，并移除了首页和工具列表入口。原工作区链接 `/?tool=stocks` 打开工具站首页，原独立页 `/tools/stock-rebound-lab/` 返回 `410 Gone`。旧离线缓存退役仅清理该工具的页面缓存，浏览器里的研究记录继续保留。源码和本地运行方式保留，共用 `/api/stock` 继续为指数波浪跟踪提供行情。
 
+2026-12-01 复核：首页的 `site-defaults.js`、`site-home.js` 和 `site-cards.js` 已加 `?v=20261201`，避免旧静态缓存继续显示已下线入口；线上 `/?tool=stocks` 实际渲染工具站首页，`/tools/stock-rebound-lab/` 与 `/index.html` 均返回 `410`。首页入口以 `assets/site-defaults.js` 为准。
+
 ## 2026-12-01 主动下线双色球追踪
 
 站点维护者本人主动决定下线「双色球追踪」，并关闭了该独立功能页。首页和工具列表移除了入口。`/tools/ssq-tracker/` 和 `/api/ssq-tracker` 都已停用，旧工作区链接 `/?tool=ssqTracker` 会回到首页。
