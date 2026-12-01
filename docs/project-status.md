@@ -1,5 +1,7 @@
 # 项目关键进度
 
+> 本文的 2026-09-30 线上状态记录为历史快照，不代表当前线上状态。当前数据管道见 [数据管道与时效契约](data-pipeline.md)，工具入口以 `assets/site-defaults.js` 为准。
+
 最近更新于 2026-12-01（北京时间）。
 
 ## 2026-12-01 主动下线双色球追踪
@@ -69,6 +71,7 @@
 | 网格使用、架构、接口和构建 | [网格交易说明](../apps/grid-trading-manager/README.md) |
 | 校对接口、模型与监控 | [校对工具说明](typo-proofreader/README.md) |
 | 协作与提交要求 | [AGENTS](../AGENTS.md) |
+| 数据管道与时效契约 | [data-pipeline.md](data-pipeline.md) |
 | 网格账号和快照逻辑 | `lib/gridService.js`、`lib/gridStore.js`、`lib/gridHttp.js` |
 
 网格前端修改后须重新构建并复制单文件产物；只修改源码不会更新线上页面。`apps/`、`tests/` 由 `.vercelignore` 排除部署。密钥仅存 Vercel 环境变量，文档与 Git 不保存其值。

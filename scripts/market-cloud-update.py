@@ -52,8 +52,14 @@ def web(name):
     return REPO / 'tools' / name
 
 
-def run(name, *args):
-    subprocess.run([sys.executable, '-X', 'utf8', *args], cwd=app(name), check=True)
+def run(name, *args, check=True):
+    result = subprocess.run([sys.executable, '-X', 'utf8', *args], cwd=app(name), text=True,
+                            encoding='utf-8', stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.stdout:
+        print(result.stdout, end='', flush=True)
+    if check and result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, result.args, output=result.stdout)
+    return result
 
 
 def git(*args):
@@ -62,6 +68,28 @@ def git(*args):
 
 def release(name):
     return read(web(name) / 'data/release.json')
+
+
+def write_status(name, status, as_of=None, expected=None, error=None):
+    path = web(name) / 'data/status.json'
+    payload = {
+        'schema_version': 1,
+        'job': name,
+        'status': status,
+        'asOf': as_of,
+        'expected': expected,
+        'checkedAt': datetime.now(CHINA).strftime('%Y-%m-%dT%H:%M:%S+08:00'),
+        'error': error,
+    }
+    if path.exists():
+        try:
+            old = read(path)
+        except Exception:
+            old = {}
+        if all(old.get(key) == payload[key] for key in ('status', 'asOf', 'expected', 'error')):
+            return path
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return path
 
 
 def day_from_indices(cutoff):
@@ -81,7 +109,7 @@ def day_from_indices(cutoff):
     return dates[0]
 
 
-def publish(paths, name, message):
+def publish(paths, name, message, strict=True):
     files = sorted({Path(path).relative_to(REPO).as_posix() for path in paths})
     if git('diff', '--cached', '--name-only'):
         raise RuntimeError('云端暂存区预期为空')
@@ -91,7 +119,7 @@ def publish(paths, name, message):
     git('config', '--local', 'user.name', 'github-actions[bot]')
     git('config', '--local', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
     git('commit', '-m', message)
-    if git('diff', '--name-only'):
+    if strict and git('diff', '--name-only'):
         raise RuntimeError('发布白名单之外出现未预期的工作区改动')
 
     for _ in range(3):
@@ -361,7 +389,8 @@ def main():
     if args.task == 'etf-close' and (current.hour, current.minute) < (15, 15):
         summary('尚未到收盘后，跳过盘后初值')
         return
-    cutoff = today if args.task == 'etf-close' else today - timedelta(days=1)
+    after_close = (current.hour, current.minute) >= (15, 15)
+    cutoff = today if args.task == 'etf-close' or (args.task == 'fund' and after_close) else today - timedelta(days=1)
     end = day_from_indices(cutoff)
     summary(f'{args.task} · 行情确认的业务日 {end} · 北京时间 {current:%F %R}')
     if args.task == 'etf-close' and end != today.isoformat():
@@ -371,13 +400,30 @@ def main():
         etf_work(args.task, end, seed_etf(), args.rebuild)
         return
     prior = release(FUND)['business_date']
+    status_path = web(FUND) / 'data/status.json'
     if end < prior or (end == prior and not args.rebuild):
         summary(f'双龙已覆盖 {end}')
+        write_status(FUND, 'current', prior, end)
+        publish([status_path], FUND, f'Update fund status for {end}', strict=False)
         return
-    run(FUND, 'update.py', '--end', end, '--publish')
+    result = run(FUND, 'update.py', '--end', end, '--publish', check=False)
+    if result.returncode:
+        output = result.stdout or ''
+        if '同日净值覆盖' in output:
+            summary(f'双龙 {end} 净值未齐，保留 {prior} 快照')
+            write_status(FUND, 'source_pending', prior, end, '同日净值覆盖不足')
+            publish([status_path], FUND, f'Mark fund source pending for {end}', strict=False)
+            verify(FUND)
+            return
+        write_status(FUND, 'failed', prior, end, output[-2000:])
+        publish([status_path], FUND, f'Mark fund update failed for {end}', strict=False)
+        raise RuntimeError(f'双龙更新失败：{output[-1000:]}')
     if release(FUND)['business_date'] != end:
+        write_status(FUND, 'failed', prior, end, '构建业务日偏离已确认交易日')
+        publish([status_path], FUND, f'Mark fund update failed for {end}', strict=False)
         raise RuntimeError('双龙正式构建业务日偏离已确认交易日')
-    publish(release_files(FUND), FUND, f'Update verified fund dragon data for {end}')
+    write_status(FUND, 'current', end, end)
+    publish([*release_files(FUND), status_path], FUND, f'Update verified fund dragon data for {end}')
     verify(FUND)
 
 

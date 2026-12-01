@@ -274,7 +274,18 @@ def write_json(path, data):
                 os.unlink(dest.name)
 
 
-def refresh(benchmark, data_dir, now, fetch):
+def _normalize_rows(rows, through):
+    rows = sorted((row for row in rows if START_FETCH <= row["date"] <= through), key=lambda row: row["date"])
+    dates = [row["date"] for row in rows]
+    if (len(rows) < WARMUP + 20 or len(dates) != len(set(dates)) or
+            any(not all(finite(row[k]) and row[k] > 0 for k in ("open", "close", "high", "low", "amount"))
+                or not row["low"] <= min(row["open"], row["close"]) <= max(row["open"], row["close"]) <= row["high"]
+                for row in rows)):
+        raise ValueError("日线数量、日期或价格/成交额异常")
+    return rows
+
+
+def refresh(benchmark, data_dir, now, fetch, fallback_fetch=None):
     today = now.date().isoformat()
     benchmark = [bar for bar in benchmark if bar["date"] < today or
                  (bar["date"] == today and (now.hour, now.minute) >= (15, 5))]
@@ -284,27 +295,33 @@ def refresh(benchmark, data_dir, now, fetch):
     codes = sorted(set(ALL_ETFS) | set(ALL_LEADERS))
 
     def load(code):
+        last_error = None
         for host in ("push2his.eastmoney.com", "33.push2his.eastmoney.com"):
             try:
                 rows = fetch(code, START_FETCH.replace("-", ""), adjustment=1,
                              end=through.replace("-", ""), host=host, timeout=15)
-                rows = sorted((row for row in rows if START_FETCH <= row["date"] <= through), key=lambda row: row["date"])
-                dates = [row["date"] for row in rows]
-                if (len(rows) < WARMUP + 20 or len(dates) != len(set(dates)) or
-                        any(not all(finite(row[k]) and row[k] > 0 for k in ("open", "close", "high", "low", "amount"))
-                            or not row["low"] <= min(row["open"], row["close"]) <= max(row["open"], row["close"]) <= row["high"]
-                            for row in rows)):
-                    raise ValueError("日线数量、日期或价格/成交额异常")
-                return code, rows
+                return code, _normalize_rows(rows, through), "eastmoney"
             except (OSError, ValueError, RuntimeError) as error:
-                if host.startswith("33."):
-                    raise RuntimeError(f"主升浪行情读取失败（{code}）") from error
+                last_error = error
+        if fallback_fetch is not None:
+            try:
+                rows = fallback_fetch(code, START_FETCH.replace("-", ""), adjustment=1,
+                                      end=through.replace("-", ""), timeout=20)
+                return code, _normalize_rows(rows, through), "tencent"
+            except (OSError, ValueError, RuntimeError) as error:
+                last_error = error
+        raise RuntimeError(f"主升浪行情读取失败（{code}）") from last_error
 
     with ThreadPoolExecutor(max_workers=5) as pool:
-        series = dict(pool.map(load, codes))
+        loaded = list(pool.map(load, codes))
+    series = {code: rows for code, rows, _ in loaded}
+    sources = {}
+    for _, _, source in loaded:
+        sources[source] = sources.get(source, 0) + 1
     snapshot = build_snapshot(benchmark, series)
     if snapshot["coverage"] < 0.8:
         raise RuntimeError(f"主升浪 ETF 日线覆盖不足：{snapshot['coverage']:.0%}，保留上次快照")
+    snapshot["data_sources"] = sources
     write_json(os.path.join(data_dir, "main-wave.json"), snapshot)
     return snapshot
 

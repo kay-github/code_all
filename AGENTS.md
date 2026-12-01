@@ -3,11 +3,11 @@
 ## Project Overview
 
 - 项目名称：大杂烩工具站。
-- 当前核心功能：移动端优先的中文错别字校对工具和网格交易管理器。
-- 前端入口：`index.html`、`tools/typo-proofreader/index.html`、`tools/grid-trading-manager/index.html`。
+- 当前核心功能：首页当前 18 个工具入口，以 A 股投研看板为主（入口以 `assets/site-defaults.js` 为准）；网格交易管理器和临时笔记本保留。错别字校对已下线（`/api/proofread` 返回 `410`），相关代码和文档仅作历史保留。
+- 前端入口：`index.html`、`tools/grid-trading-manager/index.html`；行情页面按 `assets/site-defaults.js` 注册。
 - 网格交易源码：`apps/grid-trading-manager/`；构建产物复制到 `tools/grid-trading-manager/index.html`。
-- 线上 API：Vercel Serverless Functions，包括 `api/proofread.js`、`api/health.js`、`api/grid/auth.js`、`api/grid/state.js`。
-- 线上域名：`https://1.688680.xyz/tools/typo-proofreader/`。
+- 线上 API：Vercel Serverless Functions，包括 `api/stock.js`、`api/volume.js`、`api/investment-market.js`、`api/health.js`、`api/grid/*`、`api/site/*`。
+- 线上域名：`https://1.688680.xyz/`。
 - GitHub 推送到 `main` 后，Vercel 会自动部署生产环境。
 
 ## Current Correction Pipeline
@@ -25,6 +25,17 @@
 - 用户名和密码开放注册，恢复码只在注册/重置成功时显示一次。各账号在本机按用户 ID 分键，服务端按已验证会话隔离私有 Blob 快照。
 - 同步使用版本号和 Blob ETag 条件写入；两端冲突交给用户选择，不自动合并。原 Workbuddy 账号和数据不迁移。
 - 修改前端后运行 `npm test` 和 `npm run build`（目录 `apps/grid-trading-manager`），再复制 `dist/index.html` 到 `tools/grid-trading-manager/index.html`。
+
+## Data Pipeline
+
+- 所有行情数据页的时效分组、状态机、刷新契约和迁移清单见 [数据管道与时效契约](docs/data-pipeline.md)。新增数据任务必须先在该文档登记分组和 SLA。
+- 刷新必须幂等：先算 `expected`（最近应更新交易日），`asOf >= expected` 直接返回 `current`；参考 `lib/sectorRotation.js` 的 `refreshStoredSnapshot()`。
+- 行情页面必须区分 `current / refreshing / source_pending / failed` 四态；禁止静默失败，抓数或校验失败要让 workflow 变红并 Pushplus。
+- P0 样板：`/wave` 与 `/tools/fund-dragon-recovery/` 已接 `status.json` 和共享 badge；新页面复用 `assets/data-status.js`，状态文件与页面同源。
+- 快照写 Vercel Blob（`investment/{job}/v1.json`），仓库 JSON 只做 seed/fallback；不要为日常数据更新提交 `main` 触发整站部署。
+- 触发器三条腿：Vercel Cron 预热、GitHub schedule 兜底、页面读时补刷。不要假设 GitHub schedule 准点，实测延迟 9–18 小时。
+- Hobby 计划有 12 个 Serverless Function 上限；新增任务走 `api/jobs.js` router，不要一个任务一个函数。
+- 全市场重计算（逃顶、周期镜像）留在 GitHub Actions；轻量日线计算优先迁 Vercel Function。
 
 ## Quick Space Notes
 

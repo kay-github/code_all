@@ -11,8 +11,8 @@ on:
     - cron: '17,39 6 * * 1-5'  # ETF intraday snapshots 14:17 and 14:39
     - cron: '33 11 * * 1-5' # ETF provisional 19:33
     - cron: '13 13 * * 1-5' # ETF provisional 21:13 fallback
-    - cron: '43 0 * * 1-6'  # Fund NAV 08:43, including Saturday
-    - cron: '19 3 * * 1-6'  # Fund NAV 11:19 fallback
+    - cron: '30 14 * * 1-5'  # Fund NAV 22:30 Beijing, same trading day
+    - cron: '15 0 * * 1-6'  # Fund NAV 08:15 next morning fallback
     - cron: '11,41 * * * *'  # Catch-up selects tasks by the runner's actual Beijing time
   # Event-driven backfill: these workflows provide a second chance when GitHub
   # drops a schedule event. Investment goal reminders is the only morning source.
@@ -93,9 +93,9 @@ jobs:
             '7 2 * * 1-6'|'20 2 * * 1-6'|'20 3 * * 1-6'|'23 4 * * 1-6') tasks=(etf-final) ;;
             '17,39 6 * * 1-5') tasks=(etf-intraday) ;;
             '33 11 * * 1-5'|'13 13 * * 1-5') tasks=(etf-close) ;;
-            '43 0 * * 1-6'|'19 3 * * 1-6') tasks=(fund) ;;
+            '30 14 * * 1-5'|'15 0 * * 1-6') tasks=(fund) ;;
             '11,41 * * * *')
-              if (( weekday <= 6 && hhmm >= 900 && hhmm < 1345 )); then
+              if (( weekday <= 6 && (hhmm >= 2210 || hhmm < 900) )); then
                 tasks+=(fund)
               fi
               if (( weekday <= 6 && hhmm >= 1020 && hhmm < 1420 )); then

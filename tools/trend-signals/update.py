@@ -86,6 +86,53 @@ def fetch_tx(code):
     return rows
 
 
+def fetch_tx_kline(code, beg=None, adjustment=1, end=None, timeout=20):
+    """腾讯日线备用源：优先前复权，前复权缺失或价格异常时回退不复权。
+
+    code 为东财 secid（1.xxxxxx / 0.xxxxxx）；beg/end 为 YYYYMMDD，仅用于过滤。
+    腾讯不返回成交额，用 volume（手）×100×close 估算，供主升浪的成交额门槛使用。
+    """
+    market, symbol = code.split(".", 1)
+    tx_code = ("sh" if market == "1" else "sz") + symbol
+    base = "https://web.ifzq.gtimg.cn/appstock/app/"
+
+    def read(path):
+        req = urllib.request.Request(base + path, headers=dict(UA, Referer="https://gu.qq.com/"))
+        return json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace"))
+
+    def parse(items, adjusted):
+        out = []
+        for p in items:
+            if len(p) < 6:
+                continue
+            close = float(p[2])
+            volume = float(p[5]) * 100.0
+            out.append(dict(date=p[0], open=float(p[1]), close=close, high=float(p[3]),
+                            low=float(p[4]), volume=volume, amount=volume * close))
+        if adjusted and any(not all(r[k] > 0 for k in ("open", "close", "high", "low")) for r in out):
+            return []
+        return out
+
+    j = None
+    try:
+        j = read("fqkline/get?param=%s,day,,,800,qfq" % tx_code)
+    except (OSError, ValueError, RuntimeError):
+        j = None
+    data = ((j.get("data") or {}).get(tx_code) or {}) if j else {}
+    rows = parse(data.get("qfqday") or data.get("day") or [], True)
+    if not rows:
+        j = read("kline/kline?param=%s,day,,,800" % tx_code)
+        data = (j.get("data") or {}).get(tx_code) or {}
+        rows = parse(data.get("day") or [], False)
+    if not rows:
+        raise RuntimeError("tencent empty: " + tx_code)
+    if beg:
+        rows = [r for r in rows if r["date"].replace("-", "") >= beg]
+    if end:
+        rows = [r for r in rows if r["date"].replace("-", "") <= end]
+    return rows
+
+
 def read_csv(path):
     rows = []
     if not os.path.exists(path):
@@ -394,7 +441,7 @@ def main():
 
     if not a.rebuild and (main_wave_v2 is not None or main_wave is not None):
         try:
-            update_main_wave(now, a.no_push)
+            update_main_wave(now, a.no_push, expected=out["data_date"])
         except Exception as e:
             log("主升浪发现器更新失败:", e)
 
@@ -442,18 +489,56 @@ def main():
     log("完成，数据日", out["data_date"], "变更", changed)
 
 
-def update_main_wave(now, no_push):
+def write_main_wave_status(status, as_of=None, expected=None, error=None):
+    path = os.path.join(DATA, "main-wave-status.json")
+    payload = {
+        "schema_version": 1,
+        "job": "main-wave",
+        "status": status,
+        "asOf": as_of,
+        "expected": expected,
+        "checkedAt": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+        "error": error,
+    }
+    if os.path.exists(path):
+        try:
+            old = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            old = {}
+        if all(old.get(key) == payload[key] for key in ("status", "asOf", "expected", "error")):
+            return
+    tmp = path + ".tmp"
+    json.dump(payload, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def update_main_wave(now, no_push, expected=None):
     if main_wave_v2 is not None:
-        benchmark = read_csv(os.path.join(HIST, "sh000300.csv"))
-        snapshot = main_wave_v2.refresh(benchmark, DATA, now, fetch_em)
-        log("主升浪发现器v2", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"])
+        try:
+            benchmark = read_csv(os.path.join(HIST, "sh000300.csv"))
+            snapshot = main_wave_v2.refresh(benchmark, DATA, now, fetch_em, fallback_fetch=fetch_tx_kline)
+            if expected and snapshot["data_date"] < expected:
+                raise RuntimeError("主升浪快照未跟上指数数据日：%s < %s" % (snapshot["data_date"], expected))
+            write_main_wave_status("current", snapshot["data_date"], expected)
+        except Exception as e:
+            write_main_wave_status("failed", None, expected, str(e))
+            raise
+        log("主升浪发现器v2", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
+            "来源", snapshot.get("data_sources"))
         if not no_push:
             main_wave_v2.send_alerts(snapshot, DATA, now, push_plus)
         return
     if main_wave is None:
         return
-    benchmark = read_csv(os.path.join(HIST, "sh000300.csv"))
-    snapshot = main_wave.refresh(benchmark, DATA, now, fetch_em)
+    try:
+        benchmark = read_csv(os.path.join(HIST, "sh000300.csv"))
+        snapshot = main_wave.refresh(benchmark, DATA, now, fetch_em)
+        if expected and snapshot["data_date"] < expected:
+            raise RuntimeError("主升浪快照未跟上指数数据日：%s < %s" % (snapshot["data_date"], expected))
+        write_main_wave_status("current", snapshot["data_date"], expected)
+    except Exception as e:
+        write_main_wave_status("failed", None, expected, str(e))
+        raise
     log("主升浪发现器", snapshot["data_date"], "ETF", len(snapshot["etfs"]))
     if not no_push:
         main_wave.send_alerts(snapshot, DATA, now, push_plus)

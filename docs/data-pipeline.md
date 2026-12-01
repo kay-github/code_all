@@ -1,0 +1,219 @@
+# 数据管道与时效契约
+
+更新时间：2026-12-01（北京时间）
+状态：方案已定，P0 代码已落地待推送验证。本文同时写「现状」「目标」和「P0 落地记录」；未打勾的条目仍是目标，不要把目标时间当成已实现。
+决策：采用混合方案——8 个当晚 23:00、5 个次日 08:30、2 个实时、1 个待定、2 个用户数据。
+
+## 1. 背景
+
+首页当前挂 18 个工具入口，行情数据由三套链路产生：
+
+1. **GitHub Actions + Python**：抓数、计算、提交 JSON 到 `main`，Vercel 自动部署。
+2. **GitHub Actions 当闹钟 + Vercel Function**：workflow 只 POST 刷新接口，计算和存储都在 Vercel，例如板块轮动。
+3. **Vercel Cron + Vercel Function**：估值、拥挤度、目标提醒。
+
+三套并存带来三个问题：
+
+- 同一份数据可能有两个写入路径，页面读哪份不明确。
+- GitHub schedule 实测延迟 9–18 小时，页面文案却承诺 15:10。
+- 主升浪的异常被 `try/except` 吞掉，workflow 仍显示 success。
+
+2026-12-01 观测（P0 改造前）：逃顶 05:21、周期镜像 04:17、产业温度 06:24、板块轮动 05:39、国家队 10:48 才更新；pulse 收盘版 20:45；主升浪和双龙停在 11-27。实际节奏已经是「次日」，和页面承诺不一致。
+
+## 2. 设计原则
+
+1. **状态收敛，而不是日程表**：每个数据集定义 `expected`（最近应更新的交易日）。刷新先比较 `asOf`，够了就 no-op。
+2. **任意触发**：Vercel Cron、GitHub schedule、页面读时补刷，三条腿互不依赖。触发器只负责叫醒，不负责正确性。
+3. **单一写入**：一份数据只有一个 writer；仓库 JSON 只做 seed/fallback。
+4. **状态可见**：`current / refreshing / source_pending / failed` 四态；页面必须显示数据日和生成时间。
+5. **失败不静默**：抓数、校验、写入失败必须让 workflow 变红，并 Pushplus。
+
+## 3. 时效分组（混合方案）
+
+### 3.1 当晚 23:00（8 个）
+
+| 页面 | 路径 | 主要数据 | 现状（2026-12-01） |
+| --- | --- | --- | --- |
+| 趋势买卖点 | `/trend` | 指数/ETF 日线、信号 | 页面数据日 11-30；`signals.json` 已含 12-01 |
+| 指数波浪跟踪 | `/waves` | 指数日线 | 收盘数据 11-30 |
+| 主升浪发现器 | `/wave` | 17 只 ETF 日线 | P0 已加腾讯备用源（qfq→不复权）与 `expected` 闸门；待线上验证 |
+| A股板块轮动 | `/tools/sector-rotation/` | 行业日线 100 日 | `asOf=11-30`，12-01 05:39 生成 |
+| 资金面 | `/pulse` | 指数、情绪、资金 | 收盘版 11-30 20:45；午盘 12-01 |
+| 资金面历史 | `/pulse/history` | pulse 归档 | 已收录 12-01 |
+| 光模块双龙 | `/tools/fund-dragon-recovery/` | 基金净值、持仓 | P0 已改当晚 22:30 + 次晨 08:15 补；待线上验证 |
+| 光通信跌幅榜 | `/tools/optical-decline-board/` | 光通信个股行情 | 收盘版 11-30；盘中另有实时阶段 |
+
+### 3.2 次日 08:30（5 个）
+
+| 页面 | 路径 | 主要数据 | 现状（2026-12-01） |
+| --- | --- | --- | --- |
+| 逃顶雷达 | `/taoding` | 全市场收盘、模型 | 业务日 11-30，12-01 05:21 更新 |
+| 周期镜像 | `/mirror` | 全市场构建 | 11-30，12-01 04:17 构建 |
+| 国家队 ETF | `/tools/national-team-etf/` | ETF 份额、指数 | 11-30，12-01 10:48 构建，次晨复核 |
+| 产业温度计 | `/industry-heat` | 行业多源数据 | 行情 11-30，12-01 06:24 更新 |
+| 光通信周期 | `/tools/optical-cycle/` | 行情 + 披露 | `asOf=12-01`，行情 11-30，披露 11-29 |
+
+国家队当前 10:48，是次日组里唯一没达到 08:30 的页面；P2 决定提前抓取，或把承诺改成 11:00。
+
+### 3.3 实时（2 个）
+
+- **量能观察台** `/tools/volume-lab/`：`/api/volume` 现算，`tradeDate=12-01`。
+- **股票回撤研究室** `/tools/stock-rebound-lab/`：浏览器直取实时行情。
+- 页内实时阶段不单独占分组：pulse 午盘、跌幅榜盘中。
+
+### 3.4 待定（1 个）
+
+- **333 投资理论** `/tools/investment-theory/`：估值快照 11-30。估值源当晚发布则归当晚，否则归次日 08:30；定档后更新本节。
+
+### 3.5 用户数据（2 个）
+
+- **网格交易管理器** `/tools/grid-trading-manager/`：用户账本，私有 Blob 同步，不参与行情 SLA。
+- **临时笔记本** `/notes`：Next.js + PostgreSQL，不参与行情 SLA。
+
+## 4. 状态机与 SLA
+
+| 状态 | 判定 | 页面文案 | 告警 |
+| --- | --- | --- | --- |
+| `current` | `asOf >= expected` | 已更新 · 数据日 {asOf} | 否 |
+| `refreshing` | 已触发、锁存在、未超时 | 更新中，预计 {time} | 超过 15 分钟 |
+| `source_pending` | 源未发布，且未到源承诺时间 | 源未发布，预计 {time} | 超过源承诺时间 30 分钟 |
+| `failed` | 抓数、校验或写入失败 | 更新失败，显示 {asOf} | 立即 |
+
+- 检查点：**23:00** 检查当晚组 8 个；**08:30** 检查次日组 5 个。
+- 连续 2 个检查点未 `current` 才 Pushplus，避免单次抖动；`failed` 立即推送。
+- 周末和节假日：`expected` 取最近交易日，不算失败。
+- **「源未发布」是合法状态，不是故障**。例如 22:00 打开双龙，应显示「净值尚未发布，预计 22:30 后更新」，而不是红色报错。
+- 当晚发布标「初值」，次日复核后标「终值」；净值、估值可能修订，不能混用。
+
+## 5. 刷新契约
+
+每个数据集实现同一套幂等刷新：
+
+```text
+expected = previousWorkday(completedThrough(now))   // 交易日历
+existing = store.read(path)
+if existing?.asOf >= expected:
+    return { status: 'current', asOf: existing.asOf }
+
+snapshot = load()
+validate(snapshot)                                  // asOf、行数、覆盖率、来源
+if existing?.asOf >= snapshot.asOf:
+    return { status: 'unchanged', asOf: existing.asOf }
+
+store.write(path, snapshot, existing?.etag)         // ETag 条件写
+return { status: 'published', asOf: snapshot.asOf }
+```
+
+参考实现：`lib/sectorRotation.js` 的 `refreshStoredSnapshot()`。
+
+约定：
+
+- **幂等**：重复调用返回 `current` / `unchanged`，不重复计算、不重复写。
+- **冲突**：`store.isConflict(error)` 时重读重试，最多 3 次。
+- **锁**：`investment/locks/{job}.json`，TTL 10 分钟；同一 job 同时只允许一个 refresh。
+- **读时补刷**：GET 发现 `asOf < expected` 且无锁，后台触发刷新；先返回旧快照并带 `refreshing: true`，页面 30–60 秒轮询。
+- **存储**：快照 `investment/{job}/v1.json`；状态 `investment/status/{job}.json`；历史可选 `investment/{job}/history/{asOf}.json`。
+- **禁止**用 `new Date()` 直接当数据日；必须走交易日历。
+- **禁止**把半成品写进 `latest`；先写 `{asOf}.json`，校验通过后再切指针。
+
+### 触发矩阵
+
+| 触发器 | 角色 | 建议时点 | 失败影响 |
+| --- | --- | --- | --- |
+| Vercel Cron | 预热 | 22:00、22:30；08:00 | 无，读时补刷兜底 |
+| GitHub schedule | 兜底 | 保留现有 cron | 无，允许延迟 |
+| 页面读时 | 最终兜底 | 请求触发 + 10 分钟锁 | 用户看到 `refreshing` |
+
+Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 调用 `workflow_dispatch` 代替，不把准点当成正确性依赖。
+
+## 6. 数据字典
+
+| 数据 | 来源 | 通常可得 | 消费页面 | 刷新方式 |
+| --- | --- | --- | --- | --- |
+| 指数/个股/ETF 日线 | 东财、腾讯 | 15:30 后 | 逃顶、趋势、波浪、主升浪、跌幅榜、镜像 | Node / Python |
+| 板块/行业行情与资金 | 东财 | 15:30–16:30 | 板块轮动、pulse、产业温度 | Node |
+| 指数估值 PE/PB | Index Hub / 中证 | 收盘后–次日晨 | 333 | Node |
+| 基金净值 | 基金公司、东财 | 通常 20:00–23:00 | 双龙 | Python / Node |
+| ETF 份额 | 交易所、基金 | T+1 早 | 国家队 | Python |
+| 公告/披露 | 交易所 | 16:00–24:00 | 光通信周期 | Python |
+| 盘中行情 | 腾讯、东财 | 实时 | 量能、回撤、pulse 午盘、跌幅榜盘中 | API 现算 |
+
+备注：
+
+- 东财在海外 runner 访问不稳；主升浪、板块轮动必须有腾讯等备用源。
+- 基金净值是事件驱动，不用固定 cron 判定失败；22:30 未出是 `source_pending`。
+- 数据源修订时，保留旧快照并在状态里记录 `revision`，页面不得静默覆盖历史。
+
+## 7. 迁移清单
+
+### P0（本周）
+
+- [x] 新增本文，并更新 `AGENTS.md`、`README.md`、`docs/market-tracker-updates.md`。
+- [x] 主升浪：加腾讯备用源（前复权优先，缺失或 501 时回退不复权）；`update_main_wave` 失败不再吞，写 `main-wave-status.json` 并让 workflow 变红；加 `expected` 闸门。
+- [x] 双龙：cron 08:43/11:19 改为 22:30（`30 14 * * 1-5`）+ 次日 08:15（`15 0 * * 1-6`）；fund 补跑窗口改为 22:10–08:59；22:30 未出标 `source_pending`，次日 08:15 再补。
+- [ ] 全站行情 badge：主升浪、双龙两页样板已接 `assets/data-status.js`；其余 14 个行情页待接。网格、笔记不参与。
+
+#### P0 落地记录（2026-12-01）
+
+| 文件 | 改动 |
+| --- | --- |
+| `tools/trend-signals/main_wave_v2.py` | `refresh` 增加 `fallback_fetch`；抽出 `_normalize_rows`；快照记录 `data_sources` |
+| `tools/trend-signals/update.py` | 新增 `fetch_tx_kline`（腾讯 qfq → 不复权，成交额按 volume×close 估算）；`update_main_wave` 加 `expected` 闸门与状态写入；失败不再吞 |
+| `.github/workflows/trend-signals-daily.yml` | 数据提交后检查 `main-wave-status.json`，非 `current` 让 job 变红 |
+| `scripts/market-cloud-update.py` | fund `cutoff` 改为当天；捕获 `update.py` 输出；`source_pending`/`failed` 写 `status.json`；`publish` 支持 status-only |
+| `.github/workflows/market-trackers.yml` | fund cron 22:30 + 08:15；catch-up 22:10–08:59 |
+| `assets/data-status.js` | 共享四态 badge；主升浪页用 `data-status-url` 接入，双龙页由脚本自动挂载 |
+| `tools/trend-signals/main-wave.html` | 接入 badge |
+| `assets/site-theme.js` | 双龙页按路径懒加载 `data-status.js`，不改动受发布哈希约束的 `v3_report.py` |
+
+验证记录：
+
+- 东财全失败、仅腾讯不复权的条件下，主升浪 62 个代码全部取到，17 只 ETF 覆盖 1.0，快照数据日 11-30。
+- `expected` 闸门：快照 11-27、指数 11-30 时写 `failed` 并抛错；快照 11-30 时写 `current`。
+- 双龙分支：`同日净值覆盖不足` → `source_pending` 并保留旧快照；其他错误 → `failed` 并抛错；成功 → `current`。
+- 尚未验证：真实 GitHub Actions 跑一次、Vercel 部署后的 badge 读取、22:30 当晚基金净值是否齐全。
+
+### P1（1 周）
+
+- [ ] 趋势、波浪、跌幅榜、主升浪迁 Node 现算 + Blob；Vercel Cron 预热。
+- [ ] 板块轮动：GET 加读时补刷，复用现有 `refreshStoredSnapshot`。
+- [ ] pulse 收盘：保持 20:45 前发布，补 `status.json`；history 跟随。
+
+### P2（2 周）
+
+- [ ] 逃顶、镜像：GET 落后时触发 `workflow_dispatch`；schedule 兜底；失败变红。
+- [ ] 国家队：08:30 前出，或把承诺改成 11:00。
+- [ ] 333：按估值源定档；当晚出则当晚，否则次日 08:30。
+- [ ] 光通信周期：披露齐后再发，页面标「披露截至」。
+
+### 验收标准
+
+- 连续 5 个交易日，23:00/08:30 检查点的 `current` 率 ≥ 95%。
+- 任一 `failed` 在 5 分钟内 Pushplus。
+- 页面 badge 与实际 `asOf` 一致，不出现「文案说已更新、数据还是旧的」。
+- 无静默失败：workflow 变红 + `status=failed`。
+- P1 完成后，日常数据更新不再触发整站部署。
+
+## 8. 失败排查
+
+1. 看页面 badge：`source_pending` 等源；`refreshing` 超过 15 分钟查锁；`failed` 看 `status.error`。
+2. 看 GitHub Actions run 和 Vercel Function logs；Actions 日志无 token 时用仓库网页。
+3. 手动补跑：`POST /api/jobs?job=...`（带 secret）或 `workflow_dispatch`。
+4. 源不可用：切备用源；仍失败保留上一版，不发布半成品。
+5. 页面仍旧：确认 Vercel deployment `Ready`；确认数据写的是 Blob 而不是仓库 JSON。
+
+## 9. 边界与风险
+
+- **函数额度**：项目代码注释注明 Hobby 12 个 Serverless Function 上限；新增任务走 `api/jobs.js` router，不要一个任务一个函数。
+- **计算时长**：全市场扫描（逃顶、周期镜像）留在 GitHub Actions；Serverless 只做轻量日线计算。
+- **GitHub 延迟**：实测 9–18 小时，只当兜底，不当正确性依赖。
+- **数据源**：东财海外访问不稳，主升浪/板块轮动必须有备用源。
+- **数据修订**：当晚标「初值」，次日标「终值」；净值、估值可能变。
+- **触发滥用**：读时触发加锁 + 全局限流；`workflow_dispatch` token 只放 Vercel 环境变量。
+- **文档时效**：本文的「现状」列是 2026-12-01 观测值；迁移后更新，不要当永久事实。
+
+## 10. 相关文档
+
+- [现有云端调度](market-tracker-updates.md)：GitHub Actions 的时刻表（现状）。
+- [项目规则](../AGENTS.md)：提交、测试、密钥与部署约定。
+- [工具站 UI 规范](ui-design.md)：页面状态与视觉规范。

@@ -49,3 +49,17 @@ jobs:
             sleep 3
           done
           exit 1
+
+      - name: Check main-wave health
+        if: always()
+        run: |
+          python -X utf8 - <<'PY'
+          import json, os, sys
+          p = 'tools/trend-signals/data/main-wave-status.json'
+          if not os.path.exists(p):
+              print('main-wave-status.json 缺失')
+              sys.exit(1)
+          d = json.load(open(p, encoding='utf-8'))
+          print('main-wave:', d.get('status'), d.get('asOf'), 'expected', d.get('expected'), d.get('error') or '')
+          sys.exit(0 if d.get('status') == 'current' else 1)
+          PY

@@ -25,4 +25,12 @@
     },
   };
   apply();
+
+  if (location.pathname.startsWith('/tools/fund-dragon-recovery') &&
+      !document.querySelector('script[src="/assets/data-status.js"]')) {
+    const script = document.createElement('script');
+    script.src = '/assets/data-status.js';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
 })();

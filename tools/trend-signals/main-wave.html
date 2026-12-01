@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/assets/workspace-theme.css">
   <link rel="stylesheet" href="/tools/trend-signals/style.css">
   <script src="/assets/section-nav.js" defer></script>
+  <script src="/assets/data-status.js" defer></script>
   <script src="/tools/trend-signals/main-wave.js" defer></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
       <div class="wave-status-row">
         <p class="wave-message" id="wave-status" role="status">正在读取 ETF 收盘数据…</p>
         <span class="wave-stamp" id="wave-stamp"></span>
+        <span class="data-status" data-status-url="/tools/trend-signals/data/main-wave-status.json" hidden></span>
       </div>
       <noscript><p class="wave-message">请开启 JavaScript 查看 ETF 信号。</p></noscript>
       <button id="wave-retry" class="tool-btn" type="button" hidden>重新读取</button>
