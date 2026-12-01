@@ -1,6 +1,6 @@
 // 品种配置页（移动端）：表单 + 网卡片编辑器 + 可折叠预览 + 校验
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Net, NetType, Variety } from '../engine/types';
 import { expandRows, orphanJournalIds, stepToBp } from '../engine/engine';
 import { fmtPct, fmtScaled, PRICE_SCALE } from '../engine/money';
@@ -17,14 +17,15 @@ interface Props {
 }
 
 const NET_TYPES: NetType[] = ['小网', '中网', '大网'];
+type EditableNet = Net & { originalIndex: number | null };
 
 export default function ConfigPage({ variety, theme, onToggleTheme, existingNames, onBack, onSave }: Props) {
+  const original = useRef(variety);
   const [name, setName] = useState(variety.name);
   const [code, setCode] = useState(variety.code);
   const [base, setBase] = useState(variety.basePrice === null ? '' : String(variety.basePrice));
   const [stepPct, setStepPct] = useState(String(Math.round(variety.gridStep * 10000) / 100));
-  const [nets, setNets] = useState<Net[]>(JSON.parse(JSON.stringify(variety.nets)));
-  const [journal, setJournal] = useState<Record<string, { buyQty: number; sellQty: number }>>({ ...variety.journal });
+  const [nets, setNets] = useState<EditableNet[]>(() => variety.nets.map((net, originalIndex) => ({ ...net, originalIndex })));
   const [quoteUrl, setQuoteUrl] = useState(variety.quoteUrl ?? '');
   const [errors, setErrors] = useState<string[]>([]);
   const [delIndex, setDelIndex] = useState<number | null>(null);
@@ -54,13 +55,13 @@ export default function ConfigPage({ variety, theme, onToggleTheme, existingName
       return copy;
     });
   };
-  const dupNet = (i: number) => setNets((ns) => [...ns.slice(0, i + 1), { ...ns[i] }, ...ns.slice(i + 1)]);
+  const dupNet = (i: number) => setNets((ns) => [...ns.slice(0, i + 1), { ...ns[i], originalIndex: null }, ...ns.slice(i + 1)]);
   const delNet = (i: number) => setNets((ns) => (ns.length > 1 ? ns.filter((_, j) => j !== i) : ns));
   const addNet = () =>
     setNets((ns) => {
       const last = ns[ns.length - 1];
       const start = last ? last.endGrid + 1 : 0;
-      return [...ns, { type: '中网', startGrid: start, endGrid: start + 5, anchorGrid: last ? 0 : null }];
+      return [...ns, { type: '中网', startGrid: start, endGrid: start + 5, anchorGrid: last ? 0 : null, originalIndex: null }];
     });
 
   const errorFor = (i: number, field: 'start' | 'end' | 'anchor') =>
@@ -70,9 +71,22 @@ export default function ConfigPage({ variety, theme, onToggleTheme, existingName
     const baseNum = base.trim() === '' ? null : Number(base);
     const errs = validateVarietyBase({ name, code, basePrice: baseNum, gridStep: stepNum, excludeName: variety.name, existingNames });
     if (netErrors.length > 0) errs.push('网结构存在校验错误，请修正后保存');
+    if (variety !== original.current) errs.push('账本已更新，请返回后重新打开配置。');
+    const used = new Set([...Object.keys(variety.journal), ...(variety.ledger ?? []).map(entry => entry.rowId)]);
+    const affected = [...used].filter(rowId => {
+      const [index, grid] = rowId.split(':').map(Number);
+      const before = variety.nets[index];
+      const after = nets[index];
+      const wasMapped = before && grid >= before.startGrid && grid <= before.endGrid;
+      const willMap = after && grid >= after.startGrid && grid <= after.endGrid;
+      return wasMapped ? !willMap || after.originalIndex !== index : willMap;
+    });
+    if (affected.length) errs.push('此调整会改变 ' + affected.length + ' 个历史档位的归属，请保留原档位位置和范围，或复制网格方案后调整。');
     if (errs.length > 0) { setErrors(errs); return; }
-    const normalized = nets.map((n, i) => ({ ...n, anchorGrid: i === 0 ? null : (n.anchorGrid ?? 0) }));
-    onSave({ ...variety, name: name.trim(), code: code.trim(), basePrice: baseNum, gridStep: stepNum, nets: normalized, journal, quoteUrl: quoteUrl.trim() || null });
+    const normalized = nets.map(({ type, startGrid, endGrid, anchorGrid }, i) => ({
+      type, startGrid, endGrid, anchorGrid: i === 0 ? null : (anchorGrid ?? 0),
+    }));
+    onSave({ ...variety, name: name.trim(), code: code.trim(), basePrice: baseNum, gridStep: stepNum, nets: normalized, quoteUrl: quoteUrl.trim() || null });
   };
 
   return (
@@ -207,12 +221,7 @@ export default function ConfigPage({ variety, theme, onToggleTheme, existingName
 
           {orphans.length > 0 && (
             <div className="banner banner-warn">
-              <span>{orphans.length} 条录入数据不再对应任何行（孤儿数据，不参与计算）</span>
-              <button className="btn btn-mini" onClick={() => {
-                const j = { ...journal };
-                orphans.forEach((k) => delete j[k]);
-                setJournal(j);
-              }}>清理</button>
+              <span>{orphans.length} 个历史档位暂未对应当前网格，原记录仍保存在账本及备份中。</span>
             </div>
           )}
         </section>

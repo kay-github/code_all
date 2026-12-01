@@ -1,12 +1,13 @@
 // 设置页（Tab 2）：数据导入导出 / 备份 / 恢复默认 / 关于
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppData } from '../engine/types';
 import { exportFileName, parseImport, storageBytes, STORAGE_KEY } from '../storage';
 import { fmtPct } from '../engine/money';
-import { useDownload } from './ui';
+import { downloadFile, Sheet, useDownload } from './ui';
+import { allCsvFileName, allVarietiesToCsv } from '../csv';
+import { allVarietiesToXlsxBlob, allXlsxFileName } from '../xlsx';
 import { ThemeChoice } from '../theme';
-import { Sheet } from './ui';
 import { AccountApi } from '../hooks/useAccount';
 import { CloudSyncApi } from '../hooks/useCloudSync';
 import AccountBlock from './AccountBlock';
@@ -19,11 +20,12 @@ interface Props {
   onThemeChange: (c: ThemeChoice) => void;
   onImport: (text: string) => void;
   onReset: () => void;
+  management: ReactNode;
 }
 
 const THEME_LABEL: Record<ThemeChoice, string> = { light: '浅色', auto: '自动', dark: '深色' };
 
-export default function SettingsPage({ data, theme, account, sync, onThemeChange, onImport, onReset }: Props) {
+export default function SettingsPage({ data, theme, account, sync, onThemeChange, onImport, onReset, management }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const download = useDownload();
   const [toast, setToast] = useState<string | null>(null);
@@ -56,18 +58,55 @@ export default function SettingsPage({ data, theme, account, sync, onThemeChange
   };
 
   return (
-    <div className="page">
-      <header className="page-head">
-        <div>
-          <h1>设置</h1>
-          <p className="muted sub">数据与备份</p>
+    <main className="page app-page app-more">
+      <header className="app-section-head"><h2>更多</h2></header>
+      <details className="app-disclosure">
+        <summary>标的管理</summary>
+        <div className="app-disclosure-body">{management}</div>
+      </details>
+
+      <details className="app-disclosure" open={sync.phase === 'choosing' || sync.phase === 'error' ? true : undefined}>
+        <summary>账号与同步</summary>
+        <div className="app-disclosure-body"><AccountBlock account={account} sync={sync} /></div>
+      </details>
+
+      <details className="app-disclosure">
+        <summary>数据与备份</summary>
+        <div className="app-disclosure-body">
+          <div className="cell-list">
+            <button className="cell" type="button" disabled={!data.varieties.length} onClick={() => {
+              downloadFile(allVarietiesToXlsxBlob(data.varieties), allXlsxFileName());
+              showToast('已导出全部 XLSX');
+            }}><span className="cell-label">导出全部 XLSX</span></button>
+            <button className="cell" type="button" disabled={!data.varieties.length} onClick={() => {
+              downloadFile(new Blob([allVarietiesToCsv(data.varieties)], { type: 'text/csv;charset=utf-8' }), allCsvFileName());
+              showToast('已导出汇总 CSV');
+            }}><span className="cell-label">导出汇总 CSV</span></button>
+          </div>
         </div>
-      </header>
+        <div className="app-disclosure-body">
+          <div className="cell-list">
+            <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = ''; }} />
+            <button className="cell" type="button" onClick={() => fileRef.current?.click()}>
+              <span className="cell-label">导入 JSON 备份</span>
+            </button>
+            <button className="cell" type="button" onClick={() => { download(JSON.stringify(data, null, 2), exportFileName()); showToast('已导出'); }}>
+              <span className="cell-label">导出 JSON 备份</span><span className="cell-value muted">{data.varieties.length} 个标的</span>
+            </button>
+            <button className="cell" type="button" onClick={() => {
+              const key = account.userId ? STORAGE_KEY + ':' + account.userId : STORAGE_KEY;
+              const raw = window.localStorage.getItem(key) ?? '{}';
+              download(raw, 'grid-data-raw-backup.json');
+              showToast('已备份原始数据');
+            }}><span className="cell-label">备份本机原始数据</span></button>
+            <div className="cell static-cell"><span className="cell-label">本机存储占用</span><span className="cell-value muted">{usageText}</span></div>
+          </div>
+        </div>
+      </details>
 
-      <AccountBlock account={account} sync={sync} />
-
-      <section className="group-block">
-        <h4 className="group-title">外观主题</h4>
+      <details className="app-disclosure">
+        <summary>外观与帮助</summary>
+        <div className="app-disclosure-body">
         <div className="seg">
           {(['light', 'auto', 'dark'] as ThemeChoice[]).map((c) => (
             <button
@@ -80,65 +119,23 @@ export default function SettingsPage({ data, theme, account, sync, onThemeChange
             </button>
           ))}
         </div>
-        <p className="muted small" style={{ marginTop: 8 }}>「自动」将跟随系统的浅色 / 深色设置。</p>
-      </section>
-
-      <section className="group-block">
-        <h4 className="group-title">数据</h4>
-        <div className="cell-list">
-          <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = ''; }} />
-          <button className="cell" onClick={() => fileRef.current?.click()}>
-            <span className="cell-icon">📥</span>
-            <span className="cell-label">导入数据</span>
-            <span className="cell-value muted">JSON</span>
-          </button>
-          <button className="cell" onClick={() => { download(JSON.stringify(data, null, 2), exportFileName()); showToast('已导出'); }}>
-            <span className="cell-icon">📤</span>
-            <span className="cell-label">导出数据</span>
-            <span className="cell-value muted">{data.varieties.length} 品种</span>
-          </button>
-          <button
-            className="cell"
-            onClick={() => {
-              const key = account.userId ? `${STORAGE_KEY}:${account.userId}` : STORAGE_KEY;
-              const raw = window.localStorage.getItem(key) ?? '{}';
-              download(raw, 'grid-data-raw-backup.json');
-              showToast('已备份原始数据');
-            }}
-          >
-            <span className="cell-icon">🗄</span>
-            <span className="cell-label">备份本地原始数据</span>
-            <span className="cell-value muted">localStorage</span>
-          </button>
-          <div className="cell" style={{ cursor: 'default' }}>
-            <span className="cell-icon">💾</span>
-            <span className="cell-label">本地存储占用</span>
-            <span className="cell-value muted">{usageText}</span>
+          <div className="cell-list app-about">
+            <button className="cell" type="button" onClick={() => setShowAbout(true)}><span className="cell-label">关于网格交易</span></button>
+            {!window.frameElement && <a className="btn tool-home tool-standalone" href="/">返回工具站</a>}
           </div>
         </div>
-      </section>
+      </details>
 
-      <section className="group-block">
-        <h4 className="group-title">重置</h4>
-        <div className="cell-list">
+      <details className="app-disclosure app-sensitive">
+        <summary>清理与重置</summary>
+        <div className="app-disclosure-body cell-list">
           <button className="cell danger" onClick={() => setShowReset(true)}>
             <span className="cell-icon">♻️</span>
             <span className="cell-label">恢复默认 4 品种</span>
             <span className="cell-value muted">覆盖全部</span>
           </button>
         </div>
-      </section>
-
-      <section className="group-block">
-        <h4 className="group-title">帮助</h4>
-        <div className="cell-list">
-          <button className="cell" onClick={() => setShowAbout(true)}>
-            <span className="cell-icon">ℹ️</span>
-            <span className="cell-label">关于本应用</span>
-            <span className="cell-value muted">v1.5</span>
-          </button>
-        </div>
-      </section>
+      </details>
 
       {pending && (
         <Sheet title="确认导入" onClose={() => setPending(null)}>
@@ -178,15 +175,15 @@ export default function SettingsPage({ data, theme, account, sync, onThemeChange
         <Sheet title="关于" onClose={() => setShowAbout(false)}>
           <div className="about">
             <h3>网格交易管理器</h3>
-            <p className="muted">v1.5（移动版 · 双皮肤 · 轻量账号与云备份 · 触发累加）</p>
+            <p className="muted">移动工作台 · 本机账本与云备份</p>
             <ul className="muted small">
               <li>计算逻辑严格遵循《网格交易网页应用 PRD》，与源表格《网格交易.xlsx》逐格对齐（106 行验收通过）。</li>
               <li>默认状态下数据仅保存在本机浏览器 localStorage 中，不上传任何服务器。</li>
               <li>若你登录了账号：本机数据会额外同步一份到云端（按账号隔离，只有本人凭登录态可读写），本机始终保留完整数据。</li>
               <li>卖出价三规则：首档 = 基准价×(1+步长)；锚点行 = 基准价×(1−锚点档位)；其余 = 上一档买入价。</li>
-              <li>导出：单品种 CSV / XLSX，或总览页「全部 XLSX」（含汇总表，多工作表）。</li>
-              <li>同一档重复触发时，点数量右侧「＋」一键累加本次量（长按可自填）；仍写入累计数量，口径不变。</li>
-              <li>录入可「↶ 撤销上一条」，撤销以反向流水记录，审计历史只增不删。</li>
+              <li>标的管理提供单标的 CSV 和 XLSX。更多里的「数据与备份」提供全量报表和 JSON 备份。</li>
+              <li>「记成交」将本次数量累加到选定档位。可复用同档同方向的上次用量。</li>
+              <li>最近一笔记录可撤销。账本恢复原数量，交易流水追加冲正记录。</li>
             </ul>
           </div>
           <div className="sheet-actions">
@@ -196,6 +193,6 @@ export default function SettingsPage({ data, theme, account, sync, onThemeChange
       )}
 
       {toast && <div className="toast">{toast}</div>}
-    </div>
+    </main>
   );
 }

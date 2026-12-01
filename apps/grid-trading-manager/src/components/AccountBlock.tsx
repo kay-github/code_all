@@ -89,11 +89,13 @@ export default function AccountBlock({ account, sync }: Props) {
           <span className="cell-icon">⬆️</span><span className="cell-label">上传本机改动</span>
           <span className="cell-value muted">{sync.working ? '进行中…' : '立即同步'}</span>
         </button>}
-        {signedIn && <button className="cell danger" onClick={() => setShowDelete(true)}>
-          <span className="cell-icon">🗑</span><span className="cell-label">删除云端数据</span>
-          <span className="cell-value muted">本机保留</span>
-        </button>}
       </div>
+      {signedIn && <details className="app-disclosure app-sensitive app-about">
+        <summary>清理云端备份</summary>
+        <div className="app-disclosure-body">
+          <button className="btn" type="button" onClick={() => setShowDelete(true)}>删除云端备份</button>
+        </div>
+      </details>}
       {!open && errorBox}{!open && noticeBox}
       {signedIn && sync.failure && <p className="muted small auth-foot">{sync.failure.message}</p>}
       <p className="muted small auth-foot">未登录也可使用，数据保存在本机。登录后可在多台设备同步各自账号的数据。</p>

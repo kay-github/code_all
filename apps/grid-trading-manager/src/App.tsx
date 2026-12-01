@@ -1,28 +1,49 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AppData, Variety, genId } from './engine/types';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
+import { AppData, LedgerEntry, Variety, genId } from './engine/types';
 import { cloneSeed } from './engine/seed';
-import { addJournalQty, applyJournalChange, revertLastChange } from './engine/journal';
+import { addJournalQty, applyJournalChange } from './engine/journal';
+import { collectActivity, revertRecord, type RecordRef } from './engine/activity';
 import { loadData, parseImport, saveData, STORAGE_KEY } from './storage';
 import { applyTheme, loadThemeChoice, resolveTheme, saveThemeChoice, ThemeChoice } from './theme';
 import { useAccount } from './hooks/useAccount';
 import { useCloudSync } from './hooks/useCloudSync';
-import OverviewPage from './components/OverviewPage';
+import OverviewPage, { CreateSheet, VarietyManagement } from './components/OverviewPage';
 import SettingsPage from './components/SettingsPage';
 import WorkbenchPage from './components/WorkbenchPage';
 import ConfigPage from './components/ConfigPage';
+import LedgerPage from './components/LedgerPage';
+import RecordTradeSheet, { type TradeTarget } from './components/RecordTradeSheet';
+import { fmtQty } from './components/ui';
 
-type Tab = 'varieties' | 'settings';
+type Tab = 'varieties' | 'ledger' | 'settings';
 type StackRoute =
   | { page: 'workbench'; id: string }
   | { page: 'config'; id: string };
 
+interface BookState {
+  data: AppData | null;
+  notice?: { text: string; record?: RecordRef };
+}
+
+function replaceVariety(data: AppData, item: Variety): AppData {
+  return { ...data, varieties: data.varieties.map(variety => variety.id === item.id ? item : variety) };
+}
+
 export default function App() {
-  const [data, setData] = useState<AppData | null>(null);
+  const [{ data, notice }, setBook] = useState<BookState>({ data: null });
+  const setData = useCallback((update: SetStateAction<AppData | null>) => {
+    setBook(state => ({ ...state, data: typeof update === 'function' ? update(state.data) : update }));
+  }, []);
   const [dataKey, setDataKey] = useState<string | null>(null);
   const [loadErr, setLoadErr] = useState<{ msg: string; raw: string | null } | null>(null);
   const [saveErr, setSaveErr] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('varieties');
   const [stack, setStack] = useState<StackRoute | null>(null);
+  const [trade, setTrade] = useState<TradeTarget | null>(null);
+  const [lastTradeId, setLastTradeId] = useState('');
+  const [ledgerId, setLedgerId] = useState('');
+  const [creating, setCreating] = useState(false);
+  const overviewScroll = useRef(0);
   const [theme, setTheme] = useState<ThemeChoice>(() => loadThemeChoice());
 
   // 账号与云备份（FR-10）：未登录时完全惰性，不发任何请求
@@ -51,16 +72,22 @@ export default function App() {
   const expectedKey = account.userId ? `${STORAGE_KEY}:${account.userId}` : STORAGE_KEY;
   useEffect(() => {
     if (account.checking) return;
-    setData(null);
+    setBook({ data: null });
     setDataKey(null);
     setLoadErr(null);
     setStack(null);
+    setTab('varieties');
+    setTrade(null);
+    setCreating(false);
+    setLedgerId('');
+    setLastTradeId('');
+    overviewScroll.current = 0;
     const res = loadData(window.localStorage, expectedKey);
     if (res.error) setLoadErr({ msg: res.error, raw: res.raw });
     else if (res.data) setData(res.data);
     else setData(cloneSeed()); // 首次使用 → 默认 4 品种（FR-07）
     setDataKey(expectedKey);
-  }, [account.checking, expectedKey]);
+  }, [account.checking, expectedKey, setData]);
 
   useEffect(() => {
     if (!data || dataKey !== expectedKey) return;
@@ -69,7 +96,7 @@ export default function App() {
   }, [data, dataKey, expectedKey]);
 
   // 云端同步（FR-10）：未登录时 phase='off'，零请求。云端只是镜像，本地始终是真值。
-  const replaceData = useCallback((d: AppData) => setData(d), []);
+  const replaceData = useCallback((d: AppData) => setBook({ data: d }), []);
   const sync = useCloudSync({
     data: dataKey === expectedKey ? data : null,
     replaceData,
@@ -81,6 +108,15 @@ export default function App() {
     (id: string) => data?.varieties.find((v) => v.id === id) ?? null,
     [data],
   );
+  const records = useMemo(() => collectActivity(data?.varieties ?? []), [data]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setBook(state => state.notice === notice ? { ...state, notice: undefined } : state), 5500);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+  useLayoutEffect(() => {
+    window.scrollTo(0, !stack && tab === 'varieties' ? overviewScroll.current : 0);
+  }, [tab, stack]);
 
   const upsertVariety = useCallback((v: Variety) => {
     setData((d) => {
@@ -89,33 +125,93 @@ export default function App() {
       const varieties = idx >= 0 ? d.varieties.map((x) => (x.id === v.id ? v : x)) : [...d.varieties, v];
       return { ...d, varieties };
     });
-  }, []);
+  }, [setData]);
+
+  const updateVariety = (id: string, update: (current: Variety) => Variety) => {
+    setData(current => {
+      const before = current?.varieties.find(item => item.id === id);
+      return current && before ? replaceVariety(current, update(before)) : current;
+    });
+  };
 
   const deleteVariety = useCallback((id: string) => {
     setData((d) => (d ? { ...d, varieties: d.varieties.filter((x) => x.id !== id) } : d));
-  }, []);
+  }, [setData]);
 
-  const duplicateVariety = useCallback((id: string) => {
+  const duplicateVariety = useCallback((id: string, includeRecords: boolean) => {
     setData((d) => {
       if (!d) return d;
       const src = d.varieties.find((x) => x.id === id);
       if (!src) return d;
       const copy: Variety = JSON.parse(JSON.stringify(src));
       copy.id = genId();
-      copy.name = src.name + ' 副本';
+      const base = src.name + ' 副本';
+      const names = new Set(d.varieties.map(item => item.name));
+      copy.name = base;
+      for (let n = 2; names.has(copy.name); n += 1) copy.name = base + ' ' + n;
+      if (!includeRecords) {
+        copy.journal = {};
+        copy.ledger = [];
+      }
       const idx = d.varieties.findIndex((x) => x.id === id);
       const varieties = [...d.varieties];
       varieties.splice(idx + 1, 0, copy);
       return { ...d, varieties };
     });
-  }, []);
+  }, [setData]);
 
-  const resetAll = useCallback(() => setData(cloneSeed()), []);
+  const resetAll = useCallback(() => setBook({ data: cloneSeed() }), []);
 
   const importData = useCallback((text: string) => {
     const parsed = parseImport(text); // 非法时抛错，由调用方捕获展示
-    setData(parsed);
+    setBook({ data: parsed });
   }, []);
+
+  const rememberOverview = () => {
+    if (tab === 'varieties' && !stack) overviewScroll.current = window.scrollY;
+  };
+  const openPosition = (id: string, page: StackRoute['page'] = 'workbench') => {
+    rememberOverview();
+    setTab('varieties');
+    setStack({ page, id });
+  };
+  const openTab = (next: Tab) => {
+    rememberOverview();
+    setStack(null);
+    setTab(next);
+    if (next === 'ledger') setLedgerId('');
+  };
+  const openLedger = (id: string) => {
+    openTab('ledger');
+    setLedgerId(id);
+  };
+  const saveTrade = (source: Variety, rowId: string, field: LedgerEntry['field'], quantity: number) => {
+    setBook(state => {
+      const current = state.data?.varieties.find(item => item.id === source.id);
+      if (!state.data || current !== source) return { ...state, notice: { text: '账本已更新，请重新核对档位后录入。' } };
+      const updated = addJournalQty(source, rowId, field, quantity);
+      const ledger = updated.ledger ?? [];
+      const index = ledger.length - 1;
+      return {
+        data: replaceVariety(state.data, updated),
+        notice: {
+          text: source.name + ' · 已记' + (field === 'buyQty' ? '买入 ' : '卖出 ') + fmtQty(quantity) + ' 份',
+          record: { varietyId: source.id, index, entry: ledger[index] },
+        },
+      };
+    });
+    setLastTradeId(source.id);
+    setTrade(null);
+  };
+  const undo = (record: RecordRef) => {
+    setBook(state => {
+      const current = state.data?.varieties.find(item => item.id === record.varietyId);
+      if (!state.data || !current) return { ...state, notice: { text: '这笔记录已不可撤销。' } };
+      const result = revertRecord(current, record);
+      if (!result.entry) return { ...state, notice: { text: '账本已更新，请在流水中重新核对。' } };
+      return { data: replaceVariety(state.data, result.variety), notice: { text: '已撤销，流水保留冲正记录。' } };
+    });
+  };
 
   if (loadErr) {
     return (
@@ -156,41 +252,6 @@ export default function App() {
     </div>
   ) : null;
 
-  // ---- 栈页（详情/配置），隐藏底部 Tab ----
-  if (stack?.page === 'workbench') {
-    const v = findVariety(stack.id);
-    if (v) {
-      return (
-        <>
-          {saveBanner}
-          <WorkbenchPage
-            key={v.id}
-            variety={v}
-            theme={resolveTheme(theme)}
-            onToggleTheme={onToggleTheme}
-            onBack={() => setStack(null)}
-            onOpenConfig={() => setStack({ page: 'config', id: v.id })}
-            onUpdateJournal={(rowId, field, qty) => {
-              // FR-08：D/G 为唯一计算真值；applyJournalChange 同时追加审计流水
-              upsertVariety(applyJournalChange(v, rowId, field, qty));
-            }}
-            onAddJournal={(rowId, field, delta) => {
-              // FR-11：重复触发时按「本次触发量」累加，仍然写成 D/G 累计量（口径不变）
-              upsertVariety(addJournalQty(v, rowId, field, delta));
-            }}
-            onUndo={() => {
-              const res = revertLastChange(v);
-              if (res.entry) upsertVariety(res.variety);
-              return res.entry ? 'ok' : (res.reason === 'empty' ? 'empty' : 'stale');
-            }}
-            onUpdateBasePrice={(bp) => upsertVariety({ ...v, basePrice: bp })}
-            onUpdateQuote={(patch) => upsertVariety({ ...v, ...patch })}
-          />
-        </>
-      );
-    }
-  }
-
   if (stack?.page === 'config') {
     const v = findVariety(stack.id);
     if (v) {
@@ -214,66 +275,88 @@ export default function App() {
     }
   }
 
-  // ---- 根层：Tab 页 ----
+  const active = stack?.page === 'workbench' ? findVariety(stack.id) : null;
   return (
-    <div className="phone">
-      {tab === 'varieties' ? (
-        <OverviewPage
-          data={data}
-          onOpen={(id) => setStack({ page: 'workbench', id })}
-          onConfig={(id) => setStack({ page: 'config', id })}
-          onCreate={(form) => {
-            const v: Variety = {
-              id: genId(),
-              name: form.name.trim(),
-              code: form.code.trim(),
-              basePrice: form.basePrice,
-              gridStep: form.gridStep,
-              nets: [{ type: '小网', startGrid: 0, endGrid: 5, anchorGrid: null }],
-              journal: {},
-              ledger: [],
-            };
-            upsertVariety(v);
-            setStack({ page: 'config', id: v.id });
-          }}
-          onDuplicate={duplicateVariety}
-          onDelete={deleteVariety}
+    <div className="phone app-shell">
+      <header className="app-header">
+        <span className="app-mark" aria-hidden="true"><HomeIcon /></span>
+        <h1>网格交易</h1>
+        <span className="muted small">{account.signedIn ? '账号账本' : '本机账本'}</span>
+      </header>
+      {saveBanner}
+      {(sync.phase === 'choosing' || sync.phase === 'error') && tab !== 'settings' && (
+        <div className="app-sync-alert">
+          <span>{sync.phase === 'choosing' ? '检测到同步冲突' : '云端同步需要处理'}</span>
+          <button className="app-text-btn" type="button" onClick={() => openTab('settings')}>查看同步</button>
+        </div>
+      )}
+      {active ? (
+        <WorkbenchPage
+          key={active.id}
+          variety={active}
+          onBack={() => openTab('varieties')}
+          onOpenConfig={() => openPosition(active.id, 'config')}
+          onOpenLedger={() => openLedger(active.id)}
+          onRecord={rowId => setTrade({ varietyId: active.id, rowId })}
+          onUpdateJournal={(rowId, field, qty) => updateVariety(active.id, current => applyJournalChange(current, rowId, field, qty))}
+          onUpdateQuote={patch => updateVariety(active.id, current => ({ ...current, ...patch }))}
         />
+      ) : tab === 'ledger' ? (
+        <LedgerPage varieties={data.varieties} records={records} varietyId={findVariety(ledgerId) ? ledgerId : ''} onFilter={setLedgerId} onUndo={undo} />
+      ) : tab === 'varieties' ? (
+        <OverviewPage data={data} records={records} onOpen={openPosition} onRecord={id => setTrade({ varietyId: id })}
+          onOpenLedger={() => openLedger('')} onCreate={() => setCreating(true)} />
       ) : (
-        <SettingsPage
-          data={data}
-          theme={theme}
-          account={account}
-          sync={sync}
-          onThemeChange={onThemeChange}
-          onImport={importData}
-          onReset={resetAll}
+        <SettingsPage data={data} theme={theme} account={account} sync={sync} onThemeChange={onThemeChange}
+          onImport={importData} onReset={resetAll}
+          management={<VarietyManagement varieties={data.varieties} onCreate={() => setCreating(true)}
+            onConfig={id => openPosition(id, 'config')} onDuplicate={duplicateVariety} onDelete={deleteVariety} />}
         />
       )}
 
-      <nav className="tabbar">
-        <button className={'tab-item' + (tab === 'varieties' ? ' active' : '')} onClick={() => setTab('varieties')}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-          <span>品种</span>
+      <nav className="tabbar" aria-label="底部导航">
+        <button className="tab-item" aria-current={tab === 'varieties' ? 'page' : undefined} type="button" onClick={() => openTab('varieties')}>
+          <HomeIcon /><span>工作台</span>
         </button>
-        <button
-          role="tab"
-          aria-selected={tab === 'settings'}
-          className={'tab-item' + (tab === 'settings' ? ' active' : '')}
-          onClick={() => setTab('settings')}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-          <span>设置</span>
+        <button className="tab-item" aria-current={tab === 'ledger' ? 'page' : undefined} type="button" onClick={() => openTab('ledger')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
+          <span>流水</span>
+        </button>
+        <button className="btn btn-primary nav-record" type="button" onClick={() => {
+          const target = active ?? findVariety(lastTradeId) ?? data.varieties[0];
+          if (target) setTrade({ varietyId: target.id });
+          else setCreating(true);
+        }}><span aria-hidden="true">＋</span> {data.varieties.length ? '记成交' : '新增标的'}</button>
+        <button className="tab-item" aria-current={tab === 'settings' ? 'page' : undefined} type="button" onClick={() => openTab('settings')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" /></svg>
+          <span>更多</span>
         </button>
       </nav>
+      {notice && (
+        <div className="trade-notice">
+          <span role="status">{notice.text}</span>
+          {notice.record && <button className="app-text-btn" type="button" onClick={() => undo(notice.record!)}>撤销刚才记录</button>}
+        </div>
+      )}
+      {trade && <RecordTradeSheet varieties={data.varieties} target={trade} onSave={saveTrade} onClose={() => setTrade(null)} />}
+      {creating && <CreateSheet existingNames={data.varieties.map(item => item.name)} onCancel={() => setCreating(false)}
+        onSubmit={form => {
+          const id = genId();
+          upsertVariety({
+            id, name: form.name.trim(), code: form.code.trim(), basePrice: form.basePrice, gridStep: form.gridStep,
+            nets: [{ type: '小网', startGrid: 0, endGrid: 5, anchorGrid: null }], journal: {}, ledger: [],
+          });
+          setCreating(false);
+          openPosition(id, 'config');
+        }} />}
     </div>
+  );
+}
+
+function HomeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M4 12h16m-8-8v16" />
+    </svg>
   );
 }
