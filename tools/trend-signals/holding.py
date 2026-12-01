@@ -134,12 +134,12 @@ def build(rows):
         cap = MAX_POS
         if close[i] < ma250[i] and ma250_up is False:
             cap = 0.50
-        if dd < -0.25:
-            cap = min(cap, 0.45)
-        if dd < -0.35:
-            cap = min(cap, 0.40)
         if dd < -0.50:
             cap = min(cap, 0.40)
+        elif dd < -0.35:
+            cap = min(cap, 0.50)
+        elif dd < -0.25:
+            cap = min(cap, 0.45)
         caps[i] = cap
         positions[i] = min(cap, max(base, p))
 
