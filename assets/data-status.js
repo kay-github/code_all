@@ -50,6 +50,7 @@
       const host = document.querySelector('.eyebrow');
       if (host && !host.querySelector('[data-status-url]')) {
         const element = document.createElement('span');
+        element.className = 'data-status';
         element.dataset.statusUrl = '/tools/fund-dragon-recovery/data/status.json';
         element.hidden = true;
         host.appendChild(element);
