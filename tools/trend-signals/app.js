@@ -339,7 +339,7 @@
     const second = h.addons.filter(a => !a.on && a.level)[1];
     el.innerHTML = `<div class="holding-top">
       <div class="holding-big"><span>策略目标仓位</span><strong>${pct(h.total, 0)}</strong><small>底仓 ${pct(h.base, 0)} · 趋势 ${pct(Math.max(0, h.total - h.base), 0)}</small></div>
-      <div class="holding-block"><b>为什么不是空仓</b><p>目标组合波动 18% ÷ 当前 60 日波动 ${pct(h.vol60, 1)} = ${pct(h.base, 0)} 底仓；底仓是风险预算，不是方向预测。</p><p>当前距 250 日高点 ${pct(h.drawdown52, 1)}，20 日 ${signed(h.ret20)}；深度回撤后保留底仓，等趋势修复再加。</p></div>
+      <div class="holding-block"><b>为什么不是空仓</b><p>目标组合波动 18% ÷ 当前 60 日波动 ${pct(h.vol60, 1)} = ${pct(h.base, 0)} 底仓；底仓是风险预算，不是方向预测。</p><p>当前距 250 日高点 ${pct(h.drawdown52, 1)}，20 日 ${signed(h.ret20)}；深度回撤期总仓位上限 ${pct(h.cap, 0)}，加仓会被上限截断，不是每档都能加满。</p></div>
       <div class="holding-block"><b>${startY}–2026 回测（研究口径）</b><p>年化 ${pct(bt.cagr, 1)} · 最大回撤 ${pct(bt.maxdd, 1)} · 平均仓位 ${pct(bt.exposure, 0)}<br>纯趋势同区间：${pct(pure.cagr, 1)} / ${pct(pure.maxdd, 1)} / ${pct(pure.exposure, 0)}</p><p>持有型用更大的回撤换参与度；不是收益更高的保证。</p></div>
     </div>
     <div class="holding-triggers">
