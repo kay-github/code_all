@@ -9,6 +9,8 @@ const names = {pv: '中证光伏产业指数', optical: '中证全指通信设�
 const chart = byId('chart');
 const mode = byId('chart-mode');
 const range = byId('chart-position');
+const EXTENSIONS = [60, 120, 250];
+let extension = 0;
 let researchData;
 let view;
 
@@ -145,7 +147,9 @@ function draw() {
   }
 
   const tickCount = width > 630 ? 6 : 4;
-  const ticks = aligned ? [min, -60, 0, 20, 60].filter((n, i, list) => n >= min && list.indexOf(n) === i)
+  const alignedTicks = max > 60 ? [min, -60, 0, 60, 120, 250] : [min, -60, 0, 20, 60];
+  const ticks = aligned
+    ? alignedTicks.filter((n, i, list) => n >= min && n <= max && list.indexOf(n) === i)
     : Array.from({length: tickCount + 1}, (_, i) => Math.round(max * i / tickCount));
   ctx.textAlign = 'center';
   for (const x of ticks) {
@@ -210,12 +214,19 @@ function setupChart(event = null) {
   const historical = selected === 'pv2021' || selected === 'pv2022';
   const {phases, horizons, series: allCloses} = researchData;
   const optical = phases.optical;
+  const lowOffset = item => {
+    const closes = allCloses[item.group];
+    return closes.findIndex(row => row[0] === item.low);
+  };
   const peakOffset = item => {
     const closes = allCloses[item.group];
-    return closes.findIndex(row => row[0] === item.peak) - closes.findIndex(row => row[0] === item.low);
+    return closes.findIndex(row => row[0] === item.peak) - lowOffset(item);
   };
   const min = historical ? Math.min(peakOffset(phases[selected]), peakOffset(optical)) : 0;
-  const max = historical ? horizons.at(-1) : allCloses[selected].length - 1;
+  const available = historical
+    ? Math.max(...[phases[selected], optical].map(item => allCloses[item.group].length - 1 - lowOffset(item)))
+    : allCloses[selected].length - 1;
+  const max = historical ? Math.min(EXTENSIONS[extension], available) : available;
   const series = historical
     ? [phases[selected], optical].map(item => chartSeries(item.group, item.name, item.low, peakOffset(item), max))
     : [chartSeries(selected, names[selected], null, min, max)];
@@ -226,7 +237,8 @@ function setupChart(event = null) {
   range.max = max;
   range.value = historical ? Math.min(max, optical.elapsed) : (eventPosition >= 0 ? eventPosition : max);
   const caption = historical
-    ? '低点收盘记作 100，横轴为距各自低点的交易日。通信设备行情截至 ' + researchData.comparisonDate + '。'
+    ? '低点收盘记作 100，横轴为距各自低点的交易日。通信设备行情截至 ' + researchData.comparisonDate + '。' +
+      (max > horizons.at(-1) ? ' 已延伸至 ' + session(max) + '，历史曲线继续使用原研究序列。' : '')
     : '起点 ' + series[0].points[0].date + ' 记作 100，横轴标示实际交易日期。';
   byId('chart-caption').textContent = event
     ? caption + ' 已定位 ' + event.date + ' ' + event.issuer + '，公告窗口 ' + (event.indexBefore ?? '无前值') + ' 至 ' + (event.indexAfter ?? '待后续收盘') + '。'
@@ -239,7 +251,18 @@ function setupChart(event = null) {
     token.classList.toggle('dashed', line.dashed);
   }
   if (historical) {
-    for (const n of [0, ...horizons]) jump(session(n), n);
+    for (const n of [0, ...horizons, ...(max > horizons.at(-1) ? [120, 250].filter(value => value <= max) : [])]) {
+      jump(session(n), n);
+    }
+    const next = EXTENSIONS[Math.min(extension + 1, EXTENSIONS.length - 1)];
+    const toggle = el('button', extension === EXTENSIONS.length - 1 ? '收回到 T+60' : '延伸至 T+' + next, byId('turn-buttons'));
+    toggle.type = 'button';
+    toggle.title = '在 T+60、T+120、T+250 之间切换对照窗口';
+    toggle.setAttribute('aria-pressed', String(extension > 0));
+    toggle.addEventListener('click', () => {
+      extension = extension === EXTENSIONS.length - 1 ? 0 : extension + 1;
+      setupChart(event);
+    });
   } else {
     const phase = phases[selected === 'pv' ? 'pv2022' : 'optical'];
     for (const [label, date] of [['阶段高点', phase.peak], ['阶段低点', phase.low]]) {
