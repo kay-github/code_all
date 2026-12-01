@@ -107,6 +107,27 @@ test('existing configs infer built-in categories without a database rewrite', as
   assert.deepEqual(store.rows.get(CONFIG_KEY).value, saved);
 });
 
+test('retired lottery entries are removed from old configurations and subsequent saves', async () => {
+  const { site, store } = setup();
+  assert.ok(defaults.items.every(item => item.id !== 'ssqTracker'));
+  const active = defaults.items[0];
+  const entries = [
+    active,
+    { ...active, id: 'ssqTracker', url: '/tools/ssq-tracker/' },
+    { ...active, id: 'old-lottery-page', url: 'https://1.688680.xyz/tools/ssq-tracker/index.html' },
+    { ...active, id: 'old-lottery-workspace', url: '/?tool=ssqTracker' },
+    { ...active, id: 'old-lottery-data', url: '/api/health?tool=ssq-tracker' },
+  ];
+  const saved = { ...defaults, items: entries, version: 4 };
+  await store.write(CONFIG_KEY, saved, null);
+  assert.deepEqual((await site.read()).items.map(item => item.id), [active.id]);
+  assert.deepEqual(store.rows.get(CONFIG_KEY).value, saved);
+
+  const session = await site.login(password, 'ip');
+  const result = await site.save(session.token, session.csrf, saved);
+  assert.deepEqual(result.items.map(item => item.id), [active.id]);
+});
+
 test('authorization and concurrent edits prevent unauthorized writes or lost updates', async () => {
   const { site, store } = setup();
   const data = await site.read();

@@ -9,7 +9,10 @@ module.exports = function handler(req, res) {
     return require('../lib/topRadarApi')(req, res);
   }
   if (req.query?.tool === 'ssq-tracker') {
-    return require('../lib/ssqTracker').handle(req, res);
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.statusCode = 410;
+    return res.end(JSON.stringify({ error: '双色球追踪已下线' }));
   }
 
   res.setHeader("Access-Control-Allow-Origin", "*");

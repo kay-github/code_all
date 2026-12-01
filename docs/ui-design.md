@@ -1,6 +1,6 @@
 # 工具站 UI 规范
 
-以 [333 投资理论](../tools/investment-theory/index.html)为数据工作台样板，以 [双色球追踪](../tools/ssq-tracker/index.html)为轻量独立页样板。先确认用户最常看的数据和最常做的操作，再组织页面。
+以 [333 投资理论](../tools/investment-theory/index.html)为数据工作台样板。先确认用户最常看的数据和最常做的操作，再组织页面。
 
 ## 主题与排版
 
