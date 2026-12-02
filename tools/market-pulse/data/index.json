@@ -1,6 +1,6 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-02T12:26:57+08:00",
+  "updated_at": "2026-12-02T12:34:49+08:00",
   "latest": "2026-12-02",
   "count": 10,
   "dates": [
@@ -9,8 +9,8 @@
       "weekday": "周三",
       "am": {
         "label": "午盘休市",
-        "rendered_at": "2026-12-02T12:26:57+08:00",
-        "generated_at": "2026-12-02T12:26:57+08:00",
+        "rendered_at": "2026-12-02T12:34:49+08:00",
+        "generated_at": "2026-12-02T12:34:49+08:00",
         "is_final": false,
         "headline": "指数午盘收红：ETF 在托底",
         "weekday": "周三",
