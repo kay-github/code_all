@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T06:24:10.514454+08:00",
+  "generated_at": "2026-12-03T18:23:32.471215+08:00",
   "groups": {
     "solar": {
       "config": {
@@ -65,23 +65,23 @@
         ]
       },
       "latest": {
-        "basket": 2.5795899146392007,
-        "benchmark": 1990.94,
-        "etf": 0.678,
-        "pe_positive_median": 32.08943785,
-        "pb_median": 1.75449125,
-        "net_profit": -36623041218.59945,
-        "profit_growth_1y": 0.33926460599075536,
-        "drawdown": -0.6581691212472807,
-        "return_20d": -0.09156647499966708,
-        "return_60d": -0.15701473001907973,
-        "return_120d": -0.4067301754784083,
-        "breadth_ma60": 0.25,
-        "pb_percentile_3y": 12.566137566137566,
-        "pe_percentile_3y": 66.13756613756614,
+        "basket": 2.470889842001544,
+        "benchmark": 1965.42,
+        "etf": 0.667,
+        "pe_positive_median": 31.54985898,
+        "pb_median": 1.737193615,
+        "net_profit": -36623041210.48705,
+        "profit_growth_1y": 0.3392646061953275,
+        "drawdown": -0.6725733647820178,
+        "return_20d": -0.24566068410975073,
+        "return_60d": -0.10982850039932279,
+        "return_120d": -0.39559627438354616,
+        "breadth_ma60": 0.16666666666666666,
+        "pb_percentile_3y": 10.052910052910052,
+        "pe_percentile_3y": 65.74074074074075,
         "heat": null
       },
-      "latest_date": "2026-11-30",
+      "latest_date": "2026-12-03",
       "phase": "deep_pullback",
       "phase_label": "深调观察",
       "heat_score": 0.0,
@@ -38109,8 +38109,8 @@
           "etf": 0.678,
           "pe_positive_median": 32.08943785,
           "pb_median": 1.75449125,
-          "net_profit": -36623041218.59945,
-          "profit_growth_1y": 0.33926460599075536,
+          "net_profit": -36623041218.57518,
+          "profit_growth_1y": 0.3392646059898681,
           "drawdown": -0.6581691212472807,
           "return_20d": -0.09156647499966708,
           "return_60d": -0.15701473001907973,
@@ -38118,6 +38118,60 @@
           "breadth_ma60": 0.25,
           "pb_percentile_3y": 12.566137566137566,
           "pe_percentile_3y": 66.13756613756614,
+          "heat": null
+        },
+        {
+          "date": "2026-12-01",
+          "basket": 2.501056039017407,
+          "benchmark": 1953.25,
+          "etf": 0.664,
+          "pe_positive_median": 31.18393767,
+          "pb_median": 1.7470924650000001,
+          "net_profit": -36623041199.54976,
+          "profit_growth_1y": 0.33926460565499617,
+          "drawdown": -0.6685759318660178,
+          "return_20d": -0.15190854027583878,
+          "return_60d": -0.1395764924972479,
+          "return_120d": -0.3941790020803905,
+          "breadth_ma60": 0.16666666666666666,
+          "pb_percentile_3y": 11.507936507936508,
+          "pe_percentile_3y": 65.47619047619048,
+          "heat": null
+        },
+        {
+          "date": "2026-12-02",
+          "basket": 2.493139719049442,
+          "benchmark": 1968.15,
+          "etf": 0.67,
+          "pe_positive_median": 31.74212271,
+          "pb_median": 1.74550634,
+          "net_profit": -36623041198.89231,
+          "profit_growth_1y": 0.3392646056618258,
+          "drawdown": -0.6696249523307748,
+          "return_20d": -0.1992337793914566,
+          "return_60d": -0.13261633443077148,
+          "return_120d": -0.36645897740418554,
+          "breadth_ma60": 0.16666666666666666,
+          "pb_percentile_3y": 11.11111111111111,
+          "pe_percentile_3y": 65.87301587301587,
+          "heat": null
+        },
+        {
+          "date": "2026-12-03",
+          "basket": 2.470889842001544,
+          "benchmark": 1965.42,
+          "etf": 0.667,
+          "pe_positive_median": 31.54985898,
+          "pb_median": 1.737193615,
+          "net_profit": -36623041210.48705,
+          "profit_growth_1y": 0.3392646061953275,
+          "drawdown": -0.6725733647820178,
+          "return_20d": -0.24566068410975073,
+          "return_60d": -0.10982850039932279,
+          "return_120d": -0.39559627438354616,
+          "breadth_ma60": 0.16666666666666666,
+          "pb_percentile_3y": 10.052910052910052,
+          "pe_percentile_3y": 65.74074074074075,
           "heat": null
         }
       ],
@@ -38176,15 +38230,15 @@
           {
             "stage": "低点至最新",
             "start": "2025-04-09",
-            "end": "2026-11-30",
-            "basket_return": 0.07196086583115835,
-            "benchmark_return": 0.05138807475589213,
-            "etf_return": 0.07448494453248822,
-            "net_profit_change": 1.0669649470146378,
+            "end": "2026-12-03",
+            "basket_return": 0.026790033320414297,
+            "benchmark_return": 0.03791131319212315,
+            "etf_return": 0.057052297939778285,
+            "net_profit_change": 1.0669649465567832,
             "pb_start": 1.819557375,
-            "pb_end": 1.75449125,
+            "pb_end": 1.737193615,
             "pe_start": 35.6580955,
-            "pe_end": 32.08943785,
+            "pe_end": 31.54985898,
             "max_drawdown": -0.5915611306644545
           }
         ],
@@ -38332,7 +38386,7 @@
               "symbol": "sz002459",
               "price_return": 0.12028677642060548,
               "eps_return": -0.5557653188525844,
-              "multiple_return": 1.5218354711230826,
+              "multiple_return": 1.521835471123083,
               "pe_start": 79.33813553,
               "pe_end": 35.24475134
             },
@@ -38458,19 +38512,19 @@
             },
             {
               "symbol": "sz300274",
-              "price_return": -0.3060649052832579,
-              "eps_return": -0.8112370973771146,
-              "multiple_return": 2.6762260225628154,
+              "price_return": -0.3451472727110493,
+              "eps_return": -0.8218682084930705,
+              "multiple_return": 2.6762260220319876,
               "pe_start": 104.43201448,
-              "pe_end": 19.71289018
+              "pe_end": 18.60266183
             },
             {
               "symbol": "sz300724",
-              "price_return": -0.7372670492053014,
-              "eps_return": -0.663897307894432,
-              "multiple_return": -0.21829560736700182,
+              "price_return": -0.7416848626415478,
+              "eps_return": -0.6695488220050252,
+              "multiple_return": -0.21829560746071697,
               "pe_start": 95.47509914,
-              "pe_end": 32.08943785
+              "pe_end": 31.54985898
             },
             {
               "symbol": "sz301269",
@@ -38478,8 +38532,8 @@
             }
           ]
         },
-        "latest_date": "2026-11-30",
-        "benchmark_peak_to_latest": -0.662125331351166
+        "latest_date": "2026-12-03",
+        "benchmark_peak_to_latest": -0.6664562310989828
       },
       "validation": {
         "hot": {
@@ -38488,9 +38542,9 @@
           "loss_rate_60d": 0.35526315789473684
         },
         "normal": {
-          "n": 1235,
-          "median_forward_max_dd_60d": -0.1452468868624226,
-          "loss_rate_60d": 0.48663967611336034
+          "n": 1238,
+          "median_forward_max_dd_60d": -0.1451324865538126,
+          "loss_rate_60d": 0.48546042003231016
         }
       }
     },
@@ -38558,26 +38612,26 @@
         ]
       },
       "latest": {
-        "basket": 24.82624804824759,
-        "benchmark": 13722.81,
-        "etf": 1.123,
-        "pe_positive_median": 67.58027469,
-        "pb_median": 8.13983182,
-        "net_profit": 48733912835.886696,
-        "profit_growth_1y": 1.3169376606694954,
-        "drawdown": -0.5633055916453078,
-        "return_20d": 0.13984816907388398,
-        "return_60d": -0.38628910254597215,
-        "return_120d": -0.5372711825959584,
+        "basket": 23.69893780601614,
+        "benchmark": 13569.91,
+        "etf": 1.125,
+        "pe_positive_median": 67.72566465,
+        "pb_median": 8.40789995,
+        "net_profit": 48733912836.10611,
+        "profit_growth_1y": 1.3169376608035486,
+        "drawdown": -0.5831350108272448,
+        "return_20d": 0.16619899281253048,
+        "return_60d": -0.38709244029455936,
+        "return_120d": -0.5381952344604624,
         "breadth_ma60": 0.0,
-        "pb_percentile_3y": 61.904761904761905,
-        "pe_percentile_3y": 60.58201058201058,
+        "pb_percentile_3y": 62.83068783068783,
+        "pe_percentile_3y": 60.84656084656085,
         "heat": null
       },
-      "latest_date": "2026-11-30",
+      "latest_date": "2026-12-03",
       "phase": "deep_pullback",
       "phase_label": "深调观察",
-      "heat_score": 15.026455026455029,
+      "heat_score": 15.849500293944736,
       "history": [
         {
           "date": "2018-01-02",
@@ -77476,6 +77530,60 @@
           "pb_percentile_3y": 61.904761904761905,
           "pe_percentile_3y": 60.58201058201058,
           "heat": null
+        },
+        {
+          "date": "2026-12-01",
+          "basket": 23.28603173325298,
+          "benchmark": 13246.77,
+          "etf": 1.13,
+          "pe_positive_median": 63.33348337,
+          "pb_median": 7.83844779,
+          "net_profit": 48733912835.96267,
+          "profit_growth_1y": 1.3169376607504284,
+          "drawdown": -0.5903980403756866,
+          "return_20d": 0.2067494968848138,
+          "return_60d": -0.4242739899733645,
+          "return_120d": -0.5455377690715683,
+          "breadth_ma60": 0.0,
+          "pb_percentile_3y": 61.50793650793651,
+          "pe_percentile_3y": 52.64550264550265,
+          "heat": null
+        },
+        {
+          "date": "2026-12-02",
+          "basket": 23.672696254669525,
+          "benchmark": 13589.79,
+          "etf": 1.126,
+          "pe_positive_median": 64.44692086,
+          "pb_median": 8.263657389999999,
+          "net_profit": 48733912828.09046,
+          "profit_growth_1y": 1.3169376603858467,
+          "drawdown": -0.5835966004608193,
+          "return_20d": 0.10764700148150319,
+          "return_60d": -0.40206384043383003,
+          "return_120d": -0.5122584000567187,
+          "breadth_ma60": 0.0,
+          "pb_percentile_3y": 61.904761904761905,
+          "pe_percentile_3y": 54.761904761904766,
+          "heat": null
+        },
+        {
+          "date": "2026-12-03",
+          "basket": 23.69893780601614,
+          "benchmark": 13569.91,
+          "etf": 1.125,
+          "pe_positive_median": 67.72566465,
+          "pb_median": 8.40789995,
+          "net_profit": 48733912836.10611,
+          "profit_growth_1y": 1.3169376608035486,
+          "drawdown": -0.5831350108272448,
+          "return_20d": 0.16619899281253048,
+          "return_60d": -0.38709244029455936,
+          "return_120d": -0.5381952344604624,
+          "breadth_ma60": 0.0,
+          "pb_percentile_3y": 62.83068783068783,
+          "pe_percentile_3y": 60.84656084656085,
+          "heat": null
         }
       ],
       "quality": {
@@ -77519,16 +77627,16 @@
           {
             "stage": "低点至最新",
             "start": "2026-11-23",
-            "end": "2026-11-30",
-            "basket_return": 0.33734128656820794,
-            "benchmark_return": 0.19928529542083928,
-            "etf_return": -0.00619469026548658,
-            "net_profit_change": -1.1889877971071883e-10,
+            "end": "2026-12-03",
+            "basket_return": 0.2766152949976153,
+            "benchmark_return": 0.1859228192465101,
+            "etf_return": -0.004424778761061843,
+            "net_profit_change": -1.1439649227895643e-10,
             "pb_start": 6.6267319350000005,
-            "pb_end": 8.13983182,
+            "pb_end": 8.40789995,
             "pe_start": 50.55971058,
-            "pe_end": 67.58027469,
-            "max_drawdown": 0.0
+            "pe_end": 67.72566465,
+            "max_drawdown": -0.062039834291566565
           }
         ],
         "decomposition": {
@@ -77711,7 +77819,7 @@
               "symbol": "sz301205",
               "price_return": -0.6434732272069464,
               "eps_return": -0.24675761976611255,
-              "multiple_return": -0.5266772261508318,
+              "multiple_return": -0.5266772261508317,
               "pe_start": 514.06158432,
               "pe_end": 387.21297136
             }
@@ -77805,7 +77913,7 @@
               "symbol": "sz301205",
               "price_return": -0.6434732272069464,
               "eps_return": -0.24675761976611255,
-              "multiple_return": -0.5266772261508318,
+              "multiple_return": -0.5266772261508317,
               "pe_start": 514.06158432,
               "pe_end": 387.21297136
             }
@@ -77813,51 +77921,51 @@
           "latest": [
             {
               "symbol": "sh603083",
-              "price_return": -0.5581806307863701,
-              "eps_return": -0.7875307921311873,
-              "multiple_return": 1.0794512938855,
+              "price_return": -0.5451576965925242,
+              "eps_return": -0.78126811397091,
+              "multiple_return": 1.0794512938410108,
               "pe_start": 273.68070754,
-              "pe_end": 58.14872314
+              "pe_end": 59.86269733
             },
             {
               "symbol": "sh688048",
-              "price_return": -0.6587596197374378,
-              "eps_return": -0.7823241490628884,
-              "multiple_return": 0.5676538246824145,
+              "price_return": -0.6426437301946583,
+              "eps_return": -0.7720438886596928,
+              "multiple_return": 0.5676538246954821,
               "pe_start": 2308.04890532,
-              "pe_end": 502.40650947
+              "pe_end": 526.13385324
             },
             {
               "symbol": "sh688205",
-              "price_return": -0.5316444160933157,
-              "eps_return": -0.6337319854347957,
-              "multiple_return": 0.2787236812438232,
+              "price_return": -0.5139654622499659,
+              "eps_return": -0.6199065170254838,
+              "multiple_return": 0.27872368120192403,
               "pe_start": 456.11055939,
-              "pe_end": 167.05870901
+              "pe_end": 173.36465114
             },
             {
               "symbol": "sh688498",
-              "price_return": -0.5645677694770544,
-              "eps_return": -0.8602639844606648,
-              "multiple_return": 2.116105957668248,
+              "price_return": -0.5618836712913554,
+              "eps_return": -0.8594026215200263,
+              "multiple_return": 2.116105957630276,
               "pe_start": 655.64088418,
-              "pe_end": 91.61664478
+              "pe_end": 92.18138954
             },
             {
               "symbol": "sz000988",
-              "price_return": -0.591139532204171,
-              "eps_return": -0.6172960732929031,
-              "multiple_return": 0.06834667549348405,
+              "price_return": -0.5491992164995967,
+              "eps_return": -0.5780388577493254,
+              "multiple_return": 0.06834667546850981,
               "pe_start": 102.70688265,
-              "pe_end": 39.30632729
+              "pe_end": 43.33831352
             },
             {
               "symbol": "sz002281",
-              "price_return": -0.633229920716994,
-              "eps_return": -0.7489572105568936,
-              "multiple_return": 0.4609863127183209,
+              "price_return": -0.5262170132904362,
+              "eps_return": -0.6757101811520293,
+              "multiple_return": 0.46098631277621616,
               "pe_start": 208.84301854,
-              "pe_end": 52.42853393
+              "pe_end": 67.72566465
             },
             {
               "symbol": "sz002902",
@@ -77865,48 +77973,48 @@
             },
             {
               "symbol": "sz300308",
-              "price_return": -0.5974996407529818,
-              "eps_return": -0.7548818260607717,
-              "multiple_return": 0.6420665704975819,
+              "price_return": -0.6338478759047352,
+              "eps_return": -0.7770174908712799,
+              "multiple_return": 0.642066570718772,
               "pe_start": 98.72990844,
-              "pe_end": 24.20049487
+              "pe_end": 22.01504271
             },
             {
               "symbol": "sz300394",
-              "price_return": -0.5218613641022638,
-              "eps_return": -0.6065330176966375,
-              "multiple_return": 0.21519379618260315,
+              "price_return": -0.5359475210120948,
+              "eps_return": -0.6181247135786851,
+              "multiple_return": 0.21519379621734913,
               "pe_start": 171.75589752,
-              "pe_end": 67.58027469
+              "pe_end": 65.58933256
             },
             {
               "symbol": "sz300502",
-              "price_return": -0.6062179560680765,
-              "eps_return": -0.7097838679812152,
-              "multiple_return": 0.3568578741392474,
+              "price_return": -0.6492325836623041,
+              "eps_return": -0.7414855136243252,
+              "multiple_return": 0.35685787382900735,
               "pe_start": 79.25604173,
-              "pe_end": 23.00138187
+              "pe_end": 20.48883492
             },
             {
               "symbol": "sz300570",
-              "price_return": -0.5314989701138704,
-              "eps_return": -0.6008973004573619,
-              "multiple_return": 0.17388589559283907,
+              "price_return": -0.4943064785667094,
+              "eps_return": -0.5692140749295027,
+              "multiple_return": 0.17388589553044187,
               "pe_start": 205.5876585,
-              "pe_end": 82.0505895
+              "pe_end": 88.56426965
             },
             {
               "symbol": "sz301205",
-              "price_return": -0.5775976845151953,
-              "eps_return": -0.10758083316642875,
-              "multiple_return": -0.5266772261474981,
+              "price_return": -0.5652387843704776,
+              "eps_return": -0.08146989825236506,
+              "multiple_return": -0.5266772261438932,
               "pe_start": 514.06158432,
-              "pe_end": 458.75841078
+              "pe_end": 472.18103935
             }
           ]
         },
-        "latest_date": "2026-11-30",
-        "benchmark_peak_to_latest": -0.5185293170340461
+        "latest_date": "2026-12-03",
+        "benchmark_peak_to_latest": -0.5238938792064799
       },
       "validation": {
         "hot": {
@@ -77915,9 +78023,9 @@
           "loss_rate_60d": 0.47294938917975565
         },
         "normal": {
-          "n": 1028,
-          "median_forward_max_dd_60d": -0.10404275206640595,
-          "loss_rate_60d": 0.38132295719844356
+          "n": 1031,
+          "median_forward_max_dd_60d": -0.10275012493267666,
+          "loss_rate_60d": 0.3802133850630456
         }
       }
     }
