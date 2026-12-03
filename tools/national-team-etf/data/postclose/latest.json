@@ -3,14 +3,14 @@
   "stage_label": "盘后早值",
   "confidence": "provisional",
   "confidence_note": "早值级：T 日收盘初值，供应商换手率反推，可能被事后修订，不可作定稿",
-  "business_date": "2026-12-02",
-  "generated_at": "2026-12-02T20:38:44+08:00",
-  "build_id": "20261202T203816_0800_08402d0020",
-  "built_at": "2026-12-02T20:38:16+08:00",
-  "pending_review": false,
-  "superseded_by": "20261203T103340_0800_048491af44",
+  "business_date": "2026-12-03",
+  "generated_at": "2026-12-03T17:03:35+08:00",
+  "build_id": "20261203T170308_0800_aa47af2bfa",
+  "built_at": "2026-12-03T17:03:08+08:00",
+  "pending_review": true,
+  "superseded_by": null,
   "primary": "vendor",
-  "primary_net_yi": -17.556735008653614,
+  "primary_net_yi": -18.590750962842307,
   "primary_label": "供应商反推净申赎（低置信）",
   "official": {
     "disclosure_stage": "初值或不完整",
@@ -33,13 +33,13 @@
     }
   },
   "vendor": {
-    "net_yi": -17.556735008653614,
-    "net_low_yi": -78.80767145135165,
-    "net_high_yi": 43.63457055371196,
+    "net_yi": -18.590750962842307,
+    "net_low_yi": -95.7543475036327,
+    "net_high_yi": 58.95105142668457,
     "valid_members": 15,
     "expected_members": 15,
     "complete": false,
-    "amount_yi": 717.99,
+    "amount_yi": 479.88,
     "reliable": false,
     "reasons": [
       "供应商换手率反推，分母口径未经验证",
@@ -47,9 +47,9 @@
     ]
   },
   "inventory": {
-    "total_units": 7.259158744767172,
-    "net_added_units": 4.782912877644834,
-    "current_ratio": 0.7259158744767171,
+    "total_units": 7.237994111105676,
+    "net_added_units": 4.76174824398334,
+    "current_ratio": 0.7237994111105677,
     "complete": true,
     "provisional": true,
     "comparable": true,
@@ -58,12 +58,12 @@
   "flattened": {
     "count": 0,
     "members": [],
-    "near_count": 8,
-    "ratio_median": 0.999543,
+    "near_count": 5,
+    "ratio_median": 0.99883,
     "note": "严格抹平按 1±1e-05 判定；near_count 为 1±0.001 的宽口径，含真实小额申赎"
   },
   "revision_risk": "T 日换手率分母可能仍是昨收份额，收盘后才换成当日登记份额；11-13 实测 94/254 只被修订，核心15由 −24.9 亿修正为 −123.7 亿。本页早值不能当定稿，也不能据此判断国家队当日买卖。",
-  "next_step": "已由权威构建 20261203T103340_0800_048491af44 复核替代；初值保留用于回看当时的判断依据",
+  "next_step": "19:30 交易所T日份额披露后重跑晚间值；次晨复核后发布权威版本",
   "complete_total_policy": "覆盖不足时不展示核心15只完整合计，缺口不补0",
   "identity": "I0 当日买卖主体未确认",
   "limitation": "盘后值只反映 T 日收盘口径的通道变化，不能归属到国家队实名账户"
