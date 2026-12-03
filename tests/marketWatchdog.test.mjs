@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import {
+  beijing, classify, completedThrough, marketExpected, previousWorkday, shiftDay,
+} from '../scripts/market-watchdog.mjs';
+
+// 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
+
+test('收盘完成线 15:15：之前算上一交易日，之后算当天', () => {
+  // 北京 2026-12-03 14:00
+  assert.equal(completedThrough(new Date('2026-12-03T06:00:00Z')), '2026-12-02');
+  // 北京 2026-12-03 15:20
+  assert.equal(completedThrough(new Date('2026-12-03T07:20:00Z')), '2026-12-03');
+  // 北京 2026-12-03 23:59
+  assert.equal(completedThrough(new Date('2026-12-03T15:59:00Z')), '2026-12-03');
+});
+
+test('收盘完成线跨周末：周六也算周五已完成', () => {
+  // 北京 2026-12-05 10:00（周六）
+  assert.equal(completedThrough(new Date('2026-12-05T02:00:00Z')), '2026-12-04');
+});
+
+test('previousWorkday 跳过周末但保留工作日', () => {
+  assert.equal(previousWorkday('2026-12-03'), '2026-12-03');
+  assert.equal(previousWorkday('2026-12-06'), '2026-12-04'); // 周日 → 周五
+  assert.equal(previousWorkday('2026-12-07'), '2026-12-07'); // 周一
+});
+
+test('周一盘前应更新日是上周五', () => {
+  // 北京 2026-12-07 08:05（周一）
+  assert.equal(marketExpected(new Date('2026-12-07T00:05:00Z')), '2026-12-04');
+});
+
+test('classify：已是最新优先于时间窗', () => {
+  const now = new Date('2026-12-03T10:00:00Z'); // 北京 18:00
+  assert.equal(classify({ expected: '2026-12-03', asOf: '2026-12-03', ready: '21:00', now }), 'current');
+});
+
+test('classify：落后但没到可期待时间 → pending_source', () => {
+  const now = new Date('2026-12-03T10:00:00Z'); // 北京 18:00
+  assert.equal(classify({ expected: '2026-12-03', asOf: '2026-12-02', ready: '22:30', now }), 'pending_source');
+});
+
+test('classify：落后且已过可期待时间 → stale', () => {
+  const now = new Date('2026-12-03T14:40:00Z'); // 北京 22:40
+  assert.equal(classify({ expected: '2026-12-03', asOf: '2026-12-02', ready: '22:30', now }), 'stale');
+});
+
+test('classify：次日早间仍能捕获昨天没更新的任务', () => {
+  // 北京 2026-12-04 08:05，expected 落到 12-03，ready 15:45 早已过期
+  const now = new Date('2026-12-04T00:05:00Z');
+  const expected = marketExpected(now);
+  assert.equal(expected, '2026-12-03');
+  assert.equal(classify({ expected, asOf: '2026-12-02', ready: '15:45', now }), 'stale');
+});
+
+test('classify：缺数据日 → missing，不误判成落后', () => {
+  const now = new Date('2026-12-03T10:00:00Z');
+  assert.equal(classify({ expected: '2026-12-03', asOf: null, ready: '15:45', now }), 'missing');
+});
+
+test('classify：force 可越过时间窗，用于手动补跑', () => {
+  const now = new Date('2026-12-03T02:00:00Z'); // 北京 10:00
+  assert.equal(classify({ expected: '2026-12-03', asOf: '2026-12-02', ready: '22:30', now, force: true }), 'stale');
+});
+
+test('beijing 与 shiftDay 的日期算术', () => {
+  assert.equal(shiftDay('2026-12-03', -1), '2026-12-02');
+  assert.equal(shiftDay('2026-12-31', 1), '2027-01-01');
+  // 北京 2026-12-03 19:17
+  const { day, time, hour } = beijing(new Date('2026-12-03T11:17:00Z'));
+  assert.equal(day, '2026-12-03');
+  assert.equal(time, '19:17');
+  assert.equal(hour, 19);
+});

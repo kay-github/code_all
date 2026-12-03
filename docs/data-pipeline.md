@@ -120,11 +120,24 @@ return { status: 'published', asOf: snapshot.asOf }
 
 | 触发器 | 角色 | 建议时点 | 失败影响 |
 | --- | --- | --- | --- |
+| Market watchdog | 兜底巡检 + 告警 | 每小时 :05；23:17、08:35 检查点 | 无，读时补刷兜底 |
 | Vercel Cron | 预热 | 22:00、22:30；08:00 | 无，读时补刷兜底 |
-| GitHub schedule | 兜底 | 保留现有 cron | 无，允许延迟 |
+| GitHub schedule | 主触发（不可靠） | 保留现有 cron | 无，允许延迟 |
 | 页面读时 | 最终兜底 | 请求触发 + 10 分钟锁 | 用户看到 `refreshing` |
 
 Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 调用 `workflow_dispatch` 代替，不把准点当成正确性依赖。
+
+### Market watchdog（2026-12-03 落地）
+
+`scripts/market-watchdog.mjs` + `.github/workflows/market-watchdog.yml`，解决“任务整天没跑却没人知道”的问题。
+
+- **判定只看已发布数据**：逐项读取线上数据日，与 `previousWorkday(completedThrough(now))` 比较；不重算行情，因此不会和数据 writer 抢写。
+- **每小时一次**：GitHub schedule 延迟 9–18 小时，24 次机会里任意一次跑起来即可覆盖全部 12 个任务；单点窗口必然被整段跳过，这是之前反复复发的根因。
+- **定点补跑**：落后任务用 `workflow_dispatch` 叫醒对应 workflow；幂等由各任务自己的 `expected` 闸门保证，重复触发最多返回 `current`。补跑只在 15:45–23:45 与 07:50–10:45 两个窗口内发生，避免半夜空耗额度。
+- **区分合法等待**：双龙 22:30 前、ETF 正式值 T+1 上午、估值源收盘后延迟发布，都判为 `pending_source` 而不是故障；333 估值、光通信周期标为软指标，只报告不补跑、抓取抖动不告警。
+- **告警**：23:17、08:35 两个检查点汇总 Pushplus；其余时段只写日志。巡检本身不向仓库提交文件（避免巡检触发整站部署），报告留在 Actions 产物 `market-watchdog-log`。
+- **大快照只读头部**：跌幅榜 JSON 约 3.5MB，用 `Range` 读前 8KB 取 `data_date`，2 秒内完成；Range 不可用时回退全量。
+
 
 ## 6. 数据字典
 
@@ -175,6 +188,7 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 
 ### P1（1 周）
 
+- [x] 巡检与补跑：`scripts/market-watchdog.mjs` 每小时比对 12 个任务的已发布数据日，落后即 `workflow_dispatch` 叫醒，23:17/08:35 汇总 Pushplus（见 §5 Market watchdog）。
 - [ ] 趋势、跌幅榜、主升浪迁 Node 现算 + Blob；Vercel Cron 预热。
 - [ ] 板块轮动：GET 加读时补刷，复用现有 `refreshStoredSnapshot`。
 - [ ] pulse 收盘：保持 20:45 前发布，补 `status.json`；history 跟随。
@@ -198,9 +212,10 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 
 1. 看页面 badge：`source_pending` 等源；`refreshing` 超过 15 分钟查锁；`failed` 看 `status.error`。
 2. 看 GitHub Actions run 和 Vercel Function logs；Actions 日志无 token 时用仓库网页。
-3. 手动补跑：`POST /api/jobs?job=...`（带 secret）或 `workflow_dispatch`。
-4. 源不可用：切备用源；仍失败保留上一版，不发布半成品。
-5. 页面仍旧：确认 Vercel deployment `Ready`；确认数据写的是 Blob 而不是仓库 JSON。
+3. 手动补跑：`workflow_dispatch`（推荐），或在 Actions 里跑一次 Market watchdog 并勾选 `force`；`POST /api/jobs?job=...` 仍是目标态，尚未实现。
+4. 巡检报告：Actions 产物 `market-watchdog-log`（保留 7 天），每行给出 `asOf`、`expected`、判定和动作。
+5. 源不可用：切备用源；仍失败保留上一版，不发布半成品。
+6. 页面仍旧：确认 Vercel deployment `Ready`；确认数据写的是 Blob 而不是仓库 JSON。
 
 ## 9. 边界与风险
 

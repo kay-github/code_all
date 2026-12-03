@@ -1,0 +1,63 @@
+name: Market watchdog
+
+# 巡检只负责“发现落后”和“叫醒任务”，不重算行情：
+# 补跑的安全边界由各任务自己的 expected 闸门保证，重复触发最多返回 current。
+#
+# 每小时一次是刻意的：GitHub schedule 实测延迟 9–18 小时，单点窗口必然被整段跳过；
+# 24 次机会里任意一次真正跑起来，就能覆盖全部 12 个任务。
+# 本工作流不向仓库提交任何文件，避免巡检本身触发整站部署；报告只留 Actions 产物。
+
+on:
+  schedule:
+    - cron: '5 * * * *'        # 每小时 :05（北京），巡检 + 按需补跑
+    - cron: '17 15 * * 1-5'    # 北京 23:17 检查点，汇总推送
+    - cron: '35 0 * * 1-6'     # 北京 08:35 检查点，汇总推送
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: 无论是否检查点都推送结果
+        type: boolean
+        default: true
+      force:
+        description: 忽略补跑时间窗，立即叫醒
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: market-watchdog
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Test watchdog rules
+        run: node --test tests/marketWatchdog.test.mjs
+
+      - name: Scan published data ages and refill behind jobs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          NOTIFY: ${{ (github.event_name == 'workflow_dispatch' && inputs.notify) || github.event.schedule == '17 15 * * 1-5' || github.event.schedule == '35 0 * * 1-6' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: node scripts/market-watchdog.mjs
+
+      - name: Retain scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-watchdog-log
+          path: market-watchdog-report.json
+          retention-days: 7
+          if-no-files-found: warn

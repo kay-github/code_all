@@ -12,3 +12,6 @@ venv/
 node_modules/
 
 .env*.local
+
+# 巡检脚本每轮生成的报告，只作为 Actions 产物保留
+market-watchdog-report.json

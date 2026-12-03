@@ -1,0 +1,369 @@
+#!/usr/bin/env node
+/**
+ * 行情数据时效巡检与定点补跑。
+ *
+ * 设计边界（对应 docs/data-pipeline.md）：
+ *   - 只判断“已发布的数据是否落后于应更新交易日”，不重算行情。
+ *   - 落后就通过 workflow_dispatch 叫醒对应任务，幂等由各任务自己的 expected 闸门保证。
+ *   - 不向仓库提交任何文件，避免日常巡检触发整站部署；报告只上传为 Actions 产物。
+ *   - 23 点、次日 8 点两个检查点推送 Pushplus；其余时段只在日志里记录。
+ *
+ * 用法：
+ *   node scripts/market-watchdog.mjs            # 巡检，必要时补跑
+ *   node scripts/market-watchdog.mjs --dry-run  # 只巡检，不补跑、不推送
+ *   node scripts/market-watchdog.mjs --force    # 忽略时间窗，立即巡检并推送
+ */
+
+import { writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+const BASE = (process.env.MARKET_BASE || 'https://1.688680.xyz').replace(/\/$/, '');
+const REPO = process.env.GITHUB_REPOSITORY || 'kay-github/code_all';
+const TOKEN = process.env.GITHUB_TOKEN || '';
+const PUSHPLUS = process.env.PUSHPLUS_TOKEN || '';
+const REPORT = 'market-watchdog-report.json';
+
+const argv = new Set(process.argv.slice(2));
+const DRY_RUN = argv.has('--dry-run') || process.env.DRY_RUN === 'true' || !TOKEN;
+// FORCE 只负责“越过补跑时间窗”，NOTIFY 只负责“这一轮一定要推送”，两者互不代偿。
+const FORCE = argv.has('--force') || process.env.FORCE === 'true';
+const NOTIFY = argv.has('--notify') || process.env.NOTIFY === 'true';
+
+const DAY = 86_400_000;
+const clock = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short',
+});
+
+function beijing(now = new Date()) {
+  const [day, time] = clock.format(now).split(' ');
+  return { day, time, hour: Number(time.slice(0, 2)), minutes: Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5)) };
+}
+
+const shiftDay = (date, days) => new Date(Date.parse(date + 'T00:00:00Z') + days * DAY).toISOString().slice(0, 10);
+
+function isWorkday(date) {
+  const day = new Date(date + 'T00:00:00Z').getUTCDay();
+  return day !== 0 && day !== 6;
+}
+
+function previousWorkday(from) {
+  let date = from;
+  while (!isWorkday(date)) date = shiftDay(date, -1);
+  return date;
+}
+
+// 与 lib/sectorRotation.js 保持同一口径：15:15 之后才算当天收盘完成。
+function completedThrough(now = new Date()) {
+  const { day, minutes } = beijing(now);
+  return minutes >= 15 * 60 + 15 ? day : shiftDay(day, -1);
+}
+
+const marketExpected = (now = new Date()) => previousWorkday(completedThrough(now));
+
+/**
+ * 每个任务一条：
+ *   pick   —— 从已发布 JSON 里取数据日（返回 YYYY-MM-DD 或 null）
+ *   ready  —— 该数据日的可期待时刻（北京时间），早于它不判落后
+ *   offset —— 业务日比行情日晚几个工作日（ETF 正式值 T+1 披露）
+ *   soft   —— 只报告、不补跑（依赖第三方发布节奏）
+ */
+const JOBS = [
+  {
+    key: 'trend', label: '趋势买卖点', path: '/trend',
+    url: '/tools/trend-signals/data/meta.json',
+    pick: data => data?.data_date, ready: '15:45',
+    workflow: 'trend-signals-daily.yml',
+  },
+  {
+    key: 'main-wave', label: '主升浪发现器', path: '/wave',
+    url: '/tools/trend-signals/data/main-wave-status.json',
+    pick: data => data?.asOf, ready: '15:45',
+    workflow: 'trend-signals-daily.yml',
+  },
+  {
+    key: 'sector-rotation', label: 'A股板块轮动', path: '/tools/sector-rotation/',
+    url: '/api/investment-market?view=sector-rotation',
+    pick: data => data?.asOf, ready: '16:50',
+    workflow: 'sector-rotation.yml',
+  },
+  {
+    key: 'pulse', label: '资金面（收盘版）', path: '/pulse',
+    url: '/tools/market-pulse/data/latest.json',
+    pick: data => data?.date, ready: '21:00',
+    workflow: 'market-pulse-daily.yml',
+  },
+  {
+    key: 'optical-decline', label: '光通信跌幅榜', path: '/txdp',
+    url: '/tools/optical-decline-board/' + encodeURIComponent('光通信跌幅榜_数据.json'),
+    head: /"data_date":"(\d{4}-\d{2}-\d{2})"/, ready: '16:10',
+    workflow: 'optical-daily.yml',
+  },
+  {
+    key: 'top-radar', label: '逃顶雷达', path: '/taoding',
+    url: '/apps/top-radar/data/summary.json',
+    pick: data => data?.escape_reference?.as_of, ready: '17:10',
+    workflow: 'top-radar-daily.yml',
+  },
+  {
+    key: 'mirror', label: '周期镜像', path: '/mirror',
+    url: '/tools/cycle-mirror/data/mirror.json',
+    pick: data => data?.meta?.trade_date, ready: '17:10',
+    workflow: 'cycle-mirror-daily.yml',
+  },
+  {
+    key: 'industry-heat', label: '产业温度计', path: '/industry-heat',
+    url: '/tools/industry-heat/data/monitor.json',
+    pick: data => {
+      const dates = Object.values(data?.groups || {}).map(group => group?.date).filter(Boolean).sort();
+      return dates.length ? dates[0] : null; // 取最旧的一组，任一组落后就算落后
+    },
+    ready: '17:10',
+    workflow: 'industry-heat-daily.yml',
+  },
+  {
+    key: 'national-team', label: '国家队 ETF（正式值）', path: '/gjd',
+    url: '/tools/national-team-etf/data/release.json',
+    pick: data => data?.business_date, ready: '10:40', offset: -1,
+    workflow: 'market-trackers.yml', inputs: { task: 'etf-final' },
+  },
+  {
+    key: 'fund-dragon', label: '光模块双龙', path: '/jjhc',
+    url: '/tools/fund-dragon-recovery/data/status.json',
+    pick: data => data?.asOf, ready: '22:30',
+    workflow: 'market-trackers.yml', inputs: { task: 'fund' },
+    failedStatus: data => data?.status === 'failed' ? data?.error : null,
+  },
+  {
+    key: 'optical-cycle', label: '光通信周期', path: '/tools/optical-cycle/',
+    url: '/tools/optical-cycle/data/latest.json',
+    pick: data => data?.asOf, ready: '17:00',
+    workflow: 'optical-cycle.yml', soft: '披露数据依赖交易所公告，滞后属正常',
+  },
+  {
+    key: 'valuation-333', label: '333 估值', path: '/333',
+    url: '/api/investment-market?view=valuations',
+    pick: data => {
+      const dates = (data?.indices || []).map(row => row?.date).filter(Boolean).sort();
+      return dates.length ? dates[0] : null;
+    },
+    ready: '16:30',
+    workflow: 'investment-valuation.yml', soft: '估值源收盘后陆续发布，可能滞后到次日',
+  },
+];
+
+async function readJson(url, attempts = 3) {
+  let last;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const response = await fetch(BASE + url, {
+        headers: { 'Cache-Control': 'no-cache' },
+        signal: AbortSignal.timeout(35_000),
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return await response.json();
+    } catch (error) {
+      last = error;
+      // 大快照首次读取偶尔要十几秒，失败重试一次再判不可用
+      if (attempt < attempts) await new Promise(resolve => setTimeout(resolve, 2_000));
+    }
+  }
+  throw last;
+}
+
+/**
+ * 大快照（跌幅榜约 3.5MB）只读文件头就能拿到数据日，避免整份下载拖慢巡检。
+ * Range 不被支持或匹配失败时返回 null，由调用方回退全量读取。
+ */
+async function readHeadDate(url, pattern) {
+  try {
+    const response = await fetch(BASE + url, {
+      headers: { Range: 'bytes=0-8191', 'Cache-Control': 'no-cache' },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok && response.status !== 206) return null;
+    return (await response.text()).match(pattern)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function dispatch(job) {
+  const body = { ref: 'main', inputs: job.inputs || {} };
+  const response = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${job.workflow}/dispatches`, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + TOKEN,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'market-watchdog',
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) {
+    throw new Error('dispatch HTTP ' + response.status + ' ' + (await response.text()).slice(0, 200));
+  }
+  return true;
+}
+
+function inRecoveryWindow(minutes) {
+  // 收盘组 15:45–23:45，次日组 07:50–10:45，避免半夜反复叫醒消耗额度。
+  return (minutes >= 15 * 60 + 45 && minutes <= 23 * 60 + 45) || (minutes >= 7 * 60 + 50 && minutes <= 10 * 60 + 45);
+}
+
+/**
+ * 判定单个任务的数据时效。纯函数，便于测试。
+ * 返回 current / pending_source / stale / missing。
+ */
+function classify({ expected, asOf, ready, now, force = false }) {
+  const readyAt = Date.parse(`${expected}T${ready}:00+08:00`);
+  const due = force || now.getTime() >= readyAt;
+  if (!asOf) return 'missing';
+  if (asOf >= expected) return 'current';
+  return due ? 'stale' : 'pending_source';
+}
+
+async function main() {
+  const now = new Date();
+  const { day, time, hour, minutes } = beijing(now);
+  const expected = marketExpected(now);
+  const checkpoint = hour === 23 || hour === 8;
+  const rows = [];
+  const dispatched = new Set();
+  const errors = [];
+
+  for (const job of JOBS) {
+    const row = {
+      key: job.key, label: job.label, path: job.path, workflow: job.workflow,
+      expected: job.offset ? previousWorkday(shiftDay(expected, job.offset)) : expected,
+      asOf: null, state: 'unknown', action: null, note: null, soft: Boolean(job.soft),
+    };
+    try {
+      let data = null;
+      if (job.head) {
+        row.asOf = await readHeadDate(job.url, job.head);
+        if (!row.asOf) data = await readJson(job.url); // 头部读取失败再回退全量
+      } else {
+        data = await readJson(job.url);
+      }
+      if (data) row.asOf = job.pick(data);
+
+      const failure = job.failedStatus?.(data);
+      if (failure) {
+        row.state = 'failed';
+        row.note = String(failure).slice(0, 160);
+        errors.push(row);
+      }
+
+      if (row.state === 'failed') {
+        // 已标记失败，保留
+      } else {
+        const state = classify({ expected: row.expected, asOf: row.asOf, ready: job.ready, now, force: FORCE });
+        row.state = state;
+        if (state === 'missing') row.note = '数据日字段缺失';
+        if (state === 'pending_source') row.note = `落后但未到可期待时间 ${job.ready}`;
+        if (state === 'stale') row.note = `落后 ${row.expected}`;
+      }
+
+      if (row.state === 'stale') {
+        // 同一 workflow + 入参只叫醒一次
+        const key = job.workflow + JSON.stringify(job.inputs || {});
+        if (job.soft) {
+          row.action = 'report-only';
+          row.note += '（软指标，只报告）';
+        } else if (DRY_RUN) {
+          row.action = 'would-dispatch';
+        } else if (!inRecoveryWindow(minutes) && !FORCE) {
+          row.action = 'deferred';
+          row.note += '（不在补跑窗口）';
+        } else if (dispatched.has(key)) {
+          row.action = 'merged';
+          row.note += '（同轮已叫醒）';
+        } else {
+          try {
+            await dispatch(job);
+            dispatched.add(key);
+            row.action = 'dispatched';
+          } catch (error) {
+            row.action = 'dispatch-failed';
+            row.note += ' · ' + error.message;
+            errors.push(row);
+          }
+        }
+      }
+    } catch (error) {
+      row.state = 'unavailable';
+      row.note = error.message;
+      errors.push(row);
+    }
+    rows.push(row);
+  }
+
+  const stale = rows.filter(row => row.state === 'stale');
+  // 软指标的瞬时抓取失败不进告警，避免第三方节奏波动变成噪音；但仍写进报告。
+  const problems = rows.filter(row =>
+    ['stale', 'failed', 'missing', 'unavailable'].includes(row.state) && !(row.soft && row.state === 'unavailable'));
+  const report = {
+    scanned_at: `${day} ${time}`,
+    expected,
+    dry_run: DRY_RUN,
+    checkpoint,
+    total: rows.length,
+    current: rows.filter(row => row.state === 'current').length,
+    problems: problems.length,
+    dispatched: rows.filter(row => row.action === 'dispatched').length,
+    rows,
+  };
+  await writeFile(REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');
+
+  console.log(`巡检 ${report.scanned_at} · 应更新 ${expected} · current ${report.current}/${report.total}` +
+    ` · 问题 ${report.problems} · 叫醒 ${report.dispatched}${DRY_RUN ? ' · 演练模式' : ''}`);
+  for (const row of rows) {
+    const flag = row.state === 'current' ? 'OK  ' : row.state === 'pending_source' ? 'WAIT' : 'WARN';
+    console.log(`${flag} ${row.label.padEnd(14, ' ')} asOf=${row.asOf || '-'} expected=${row.expected}` +
+      `${row.action ? ' · ' + row.action : ''}${row.note ? ' · ' + row.note : ''}`);
+  }
+
+  if (!DRY_RUN && PUSHPLUS && (checkpoint || NOTIFY || FORCE) && problems.length) {
+    const lines = problems.map(row => `- ${row.label}：${row.asOf || '缺失'} → 应为 ${row.expected}${row.action === 'dispatched' ? '（已叫醒补跑）' : ''}`);
+    const content = [
+      `<h3>行情数据检查点 ${day} ${time.slice(0, 5)}</h3>`,
+      `<p>应更新交易日 ${expected}，${report.current}/${report.total} 个任务已是最新。</p>`,
+      '<ul>' + lines.map(line => `<li>${line.replace(/^- /, '').replace(/：/g, '：')}</li>`).join('') + '</ul>',
+      stale.length ? '' : '',
+      '<p>巡检每 23:00 / 08:00 汇总一次，详情见 Actions 产物 market-watchdog-log。</p>',
+    ].filter(Boolean).join('');
+    try {
+      const response = await fetch('https://www.pushplus.plus/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: PUSHPLUS,
+          title: `行情数据 ${problems.length} 项未达标 · ${day}`,
+          content,
+          template: 'html',
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      console.log('Pushplus 已推送');
+    } catch (error) {
+      console.error('Pushplus 推送失败：' + error.message);
+    }
+  }
+
+  // 巡检自身失败（站点不可达等）要在 Actions 里变红，不能被当成正常结束。
+  if (errors.length && rows.every(row => row.state === 'unavailable')) {
+    process.exitCode = 1;
+  }
+}
+
+const entry = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (entry) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+export { beijing, classify, completedThrough, marketExpected, previousWorkday, shiftDay };
