@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-03T17:11:00+08:00",
+  "generated_at": "2026-12-03T18:18:24+08:00",
   "headline": "指数调整：ETF 在托底",
   "indices": [
     {
@@ -291,14 +291,14 @@
     },
     "em_sh": {
       "date": "2026-12-03",
-      "main_yi": 162.18,
-      "super_yi": 90.02,
-      "large_yi": 72.16,
-      "medium_yi": -39.3,
-      "small_yi": -122.87,
-      "stocks": 400,
+      "main_yi": 172.01,
+      "super_yi": 93.4,
+      "large_yi": 78.61,
+      "medium_yi": -44.21,
+      "small_yi": -127.8,
+      "stocks": 800,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-03T16:59:40",
+      "fetched_at": "2026-12-03T18:13:32",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -2509,18 +2509,6 @@
       "tone": "neg"
     },
     {
-      "name": "光刻机",
-      "chg": 1.63,
-      "net": -9.1,
-      "net5": -2.53,
-      "stocks": 52,
-      "leader": "中船特气",
-      "prior4": 6.57,
-      "ratio": -138.51,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "数字水印",
       "chg": 1.63,
       "net": 0.53,
@@ -2531,6 +2519,18 @@
       "ratio": 20.87,
       "label": "弱回补",
       "tone": "warn"
+    },
+    {
+      "name": "光刻机",
+      "chg": 1.63,
+      "net": -9.1,
+      "net5": -2.53,
+      "stocks": 52,
+      "leader": "中船特气",
+      "prior4": 6.57,
+      "ratio": -138.51,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "黄金概念",
@@ -3157,18 +3157,6 @@
       "tone": "neg"
     },
     {
-      "name": "金属镍",
-      "chg": 1.04,
-      "net": 3.83,
-      "net5": 1.98,
-      "stocks": 39,
-      "leader": "康普化学",
-      "prior4": -1.85,
-      "ratio": 207.03,
-      "label": "新钱",
-      "tone": "pos"
-    },
-    {
       "name": "参股保险",
       "chg": 1.04,
       "net": 2.0,
@@ -3191,6 +3179,18 @@
       "ratio": -34.38,
       "label": "继续流出",
       "tone": "neg"
+    },
+    {
+      "name": "金属镍",
+      "chg": 1.04,
+      "net": 3.83,
+      "net5": 1.98,
+      "stocks": 39,
+      "leader": "康普化学",
+      "prior4": -1.85,
+      "ratio": 207.03,
+      "label": "新钱",
+      "tone": "pos"
     },
     {
       "name": "工业大麻",
@@ -4165,18 +4165,6 @@
       "tone": "neg"
     },
     {
-      "name": "在线教育",
-      "chg": 0.67,
-      "net": -37.14,
-      "net5": -8.44,
-      "stocks": 123,
-      "leader": "科大国创",
-      "prior4": 28.7,
-      "ratio": -129.41,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "一带一路",
       "chg": 0.67,
       "net": -73.99,
@@ -4185,6 +4173,18 @@
       "leader": "雄帝科技",
       "prior4": 71.8,
       "ratio": -103.05,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "在线教育",
+      "chg": 0.67,
+      "net": -37.14,
+      "net5": -8.44,
+      "stocks": 123,
+      "leader": "科大国创",
+      "prior4": 28.7,
+      "ratio": -129.41,
       "label": "转出",
       "tone": "neg"
     },
@@ -4345,15 +4345,15 @@
       "tone": "neg"
     },
     {
-      "name": "物业管理",
+      "name": "HJT电池",
       "chg": 0.6,
-      "net": -23.7,
-      "net5": -9.93,
-      "stocks": 183,
-      "leader": "供销大集",
-      "prior4": 13.77,
-      "ratio": -172.11,
-      "label": "转出",
+      "net": -4.83,
+      "net5": -6.77,
+      "stocks": 69,
+      "leader": "明冠新材",
+      "prior4": -1.94,
+      "ratio": -248.97,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -4549,6 +4549,18 @@
       "tone": "neg"
     },
     {
+      "name": "数据中心(AIDC)",
+      "chg": 0.54,
+      "net": -184.08,
+      "net5": 27.66,
+      "stocks": 667,
+      "leader": "科大国创",
+      "prior4": 211.74,
+      "ratio": -86.94,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
       "name": "自由贸易港",
       "chg": 0.54,
       "net": -1.4,
@@ -4570,18 +4582,6 @@
       "prior4": -10.49,
       "ratio": -77.88,
       "label": "继续流出",
-      "tone": "neg"
-    },
-    {
-      "name": "数据中心(AIDC)",
-      "chg": 0.54,
-      "net": -184.08,
-      "net5": 27.66,
-      "stocks": 667,
-      "leader": "科大国创",
-      "prior4": 211.74,
-      "ratio": -86.94,
-      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4669,18 +4669,6 @@
       "tone": "neg"
     },
     {
-      "name": "粤港澳大湾区",
-      "chg": 0.51,
-      "net": -45.42,
-      "net5": -16.77,
-      "stocks": 509,
-      "leader": "华特气体",
-      "prior4": 28.65,
-      "ratio": -158.53,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "石墨烯",
       "chg": 0.51,
       "net": -8.37,
@@ -4689,6 +4677,18 @@
       "leader": "紫竹高科",
       "prior4": 5.79,
       "ratio": -144.56,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "粤港澳大湾区",
+      "chg": 0.51,
+      "net": -45.42,
+      "net5": -16.77,
+      "stocks": 509,
+      "leader": "华特气体",
+      "prior4": 28.65,
+      "ratio": -158.53,
       "label": "转出",
       "tone": "neg"
     },
@@ -4717,18 +4717,6 @@
       "tone": "neg"
     },
     {
-      "name": "比亚迪概念",
-      "chg": 0.5,
-      "net": -63.12,
-      "net5": -38.4,
-      "stocks": 698,
-      "leader": "科大国创",
-      "prior4": 24.72,
-      "ratio": -255.34,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "长安汽车概念",
       "chg": 0.5,
       "net": -20.47,
@@ -4749,6 +4737,18 @@
       "leader": "科大国创",
       "prior4": 72.3,
       "ratio": -101.7,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "比亚迪概念",
+      "chg": 0.5,
+      "net": -63.12,
+      "net5": -38.4,
+      "stocks": 698,
+      "leader": "科大国创",
+      "prior4": 24.72,
+      "ratio": -255.34,
       "label": "转出",
       "tone": "neg"
     },
@@ -4897,18 +4897,6 @@
       "tone": "neg"
     },
     {
-      "name": "智能物流",
-      "chg": 0.44,
-      "net": -14.9,
-      "net5": -11.06,
-      "stocks": 260,
-      "leader": "科大国创",
-      "prior4": 3.84,
-      "ratio": -388.02,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "TOPCON电池",
       "chg": 0.44,
       "net": -6.64,
@@ -4918,6 +4906,18 @@
       "prior4": -2.79,
       "ratio": -237.99,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "智能物流",
+      "chg": 0.44,
+      "net": -14.9,
+      "net5": -11.06,
+      "stocks": 260,
+      "leader": "科大国创",
+      "prior4": 3.84,
+      "ratio": -388.02,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4933,27 +4933,27 @@
       "tone": "neg"
     },
     {
-      "name": "冰雪产业",
+      "name": "大豆",
       "chg": 0.43,
-      "net": -2.61,
-      "net5": -2.35,
-      "stocks": 63,
-      "leader": "钱江摩托",
-      "prior4": 0.26,
-      "ratio": -1003.85,
-      "label": "转出",
+      "net": -0.75,
+      "net5": -0.86,
+      "stocks": 15,
+      "leader": "先达股份",
+      "prior4": -0.11,
+      "ratio": -681.82,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
-      "name": "冰雪产业",
+      "name": "大豆",
       "chg": 0.43,
-      "net": -2.61,
-      "net5": -2.35,
-      "stocks": 63,
-      "leader": "钱江摩托",
-      "prior4": 0.26,
-      "ratio": -1003.85,
-      "label": "转出",
+      "net": -0.75,
+      "net5": -0.86,
+      "stocks": 15,
+      "leader": "先达股份",
+      "prior4": -0.11,
+      "ratio": -681.82,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -5041,18 +5041,6 @@
       "tone": "neg"
     },
     {
-      "name": "新能源汽车",
-      "chg": 0.38,
-      "net": -105.38,
-      "net5": -22.69,
-      "stocks": 1069,
-      "leader": "科大国创",
-      "prior4": 82.69,
-      "ratio": -127.44,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "培育钻石",
       "chg": 0.38,
       "net": -1.32,
@@ -5061,6 +5049,18 @@
       "leader": "国机精工",
       "prior4": 0.51,
       "ratio": -258.82,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "新能源汽车",
+      "chg": 0.38,
+      "net": -105.38,
+      "net5": -22.69,
+      "stocks": 1069,
+      "leader": "科大国创",
+      "prior4": 82.69,
+      "ratio": -127.44,
       "label": "转出",
       "tone": "neg"
     },
@@ -5113,18 +5113,6 @@
       "tone": "neg"
     },
     {
-      "name": "肝炎概念",
-      "chg": 0.37,
-      "net": -5.49,
-      "net5": -7.38,
-      "stocks": 140,
-      "leader": "雅本化学",
-      "prior4": -1.89,
-      "ratio": -290.48,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "宠物经济",
       "chg": 0.37,
       "net": -0.17,
@@ -5137,15 +5125,15 @@
       "tone": "neg"
     },
     {
-      "name": "无线充电",
+      "name": "肝炎概念",
       "chg": 0.37,
-      "net": -6.36,
-      "net5": -3.36,
-      "stocks": 58,
-      "leader": "国芯科技",
-      "prior4": 3.0,
-      "ratio": -212.0,
-      "label": "转出",
+      "net": -5.49,
+      "net5": -7.38,
+      "stocks": 140,
+      "leader": "雅本化学",
+      "prior4": -1.89,
+      "ratio": -290.48,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -5159,6 +5147,18 @@
       "ratio": 68.66,
       "label": "强回补",
       "tone": "warn"
+    },
+    {
+      "name": "无线充电",
+      "chg": 0.37,
+      "net": -6.36,
+      "net5": -3.36,
+      "stocks": 58,
+      "leader": "国芯科技",
+      "prior4": 3.0,
+      "ratio": -212.0,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "牙科医疗",
@@ -5269,18 +5269,6 @@
       "tone": "neg"
     },
     {
-      "name": "存储芯片",
-      "chg": 0.33,
-      "net": -87.73,
-      "net5": -17.78,
-      "stocks": 205,
-      "leader": "国芯科技",
-      "prior4": 69.95,
-      "ratio": -125.42,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "仿制药一致性评价",
       "chg": 0.33,
       "net": -6.22,
@@ -5290,6 +5278,18 @@
       "prior4": -3.19,
       "ratio": -194.98,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "存储芯片",
+      "chg": 0.33,
+      "net": -87.73,
+      "net5": -17.78,
+      "stocks": 205,
+      "leader": "国芯科技",
+      "prior4": 69.95,
+      "ratio": -125.42,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -5389,18 +5389,6 @@
       "tone": "neg"
     },
     {
-      "name": "AI语料",
-      "chg": 0.26,
-      "net": -11.54,
-      "net5": -6.07,
-      "stocks": 53,
-      "leader": "江南化工",
-      "prior4": 5.47,
-      "ratio": -210.97,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "黑龙江自贸区",
       "chg": 0.26,
       "net": -2.7,
@@ -5409,6 +5397,18 @@
       "leader": "恒丰纸业",
       "prior4": 1.81,
       "ratio": -149.17,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "AI语料",
+      "chg": 0.26,
+      "net": -11.54,
+      "net5": -6.07,
+      "stocks": 53,
+      "leader": "江南化工",
+      "prior4": 5.47,
+      "ratio": -210.97,
       "label": "转出",
       "tone": "neg"
     },
@@ -6049,18 +6049,6 @@
       "tone": "neg"
     },
     {
-      "name": "MicroLED概念",
-      "chg": -0.09,
-      "net": -16.84,
-      "net5": 0.69,
-      "stocks": 81,
-      "leader": "*ST宁视",
-      "prior4": 17.53,
-      "ratio": -96.06,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "汽车热管理",
       "chg": -0.09,
       "net": -18.4,
@@ -6069,6 +6057,18 @@
       "leader": "科大国创",
       "prior4": 7.41,
       "ratio": -248.31,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "MicroLED概念",
+      "chg": -0.09,
+      "net": -16.84,
+      "net5": 0.69,
+      "stocks": 81,
+      "leader": "*ST宁视",
+      "prior4": 17.53,
+      "ratio": -96.06,
       "label": "转出",
       "tone": "neg"
     },
@@ -6517,18 +6517,6 @@
       "tone": "neg"
     },
     {
-      "name": "手机游戏",
-      "chg": -0.72,
-      "net": -14.2,
-      "net5": -4.44,
-      "stocks": 55,
-      "leader": "极米科技",
-      "prior4": 9.76,
-      "ratio": -145.49,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "稀土永磁",
       "chg": -0.72,
       "net": -11.79,
@@ -6537,6 +6525,18 @@
       "leader": "宇晶股份",
       "prior4": 7.46,
       "ratio": -158.04,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "手机游戏",
+      "chg": -0.72,
+      "net": -14.2,
+      "net5": -4.44,
+      "stocks": 55,
+      "leader": "极米科技",
+      "prior4": 9.76,
+      "ratio": -145.49,
       "label": "转出",
       "tone": "neg"
     },
@@ -8498,5 +8498,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-03 · 周四"
   },
-  "rendered_at": "2026-12-03T17:11:00+08:00"
+  "rendered_at": "2026-12-03T18:18:24+08:00"
 }
