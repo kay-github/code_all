@@ -1,10 +1,10 @@
 {
-  "build_id": "20261202T102952_0800_ba96626535",
-  "business_date": "2026-12-01",
+  "build_id": "20261203T103340_0800_048491af44",
+  "business_date": "2026-12-02",
   "version": "2.2.0",
-  "checked_at": "2026-12-02T10:30:29+08:00",
-  "official_net_yi": 25.539749354521508,
-  "official_net5_yi": 801.3755156640351,
+  "checked_at": "2026-12-03T10:34:11+08:00",
+  "official_net_yi": -32.68741441518013,
+  "official_net5_yi": 310.90736905149936,
   "checks": 20,
   "hash_format": "sha256; UTF-8 text CRLF normalized to LF; gzip raw bytes",
   "files": {
@@ -40,7 +40,7 @@
     "apps/national-team-etf/pipeline.py": "ed7b6e4120e8ee74a54565eec75d17e68cca5735f1ce202b33bb44bd3efea9df",
     "apps/national-team-etf/postclose.py": "91fae25bacfec5f9661f958130501c37e60b9729a2e591f47b8004daa1b8fdf2",
     "apps/national-team-etf/publish.py": "2ed168b3fefb961748cbb91076cbcb94b9864149e1a75a839380d73db72f39ed",
-    "apps/national-team-etf/release.json": "358233cb6440ffc3adee174059992bc9f9a9b86e9bca6cdf02b33b762d6de860",
+    "apps/national-team-etf/release.json": "5ebc5906c83e3314b3fc964a9e8ad755b46d7cf094071d52b637cc67343414a2",
     "apps/national-team-etf/scheduler.py": "c7fdeb53ecbe428e44d5b00fb20aaaf45af5696544dcfcfb1bddbe34f535dbb8",
     "apps/national-team-etf/serve_preview.py": "06a50be1542b915012eba59d3737d9f5cbb75ad0f715c930e15849434f653ac5",
     "apps/national-team-etf/tests/fixtures/regression_20261113.json.gz": "172020e1091efafccc7ea54079767f8fbca662903e14605b45a8818746030bc4",
@@ -68,14 +68,14 @@
     "apps/national-team-etf/weekly_report.py": "62d49707fd2c67546ca13d2ae12b621fce862317d0554a1d09996803a3b93e6b",
     "apps/national-team-etf/卖出侧观测手册.md": "e66df1a74d7a360614b65ca8d215aa54678531b86f77775f5b2d4dbff97ff2ec",
     "tests/nationalTeamEtf.test.cjs": "49400b4a8e96230ffeaac23cf2a63a1b69f6ce39e7ab56eacdbc3988a23d4611",
-    "tools/national-team-etf/cycle.html": "7acb6e42470804f56b1efb26a6f75beb15787d610fafc5c39662d12ead374336",
-    "tools/national-team-etf/data/intraday/baseline15.json": "e983e2d5cb4ef4432984abe1aca9e873231f730a4e6f3eacc179886a4cf29f25",
+    "tools/national-team-etf/cycle.html": "f86454fb708cc04df32d32e55377524104bd32587e9a60a304fe36538ae65f0c",
+    "tools/national-team-etf/data/intraday/baseline15.json": "c070be5d856aff3c951164ac824898b722a6418caf4318bbe9e1a7d7227d6d8f",
     "tools/national-team-etf/data/intraday/latest.json": "b54bb9d59bfadbdfa0f0c65b79f62fef1eb4f0525a2689a0dcde35b2c95c7532",
     "tools/national-team-etf/data/intraday/postclose.json": "ed3628263917ba9e3d8e8e043a7a122e6055fdf4f4e442da390667e3ad1aeed7",
-    "tools/national-team-etf/data/inventory.csv": "3ea762b1c7e6061ab703c8934bf814fee0c45e31439e09da15aac350663fb652",
-    "tools/national-team-etf/data/latest.json": "ba88ba5f6e9ba3113adfa0f621920b5c6ab7a44ff63e57944f7bf974a129731b",
-    "tools/national-team-etf/data/official_flow.csv": "50fc3ea1875400f3d04635ff16f0387622e7f58dccb90475b99fb3ce616a23f9",
-    "tools/national-team-etf/index.html": "470f2ad9e4560001a2660c9095e9b6dab0f76bb708e3f37c023a28cf07d54e05",
-    "tools/national-team-etf/segments.html": "f3d9264e945b9d4742641a8eb292f5c771ecbcdadcb2426841385ab7ef732c41"
+    "tools/national-team-etf/data/inventory.csv": "54974956fc4149e32f0f497ef07cb03951b488c19c950f9628ebf80b398deb2b",
+    "tools/national-team-etf/data/latest.json": "d98d871cf8f324429283638138672ac0dfe724633788cb42358ebedde7872f63",
+    "tools/national-team-etf/data/official_flow.csv": "512de66eca300187f60199063d4458418d68d194b67530944a41e45defd048eb",
+    "tools/national-team-etf/index.html": "170112217ab91131a180e5a8700dd0943b46e9258d820574468018a0c23a36c9",
+    "tools/national-team-etf/segments.html": "f45530a2d471689a83574cd431c8f458c1bc1f6dc1da00d9890879ac49b9525a"
   }
 }
