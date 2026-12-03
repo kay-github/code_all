@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03 16:57",
+ "updated_at": "2026-12-03 18:12",
  "source": "remote+local",
  "escape_reference": {
   "id": "399006",
@@ -181,7 +181,7 @@
    "v2_R": 30.5,
    "v2_E": 4,
    "v2_vol20": 0.8138,
-   "v2_updated_at": "2026-12-03 16:56",
+   "v2_updated_at": "2026-12-03 18:11",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -189,7 +189,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-03 16:56"
+   "updated_at": "2026-12-03 18:11"
   },
   {
    "id": "semi_equip",
@@ -212,7 +212,7 @@
    "v2_R": 43.8,
    "v2_E": 3,
    "v2_vol20": 0.9491,
-   "v2_updated_at": "2026-12-03 16:56",
+   "v2_updated_at": "2026-12-03 18:11",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -220,7 +220,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-03 16:56"
+   "updated_at": "2026-12-03 18:11"
   },
   {
    "id": "litho_cn",
@@ -243,7 +243,7 @@
    "v2_R": 41.7,
    "v2_E": 3,
    "v2_vol20": 0.937,
-   "v2_updated_at": "2026-12-03 16:57",
+   "v2_updated_at": "2026-12-03 18:11",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -251,7 +251,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-03 16:57"
+   "updated_at": "2026-12-03 18:11"
   },
   {
    "id": "storage",
@@ -264,7 +264,7 @@
    "tier_name": "正常",
    "action": "正常持有",
    "R": 36.3,
-   "idx": 3.2411,
+   "idx": 3.5489,
    "dd250": -0.4609,
    "coverage": 0.984,
    "stale": false,
@@ -274,7 +274,7 @@
    "v2_R": 36.3,
    "v2_E": 4,
    "v2_vol20": 0.839,
-   "v2_updated_at": "2026-12-03 16:57",
+   "v2_updated_at": "2026-12-03 18:12",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -282,7 +282,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-03 16:57"
+   "updated_at": "2026-12-03 18:12"
   }
  ]
 }
