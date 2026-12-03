@@ -135,7 +135,8 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 - **每小时一次**：GitHub schedule 延迟 9–18 小时，24 次机会里任意一次跑起来即可覆盖全部 12 个任务；单点窗口必然被整段跳过，这是之前反复复发的根因。
 - **定点补跑**：落后任务用 `workflow_dispatch` 叫醒对应 workflow；幂等由各任务自己的 `expected` 闸门保证，重复触发最多返回 `current`。补跑只在 15:45–23:45 与 07:50–10:45 两个窗口内发生，避免半夜空耗额度。
 - **区分合法等待**：双龙 22:30 前、ETF 正式值 T+1 上午、估值源收盘后延迟发布，都判为 `pending_source` 而不是故障；333 估值、光通信周期标为软指标，只报告不补跑、抓取抖动不告警。
-- **告警**：23:17、08:35 两个检查点汇总 Pushplus；其余时段只写日志。巡检本身不向仓库提交文件（避免巡检触发整站部署），报告留在 Actions 产物 `market-watchdog-log`。
+- **告警**：23:17、08:35 两个检查点汇总 Pushplus；其余时段只写日志。巡检本身不向仓库提交文件（避免巡检触发整站部署），报告留在 Actions 产物 `market-watchdog-log`，结论同时写进运行页摘要。
+- **依赖**：仓库 Actions secret `PUSHPLUS_TOKEN`（2026-12-03 从 Vercel 生产环境同步补齐）。此前仓库只有 `MONITOR_SECRET`，所有 Actions 侧 Pushplus 实际上是空跑——这也是“失败了没人知道”的直接原因。缺 token 时巡检会在运行页给出 `::warning`，不再静默。
 - **大快照只读头部**：跌幅榜 JSON 约 3.5MB，用 `Range` 读前 8KB 取 `data_date`，2 秒内完成；Range 不可用时回退全量。
 
 

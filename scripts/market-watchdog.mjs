@@ -14,7 +14,7 @@
  *   node scripts/market-watchdog.mjs --force    # 忽略时间窗，立即巡检并推送
  */
 
-import { writeFile } from 'node:fs/promises';
+import { appendFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const BASE = (process.env.MARKET_BASE || 'https://1.688680.xyz').replace(/\/$/, '');
@@ -300,9 +300,12 @@ async function main() {
   }
 
   const stale = rows.filter(row => row.state === 'stale');
-  // 软指标的瞬时抓取失败不进告警，避免第三方节奏波动变成噪音；但仍写进报告。
+  // 软指标（估值源、披露节奏）只观察不告警，避免第三方发布节奏变成日常噪音；
+  // 但抓取失败仍会写进报告和运行页汇总。
   const problems = rows.filter(row =>
-    ['stale', 'failed', 'missing', 'unavailable'].includes(row.state) && !(row.soft && row.state === 'unavailable'));
+    ['stale', 'failed', 'missing', 'unavailable'].includes(row.state) && !row.soft);
+  const watching = rows.filter(row =>
+    row.soft && ['stale', 'missing', 'unavailable'].includes(row.state));
   const report = {
     scanned_at: `${day} ${time}`,
     expected,
@@ -322,33 +325,59 @@ async function main() {
     const flag = row.state === 'current' ? 'OK  ' : row.state === 'pending_source' ? 'WAIT' : 'WARN';
     console.log(`${flag} ${row.label.padEnd(14, ' ')} asOf=${row.asOf || '-'} expected=${row.expected}` +
       `${row.action ? ' · ' + row.action : ''}${row.note ? ' · ' + row.note : ''}`);
+    // 在 Actions 运行页把这些行标成注解，不必翻日志就能看到落后项
+    if (['stale', 'failed', 'missing'].includes(row.state) && !row.soft) {
+      console.log(`::warning title=${row.label}::${row.asOf || '缺失'}，应为 ${row.expected}${row.note ? ' · ' + row.note : ''}`);
+    }
   }
 
-  if (!DRY_RUN && PUSHPLUS && (checkpoint || NOTIFY || FORCE) && problems.length) {
-    const lines = problems.map(row => `- ${row.label}：${row.asOf || '缺失'} → 应为 ${row.expected}${row.action === 'dispatched' ? '（已叫醒补跑）' : ''}`);
-    const content = [
-      `<h3>行情数据检查点 ${day} ${time.slice(0, 5)}</h3>`,
-      `<p>应更新交易日 ${expected}，${report.current}/${report.total} 个任务已是最新。</p>`,
-      '<ul>' + lines.map(line => `<li>${line.replace(/^- /, '').replace(/：/g, '：')}</li>`).join('') + '</ul>',
-      stale.length ? '' : '',
-      '<p>巡检每 23:00 / 08:00 汇总一次，详情见 Actions 产物 market-watchdog-log。</p>',
-    ].filter(Boolean).join('');
+  // 运行页汇总：巡检结论一眼可见，不依赖日志或产物下载
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const table = [
+      `## 行情数据巡检 ${report.scanned_at}`,
+      '',
+      `应更新交易日 **${expected}**，最新 **${report.current}/${report.total}**，问题 **${report.problems}**，本轮叫醒 **${report.dispatched}**${DRY_RUN ? '（演练模式，未实际补跑）' : ''}。`,
+      '',
+      '| 任务 | 数据日 | 应更新 | 判定 | 动作 |',
+      '| --- | --- | --- | --- | --- |',
+      ...rows.map(row => `| ${row.label} | ${row.asOf || '-'} | ${row.expected} | ${row.state}${row.soft ? '（软）' : ''} | ${row.action || '-'} |`),
+    ].join('\n');
     try {
-      const response = await fetch('https://www.pushplus.plus/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          token: PUSHPLUS,
-          title: `行情数据 ${problems.length} 项未达标 · ${day}`,
-          content,
-          template: 'html',
-        }),
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      console.log('Pushplus 已推送');
+      await appendFile(process.env.GITHUB_STEP_SUMMARY, table + '\n', 'utf8');
     } catch (error) {
-      console.error('Pushplus 推送失败：' + error.message);
+      console.error('写运行页汇总失败：' + error.message);
+    }
+  }
+
+  if ((checkpoint || NOTIFY || FORCE) && problems.length && !DRY_RUN) {
+    if (!PUSHPLUS) {
+      // 缺 token 时不能静默：至少让运行页和日志都能看到
+      console.log('::warning::PUSHPLUS_TOKEN 未配置，本次检查点未能推送');
+    } else {
+      const lines = problems.map(row => `${row.label}：${row.asOf || '缺失'} → 应为 ${row.expected}${row.action === 'dispatched' ? '（已叫醒补跑）' : ''}`);
+      const content = [
+        `<h3>行情数据检查点 ${day} ${time.slice(0, 5)}</h3>`,
+        `<p>应更新交易日 ${expected}，${report.current}/${report.total} 个任务已是最新。</p>`,
+        '<ul>' + lines.map(line => `<li>${line}</li>`).join('') + '</ul>',
+        '<p>详情见 Actions 产物 market-watchdog-log。</p>',
+      ].join('');
+      try {
+        const response = await fetch('https://www.pushplus.plus/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token: PUSHPLUS,
+            title: `行情数据 ${problems.length} 项未达标 · ${day}`,
+            content,
+            template: 'html',
+          }),
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        console.log('Pushplus 已推送');
+      } catch (error) {
+        console.error('Pushplus 推送失败：' + error.message);
+      }
     }
   }
 
