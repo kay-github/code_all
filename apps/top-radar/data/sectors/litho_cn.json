@@ -3,10 +3,10 @@
   "id": "litho_cn",
   "name": "国产光刻机",
   "enabled": true,
-  "as_of": "2026-12-01",
-  "generated_at": "2026-12-02 13:45",
+  "as_of": "2026-12-02",
+  "generated_at": "2026-12-03 16:57",
   "data_start": "2020-12-01",
-  "data_end": "2026-12-01",
+  "data_end": "2026-12-02",
   "n_constituents": 28,
   "effective_n": 28,
   "coverage": 1.0,
@@ -22,32 +22,32 @@
   "site": "https://1.688680.xyz/taoding"
  },
  "latest": {
-  "date": "2026-12-01",
-  "idx": 3.935,
-  "R": 37.4,
+  "date": "2026-12-02",
+  "idx": 4.0413,
+  "R": 41.7,
   "tier": 0,
   "tier_name": "正常",
   "action": "正常持有",
-  "E": 2,
-  "C": 2,
-  "ret250": 0.3867,
-  "ret60": -0.2333,
-  "dist60": -0.0389,
-  "dd250": -0.436,
-  "rsi14": 57.3,
+  "E": 3,
+  "C": 1,
+  "ret250": 0.4353,
+  "ret60": -0.1818,
+  "dist60": -0.0093,
+  "dd250": -0.4207,
+  "rsi14": 59.3,
   "amt_share": null,
-  "amt_ratio60": 1.53,
+  "amt_ratio60": 1.46,
   "crowd_label": "成交额/60日均",
-  "crowd_value": 1.53,
-  "limit_up": 1,
-  "break20_20d": 13,
+  "crowd_value": 1.46,
+  "limit_up": 0,
+  "break20_20d": 12,
   "rebreak20_20d": 2,
   "hot": true,
   "near": false,
-  "ma20_slope": -0.0053,
-  "above60_ratio": 0.2857,
+  "ma20_slope": 0.007,
+  "above60_ratio": 0.3929,
   "newhigh20_ratio": 0.0,
-  "leader_excess20": 0.3629
+  "leader_excess20": 0.2589
  },
  "gate": {
   "ret250": false,
@@ -63,10 +63,10 @@
   "tier": 1,
   "tier_name": "观察",
   "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-  "R": 37.4,
-  "E": 2,
-  "C": 2,
-  "vol20": 1.0286,
+  "R": 41.7,
+  "E": 3,
+  "C": 1,
+  "vol20": 0.937,
   "quality_c": false,
   "red_trend": false,
   "red_accel": false,
@@ -74,7 +74,7 @@
   "deep": false,
   "orange": false,
   "recover": false,
-  "trigger": "E=2，内部开始转弱",
+  "trigger": "E≥3 已出现，但近高未过",
   "gates": {
    "hot": true,
    "near": false,
@@ -85,7 +85,7 @@
    "C1": 0,
    "C2": 1,
    "C3": 0,
-   "C4": 1
+   "C4": 0
   },
   "note": "只展示与留痕，不驱动 PushPlus；现行推送仍按旧规则。"
  },
@@ -95,27 +95,27 @@
    "state_name": "深跌后等待反弹",
    "action": "等待反弹成形，不操作",
    "color": "#8A7A55",
-   "trigger": "反弹 28.5%，但未同时满足成熟度与阻力位条件（成熟 2/4）",
-   "as_of": "2026-12-01",
-   "index": 3.935,
+   "trigger": "反弹 32.0%，但未同时满足成熟度与阻力位条件（成熟 2/4）",
+   "as_of": "2026-12-02",
+   "index": 4.0413,
    "crash_high": 6.9763,
    "crash_low": 3.0625,
    "crash_dd": -0.561,
    "peak_date": "2026-06-30",
    "low_date": "2026-11-26",
-   "days_since_low": 3,
-   "rebound_high": 3.9692,
-   "rebound_gain": 0.2849,
-   "retracement": 0.2229,
-   "high_drawdown": -0.0086,
+   "days_since_low": 4,
+   "rebound_high": 4.0413,
+   "rebound_gain": 0.3196,
+   "retracement": 0.2501,
+   "high_drawdown": 0.0,
    "fib_382": 4.5576,
    "fib_500": 5.0194,
    "fib_618": 5.4813,
-   "ma20": 3.5373810425698045,
-   "ma60": 4.094080264308949,
-   "ma120": 4.672706243175,
+   "ma20": 3.5623465258126368,
+   "ma60": 4.079116744473171,
+   "ma120": 4.668654766666513,
    "nearest_res": "MA60",
-   "res_distance": 0.0389,
+   "res_distance": 0.0093,
    "maturity_count": 2,
    "watch_date": null,
    "warn_date": null,
@@ -154,18 +154,18 @@
     "rebound_gain": 0.2849,
     "retracement": 0.2229,
     "state": "waiting"
+   },
+   {
+    "d": "2026-12-02",
+    "idx": 4.0413,
+    "rebound_high": 4.0413,
+    "rebound_gain": 0.3196,
+    "retracement": 0.2501,
+    "state": "waiting"
    }
   ]
  },
  "history": [
-  {
-   "d": "2025-11-06",
-   "idx": 2.9263,
-   "tier": 4,
-   "R": 58.1,
-   "v2t": 4,
-   "E": 3
-  },
   {
    "d": "2025-11-07",
    "idx": 2.9045,
@@ -2237,6 +2237,14 @@
    "R": 37.4,
    "v2t": 1,
    "E": 2
+  },
+  {
+   "d": "2026-12-02",
+   "idx": 4.0413,
+   "tier": 0,
+   "R": 41.7,
+   "v2t": 1,
+   "E": 3
   }
  ],
  "signals": [
@@ -3004,8 +3012,8 @@
   }
  ],
  "stats": {
-  "days": 1455,
+  "days": 1456,
   "start": "2020-12-01",
-  "end": "2026-12-01"
+  "end": "2026-12-02"
  }
 }
