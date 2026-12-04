@@ -1,0 +1,52 @@
+name: margin-daily
+
+# 沪深两市两融余额每日推送（不含北交所）。
+# 北京时间工作日 08:25–13:25 每小时一窗（UTC 00:25–05:25）。
+# GitHub schedule 延迟不可控，因此不锁死 09:15：闸门是「数据日是否比已推送的新」，
+# 由脚本 --if-new 判定，任一窗口跑到新数据即推送，其余窗口自动跳过。
+on:
+  schedule:
+    - cron: '25 0-5 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: margin-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
+      MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Push margin report if a newer trading day is published
+        run: node tools/margin-daily/margin-push.mjs --latest --if-new
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/margin-daily/data/latest.json tools/margin-daily/data/push_state.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "margin: daily report $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
