@@ -8,6 +8,14 @@ on:
   schedule:
     - cron: '25 0-5 * * 1-5'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'normal = 有新数据日才推；test = 强制发一条测试推送'
+        type: choice
+        default: normal
+        options:
+          - normal
+          - test
 
 permissions:
   contents: write
@@ -31,7 +39,12 @@ jobs:
           node-version: '22'
 
       - name: Push margin report if a newer trading day is published
-        run: node tools/margin-daily/margin-push.mjs --latest --if-new
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "test" ]; then
+            node tools/margin-daily/margin-push.mjs --test
+          else
+            node tools/margin-daily/margin-push.mjs --latest --if-new
+          fi
 
       - name: Commit data
         run: |
