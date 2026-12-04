@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-05",
   "market": {
     "date": "2026-12-04",
     "members": [
@@ -188,18 +188,6 @@
       "date": "2026-11-18",
       "title": "关于公司近期生产经营情况的公告",
       "source": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678180.PDF"
-    },
-    {
-      "name": "中际旭创",
-      "date": "2026-10-30",
-      "title": "2026年三季度报告",
-      "source": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF"
-    },
-    {
-      "name": "新易盛",
-      "date": "2026-10-30",
-      "title": "2026年三季度报告",
-      "source": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF"
     }
   ]
 }
