@@ -1,6 +1,6 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-04T12:31:10+08:00",
+  "updated_at": "2026-12-04T13:01:48+08:00",
   "latest": "2026-12-04",
   "count": 12,
   "dates": [
@@ -9,8 +9,8 @@
       "weekday": "周五",
       "am": {
         "label": "午盘休市",
-        "rendered_at": "2026-12-04T12:31:10+08:00",
-        "generated_at": "2026-12-04T12:31:10+08:00",
+        "rendered_at": "2026-12-04T13:01:48+08:00",
+        "generated_at": "2026-12-04T13:01:48+08:00",
         "is_final": false,
         "headline": "指数调整：ETF 在托底",
         "weekday": "周五",
