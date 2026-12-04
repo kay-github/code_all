@@ -56,6 +56,8 @@
 
 国家队当前 10:48，是次日组里唯一没达到 08:30 的页面；P2 决定提前抓取，或把承诺改成 11:00。
 
+国家队 ETF 另有盘中留档和盘后初值。盘中补采窗口为交易日 14:15–14:45，收盘后保留历史值，等下一交易日再采。盘后初值从 20:00 起检查。交易所正式份额从对应交易日的下一自然日 10:40 起检查，周六上午覆盖周五。全市场 ETF 份额背景和沪深两融余额从次日 11:20 起检查。板块轮动前瞻对照按当日 17:15 检查。
+
 ### 3.3 实时（1 个）
 
 - **量能观察台** `/tools/volume-lab/`：`/api/volume` 现算，`tradeDate=12-01`。
@@ -132,13 +134,22 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 `scripts/market-watchdog.mjs` + `.github/workflows/market-watchdog.yml`，解决“任务整天没跑却没人知道”的问题。
 
 - **判定只看已发布数据**：逐项读取线上数据日，与 `previousWorkday(completedThrough(now))` 比较；不重算行情，因此不会和数据 writer 抢写。
-- **每小时一次**：GitHub schedule 延迟 9–18 小时，24 次机会里任意一次跑起来即可覆盖全部 12 个任务；单点窗口必然被整段跳过，这是之前反复复发的根因。
-- **定点补跑**：落后任务用 `workflow_dispatch` 叫醒对应 workflow；幂等由各任务自己的 `expected` 闸门保证，重复触发最多返回 `current`。补跑只在 15:45–23:45 与 07:50–10:45 两个窗口内发生，避免半夜空耗额度。
+- **每小时一次**：GitHub schedule 实测曾延迟 9–18 小时。个人服务器在关键窗口追加检查，尤其是收盘后和 ETF 盘中窗口。
+- **定点补跑**：落后任务用 `workflow_dispatch` 叫醒对应 workflow。每轮合并工作流及入参相同的请求。收盘和次日任务在 15:45–23:45、07:50–11:45 补跑。ETF 盘中留档与盘后初值分别受自己的时间窗约束。
 - **区分合法等待**：双龙 22:30 前、ETF 正式值 T+1 上午、估值源收盘后延迟发布，都判为 `pending_source` 而不是故障；333 估值、光通信周期标为软指标，只报告不补跑、抓取抖动不告警。
 - **告警**：23:17、08:35 两个检查点汇总 Pushplus；其余时段只写日志。巡检本身不向仓库提交文件（避免巡检触发整站部署），报告留在 Actions 产物 `market-watchdog-log`，结论同时写进运行页摘要。
 - **依赖**：仓库 Actions secret `PUSHPLUS_TOKEN`（2026-12-03 从 Vercel 生产环境同步补齐）。此前仓库只有 `MONITOR_SECRET`，所有 Actions 侧 Pushplus 实际上是空跑——这也是“失败了没人知道”的直接原因。缺 token 时巡检会在运行页给出 `::warning`，不再静默。
 - **大快照只读头部**：跌幅榜 JSON 约 3.5MB，用 `Range` 读前 8KB 取 `data_date`，2 秒内完成；Range 不可用时回退全量。
 
+### 个人服务器补触发
+
+Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04、`codeall-etf` 用户、Node 和仓库部署密钥。工作日北京时间 14:20、14:37、17:30、21:15、22:45、23:25 扫描，周一至周六 08:35、10:42、11:35 扫描。
+
+服务器先读取公开快照。发现已到期且可补的任务时，给本轮扫描使用的 `main` 提交打 `codeall-watchdog-refill-*` 标签，让 GitHub 立即启动同一套巡检。标签保留触发记录。扫描和标签均不改动 `main`，行情仍由原工作流计算和发布。任务沿用 `k3` 的登录身份访问该用户的 WSL，服务器重启后需要该用户登录。原 `CodeAll-ETF-FinalFallback` 继续独立核对交易所正式份额。
+
+- 安装文件从仓库的 `scripts/run-server-market-watchdog.ps1` 和 `scripts/server-market-watchdog.sh` 发布。Windows 放入 `C:\ProgramData\CodeAllMarketTasks`，WSL 放入 `/usr/local/lib/codeall-etf/market-watchdog.sh`，随后用 `k3` 执行 PowerShell 脚本的 `-Install`。
+- 检查模式 `-Mode check` 只读线上快照。验证模式 `-Mode verify` 以 `codeall-watchdog-verify-*` 标签启动一次只读 Actions 巡检，确认服务器到 GitHub 的触发链路。
+- Windows 日志在 `%LOCALAPPDATA%\CodeAllMarketTasks\watchdog-YYYY-MM-DD.log`，最新巡检报告在 WSL 的 `/var/lib/codeall-etf/market-watchdog/market-watchdog-report.json`。Actions 产物仍保留七天。暂停服务器补触发可禁用 `CodeAll-Market-Watchdog`。
 
 ## 6. 数据字典
 

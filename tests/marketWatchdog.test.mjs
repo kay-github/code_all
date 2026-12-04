@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  beijing, classify, completedThrough, marketExpected, previousWorkday, shiftDay,
+  beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
 } from '../scripts/market-watchdog.mjs';
 
 // 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
@@ -73,4 +73,22 @@ test('beijing 与 shiftDay 的日期算术', () => {
   assert.equal(day, '2026-12-03');
   assert.equal(time, '19:17');
   assert.equal(hour, 19);
+});
+
+test('T+1 正式份额按自然日到期，周六早上检查周五份额', () => {
+  const before = new Date('2026-12-05T00:35:00Z');
+  const after = new Date('2026-12-05T02:42:00Z');
+  const timing = jobTiming({ previousSession: true }, before);
+  assert.deepEqual(timing, { expected: '2026-12-04', readyOn: '2026-12-05' });
+  const row = { ...timing, asOf: '2026-12-03', ready: '10:40' };
+  assert.equal(classify({ ...row, now: before }), 'pending_source');
+  assert.equal(classify({ ...row, now: after }), 'stale');
+});
+
+test('盘中留档只能在交易日下午的补采窗口触发', () => {
+  const friday = new Date('2026-12-04T06:20:00Z');
+  assert.equal(intradayWindow(friday), true);
+  assert.equal(jobTiming({ intraday: true }, friday).expected, '2026-12-04');
+  assert.equal(intradayWindow(new Date('2026-12-04T07:01:00Z')), false);
+  assert.equal(intradayWindow(new Date('2026-12-05T06:20:00Z')), false);
 });

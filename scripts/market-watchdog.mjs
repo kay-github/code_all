@@ -60,11 +60,24 @@ function completedThrough(now = new Date()) {
 
 const marketExpected = (now = new Date()) => previousWorkday(completedThrough(now));
 
+function intradayWindow(now) {
+  const { day, minutes } = beijing(now);
+  return isWorkday(day) && minutes >= 14 * 60 + 15 && minutes <= 14 * 60 + 45;
+}
+
+function jobTiming(job, now) {
+  const { day } = beijing(now);
+  const expected = job.previousSession ? previousWorkday(shiftDay(day, -1)) :
+    job.intraday ? day : marketExpected(now);
+  const readyOn = job.previousSession ? shiftDay(expected, 1) : expected;
+  return { expected, readyOn };
+}
+
 /**
  * 每个任务一条：
  *   pick   —— 从已发布 JSON 里取数据日（返回 YYYY-MM-DD 或 null）
  *   ready  —— 该数据日的可期待时刻（北京时间），早于它不判落后
- *   offset —— 业务日比行情日晚几个工作日（ETF 正式值 T+1 披露）
+ *   previousSession —— 取报告日期前的最近交易日，按下一自然日到期
  *   soft   —— 只报告、不补跑（依赖第三方发布节奏）
  */
 const JOBS = [
@@ -87,15 +100,22 @@ const JOBS = [
     workflow: 'sector-rotation.yml',
   },
   {
+    key: 'sector-trial', label: '板块轮动前瞻对照', path: '/tools/sector-rotation/',
+    url: '/api/investment-market?view=sector-rotation-trial',
+    pick: data => data?.asOf, ready: '17:15',
+    workflow: 'sector-rotation-trial.yml',
+  },
+  {
     key: 'pulse', label: '资金面（收盘版）', path: '/pulse',
     url: '/tools/market-pulse/data/latest.json',
-    pick: data => data?.date, ready: '21:00',
+    pick: data => data?.session?.is_final ? data.date : null, ready: '21:00',
     workflow: 'market-pulse-daily.yml',
   },
   {
     key: 'optical-decline', label: '光通信跌幅榜', path: '/txdp',
     url: '/tools/optical-decline-board/' + encodeURIComponent('光通信跌幅榜_数据.json'),
-    head: /"data_date":"(\d{4}-\d{2}-\d{2})"/, ready: '16:10',
+    head: /"data_date"\s*:\s*"(\d{4}-\d{2}-\d{2})"/,
+    pick: data => data?.meta?.data_date, ready: '16:10',
     workflow: 'optical-daily.yml',
   },
   {
@@ -123,8 +143,33 @@ const JOBS = [
   {
     key: 'national-team', label: '国家队 ETF（正式值）', path: '/gjd',
     url: '/tools/national-team-etf/data/release.json',
-    pick: data => data?.business_date, ready: '10:40', offset: -1,
+    pick: data => data?.business_date, ready: '10:40', previousSession: true,
     workflow: 'market-trackers.yml', inputs: { task: 'etf-final' },
+  },
+  {
+    key: 'national-team-close', label: '国家队 ETF（盘后初值）', path: '/gjd',
+    url: '/tools/national-team-etf/data/postclose/latest.json',
+    pick: data => data?.business_date, ready: '20:00',
+    workflow: 'market-trackers.yml', inputs: { task: 'etf-close' },
+  },
+  {
+    key: 'national-team-intraday', label: '国家队 ETF（盘中留档）', path: '/gjd',
+    url: '/tools/national-team-etf/data/intraday/latest.json',
+    pick: data => data?.freshness === 'fresh' && !data.out_of_session ? data.business_date : null,
+    ready: '14:15', intraday: true,
+    workflow: 'market-trackers.yml', inputs: { task: 'etf-intraday' },
+  },
+  {
+    key: 'etf-market-flow', label: '全市场 ETF 份额背景', path: '/gjd',
+    url: '/tools/national-team-etf/data/market_flow/latest.json',
+    pick: data => data?.trade_date?.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'),
+    ready: '11:20', previousSession: true, workflow: 'etf-market-flow.yml',
+  },
+  {
+    key: 'margin-daily', label: '沪深两融余额', path: '/pulse',
+    url: '/tools/margin-daily/data/latest.json',
+    pick: data => data?.date, ready: '11:20', previousSession: true,
+    workflow: 'margin-daily.yml', inputs: { mode: 'normal' },
   },
   {
     key: 'fund-dragon', label: '光模块双龙', path: '/jjhc',
@@ -141,7 +186,7 @@ const JOBS = [
   },
   {
     key: 'valuation-333', label: '333 估值', path: '/333',
-    url: '/api/investment-market?view=valuations',
+    url: '/api/investment-market?view=valuations&format=columns-v1',
     pick: data => {
       const dates = (data?.indices || []).map(row => row?.date).filter(Boolean).sort();
       return dates.length ? dates[0] : null;
@@ -207,16 +252,16 @@ async function dispatch(job) {
 }
 
 function inRecoveryWindow(minutes) {
-  // 收盘组 15:45–23:45，次日组 07:50–10:45，避免半夜反复叫醒消耗额度。
-  return (minutes >= 15 * 60 + 45 && minutes <= 23 * 60 + 45) || (minutes >= 7 * 60 + 50 && minutes <= 10 * 60 + 45);
+  // 收盘组 15:45–23:45，次日组 07:50–11:45。
+  return (minutes >= 15 * 60 + 45 && minutes <= 23 * 60 + 45) || (minutes >= 7 * 60 + 50 && minutes <= 11 * 60 + 45);
 }
 
 /**
  * 判定单个任务的数据时效。纯函数，便于测试。
  * 返回 current / pending_source / stale / missing。
  */
-function classify({ expected, asOf, ready, now, force = false }) {
-  const readyAt = Date.parse(`${expected}T${ready}:00+08:00`);
+function classify({ expected, asOf, ready, readyOn = expected, now, force = false }) {
+  const readyAt = Date.parse(`${readyOn}T${ready}:00+08:00`);
   const due = force || now.getTime() >= readyAt;
   if (!asOf) return 'missing';
   if (asOf >= expected) return 'current';
@@ -232,10 +277,11 @@ async function main() {
   const dispatched = new Set();
   const errors = [];
 
-  for (const job of JOBS) {
+  const activeJobs = JOBS.filter(job => !job.intraday || intradayWindow(now));
+  const observations = await Promise.all(activeJobs.map(async job => {
     const row = {
       key: job.key, label: job.label, path: job.path, workflow: job.workflow,
-      expected: job.offset ? previousWorkday(shiftDay(expected, job.offset)) : expected,
+      ...jobTiming(job, now),
       asOf: null, state: 'unknown', action: null, note: null, soft: Boolean(job.soft),
     };
     try {
@@ -254,58 +300,59 @@ async function main() {
         row.note = String(failure).slice(0, 160);
         errors.push(row);
       }
-
-      if (row.state === 'failed') {
-        // 已标记失败，保留
-      } else {
-        const state = classify({ expected: row.expected, asOf: row.asOf, ready: job.ready, now, force: FORCE });
+      if (row.state !== 'failed') {
+        const state = classify({ ...row, ready: job.ready, now, force: FORCE });
         row.state = state;
         if (state === 'missing') row.note = '数据日字段缺失';
         if (state === 'pending_source') row.note = `落后但未到可期待时间 ${job.ready}`;
         if (state === 'stale') row.note = `落后 ${row.expected}`;
       }
 
-      if (row.state === 'stale') {
-        // 同一 workflow + 入参只叫醒一次
-        const key = job.workflow + JSON.stringify(job.inputs || {});
-        if (job.soft) {
-          row.action = 'report-only';
-          row.note += '（软指标，只报告）';
-        } else if (DRY_RUN) {
-          row.action = 'would-dispatch';
-        } else if (!inRecoveryWindow(minutes) && !FORCE) {
-          row.action = 'deferred';
-          row.note += '（不在补跑窗口）';
-        } else if (dispatched.has(key)) {
-          row.action = 'merged';
-          row.note += '（同轮已叫醒）';
-        } else {
-          try {
-            await dispatch(job);
-            dispatched.add(key);
-            row.action = 'dispatched';
-          } catch (error) {
-            row.action = 'dispatch-failed';
-            row.note += ' · ' + error.message;
-            errors.push(row);
-          }
-        }
-      }
     } catch (error) {
       row.state = 'unavailable';
       row.note = error.message;
       errors.push(row);
     }
+    return { job, row };
+  }));
+
+  for (const { job, row } of observations) {
+    const due = FORCE || now.getTime() >= Date.parse(`${row.readyOn}T${job.ready}:00+08:00`);
+    if (due && ['stale', 'missing', 'failed'].includes(row.state)) {
+      // 同一 workflow + 入参只叫醒一次。
+      const key = job.workflow + JSON.stringify(job.inputs || {});
+      const canRecover = job.inputs?.task === 'etf-close'
+        ? minutes >= 20 * 60 && inRecoveryWindow(minutes)
+        : job.intraday ? intradayWindow(now) : inRecoveryWindow(minutes);
+      if (job.soft) {
+        row.action = 'report-only';
+      } else if (!canRecover && (!FORCE || job.intraday || job.inputs?.task === 'etf-close')) {
+        row.action = 'deferred';
+        row.note += '（不在补跑窗口）';
+      } else if (DRY_RUN) {
+        row.action = 'would-dispatch';
+      } else if (dispatched.has(key)) {
+        row.action = 'merged';
+        row.note += '（同轮已叫醒）';
+      } else {
+        try {
+          await dispatch(job);
+          dispatched.add(key);
+          row.action = 'dispatched';
+        } catch (error) {
+          row.action = 'dispatch-failed';
+          row.note += ' · ' + error.message;
+          errors.push(row);
+        }
+      }
+    }
     rows.push(row);
   }
 
-  const stale = rows.filter(row => row.state === 'stale');
   // 软指标（估值源、披露节奏）只观察不告警，避免第三方发布节奏变成日常噪音；
   // 但抓取失败仍会写进报告和运行页汇总。
   const problems = rows.filter(row =>
     ['stale', 'failed', 'missing', 'unavailable'].includes(row.state) && !row.soft);
-  const watching = rows.filter(row =>
-    row.soft && ['stale', 'missing', 'unavailable'].includes(row.state));
   const report = {
     scanned_at: `${day} ${time}`,
     expected,
@@ -382,7 +429,8 @@ async function main() {
   }
 
   // 巡检自身失败（站点不可达等）要在 Actions 里变红，不能被当成正常结束。
-  if (errors.length && rows.every(row => row.state === 'unavailable')) {
+  if (errors.length && (rows.every(row => row.state === 'unavailable') ||
+      rows.some(row => row.action === 'dispatch-failed'))) {
     process.exitCode = 1;
   }
 }
@@ -395,4 +443,4 @@ if (entry) {
   });
 }
 
-export { beijing, classify, completedThrough, marketExpected, previousWorkday, shiftDay };
+export { beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay };

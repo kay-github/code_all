@@ -4,10 +4,12 @@ name: Market watchdog
 # 补跑的安全边界由各任务自己的 expected 闸门保证，重复触发最多返回 current。
 #
 # 每小时一次是刻意的：GitHub schedule 实测延迟 9–18 小时，单点窗口必然被整段跳过；
-# 24 次机会里任意一次真正跑起来，就能覆盖全部 12 个任务。
+# 个人服务器可在错过关键时段时送入独立的巡检事件。
 # 本工作流不向仓库提交任何文件，避免巡检本身触发整站部署；报告只留 Actions 产物。
 
 on:
+  push:
+    tags: ['codeall-watchdog-*']
   schedule:
     - cron: '5 * * * *'        # 每小时 :05（北京），巡检 + 按需补跑
     - cron: '17 15 * * 1-5'    # 北京 23:17 检查点，汇总推送
@@ -51,6 +53,7 @@ jobs:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           NOTIFY: ${{ (github.event_name == 'workflow_dispatch' && inputs.notify) || github.event.schedule == '17 15 * * 1-5' || github.event.schedule == '35 0 * * 1-6' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          DRY_RUN: ${{ startsWith(github.ref_name, 'codeall-watchdog-verify-') }}
         run: node scripts/market-watchdog.mjs
 
       - name: Retain scan report

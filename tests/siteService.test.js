@@ -201,8 +201,9 @@ test('HTTP APIs enforce CSRF, origin, host, secure cookies, logout and hidden it
     return result;
   }
   try {
+    const publicIds = defaults.items.filter(item => item.visible).map(item => item.id);
     assert.deepEqual((await request(auth, 'GET')).body, { authenticated: false });
-    assert.equal((await request(config, 'GET')).body.items.length, defaults.items.length);
+    assert.deepEqual((await request(config, 'GET')).body.items.map(item => item.id), publicIds);
     assert.equal((await request(config, 'GET', null, {}, { admin: '1' })).status, 401);
     assert.equal((await request(config, 'PUT', defaults)).status, 401);
     for (const headers of [{ origin: '' }, { origin: 'https://b.688680.xyz' }, { origin: 'https://evil.example' }, { 'sec-fetch-site': 'cross-site' }, { host: 'b.688680.xyz', origin: 'https://b.688680.xyz' }]) assert.equal((await request(auth, 'POST', { password }, headers)).status, 403);
@@ -222,7 +223,7 @@ test('HTTP APIs enforce CSRF, origin, host, secure cookies, logout and hidden it
     const data = (await request(config, 'GET', null, headers, { admin: '1' })).body;
     data.items[0].visible = false;
     assert.equal((await request(config, 'PUT', data, headers)).status, 200);
-    assert.equal((await request(config, 'GET')).body.items.length, defaults.items.length - 1);
+    assert.deepEqual((await request(config, 'GET')).body.items.map(item => item.id), publicIds.slice(1));
     assert.equal((await request(config, 'GET', null, headers, { admin: '1' })).body.items.length, defaults.items.length);
     assert.equal((await request(config, 'PUT', { ...data, version: 1 }, { ...headers, origin: 'https://b.688680.xyz' })).status, 403);
     const oldEntries = [
@@ -231,7 +232,7 @@ test('HTTP APIs enforce CSRF, origin, host, secure cookies, logout and hidden it
       { ...defaults.items[0], id: 'old-game-alias', url: '/shooter.html' },
     ];
     assert.equal((await request(config, 'PUT', { ...data, version: 1, items: [...data.items, ...oldEntries] }, headers)).status, 200);
-    assert.equal((await request(config, 'GET')).body.items.length, defaults.items.length - 1);
+    assert.deepEqual((await request(config, 'GET')).body.items.map(item => item.id), publicIds.slice(1));
     assert.equal((await request(config, 'GET', null, headers, { admin: '1' })).body.items.length, defaults.items.length + oldEntries.length);
     assert.equal((await request(config, 'PATCH')).status, 405);
     const logout = await request(auth, 'DELETE', null, headers);

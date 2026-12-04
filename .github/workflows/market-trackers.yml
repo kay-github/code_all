@@ -148,7 +148,8 @@ jobs:
     env:
       TZ: Asia/Shanghai
     concurrency:
-      group: market-tracker-${{ startsWith(matrix.task, 'etf-') && 'etf' || matrix.task }}
+      # Intraday writes a separate archive and loses its useful window at 15:00.
+      group: market-tracker-${{ (matrix.task == 'etf-close' || matrix.task == 'etf-final') && 'etf' || matrix.task }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
