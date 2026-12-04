@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "market": {
     "date": "2026-12-03",
     "members": [
@@ -29,15 +29,15 @@
     "persistentWeak": false,
     "source": "腾讯证券"
   },
-  "coverageOk": true,
-  "gaps": [],
+  "coverageOk": false,
+  "gaps": [
+    "market/session"
+  ],
   "freshFinance": 3,
   "freshBuyers": 4,
-  "level": 2,
-  "label": "橙色 · 多项压力",
-  "reasons": [
-    "库存或应收周转变慢且回款承压 · 新易盛、天孚通信"
-  ],
+  "level": null,
+  "label": "数据不足 · 暂停判断",
+  "reasons": [],
   "financials": [
     {
       "name": "中际旭创",
@@ -200,12 +200,6 @@
       "date": "2026-10-30",
       "title": "2026年三季度报告",
       "source": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF"
-    },
-    {
-      "name": "天孚通信",
-      "date": "2026-10-29",
-      "title": "2026年三季度报告",
-      "source": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225634414.PDF"
     }
   ]
 }
