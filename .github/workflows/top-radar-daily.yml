@@ -48,5 +48,13 @@ jobs:
             echo "no changes"
           else
             git commit -m "Top radar update $(date -u +%F)"
-            git push
+            # 并发任务（pulse、ETF、mirror）常在本任务跑数期间推到 main，
+            # 直接 push 会被 fetch-first 拒绝，重试时先 rebase 再推。
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then
+                exit 0
+              fi
+              sleep 5
+            done
+            exit 1
           fi

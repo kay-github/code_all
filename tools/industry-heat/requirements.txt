@@ -1,4 +1,6 @@
 pandas>=2.0,<4
 numpy>=1.24,<3
 requests>=2.31,<3
-akshare>=1.16,<2
+# 1.20.46 起 stock_zh_a_daily 更名为 stock_zh_a_hist_sina，参数与返回列均有调整。
+# fetch_data.py 的 akshare 兜底仍调用旧接口，锁到更名前最后一个版本。
+akshare>=1.16,<1.20.46
