@@ -4,7 +4,7 @@
   "name": "半导体设备",
   "enabled": true,
   "as_of": "2026-12-04",
-  "generated_at": "2026-12-04 23:51",
+  "generated_at": "2026-12-05 00:57",
   "data_start": "2020-12-01",
   "data_end": "2026-12-04",
   "n_constituents": 26,
@@ -17,7 +17,7 @@
    "688012"
   ],
   "sources": {
-   "tencent": 26
+   "tencent": 28
   },
   "site": "https://1.688680.xyz/taoding"
  },
