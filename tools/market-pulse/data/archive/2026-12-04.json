@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-04T21:58:57+08:00",
+  "generated_at": "2026-12-04T23:58:53+08:00",
   "headline": "指数调整：ETF 在托底",
   "indices": [
     {
@@ -25,8 +25,8 @@
       "turnover_pct": 1.11,
       "pe_ttm": 16.55,
       "amplitude_pct": 2.13,
-      "float_mcap_yi": 569340.27,
-      "mcap_yi": 634650.67,
+      "float_mcap_yi": 569340.28,
+      "mcap_yi": 634650.68,
       "pb": 0.0,
       "limit_up": -1.0,
       "limit_down": -1.0,
@@ -290,14 +290,14 @@
     },
     "em_sh": {
       "date": "2026-12-04",
-      "main_yi": 151.57,
-      "super_yi": 105.21,
-      "large_yi": 46.36,
-      "medium_yi": -55.43,
-      "small_yi": -96.14,
-      "stocks": 1200,
+      "main_yi": 158.91,
+      "super_yi": 107.0,
+      "large_yi": 51.91,
+      "medium_yi": -60.33,
+      "small_yi": -98.58,
+      "stocks": 500,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-04T21:52:38",
+      "fetched_at": "2026-12-04T23:54:08",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3208,18 +3208,6 @@
       "tone": "warn"
     },
     {
-      "name": "独角兽概念",
-      "chg": -3.47,
-      "net": -52.71,
-      "net5": 37.81,
-      "stocks": 108,
-      "leader": "汉鑫科技",
-      "prior4": 90.52,
-      "ratio": -58.23,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "云计算",
       "chg": -3.47,
       "net": -40.44,
@@ -3228,6 +3216,18 @@
       "leader": "创意信息",
       "prior4": 140.77,
       "ratio": -28.73,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "独角兽概念",
+      "chg": -3.47,
+      "net": -52.71,
+      "net5": 37.81,
+      "stocks": 108,
+      "leader": "汉鑫科技",
+      "prior4": 90.52,
+      "ratio": -58.23,
       "label": "转出",
       "tone": "neg"
     },
@@ -3316,18 +3316,6 @@
       "tone": "neg"
     },
     {
-      "name": "重组蛋白",
-      "chg": -3.49,
-      "net": -9.21,
-      "net5": 6.8,
-      "stocks": 128,
-      "leader": "济川药业",
-      "prior4": 16.01,
-      "ratio": -57.53,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "PPP概念",
       "chg": -3.49,
       "net": -31.12,
@@ -3336,6 +3324,18 @@
       "leader": "中电鑫龙",
       "prior4": 53.73,
       "ratio": -57.92,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "重组蛋白",
+      "chg": -3.49,
+      "net": -9.21,
+      "net5": 6.8,
+      "stocks": 128,
+      "leader": "济川药业",
+      "prior4": 16.01,
+      "ratio": -57.53,
       "label": "转出",
       "tone": "neg"
     },
@@ -3544,18 +3544,6 @@
       "tone": "neg"
     },
     {
-      "name": "动物疫苗",
-      "chg": -3.62,
-      "net": -2.5,
-      "net5": 0.29,
-      "stocks": 20,
-      "leader": "天康生物",
-      "prior4": 2.79,
-      "ratio": -89.61,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "三胎概念",
       "chg": -3.62,
       "net": -13.11,
@@ -3564,6 +3552,18 @@
       "leader": "小熊电器",
       "prior4": 22.6,
       "ratio": -58.01,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "动物疫苗",
+      "chg": -3.62,
+      "net": -2.5,
+      "net5": 0.29,
+      "stocks": 20,
+      "leader": "天康生物",
+      "prior4": 2.79,
+      "ratio": -89.61,
       "label": "转出",
       "tone": "neg"
     },
@@ -3940,18 +3940,6 @@
       "tone": "neg"
     },
     {
-      "name": "智能电网",
-      "chg": -3.75,
-      "net": -69.16,
-      "net5": 111.7,
-      "stocks": 281,
-      "leader": "创意信息",
-      "prior4": 180.86,
-      "ratio": -38.24,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "数字孪生",
       "chg": -3.75,
       "net": -40.57,
@@ -3960,6 +3948,18 @@
       "leader": "创意信息",
       "prior4": 102.24,
       "ratio": -39.68,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "智能电网",
+      "chg": -3.75,
+      "net": -69.16,
+      "net5": 111.7,
+      "stocks": 281,
+      "leader": "创意信息",
+      "prior4": 180.86,
+      "ratio": -38.24,
       "label": "转出",
       "tone": "neg"
     },
@@ -4372,18 +4372,6 @@
       "tone": "neg"
     },
     {
-      "name": "无人驾驶",
-      "chg": -3.95,
-      "net": -141.16,
-      "net5": 246.35,
-      "stocks": 408,
-      "leader": "成都华微",
-      "prior4": 387.51,
-      "ratio": -36.43,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "合成生物",
       "chg": -3.95,
       "net": -21.28,
@@ -4392,6 +4380,18 @@
       "leader": "神农种业",
       "prior4": 38.36,
       "ratio": -55.47,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "无人驾驶",
+      "chg": -3.95,
+      "net": -141.16,
+      "net5": 246.35,
+      "stocks": 408,
+      "leader": "成都华微",
+      "prior4": 387.51,
+      "ratio": -36.43,
       "label": "转出",
       "tone": "neg"
     },
@@ -4780,18 +4780,6 @@
       "tone": "neg"
     },
     {
-      "name": "水泥概念",
-      "chg": -4.16,
-      "net": -10.96,
-      "net5": 4.88,
-      "stocks": 47,
-      "leader": "垒知集团",
-      "prior4": 15.84,
-      "ratio": -69.19,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "太赫兹",
       "chg": -4.16,
       "net": -16.94,
@@ -4800,6 +4788,18 @@
       "leader": "ST亚光",
       "prior4": 44.75,
       "ratio": -37.85,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "水泥概念",
+      "chg": -4.16,
+      "net": -10.96,
+      "net5": 4.88,
+      "stocks": 47,
+      "leader": "垒知集团",
+      "prior4": 15.84,
+      "ratio": -69.19,
       "label": "转出",
       "tone": "neg"
     },
@@ -5236,18 +5236,6 @@
       "tone": "neg"
     },
     {
-      "name": "广东自贸区",
-      "chg": -4.4,
-      "net": -7.99,
-      "net5": 5.27,
-      "stocks": 29,
-      "leader": "东方嘉盛",
-      "prior4": 13.26,
-      "ratio": -60.26,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "粤港澳大湾区",
       "chg": -4.4,
       "net": -135.09,
@@ -5256,6 +5244,18 @@
       "leader": "华立股份",
       "prior4": 315.78,
       "ratio": -42.78,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "广东自贸区",
+      "chg": -4.4,
+      "net": -7.99,
+      "net5": 5.27,
+      "stocks": 29,
+      "leader": "东方嘉盛",
+      "prior4": 13.26,
+      "ratio": -60.26,
       "label": "转出",
       "tone": "neg"
     },
@@ -8554,5 +8554,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-04 · 周五"
   },
-  "rendered_at": "2026-12-04T21:58:57+08:00"
+  "rendered_at": "2026-12-04T23:58:53+08:00"
 }
