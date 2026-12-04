@@ -19,6 +19,7 @@ on:
     types: [completed]
   workflow_dispatch:
   push:
+    branches: ['**']
     paths:
       - '.github/workflows/pulse-cloud-watchdog.yml'
 

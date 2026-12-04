@@ -54,6 +54,7 @@ $log = Join-Path $logDirectory ('watchdog-' + (Get-Date -Format 'yyyy-MM-dd') + 
 ('Starting watchdog {0} at {1:o}' -f $Mode, (Get-Date)) | Add-Content -LiteralPath $log -Encoding UTF8
 $wsl = Join-Path $env:SystemRoot 'System32\wsl.exe'
 $env:WSL_UTF8 = '1'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $ErrorActionPreference = 'Continue'
 & $wsl -d Ubuntu-22.04 -u root -- /usr/sbin/runuser -u codeall-etf -- /usr/bin/timeout -k 10s 4m /usr/local/lib/codeall-etf/market-watchdog.sh "--$Mode" 2>&1 |
     ForEach-Object { $_.ToString() | Add-Content -LiteralPath $log -Encoding UTF8 }

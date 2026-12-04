@@ -2,6 +2,7 @@ name: Market pulse daily
 
 on:
   push:
+    branches: ['**']
     paths:
       - '.github/workflows/market-pulse-daily.yml'
       - 'tools/market-pulse/pipeline/requirements.txt'

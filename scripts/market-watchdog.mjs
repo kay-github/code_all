@@ -120,6 +120,12 @@ const JOBS = [
     workflow: 'market-pulse-daily.yml',
   },
   {
+    key: 'pulse-lhb', label: '资金面龙虎榜', path: '/pulse',
+    url: '/tools/market-pulse/data/latest.json',
+    pick: data => data?.lhb?.date, ready: '20:00', eveningOnly: true, soft: true,
+    workflow: 'market-pulse-daily.yml',
+  },
+  {
     key: 'optical-decline', label: '光通信跌幅榜', path: '/txdp',
     url: '/tools/optical-decline-board/' + encodeURIComponent('光通信跌幅榜_数据.json'),
     head: /"data_date"\s*:\s*"(\d{4}-\d{2}-\d{2})"/,
@@ -242,14 +248,24 @@ async function readHeadDate(url, pattern) {
 
 async function dispatch(job) {
   const body = { ref: 'main', inputs: job.inputs || {} };
-  const response = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${job.workflow}/dispatches`, {
-    method: 'POST',
-    headers: {
-      Authorization: 'Bearer ' + TOKEN,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-      'User-Agent': 'market-watchdog',
-    },
+  const url = `https://api.github.com/repos/${REPO}/actions/workflows/${job.workflow}`;
+  const headers = {
+    Authorization: 'Bearer ' + TOKEN,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+    'User-Agent': 'market-watchdog',
+  };
+  if (!job.inputs) {
+    const runs = await fetch(url + '/runs?branch=main&per_page=1', {
+      headers, signal: AbortSignal.timeout(12_000),
+    });
+    if (runs.ok) {
+      const latest = (await runs.json()).workflow_runs?.[0];
+      if (latest && latest.status !== 'completed') return false;
+    }
+  }
+  const response = await fetch(url + '/dispatches', {
+    method: 'POST', headers,
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(20_000),
   });
@@ -284,8 +300,15 @@ async function main() {
   const rows = [];
   const dispatched = new Set();
   const errors = [];
+  const json = new Map();
+  const snapshot = url => {
+    if (!json.has(url)) json.set(url, readJson(url));
+    return json.get(url);
+  };
 
-  const activeJobs = JOBS.filter(job => !job.intraday || intradayWindow(now));
+  const activeJobs = JOBS.filter(job =>
+    (!job.intraday || intradayWindow(now)) &&
+    (!job.eveningOnly || (isWorkday(day) && minutes >= 20 * 60)));
   const observations = await Promise.all(activeJobs.map(async job => {
     const row = {
       key: job.key, label: job.label, path: job.path, workflow: job.workflow,
@@ -296,9 +319,9 @@ async function main() {
       let data = null;
       if (job.head) {
         row.asOf = await readHeadDate(job.url, job.head);
-        if (!row.asOf) data = await readJson(job.url); // 头部读取失败再回退全量
+        if (!row.asOf) data = await snapshot(job.url); // 头部读取失败再回退全量
       } else {
-        data = await readJson(job.url);
+        data = await snapshot(job.url);
       }
       if (data) row.asOf = job.pick(data);
 
@@ -344,9 +367,9 @@ async function main() {
         row.note += '（同轮已叫醒）';
       } else {
         try {
-          await dispatch(job);
+          const started = await dispatch(job);
           dispatched.add(key);
-          row.action = 'dispatched';
+          row.action = started ? 'dispatched' : 'already-running';
         } catch (error) {
           row.action = 'dispatch-failed';
           row.note += ' · ' + error.message;

@@ -34,7 +34,7 @@
 - P0 样板：`/wave` 与 `/tools/fund-dragon-recovery/` 已接 `status.json` 和共享 badge；新页面复用 `assets/data-status.js`，状态文件与页面同源。
 - 快照写 Vercel Blob（`investment/{job}/v1.json`），仓库 JSON 只做 seed/fallback；不要为日常数据更新提交 `main` 触发整站部署。
 - 触发器三条腿：Vercel Cron 预热、GitHub schedule 兜底、页面读时补刷。不要假设 GitHub schedule 准点，实测延迟 9–18 小时。
-- 巡检：`scripts/market-watchdog.mjs` + `.github/workflows/market-watchdog.yml` 每小时比对 12 个任务的已发布数据日，落后即 `workflow_dispatch` 叫醒；新增数据任务必须同时登记到 `scripts/market-watchdog.mjs` 的 `JOBS`，否则漏跑无人发现。
+- 巡检：`scripts/market-watchdog.mjs` + `.github/workflows/market-watchdog.yml` 每小时比对已发布数据日，落后时用 `workflow_dispatch` 叫醒对应任务。个人服务器的 `CodeAll-Market-Watchdog` 在关键时间窗补触发，运行与核验见数据管道文档。新增数据任务同时登记到 `scripts/market-watchdog.mjs` 的 `JOBS`。
 - Hobby 计划有 12 个 Serverless Function 上限；新增任务走 `api/jobs.js` router，不要一个任务一个函数。
 - 全市场重计算（逃顶、周期镜像）留在 GitHub Actions；轻量日线计算优先迁 Vercel Function。
 

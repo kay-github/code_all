@@ -2,6 +2,7 @@ name: Notes CI
 
 on:
   push:
+    branches: ['**']
     paths: ["apps/notes/**", ".github/workflows/notes-ci.yml"]
   pull_request:
     paths: ["apps/notes/**", ".github/workflows/notes-ci.yml"]

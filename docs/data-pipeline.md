@@ -1,6 +1,6 @@
 # 数据管道与时效契约
 
-更新时间：2026-12-01（北京时间）
+更新时间：2026-12-04（北京时间）
 状态：方案已定，P0 代码已落地待推送验证。本文同时写「现状」「目标」和「P0 落地记录」；未打勾的条目仍是目标，不要把目标时间当成已实现。
 决策：采用混合方案——7 个当晚 23:00、5 个次日 08:30、1 个实时、1 个待定、2 个用户数据。
 
@@ -57,6 +57,8 @@
 国家队当前 10:48，是次日组里唯一没达到 08:30 的页面；P2 决定提前抓取，或把承诺改成 11:00。
 
 国家队 ETF 另有盘中留档和盘后初值。盘中补采窗口为交易日 14:15–14:45，收盘后保留历史值，等下一交易日再采。盘后初值从 20:00 起检查。交易所正式份额从对应交易日的下一自然日 10:40 起检查，周六上午覆盖周五。全市场 ETF 份额背景和沪深两融余额从次日 11:20 起检查。板块轮动前瞻对照按当日 17:15 检查。
+
+资金面收盘版可以在龙虎榜发布前生成。工作日晚间 20:00 后，巡检再核对收盘版里的龙虎榜日期，缺当日披露时补跑原收盘工作流。龙虎榜迟发只记录在巡检报告。两融仍按次日披露口径核对。
 
 ### 3.3 实时（1 个）
 
@@ -147,6 +149,8 @@ Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04
 
 服务器先读取公开快照。发现已到期且可补的任务时，给本轮扫描使用的 `main` 提交打 `codeall-watchdog-refill-*` 标签，让 GitHub 立即启动同一套巡检。标签保留触发记录。扫描和标签均不改动 `main`，行情仍由原工作流计算和发布。任务沿用 `k3` 的登录身份访问该用户的 WSL，服务器重启后需要该用户登录。原 `CodeAll-ETF-FinalFallback` 继续独立核对交易所正式份额。
 
+资金面和笔记 CI 的路径触发限定在 Git 分支，避免 GitHub 在标签事件上跳过路径过滤时连带启动这些任务。
+
 - 安装文件从仓库的 `scripts/run-server-market-watchdog.ps1` 和 `scripts/server-market-watchdog.sh` 发布。Windows 放入 `C:\ProgramData\CodeAllMarketTasks`，WSL 放入 `/usr/local/lib/codeall-etf/market-watchdog.sh`，随后用 `k3` 执行 PowerShell 脚本的 `-Install`。
 - 检查模式 `-Mode check` 只读线上快照。验证模式 `-Mode verify` 以 `codeall-watchdog-verify-*` 标签启动一次只读 Actions 巡检，确认服务器到 GitHub 的触发链路。
 - Windows 日志在 `%LOCALAPPDATA%\CodeAllMarketTasks\watchdog-YYYY-MM-DD.log`，最新巡检报告在 WSL 的 `/var/lib/codeall-etf/market-watchdog/market-watchdog-report.json`。Actions 产物仍保留七天。暂停服务器补触发可禁用 `CodeAll-Market-Watchdog`。
@@ -201,6 +205,8 @@ Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04
 | 逃顶雷达 | 跑数成功但 `Commit data` 报 `! [rejected] main -> main (fetch first)` | 与 pulse / ETF / mirror 并发推送，直接 `git push` 无重试 | 改为 `git pull --rebase` 后重试 3 次，与 industry-heat 一致 |
 
 同日观察：`push2his.eastmoney.com`（东财历史 K 线）在本机不可达，本地无法复现线上抓数；行情类任务只能走 Actions 验证。
+
+晚间复核发现，创业板指和科创 50 已到 12-04，四个行业仍为 12-03。腾讯股票日线接口的截止日为排他边界，半导体样本截止传 12-04 时最后一条为 12-03，截止传 12-05 时拿到 12-04。逃顶雷达取数把请求截止移到业务日次日，本地只保留业务日及以前的行情。发布前校验两个固定指数与全部行业是否覆盖同一已确认交易日，巡检也按其中最早的数据日判断。
 
 验证记录：
 
