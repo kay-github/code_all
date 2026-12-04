@@ -60,9 +60,12 @@ def em_prices(secid, start, end, adjusted=False):
 
 def prices(symbol, start, end, minimum):
     index = symbol == "sz399006"
+    # Tencent can omit the requested end date for some symbols. Fetch one
+    # extra calendar day and apply the actual cutoff in valid_rows below.
+    tencent_end = (date.fromisoformat(end) + timedelta(days=1)).isoformat()
     try:
         node = public_json("https://ifzq.gtimg.cn/appstock/app/fqkline/get", params={
-            "param": f"{symbol},day,{start},{end},780,hfq",
+            "param": f"{symbol},day,{start},{tencent_end},780,hfq",
         })["data"][symbol]
         rows = node.get("hfqday") or (node.get("day") if index else None)
         bars = valid_rows([(row[0], row[2]) for row in (rows or [])], start, end)

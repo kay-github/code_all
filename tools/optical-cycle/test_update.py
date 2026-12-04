@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from sources import quarter_before
+from sources import prices, quarter_before
 from update import common_basket, current_evidence, financial_flags, load_json, market_data, send_alert, signal
 
 
@@ -53,6 +53,23 @@ class MonitorTests(unittest.TestCase):
                 for s in ("sz300308", "sz300502", "sz300394", "sz399006")}
         with self.assertRaises(ValueError):
             market_data(rows, "2026-11-26")
+
+    def test_price_request_includes_the_cutoff_without_using_later_bars(self):
+        rows = [["2026-12-03", "10", "10"], ["2026-12-04", "11", "12"], ["2026-12-05", "13", "14"]]
+        payload = {"data": {"sz300308": {"hfqday": rows}}}
+        with patch("sources.public_json", return_value=payload) as fetch:
+            bars, source = prices("sz300308", "2026-12-03", "2026-12-04", 2)
+        self.assertEqual(fetch.call_args.kwargs["params"]["param"], "sz300308,day,2026-12-03,2026-12-05,780,hfq")
+        self.assertEqual(bars, {"2026-12-03": 10, "2026-12-04": 12})
+        self.assertEqual(source, "腾讯证券")
+
+    def test_price_coverage_is_checked_after_filtering_and_preserves_fallback_cutoff(self):
+        payload = {"data": {"sz300502": {"hfqday": [["2026-12-05", "10", "10"]]}}}
+        fallback = {"2026-12-04": 11}
+        with patch("sources.public_json", return_value=payload), patch("sources.em_prices", return_value=fallback) as fetch:
+            bars, source = prices("sz300502", "2026-12-03", "2026-12-04", 1)
+        fetch.assert_called_once_with("0.300502", "2026-12-03", "2026-12-04", adjusted=True)
+        self.assertEqual((bars, source), (fallback, "东方财富"))
 
     def test_deduplicated_push_and_retry_after_failure(self):
         d = {"asOf": "2026-11-29", "market": {"date": "2026-11-27"}, "reasons": ["test"],
