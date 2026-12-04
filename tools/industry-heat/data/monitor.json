@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:20:21.664753+08:00",
+  "generated_at": "2026-12-05T01:03:57.831131+08:00",
   "groups": {
     "solar": {
       "phase": "deep_pullback",
@@ -14,7 +14,7 @@
       "phase": "deep_pullback",
       "date": "2026-12-04",
       "heat": 14.4,
-      "drawdown": -0.6226510927993363,
+      "drawdown": -0.622769292180031,
       "profit_growth_1y": 1.3169376608354355,
       "pb_percentile_3y": 61.24338624338625,
       "quality_ok": true
