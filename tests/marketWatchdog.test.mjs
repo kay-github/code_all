@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
+  beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
 
 // 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
@@ -98,4 +98,10 @@ test('估值等待下一自然日发布，仍核对最近一个完整收盘日',
   const timing = jobTiming({ nextMorning: true }, now);
   assert.deepEqual(timing, { expected: '2026-12-04', readyOn: '2026-12-05' });
   assert.equal(classify({ ...timing, asOf: '2026-12-03', ready: '08:20', now }), 'pending_source');
+});
+
+test('固定指数已更新时仍检查逃顶雷达的每个行业板块', () => {
+  const refs = [{ as_of: '2026-12-04' }, { as_of: '2026-12-04' }];
+  assert.equal(topRadarDate({ escape_references: refs, sectors: [{ as_of: '2026-12-03' }] }), '2026-12-03');
+  assert.equal(topRadarDate({ escape_references: refs, sectors: [{ status: 'pending' }] }), null);
 });

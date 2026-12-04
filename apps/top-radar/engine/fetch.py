@@ -143,7 +143,9 @@ def fetch_one(sym: str, end: str, backfill: bool = False):
     rows = []
     tencent_failed = False
     for start, stop in _segments(end, backfill):
-        url = f"{TENCENT_KLINE}?param={sym},day,{start},{stop},800,qfq"
+        # Tencent excludes the upper bound for stock bars.
+        exclusive_stop = (date.fromisoformat(stop) + timedelta(days=1)).isoformat()
+        url = f"{TENCENT_KLINE}?param={sym},day,{start},{exclusive_stop},800,qfq"
         last_err = None
         for attempt in range(3):
             try:
@@ -184,6 +186,7 @@ def fetch_one(sym: str, end: str, backfill: bool = False):
     for col in ["open", "close", "high", "low", "volume"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df["date"] = pd.to_datetime(df["date"])
+    df = df[df["date"] <= pd.Timestamp(end)]
     df = df.dropna(subset=["close"]).drop_duplicates("date").sort_values("date")
     # Tencent volume is in shares for STAR/BJ, lots (100 shares) elsewhere.
     mult = 1.0 if (sym.startswith("sh68") or sym.startswith("bj")) else 100.0

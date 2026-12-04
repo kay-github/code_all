@@ -73,6 +73,14 @@ function jobTiming(job, now) {
   return { expected, readyOn };
 }
 
+function topRadarDate(data) {
+  const refs = data?.escape_references;
+  const sectors = data?.sectors;
+  if (!refs?.length || !sectors?.length) return null;
+  const dates = [...refs, ...sectors].map(row => row?.as_of);
+  return dates.every(Boolean) ? dates.sort()[0] : null;
+}
+
 /**
  * 每个任务一条：
  *   pick   —— 从已发布 JSON 里取数据日（返回 YYYY-MM-DD 或 null）
@@ -121,7 +129,7 @@ const JOBS = [
   {
     key: 'top-radar', label: '逃顶雷达', path: '/taoding',
     url: '/apps/top-radar/data/summary.json',
-    pick: data => data?.escape_reference?.as_of, ready: '17:10',
+    pick: topRadarDate, ready: '17:10',
     workflow: 'top-radar-daily.yml',
   },
   {
@@ -443,4 +451,4 @@ if (entry) {
   });
 }
 
-export { beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay };
+export { beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

@@ -34,7 +34,8 @@ jobs:
 
       - name: Build all sectors (escape track includes disabled optical)
         run: |
-          python apps/top-radar/engine/update.py --sector all
+          python -m unittest discover -s tests -p test_top_radar_fetch.py
+          python apps/top-radar/engine/update.py --sector all --verify-coverage
           python apps/top-radar/engine/push.py
 
       - name: Commit data

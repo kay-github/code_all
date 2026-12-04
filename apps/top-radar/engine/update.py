@@ -666,6 +666,8 @@ def main():
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--backfill", action="store_true")
     ap.add_argument("--asof", default=None)
+    ap.add_argument("--verify-coverage", action="store_true",
+                    help="require all sectors to cover the latest confirmed index session")
     args = ap.parse_args()
 
     registry, source = load_registry()
@@ -762,6 +764,18 @@ def main():
         reference_full = next(iter(references_full), None)
     reference = _summary_reference(reference_full)
     references_summary = [_summary_reference(x) for x in references_full if x]
+    if args.verify_coverage:
+        reference_dates = [ref.get("as_of") for ref in references_summary if ref.get("as_of")]
+        if len(reference_dates) != len(REFERENCE_INDEXES):
+            raise RuntimeError("逃顶雷达的固定指数参考缺少行情日期")
+        expected = max(reference_dates)
+        lagging = [
+            f"{item['id']}:{item.get('as_of') or '缺失'}"
+            for item in [*references_summary, *summary_sectors]
+            if (item.get("as_of") or "") < expected
+        ]
+        if lagging:
+            raise RuntimeError(f"逃顶雷达未覆盖 {expected}：{', '.join(lagging)}")
     summary = {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "source": source,
