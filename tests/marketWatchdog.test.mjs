@@ -92,3 +92,10 @@ test('盘中留档只能在交易日下午的补采窗口触发', () => {
   assert.equal(intradayWindow(new Date('2026-12-04T07:01:00Z')), false);
   assert.equal(intradayWindow(new Date('2026-12-05T06:20:00Z')), false);
 });
+
+test('估值等待下一自然日发布，仍核对最近一个完整收盘日', () => {
+  const now = new Date('2026-12-04T13:00:00Z');
+  const timing = jobTiming({ nextMorning: true }, now);
+  assert.deepEqual(timing, { expected: '2026-12-04', readyOn: '2026-12-05' });
+  assert.equal(classify({ ...timing, asOf: '2026-12-03', ready: '08:20', now }), 'pending_source');
+});

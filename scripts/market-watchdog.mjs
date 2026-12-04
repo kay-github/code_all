@@ -69,7 +69,7 @@ function jobTiming(job, now) {
   const { day } = beijing(now);
   const expected = job.previousSession ? previousWorkday(shiftDay(day, -1)) :
     job.intraday ? day : marketExpected(now);
-  const readyOn = job.previousSession ? shiftDay(expected, 1) : expected;
+  const readyOn = job.previousSession || job.nextMorning ? shiftDay(expected, 1) : expected;
   return { expected, readyOn };
 }
 
@@ -78,7 +78,7 @@ function jobTiming(job, now) {
  *   pick   —— 从已发布 JSON 里取数据日（返回 YYYY-MM-DD 或 null）
  *   ready  —— 该数据日的可期待时刻（北京时间），早于它不判落后
  *   previousSession —— 取报告日期前的最近交易日，按下一自然日到期
- *   soft   —— 只报告、不补跑（依赖第三方发布节奏）
+ *   soft   —— 延迟仅供观察，不进入推送告警
  */
 const JOBS = [
   {
@@ -182,7 +182,7 @@ const JOBS = [
     key: 'optical-cycle', label: '光通信周期', path: '/tools/optical-cycle/',
     url: '/tools/optical-cycle/data/latest.json',
     pick: data => data?.asOf, ready: '17:00',
-    workflow: 'optical-cycle.yml', soft: '披露数据依赖交易所公告，滞后属正常',
+    workflow: 'optical-cycle.yml', soft: true, reportOnly: true,
   },
   {
     key: 'valuation-333', label: '333 估值', path: '/333',
@@ -191,8 +191,8 @@ const JOBS = [
       const dates = (data?.indices || []).map(row => row?.date).filter(Boolean).sort();
       return dates.length ? dates[0] : null;
     },
-    ready: '16:30',
-    workflow: 'investment-valuation.yml', soft: '估值源收盘后陆续发布，可能滞后到次日',
+    ready: '08:20', nextMorning: true, soft: true,
+    workflow: 'investment-valuation.yml',
   },
 ];
 
@@ -324,7 +324,7 @@ async function main() {
       const canRecover = job.inputs?.task === 'etf-close'
         ? minutes >= 20 * 60 && inRecoveryWindow(minutes)
         : job.intraday ? intradayWindow(now) : inRecoveryWindow(minutes);
-      if (job.soft) {
+      if (job.reportOnly) {
         row.action = 'report-only';
       } else if (!canRecover && (!FORCE || job.intraday || job.inputs?.task === 'etf-close')) {
         row.action = 'deferred';

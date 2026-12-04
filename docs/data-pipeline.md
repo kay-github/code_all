@@ -136,7 +136,7 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 - **判定只看已发布数据**：逐项读取线上数据日，与 `previousWorkday(completedThrough(now))` 比较；不重算行情，因此不会和数据 writer 抢写。
 - **每小时一次**：GitHub schedule 实测曾延迟 9–18 小时。个人服务器在关键窗口追加检查，尤其是收盘后和 ETF 盘中窗口。
 - **定点补跑**：落后任务用 `workflow_dispatch` 叫醒对应 workflow。每轮合并工作流及入参相同的请求。收盘和次日任务在 15:45–23:45、07:50–11:45 补跑。ETF 盘中留档与盘后初值分别受自己的时间窗约束。
-- **区分合法等待**：双龙 22:30 前、ETF 正式值 T+1 上午、估值源收盘后延迟发布，都判为 `pending_source` 而不是故障；333 估值、光通信周期标为软指标，只报告不补跑、抓取抖动不告警。
+- **区分合法等待**：双龙 22:30 前、ETF 正式值 T+1 上午、333 估值次日 08:20 前仍未发布时标为 `pending_source`。估值到期后可补跑，光通信周期披露只记录，两项均不计入时效告警。
 - **告警**：23:17、08:35 两个检查点汇总 Pushplus；其余时段只写日志。巡检本身不向仓库提交文件（避免巡检触发整站部署），报告留在 Actions 产物 `market-watchdog-log`，结论同时写进运行页摘要。
 - **依赖**：仓库 Actions secret `PUSHPLUS_TOKEN`（2026-12-03 从 Vercel 生产环境同步补齐）。此前仓库只有 `MONITOR_SECRET`，所有 Actions 侧 Pushplus 实际上是空跑——这也是“失败了没人知道”的直接原因。缺 token 时巡检会在运行页给出 `::warning`，不再静默。
 - **大快照只读头部**：跌幅榜 JSON 约 3.5MB，用 `Range` 读前 8KB 取 `data_date`，2 秒内完成；Range 不可用时回退全量。
