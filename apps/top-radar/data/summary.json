@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04 21:26",
+ "updated_at": "2026-12-04 23:52",
  "source": "remote+local",
  "escape_reference": {
   "id": "399006",
@@ -171,9 +171,9 @@
    "tier_name": "正常",
    "action": "正常持有",
    "R": 26.1,
-   "idx": 4.8218,
+   "idx": 4.8217,
    "dd250": -0.4425,
-   "coverage": 0.967,
+   "coverage": 0.978,
    "stale": false,
    "v2_tier": 1,
    "v2_tier_name": "观察",
@@ -181,7 +181,7 @@
    "v2_R": 26.1,
    "v2_E": 3,
    "v2_vol20": 0.831,
-   "v2_updated_at": "2026-12-04 21:25",
+   "v2_updated_at": "2026-12-04 23:51",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -189,7 +189,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-04 21:25"
+   "updated_at": "2026-12-04 23:51"
   },
   {
    "id": "semi_equip",
@@ -212,7 +212,7 @@
    "v2_R": 40.5,
    "v2_E": 3,
    "v2_vol20": 0.9429,
-   "v2_updated_at": "2026-12-04 21:26",
+   "v2_updated_at": "2026-12-04 23:51",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -220,7 +220,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-04 21:26"
+   "updated_at": "2026-12-04 23:51"
   },
   {
    "id": "litho_cn",
@@ -243,7 +243,7 @@
    "v2_R": 38.9,
    "v2_E": 3,
    "v2_vol20": 0.9334,
-   "v2_updated_at": "2026-12-04 21:26",
+   "v2_updated_at": "2026-12-04 23:51",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -251,7 +251,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-04 21:26"
+   "updated_at": "2026-12-04 23:51"
   },
   {
    "id": "storage",
@@ -274,7 +274,7 @@
    "v2_R": 33.0,
    "v2_E": 3,
    "v2_vol20": 0.8369,
-   "v2_updated_at": "2026-12-04 21:26",
+   "v2_updated_at": "2026-12-04 23:52",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -282,7 +282,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-04 21:26"
+   "updated_at": "2026-12-04 23:52"
   }
  ]
 }
