@@ -4,9 +4,9 @@
   "confidence": "partial",
   "confidence_note": "部分披露：SSE T 日清算份额已出，SZSE 待披露；不发布核心15完整合计",
   "business_date": "2026-12-04",
-  "generated_at": "2026-12-04T22:54:42+08:00",
-  "build_id": "20261204T225420_0800_d18fcd20c8",
-  "built_at": "2026-12-04T22:54:20+08:00",
+  "generated_at": "2026-12-04T23:58:07+08:00",
+  "build_id": "20261204T235745_0800_4c9f9d49b2",
+  "built_at": "2026-12-04T23:57:45+08:00",
   "pending_review": true,
   "superseded_by": null,
   "primary": "official_sse",
@@ -33,9 +33,9 @@
     }
   },
   "vendor": {
-    "net_yi": -14.441671436030216,
-    "net_low_yi": -86.20018412345918,
-    "net_high_yi": 57.010271629215886,
+    "net_yi": 196.25496675420862,
+    "net_low_yi": 124.22843114966533,
+    "net_high_yi": 267.9754973750778,
     "valid_members": 15,
     "expected_members": 15,
     "complete": false,
@@ -47,9 +47,9 @@
     ]
   },
   "inventory": {
-    "total_units": 7.2528739248579255,
-    "net_added_units": 4.7766280577355875,
-    "current_ratio": 0.7252873924857925,
+    "total_units": 7.369988430268052,
+    "net_added_units": 4.8937425631457145,
+    "current_ratio": 0.7369988430268052,
     "complete": true,
     "provisional": true,
     "comparable": false,
@@ -58,8 +58,8 @@
   "flattened": {
     "count": 0,
     "members": [],
-    "near_count": 4,
-    "ratio_median": 0.999961,
+    "near_count": 0,
+    "ratio_median": 0.992563,
     "note": "严格抹平按 1±1e-05 判定；near_count 为 1±0.001 的宽口径，含真实小额申赎"
   },
   "revision_risk": "SSE 10只已披露T日清算份额；SZSE 5只尚未披露。本卡只展示SSE小计，不发布核心15完整合计，也不混算供应商10份刻度。",
