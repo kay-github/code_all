@@ -32,16 +32,15 @@ if len(sys.argv) == 1 and not os.environ.get("MP_DATE"):
     now = datetime.now(ZoneInfo("Asia/Shanghai"))
     t = now.time()
     skipped = None
-    if now.weekday() < 5:
-        if SESSION == "pm" and t < dtime(16, 5):
-            skipped = "preclose"
-        if SESSION == "am" and (t < dtime(11, 35) or t >= dtime(13, 0)):
-            skipped = "outside_morning_window"
+    if now.weekday() >= 5:
+        skipped = "weekend"
+    elif SESSION == "pm" and t < dtime(16, 5):
+        skipped = "preclose"
+    elif SESSION == "am" and (t < dtime(11, 35) or t >= dtime(13, 0)):
+        skipped = "outside_morning_window"
     if skipped:
-        STATUS["skipped"] = skipped
-        STATUS["finished_at"] = now.isoformat(timespec="seconds")
-        STATUS["ok"] = True
-        STATUS_PATH.write_text(json.dumps(STATUS, ensure_ascii=False, indent=2), encoding="utf-8")
+        # A stale trigger has nothing to publish. Keep the last real run status
+        # so the workflow does not commit timestamps and deploy an unchanged site.
         print(f"[skip] {now:%F %R} 北京，{skipped}；保留上一版，不生成 {DATE} 的空盘面")
         raise SystemExit(0)
 

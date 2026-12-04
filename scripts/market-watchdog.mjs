@@ -275,6 +275,23 @@ async function dispatch(job) {
   return true;
 }
 
+async function awaitingDeployment(job, expected) {
+  // API jobs refresh directly in Vercel. Static jobs may have published to main
+  // while Vercel is still serving the previous deployment.
+  if (!/^\/(?:apps|tools)\//.test(job.url)) return false;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${REPO}/contents${job.url}?ref=main`, {
+      headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github.raw+json' },
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (!response.ok) return false;
+    const data = await response.json();
+    return !job.failedStatus?.(data) && job.pick(data) >= expected;
+  } catch {
+    return false;
+  }
+}
+
 function inRecoveryWindow(minutes) {
   // 收盘组 15:45–23:45，次日组 07:50–11:45。
   return (minutes >= 15 * 60 + 45 && minutes <= 23 * 60 + 45) || (minutes >= 7 * 60 + 50 && minutes <= 11 * 60 + 45);
@@ -365,6 +382,9 @@ async function main() {
       } else if (dispatched.has(key)) {
         row.action = 'merged';
         row.note += '（同轮已叫醒）';
+      } else if (await awaitingDeployment(job, row.expected)) {
+        row.action = 'awaiting-deployment';
+        row.note += '（main 已有新快照，等待生产部署）';
       } else {
         try {
           const started = await dispatch(job);

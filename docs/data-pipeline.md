@@ -245,6 +245,7 @@ Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04
 4. 巡检报告：Actions 产物 `market-watchdog-log`（保留 7 天），每行给出 `asOf`、`expected`、判定和动作。
 5. 源不可用：切备用源；仍失败保留上一版，不发布半成品。
 6. 页面仍旧：确认 Vercel deployment `Ready`；确认数据写的是 Blob 而不是仓库 JSON。
+7. GitHub 提交已生成但 Vercel 检查报 `Deployment rate limited` 时，在线站点继续使用上一个 Ready 版本。巡检看到 `main` 已有达标的静态快照时记录 `awaiting-deployment`，避免重复叫醒采集。限额恢复后用最新 `main` 生成一次生产部署，再核对公网。资金面在交易窗口外的预期跳过只写 Actions 日志，避免状态时间戳反复触发构建。
 
 ## 9. 边界与风险
 
