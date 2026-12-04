@@ -1,9 +1,9 @@
 {
-  "build_id": "20261204T005457_0800_058e99f602",
-  "business_date": "2026-12-03",
+  "build_id": "20261204T225409_0800_370d2ef904",
+  "business_date": "2026-12-04",
   "version": "3.0.0",
   "code_hash": "dc67e81c06d88a40854c501002edb13baeb1d39439bf1e3bd44c58dcd98d13ae",
   "configuration_hash": "1fe56fff5fa87b41f6b89b13a37034bd3ba26d014de441f0272c0ba340534d6e",
-  "raw_manifest_hash": "04d23641915da9c20d80adf18bbf02f2cb349d79db0f572c4a6b09d63eab0689",
+  "raw_manifest_hash": "0b865b75f31e9dca17461e0d09ae88ba0d6937f8f889c0537634d150d93f4722",
   "acceptance_hash": "c9dac6bbd9afae88e6b1b05be8c941619cecc6830d53065766050de0dd472ea3"
 }
