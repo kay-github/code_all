@@ -180,6 +180,17 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 | `tools/trend-signals/main-wave.html` | 接入 badge |
 | `assets/site-theme.js` | 双龙页按路径懒加载 `data-status.js`，不改动受发布哈希约束的 `v3_report.py` |
 
+#### 2026-12-04 观测与修复
+
+收盘后手动补跑 8 个任务时暴露两个会长期阻断日常更新的问题，均已修：
+
+| 任务 | 现象 | 根因 | 修复 |
+| --- | --- | --- | --- |
+| 产业温度计 | 连续失败，`FAILED <symbol> stock_zh_a_daily 已在 1.20.46 更名` | `requirements.txt` 只写 `akshare>=1.16,<2`，runner 装到 1.20.46+，东财兜底路径调用的旧接口已移除 | 锁 `akshare<1.20.46` |
+| 逃顶雷达 | 跑数成功但 `Commit data` 报 `! [rejected] main -> main (fetch first)` | 与 pulse / ETF / mirror 并发推送，直接 `git push` 无重试 | 改为 `git pull --rebase` 后重试 3 次，与 industry-heat 一致 |
+
+同日观察：`push2his.eastmoney.com`（东财历史 K 线）在本机不可达，本地无法复现线上抓数；行情类任务只能走 Actions 验证。
+
 验证记录：
 
 - 东财全失败、仅腾讯不复权的条件下，主升浪 62 个代码全部取到，17 只 ETF 覆盖 1.0，快照数据日 11-30。
