@@ -11,26 +11,26 @@
   "change_20d": -692.1,
   "avg_abs_change": 159.65,
   "vs_avg": 0.33,
-  "ratio_pct": 2.584,
-  "per_pp_yi": 8632,
+  "ratio_pct": 2.578,
+  "per_pp_yi": 8652,
   "supports": [
     {
       "pct": 2.5,
       "label": "2025-04 贸易战低点",
-      "gap_pp": 0.084,
-      "gap_yi": 725
+      "gap_pp": 0.078,
+      "gap_yi": 675
     },
     {
       "pct": 2.3,
       "label": "2024-09-24 行情起点",
-      "gap_pp": 0.284,
-      "gap_yi": 2452
+      "gap_pp": 0.278,
+      "gap_yi": 2405
     }
   ],
   "scope": "沪深两市，不含北交所",
   "ratio_base_pct": 2.578,
   "source": "eastmoney",
-  "fetched_at": "2026/12/4 09:20:22",
+  "fetched_at": "2026/12/4 09:22:19",
   "series": [
     {
       "date": "2026-09-03",
