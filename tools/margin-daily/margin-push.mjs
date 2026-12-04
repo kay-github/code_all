@@ -695,8 +695,9 @@ async function send({ args, series, target }) {
     return;
   }
 
-  // 数据归档：即使当天已推过，也刷新 latest.json，保证线上数据是最新的
-  const latest = writeLatest(analysis, series, { fetchedAt: nowStamp() });
+  // 数据归档：即使当天已推过，也刷新 latest.json，保证线上数据是最新的。
+  // 测试模式的占比基准是当日（预览用），不能写进线上数据，否则口径失真。
+  const latest = args.test ? null : writeLatest(analysis, series, { fetchedAt: nowStamp() });
 
   if (args.dataOnly) {
     process.stdout.write(`${summary}\n（data-only，只落盘未推送）\n数据：${LATEST_FILE}（${latest.date}）\n`);
@@ -719,7 +720,8 @@ async function send({ args, series, target }) {
     writeState(state);
   }
 
-  process.stdout.write(`${summary}\n推送：code=${result.code} via=${result.via} msg=${result.msg || ''}\n数据：${LATEST_FILE}（${latest.date}）\n`);
+  const tail = latest ? `\n数据：${LATEST_FILE}（${latest.date}）` : '';
+  process.stdout.write(`${summary}\n推送：code=${result.code} via=${result.via} msg=${result.msg || ''}${tail}\n`);
 }
 
 main().catch((err) => {
