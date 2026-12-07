@@ -33,7 +33,7 @@
     "r20": -0.029056,
     "relative5": -0.093321,
     "relative20": -0.01377,
-    "amount_ratio": 0.819644,
+    "amount_ratio": 0.829014,
     "to_high20": -0.126362,
     "to_ma20": -0.021235,
     "ma20": 0.4097,
@@ -71,7 +71,7 @@
     "r20": -0.018269,
     "relative5": -0.077519,
     "relative20": -0.002984,
-    "amount_ratio": 1.237063,
+    "amount_ratio": 1.257684,
     "to_high20": -0.109852,
     "to_ma20": -0.009411,
     "ma20": 1.0307,
@@ -86,7 +86,9 @@
     "volume": false,
     "not_stretched": true
    },
-   "conditions_text": [],
+   "conditions_text": [
+    "放量"
+   ],
    "last_alert": "2026-09-21",
    "last_stage": "accel",
    "last_alert_index": 659
@@ -109,7 +111,7 @@
     "r20": -0.041538,
     "relative5": -0.094552,
     "relative20": -0.026253,
-    "amount_ratio": 0.860484,
+    "amount_ratio": 0.875323,
     "to_high20": -0.127451,
     "to_ma20": -0.031029,
     "ma20": 0.64295,
@@ -263,7 +265,7 @@
     "r20": -0.129428,
     "relative5": -0.028305,
     "relative20": -0.114142,
-    "amount_ratio": 0.630452,
+    "amount_ratio": 0.632297,
     "to_high20": -0.136486,
     "to_ma20": -0.041692,
     "ma20": 0.6668,
@@ -499,7 +501,7 @@
     "r20": -0.044687,
     "relative5": -0.010703,
     "relative20": -0.029402,
-    "amount_ratio": 0.834392,
+    "amount_ratio": 0.834422,
     "to_high20": -0.044687,
     "to_ma20": -0.019168,
     "ma20": 0.9808,
@@ -615,7 +617,7 @@
     "r20": -0.068202,
     "relative5": 0.031122,
     "relative20": -0.052916,
-    "amount_ratio": 1.960564,
+    "amount_ratio": 1.943339,
     "to_high20": -0.081223,
     "to_ma20": -0.008389,
     "ma20": 1.0609,
@@ -656,7 +658,7 @@
     "r20": -0.031378,
     "relative5": 0.03774,
     "relative20": -0.016092,
-    "amount_ratio": 0.889833,
+    "amount_ratio": 0.885191,
     "to_high20": -0.031378,
     "to_ma20": -0.003019,
     "ma20": 0.71215,
@@ -1403,7 +1405,6 @@
  ],
  "latest_event_date": "2026-12-07",
  "data_sources": {
-  "eastmoney": 20,
-  "tencent": 42
+  "eastmoney": 62
  }
 }
