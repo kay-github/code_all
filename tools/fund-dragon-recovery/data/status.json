@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "job": "fund-dragon-recovery",
- "status": "failed",
- "asOf": "2026-12-04",
+ "status": "current",
+ "asOf": "2026-12-07",
  "expected": "2026-12-07",
- "checkedAt": "2026-12-07T16:02:59+08:00",
- "error": "/ 3123 失败 0\n净值 300 / 3123 失败 0\n净值 350 / 3123 失败 0\n净值 400 / 3123 失败 0\n净值 450 / 3123 失败 0\n净值 500 / 3123 失败 0\n净值 550 / 3123 失败 0\n净值 600 / 3123 失败 0\n净值 650 / 3123 失败 0\n净值 700 / 3123 失败 0\n净值 750 / 3123 失败 0\n净值 800 / 3123 失败 0\n净值 850 / 3123 失败 0\n净值 900 / 3123 失败 0\n净值 950 / 3123 失败 0\n净值 1000 / 3123 失败 0\n净值 1050 / 3123 失败 0\n净值 1100 / 3123 失败 0\n净值 1150 / 3123 失败 0\n净值 1200 / 3123 失败 0\n净值 1250 / 3123 失败 0\n净值 1300 / 3123 失败 0\n净值 1350 / 3123 失败 0\n净值 1400 / 3123 失败 0\n净值 1450 / 3123 失败 0\n净值 1500 / 3123 失败 0\n净值 1550 / 3123 失败 0\n净值 1600 / 3123 失败 0\n净值 1650 / 3123 失败 0\n净值 1700 / 3123 失败 0\n净值 1750 / 3123 失败 0\n净值 1800 / 3123 失败 0\n净值 1850 / 3123 失败 0\n净值 1900 / 3123 失败 0\n净值 1950 / 3123 失败 0\n净值 2000 / 3123 失败 0\n净值 2050 / 3123 失败 0\n净值 2100 / 3123 失败 0\n净值 2150 / 3123 失败 0\n净值 2200 / 3123 失败 0\n净值 2250 / 3123 失败 0\n净值 2300 / 3123 失败 0\n净值 2350 / 3123 失败 0\n净值 2400 / 3123 失败 0\n净值 2450 / 3123 失败 0\n净值 2500 / 3123 失败 0\n净值 2550 / 3123 失败 0\n净值 2600 / 3123 失败 0\n净值 2650 / 3123 失败 0\n净值 2700 / 3123 失败 0\n净值 2750 / 3123 失败 0\n净值 2800 / 3123 失败 0\n净值 2850 / 3123 失败 0\n净值 2900 / 3123 失败 0\n净值 2950 / 3123 失败 0\n净值 3000 / 3123 失败 0\n净值 3050 / 3123 失败 2\n净值 3100 / 3123 失败 2\n净值 3123 / 3123 失败 2\n原始批次完成 20261207T155634_0800\n原始响应校验 500 / 3237\n原始响应校验 1000 / 3237\n原始响应校验 1500 / 3237\n原始响应校验 2000 / 3237\n原始响应校验 2500 / 3237\n原始响应校验 3000 / 3237\nTraceback (most recent call last):\n  File \"/home/runner/work/code_all/code_all/apps/fund-dragon-recovery/update.py\", line 45, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/home/runner/work/code_all/code_all/apps/fund-dragon-recovery/update.py\", line 30, in main\n    analysis,path=build(raw['manifest'])\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/code_all/code_all/apps/fund-dragon-recovery/v3_pipeline.py\", line 128, in build\n    if end not in factors:raise ValueError('missing latest factor observation')\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: missing latest factor observation\n"
+ "checkedAt": "2026-12-07T22:53:36+08:00",
+ "error": null
 }
