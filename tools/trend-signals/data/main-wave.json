@@ -112,7 +112,7 @@
     "r20": 0.032967,
     "relative5": 0.015617,
     "relative20": 0.044927,
-    "amount_ratio": 1.202009,
+    "amount_ratio": 1.153595,
     "to_high20": -0.078431,
     "to_ma20": 0.021263,
     "ma20": 0.6443,
@@ -190,7 +190,7 @@
     "r20": -0.062127,
     "relative5": 0.000276,
     "relative20": -0.050166,
-    "amount_ratio": 1.132285,
+    "amount_ratio": 1.122383,
     "to_high20": -0.062127,
     "to_ma20": -0.007648,
     "ma20": 0.79105,
@@ -228,7 +228,7 @@
     "r20": 0.059355,
     "relative5": 0.085897,
     "relative20": 0.071315,
-    "amount_ratio": 1.192462,
+    "amount_ratio": 1.160916,
     "to_high20": -0.037515,
     "to_ma20": 0.049201,
     "ma20": 0.7825,
@@ -306,7 +306,7 @@
     "r20": -0.122807,
     "relative5": -0.011879,
     "relative20": -0.110847,
-    "amount_ratio": 1.165989,
+    "amount_ratio": 1.14836,
     "to_high20": -0.122807,
     "to_ma20": -0.046332,
     "ma20": 1.2583,
@@ -1403,7 +1403,6 @@
  ],
  "latest_event_date": "2026-12-02",
  "data_sources": {
-  "eastmoney": 14,
-  "tencent": 48
+  "tencent": 62
  }
 }
