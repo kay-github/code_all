@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T19:25:42.549682+08:00",
+  "generated_at": "2026-12-07T21:09:28.521759+08:00",
   "akshare_version": "1.20.65",
   "source_policy": "Official SSE/SZSE shares; direct SZSE export, AkShare calendar, classification and NAV; money ETFs excluded",
   "methodology": "Change in exchange-reported ETF outstanding shares; estimated cash flow uses AkShare NAV, then AkShare market price as fallback",
@@ -7,10 +7,10 @@
   "previous_trade_date": "20261203",
   "summary": {
     "direction": "净申购",
-    "net_flow_yi": 262.1108699799999,
-    "gross_subscription_yi": 445.91460301999984,
+    "net_flow_yi": 262.0971099799999,
+    "gross_subscription_yi": 445.9008430199999,
     "gross_redemption_yi": 183.80373303999997,
-    "stock_net_flow_yi": 208.58893870000006,
+    "stock_net_flow_yi": 208.57517870000007,
     "subscription_count": 355,
     "redemption_count": 616,
     "unchanged_count": 747
@@ -22,8 +22,8 @@
     "included_etfs": 1718,
     "valued_etfs": 1718,
     "unvalued_changed_etfs": 0,
-    "nav_priced_etfs": 1714,
-    "market_price_priced_etfs": 2,
+    "nav_priced_etfs": 1716,
+    "market_price_priced_etfs": 0,
     "structural_change_flags": 0
   },
   "by_fund_type": [
@@ -32,7 +32,7 @@
       "etf_count": 1646,
       "subscription_count": 328,
       "redemption_count": 596,
-      "net_flow_yi": 208.5889387
+      "net_flow_yi": 208.57517869999998
     },
     {
       "fund_type": "债券型",
