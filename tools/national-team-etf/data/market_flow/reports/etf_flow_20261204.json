@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:44:21.155634+08:00",
+  "generated_at": "2026-12-07T18:32:07.411256+08:00",
   "akshare_version": "1.20.65",
   "source_policy": "Official SSE/SZSE shares; direct SZSE export, AkShare calendar, classification and NAV; money ETFs excluded",
   "methodology": "Change in exchange-reported ETF outstanding shares; estimated cash flow uses AkShare NAV, then AkShare market price as fallback",
@@ -7,10 +7,10 @@
   "previous_trade_date": "20261203",
   "summary": {
     "direction": "净申购",
-    "net_flow_yi": 262.1250668799999,
-    "gross_subscription_yi": 445.93450711999986,
-    "gross_redemption_yi": 183.80944023999996,
-    "stock_net_flow_yi": 208.60313560000003,
+    "net_flow_yi": 262.1601149799999,
+    "gross_subscription_yi": 445.9582803199998,
+    "gross_redemption_yi": 183.79816533999997,
+    "stock_net_flow_yi": 208.6381837000001,
     "subscription_count": 355,
     "redemption_count": 616,
     "unchanged_count": 747
@@ -22,8 +22,8 @@
     "included_etfs": 1718,
     "valued_etfs": 1718,
     "unvalued_changed_etfs": 0,
-    "nav_priced_etfs": 1702,
-    "market_price_priced_etfs": 14,
+    "nav_priced_etfs": 1697,
+    "market_price_priced_etfs": 19,
     "structural_change_flags": 0
   },
   "by_fund_type": [
@@ -32,7 +32,7 @@
       "etf_count": 1646,
       "subscription_count": 328,
       "redemption_count": 596,
-      "net_flow_yi": 208.60313559999997
+      "net_flow_yi": 208.63818369999998
     },
     {
       "fund_type": "债券型",
@@ -151,7 +151,7 @@
       "share_change_pct": 0.011691970889211332,
       "nav_em": 2.3701,
       "nav_ths": 2.3701,
-      "nav_szse": 2.3701,
+      "nav_szse": null,
       "unit_nav": 2.3701,
       "market_price_em": 2.32,
       "valuation_price": 2.3701,
@@ -202,7 +202,7 @@
       "share_change_pct": 0.029832487787395987,
       "nav_em": 101.8326,
       "nav_ths": 101.8326,
-      "nav_szse": 101.8326,
+      "nav_szse": null,
       "unit_nav": 101.8326,
       "market_price_em": 101.846,
       "valuation_price": 101.8326,
@@ -289,7 +289,7 @@
       "share_change_pct": -0.09558932970291346,
       "nav_em": 2.5353,
       "nav_ths": 2.5353,
-      "nav_szse": 2.5353,
+      "nav_szse": null,
       "unit_nav": 2.5353,
       "market_price_em": 2.495,
       "valuation_price": 2.5353,
@@ -374,7 +374,7 @@
       "share_change_pct": -0.012638496146333887,
       "nav_em": 1.0769,
       "nav_ths": 1.0769,
-      "nav_szse": 1.0769,
+      "nav_szse": null,
       "unit_nav": 1.0769,
       "market_price_em": 1.07,
       "valuation_price": 1.0769,
@@ -391,7 +391,7 @@
       "share_change_pct": -0.013826485030851496,
       "nav_em": 1.0315,
       "nav_ths": 1.0315,
-      "nav_szse": 1.0315,
+      "nav_szse": null,
       "unit_nav": 1.0315,
       "market_price_em": 1.025,
       "valuation_price": 1.0315,
@@ -482,10 +482,10 @@
     },
     {
       "component": "szse_etf_classification_latest",
-      "status": "ok",
-      "rows": 1097,
+      "status": "error",
+      "rows": 0,
       "source": "AkShare.fund_etf_scale_szse / SZSE",
-      "error": null
+      "error": "ConnectionError: HTTPSConnectionPool(host='fund.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=1000_lf&TABKEY=tab1&random=0.07610353191740105 (Caused by NewConnectionError(\"HTTPSConnection(host='fund.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
     },
     {
       "component": "etf_nav_type_ths_20261204",
