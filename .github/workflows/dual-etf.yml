@@ -1,0 +1,38 @@
+name: Dual ETF strategy
+on:
+  schedule:
+    - cron: '37 1,2,7,8,9,12 * * 1-5'
+  push:
+    tags: ['codeall-dual-etf-verify-*']
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: 发送一次标明演练的微信提醒
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: dual-etf-production
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r apps/dual-etf/requirements.txt
+      - name: Publish strategy state and validate notifications
+        env:
+          MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_NAME" == codeall-dual-etf-verify-* || "$TEST_ALERT" == "true" ]]; then
+            python apps/dual-etf/run.py --verify-id "dual-etf-$GITHUB_RUN_ID"
+          else
+            python apps/dual-etf/run.py
+          fi

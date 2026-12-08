@@ -90,6 +90,13 @@ function topRadarDate(data) {
  */
 const JOBS = [
   {
+    key: 'dual-etf', label: '双创ETF策略', path: '/dual-etf',
+    url: '/api/dual-etf?op=status',
+    pick: data => data?.data?.state === 'current' ? data.data.dataDate : null,
+    ready: '16:00',
+    workflow: 'dual-etf.yml',
+  },
+  {
     key: 'trend', label: '趋势买卖点', path: '/trend',
     url: '/tools/trend-signals/data/meta.json',
     pick: data => data?.data_date, ready: '15:45',

@@ -164,6 +164,22 @@
       "dest": "/api/investment-market?view=$1&scheduled=1"
     },
     {
+      "src": "^/api/dual-etf/?$",
+      "dest": "/api/health?tool=dual-etf"
+    },
+    {
+      "src": "^/dual-etf/?$",
+      "dest": "/apps/dual-etf/index.html"
+    },
+    {
+      "src": "^/dual-etf/admin/?$",
+      "dest": "/apps/dual-etf/admin.html"
+    },
+    {
+      "src": "^/dual-etf/assets/(app\\.js|admin\\.js|style\\.css|replay\\.json)$",
+      "dest": "/apps/dual-etf/public/$1"
+    },
+    {
       "src": "^/api/top-radar/?$",
       "dest": "/api/health?tool=top-radar"
     },

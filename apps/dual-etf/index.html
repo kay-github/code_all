@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双创 ETF 策略</title>
+<script src="/assets/site-theme.js"></script>
+<link rel="stylesheet" href="/assets/workspace-theme.css"><link rel="stylesheet" href="/dual-etf/assets/style.css">
+<script defer src="/tools/volume-lab/vendor/echarts.min.js"></script>
+<script defer src="/dual-etf/assets/app.js"></script>
+</head>
+<body data-release="dual-etf-v1">
+<header class="mast"><div class="shell mast-inner"><a class="brand" href="/">大杂烩工具站</a>
+<nav><a href="#chart-zone">买卖点</a><a href="#review">回测</a><a class="button primary" href="/dual-etf/admin">策略控制台</a></nav></div></header>
+<main class="shell">
+<section class="heading"><div><h1>双创 ETF 策略</h1><p>创业板指与科创50驱动入场，科创50与国证芯片联合确认退出。</p></div>
+<div class="session" id="session" role="status">正在读取行情</div></section>
+<section class="panel" aria-labelledby="today-title">
+<div class="panel-head"><h2 id="today-title">今日信号</h2><p id="next-session"></p></div>
+<div class="tiles" id="signals"><p>正在载入策略状态</p></div>
+<div class="plan" id="plans" aria-live="polite"></div>
+</section>
+<section class="panel" id="chart-zone" aria-labelledby="chart-title">
+<div class="panel-head"><div><h2 id="chart-title">ETF 买卖点</h2><p id="chart-note">点位按收盘信号日和次日开盘成交日分别标记。</p></div>
+<div class="controls"><label>买入信号<select id="signal-select"><option value="sz399006">创业板指</option><option value="sh000688">科创50</option></select></label>
+<label>策略<select id="arm-select"><option>主策略</option><option>影子</option></select></label>
+<label>持仓 ETF<select id="fund-select"></select></label></div></div>
+<div class="plot" id="prices" role="img" aria-label="ETF 价格和买卖点"></div>
+<details id="refs"><summary>查看科创50与国证芯片的20日线</summary><div class="plots"><div class="plot small" id="star-plot" role="img" aria-label="科创50和20日线"></div><div class="plot small" id="chip-plot" role="img" aria-label="国证芯片和20日线"></div></div></details>
+</section>
+<section class="panel" id="review" aria-labelledby="review-title">
+<div class="panel-head"><div><h2 id="review-title">回测对照</h2><p id="replay-stamp"></p></div><a class="button" id="export" href="#">导出成交 CSV</a></div>
+<div class="tiles" id="summary"></div>
+<div class="plot" id="returns" role="img" aria-label="策略净值和回撤"></div>
+<div class="panel-head orders-head"><h3>逐笔成交</h3><button class="button" id="more" type="button">显示更多</button></div>
+<div class="table-scroll"><table><thead><tr><th>信号日</th><th>成交日</th><th>动作</th><th>份额</th><th>开盘价</th><th>费用</th><th>滑点</th></tr></thead><tbody id="orders"></tbody></table></div>
+</section>
+<footer id="footer">行情为 ETF 市场价格，回测按开盘报价模拟成交。</footer>
+</main>
+</body></html>

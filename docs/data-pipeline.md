@@ -262,3 +262,7 @@ Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04
 - [现有云端调度](market-tracker-updates.md)：GitHub Actions 的时刻表（现状）。
 - [项目规则](../AGENTS.md)：提交、测试、密钥与部署约定。
 - [工具站 UI 规范](ui-design.md)：页面状态与视觉规范。
+
+## 双创 ETF 策略
+
+独立页面 /dual-etf，控制台 /dual-etf/admin。按收盘和次日开盘两个事件更新。收盘日线双向核对后才准备下一交易日计划，开盘报价交叉一致后登记模拟成交。日常写入私有 Blob strategies/dual-etf/v1/state.json。GitHub Actions 独立检查和补跑，页面显示最近确认交易日、开盘数据日和刷新状态。详见 [策略维护手册](../apps/dual-etf/README.md)。

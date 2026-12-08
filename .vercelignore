@@ -16,3 +16,7 @@ apps/notes
 tests/
 api/proofread.js
 api/proofread-monitor.js
+
+apps/dual-etf/data
+apps/dual-etf/*.py
+apps/dual-etf/requirements.txt

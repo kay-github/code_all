@@ -2,6 +2,7 @@ const { MAX_TEXT_CHARS, MODEL, PROVIDER } = require("../lib/proofreader");
 const { getProviderStatus, isModelConfigured } = require("../lib/modelProofreader");
 
 module.exports = function handler(req, res) {
+  if (req.query?.tool === 'dual-etf') return require('../lib/dualEtfApi')(req, res);
   // Reuse this existing function for the Top Radar control API so the Hobby
   // plan's 12-serverless-function limit is not exceeded. The public URL is
   // rewritten in vercel.json: /api/top-radar -> /api/health?tool=top-radar.
