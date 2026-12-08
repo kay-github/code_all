@@ -2,8 +2,8 @@
  "schema_version": 1,
  "job": "main-wave",
  "status": "current",
- "asOf": "2026-12-07",
- "expected": "2026-12-07",
- "checkedAt": "2026-12-07T16:50:32+08:00",
+ "asOf": "2026-12-08",
+ "expected": "2026-12-08",
+ "checkedAt": "2026-12-08T17:31:47+08:00",
  "error": null
 }
