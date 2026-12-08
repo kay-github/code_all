@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "job": "fund-dragon-recovery",
- "status": "current",
+ "status": "source_pending",
  "asOf": "2026-12-07",
- "expected": "2026-12-07",
- "checkedAt": "2026-12-07T22:53:36+08:00",
- "error": null
+ "expected": "2026-12-08",
+ "checkedAt": "2026-12-08T19:03:22+08:00",
+ "error": "同日净值覆盖不足"
 }
