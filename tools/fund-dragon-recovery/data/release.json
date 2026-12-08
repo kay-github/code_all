@@ -1,7 +1,7 @@
 {
-  "build_id": "20261207T225258_0800_eb673390dc",
-  "business_date": "2026-12-07",
-  "checked_at": "2026-12-07T22:53:35+08:00",
+  "build_id": "20261208T225316_0800_d488ac8eac",
+  "business_date": "2026-12-08",
+  "checked_at": "2026-12-08T22:53:55+08:00",
   "hash_format": "sha256; text CRLF normalized to LF; gzip raw bytes",
   "files": {
     "apps/fund-dragon-recovery/.gitignore": "1696b452f4aca8a2a55e9af57a5e73d4d1d854049ae00b1d0489c4dfc25a2024",
@@ -23,7 +23,7 @@
     "apps/fund-dragon-recovery/patch_pool.py": "1d5a78a0f0cebe3a8aad54aaec82ca1d2d161319a7d744e1b3a0e81fda7f0a43",
     "apps/fund-dragon-recovery/probe_scale.py": "fa9c1c7d2faa49ea4c34a1e562554f0b234e2076ff5770eb9ab883b117156b40",
     "apps/fund-dragon-recovery/publish.py": "da2ba8d29faa391d42a2324efd7fb77666a5f35e679b0493d3f8d36e3607d1ef",
-    "apps/fund-dragon-recovery/release.json": "e85960017878aefddcb1fe4454f155c501531de6d2be600b971a6f175d1f5f8d",
+    "apps/fund-dragon-recovery/release.json": "67d7b2c410172f7d0a699f1b824f99689262dd7b33baa070fec23dabe92b45fd",
     "apps/fund-dragon-recovery/render.py": "2f9d6760dc908b2b438913a7081e1efe2c646c4a08c304cea61943c363c7ebc5",
     "apps/fund-dragon-recovery/render_keepers.py": "a7e2921ee8f58d0293f46fc5b5e8db56fc4f8ce112dbfbb71aff9f502f4f4aba",
     "apps/fund-dragon-recovery/requirements.txt": "105a25c9a24a53a42b52ccc93f930e1ea4a88b42372d440ae7c1b82c3a8b2c64",
@@ -40,13 +40,13 @@
     "apps/fund-dragon-recovery/v3_report.py": "7dd548c46c682cbc09353a7f5b63a4d46aaefbe307d54cfbd9da2a6f0ececfcf",
     "apps/fund-dragon-recovery/v3_sources.py": "a635cce65018a7c03de21a178e0c6fbc45d8e9b4f3ca44f32040ddb1dd07b0cd",
     "apps/fund-dragon-recovery/v3_validate.py": "430c533bacb6de4ec080e7893cce666039a863a03350703afe14a4e7bf0b5cb8",
-    "apps/fund-dragon-recovery/validation-summary.json": "2ca3ba1c0d533a00f66c01899d67777dac4fdb84cfbfc348dc1dc3e4fa4cd604",
+    "apps/fund-dragon-recovery/validation-summary.json": "0cccd80cabb3c8b028aad64da06264c7acfc99b8907665ce7789266de989c5de",
     "apps/fund-dragon-recovery/verify_beta.py": "9f2b0a76e4551601bd8bf74395d3518e1d4f57a1613953a8291d1a6a2e728ae2",
     "apps/fund-dragon-recovery/verify_online.py": "7f9fc6979d4107fdaea04fdef31468564e41de6c6d52cb099e5db6080b1347a2",
     "apps/fund-dragon-recovery/wide_pool.py": "c7b77c0a0df0bfca654d5f2cd7951f9c31964ffce88fe8d4f4d78cadca3c29e5",
     "tests/fundDragonRecovery.test.cjs": "0d0a2378dcb312bef1fee6948962e4ed7b7d32f420ed16cc26b684abf34e0654",
-    "tools/fund-dragon-recovery/data/latest.json": "12ebf78b0135fb8a2eb3c2e553546971b69c53cd008256aae09c9efea037bde4",
-    "tools/fund-dragon-recovery/data/observations.csv": "92110ac5a7b21248c6f58970d40dd884bafec1146ef3f5f8daa4461e8fd3f631",
-    "tools/fund-dragon-recovery/index.html": "d75f7432404895e501d9e869b4e3eac5d5e8bfc2ae58150494062808eda5fa33"
+    "tools/fund-dragon-recovery/data/latest.json": "ce19f68f00b09eb6c983ff3c956b3e9d543dbbfdb6b96ed950e2757a3231519d",
+    "tools/fund-dragon-recovery/data/observations.csv": "9eeec8441229e863f93dc4ac75381f7e7146275ac3ef5ee8998d41d92e7355d3",
+    "tools/fund-dragon-recovery/index.html": "63706b38db8d4c30d5af08d31588a87ac3378135fea4d374511278e0e2ac86d5"
   }
 }
