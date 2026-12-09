@@ -1,29 +1,29 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-10",
   "market": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "members": [
       {
         "name": "中际旭创",
-        "drawdown": -69.61,
-        "dayReturn": 1.79
+        "drawdown": -70.51,
+        "dayReturn": -2.96
       },
       {
         "name": "新易盛",
-        "drawdown": -69.52,
-        "dayReturn": 2.52
+        "drawdown": -70.79,
+        "dayReturn": -4.19
       },
       {
         "name": "天孚通信",
-        "drawdown": -58.48,
-        "dayReturn": 5.88
+        "drawdown": -59.29,
+        "dayReturn": -1.96
       }
     ],
     "peakDate": "2026-06-25",
-    "drawdown": -65.49,
-    "dayReturn": 3.58,
-    "relative20": 6.84,
-    "benchmarkDay": 1.51,
+    "drawdown": -66.48,
+    "dayReturn": -2.93,
+    "relative20": -5.85,
+    "benchmarkDay": -1.35,
     "belowMA60": 3,
     "marketWeak": false,
     "persistentWeak": false,
