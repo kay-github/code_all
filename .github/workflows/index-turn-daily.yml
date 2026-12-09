@@ -5,6 +5,11 @@ on:
     # Beijing 16:05 through 22:35. The API independently checks the market session.
     - cron: '5,35 8-14 * * 1-5'
   workflow_dispatch:
+    inputs:
+      verify_source:
+        description: 同步验证云端日线来源
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -18,6 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Verify live source without sending notifications
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_source }}
+        env:
+          MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+        run: |
+          test -n "$MONITOR_SECRET"
+          curl --silent --show-error --fail-with-body --max-time 50 -X POST \
+            --header "Authorization: Bearer $MONITOR_SECRET" \
+            'https://1.688680.xyz/api/index-turn?probe=1'
       - name: Check the completed A-share close
         env:
           MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}

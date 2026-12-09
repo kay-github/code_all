@@ -3,7 +3,7 @@ const { createHash } = require('node:crypto');
 const test = require('node:test');
 const seed = require('../lib/indexTurnSeed.json');
 const { REGISTRY, VERSION, initialState, consume } = require('../lib/indexTurnModel');
-const { PATH, clockInfo, normalize, refresh, readPublic } = require('../lib/indexTurnService');
+const { PATH, clockInfo, normalize, refresh, readPublic, verifySource } = require('../lib/indexTurnService');
 
 test('observes both directions only as they enter the frozen alert band', () => {
   function runs(prices) {
@@ -103,5 +103,19 @@ test('a missing index prior to the publishing deadline leaves the entire snapsho
   const result = await refresh(options);
   assert.equal(result.state, 'source_pending');
   assert.equal(result.asOf, seed.asOf);
+  assert.equal(await store.read(PATH), null);
+});
+
+test('the production source probe checks all closes without persisting a snapshot', async () => {
+  const store = memoryStore();
+  const now = new Date('2026-12-09T06:30:00Z');
+  const fetcher = async url => {
+    const code = new URL(url).searchParams.get('param').split(',')[0];
+    const close = seed.states[code.slice(2)].recent.at(-1);
+    return Response.json({ data: { [code]: { day: [[seed.asOf, close, close]] } } });
+  };
+  assert.deepEqual(await verifySource({ store, seed, now, fetcher }), {
+    state: 'source_verified', asOf: seed.asOf, coverage: REGISTRY.length,
+  });
   assert.equal(await store.read(PATH), null);
 });
