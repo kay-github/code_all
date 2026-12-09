@@ -27,7 +27,8 @@ function req(query,method='GET',body,headers={},handler=api) {
     void handler(r,res);
   });
 }
-test('real admin authorization, settings version, paper order receipt, private access and reminder de-duplication',async()=>{
+test('real admin authorization, settings version, paper order receipt, private access and reminder de-duplication',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-09T10:00:00Z')});
   assert.equal((await req({op:'admin'})).status,401);
   const session=await req({},'POST',{password},{},login);
   assert.equal(session.status,200);
@@ -40,11 +41,12 @@ test('real admin authorization, settings version, paper order receipt, private a
   assert.deepEqual(current.config.holdings,{});
   assert.equal((await req({op:'save'},'POST',{revision:0,config:current.config},{cookie:headers.cookie})).status,403);
   assert.equal((await req({op:'save'},'POST',{revision:0,config:{...current.config,target:'anchor'}},headers)).status,409);
-  const saved=await req({op:'save'},'POST',{revision:0,config:{...current.config,target:'anchor',holdings:{159915:100}},reset:true},headers);
+  const saved=await req({op:'save'},'POST',{revision:0,config:{...current.config,target:'anchor',holdings:{159915:100},shadowNotify:true},reset:true},headers);
   assert.equal(saved.status,200);
   assert.equal(saved.body.portfolioVersion,2);
   assert.equal(saved.body.revision,1);
   assert.equal(saved.body.config.holdings["159915"],100);
+  assert.equal(saved.body.config.shadowNotify,false);
   const day=saved.body.config.started;
   const tomorrow=new Date(Date.parse(day)+86400000).toISOString().slice(0,10);
   const d={release:'dual-etf-v1', dataDate:day, hash:'1'.repeat(64), portfolioVersion:2,openingDate:'',
@@ -63,6 +65,7 @@ test('real admin authorization, settings version, paper order receipt, private a
   const r=await req({op:'record'},'POST',{revision:1,id:'dual-record-1',record:{date:day,side:'sell',code:'159915',qty:100,price:2,fee:5}},headers);
   assert.equal(r.status,200);
   assert.equal(r.body.records.length,1);
+  assert.deepEqual(r.body.ledger,{cash:1000195,positions:{}});
   const repeated=await req({op:'record'},'POST',{revision:1,id:'dual-record-1',record:{}},headers);
   assert.equal(repeated.body.records.length,1);
   assert.equal((await req({op:'status'})).body.records,undefined);

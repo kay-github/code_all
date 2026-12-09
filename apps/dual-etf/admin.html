@@ -26,11 +26,12 @@
 </div>
 <h3>启用时的实际持仓</h3><p>空白或 0 份表示空仓。填写代码对应的实际份额。</p>
 <div id="holdings" class="form-grid"></div>
-<div class="switches"><label><input name="enabled" type="checkbox">启用策略</label><label><input name="mainNotify" type="checkbox">主策略提醒</label><label><input name="shadowNotify" type="checkbox">影子提醒</label></div>
+<div class="switches"><label><input name="enabled" type="checkbox">启用策略</label><label><input name="mainNotify" type="checkbox">主策略提醒</label><span class="secondary">影子策略独立观察</span></div>
 <label class="reset"><input name="reset" type="checkbox">用上述资金和份额启用新账本版本，旧账本留档</label>
 <button class="button primary">预览保存内容</button>
 <div class="preview" id="preview" hidden><p id="preview-text"></p><button type="button" class="button primary" id="apply">确认保存</button><button type="button" class="button" id="cancel">继续编辑</button></div>
 </form></section>
+<section class="panel"><h2>执行计划与模拟记录</h2><div class="plan" id="admin-plans" aria-live="polite"></div></section>
 <section class="panel"><div class="panel-head"><h2>实际成交账本</h2><p id="cash-label"></p></div>
 <form id="record"><div class="form-grid">
 <label>成交日<input type="date" name="date" required></label><label>ETF<select name="code"></select></label>

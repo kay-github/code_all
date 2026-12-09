@@ -49,21 +49,26 @@ function prices(){
  }
  const out=[...mp.values()].sort((a,b)=>a[0].localeCompare(b[0]));
  const points={entry:[],reduce:[],line_exit:[],signal:[]};
+ const adjustedOpen=(date,price)=>{const [,adjusted,close]=mp.get(date);return +(price*adjusted/close).toFixed(4);};
  for(const x of rows){
-   if(mp.has(x[4])) points[x[6]].push([x[4],mp.get(x[4])[1],x[8]]);
+   if(mp.has(x[4])) points[x[6]].push([x[4],adjustedOpen(x[4],x[8]),x[8]]);
    if(mp.has(x[5])) points.signal.push([x[5],mp.get(x[5])[1]]);
  }
- for(const x of privateData?.report?.[a==="主策略"?"main":"shadow"]?.log||[]){
+ const liveLog=privateData?.config.source===c?privateData.report?.[a==="主策略"?"main":"shadow"]?.log:[];
+ for(const x of liveLog||[]){
    if(x.code!==f||x.qty<1||!mp.has(x.date))continue;
    const k={买入:"entry",减仓:"reduce",清仓:"line_exit"}[x.action];
-   if(k) points[k].push([x.date,mp.get(x.date)[1],x.price]);
+   if(k){
+     points[k].push([x.date,adjustedOpen(x.date,x.price),x.price]);
+     if(mp.has(x.signal))points.signal.push([x.signal,mp.get(x.signal)[1]]);
+   }
  }
  const marker=(k,name,color,symbol)=>({name,type:"scatter",symbol,symbolSize:9,data:points[k],itemStyle:{color}});
  chart("prices",out.map(x=>x[0]),[{name:"拆分调整收盘价",type:"line",showSymbol:false,data:out.map(x=>x[1]),lineStyle:{color:"#248271"}},
   marker("signal","信号日","#979385","emptyCircle"),marker("entry","买入","#b64234","triangle"),
   marker("reduce","减仓","#b07b26","diamond"),marker("line_exit","清仓","#457d92","rect")],
   {dataZoom:[{type:"inside"},{type:"slider",height:14,bottom:3,start:46}]});
- $("chart-note").textContent=refs[c][0]+" · "+a+" · "+replay.funds[f][0]+"。成交表保留未复权开盘价。";
+ $("chart-note").textContent=refs[c][0]+" · "+a+" · "+replay.funds[f][0]+"。图中圆点标记信号日，成交标记使用复权开盘价，表中使用实际开盘价。";
 }
 function marketLines(){
  const m=new Map(replay.references.map(x=>[x[0],x]));

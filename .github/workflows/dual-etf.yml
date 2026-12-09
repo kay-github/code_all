@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '37 1,2,7,8,9,12 * * 1-5'
   push:
+    branches: [main]
+    paths: ['apps/dual-etf/**', 'lib/dualEtfApi.js', '.github/workflows/dual-etf.yml']
     tags: ['codeall-dual-etf-verify-*']
   workflow_dispatch:
     inputs:
