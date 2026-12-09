@@ -28,6 +28,8 @@ STATUS = {"date": DATE, "session": SESSION, "started_at": datetime.now(ZoneInfo(
 # A GitHub schedule can arrive hours late. Never let a pre-close run publish
 # yesterday's tape under today's date, and never let an afternoon run be
 # published as the morning snapshot. Explicit dates are for manual research.
+# A late schedule is resolved by the workflow to the previous trading day
+# and passed as MP_DATE, so delayed runs publish a truthful dated snapshot.
 if len(sys.argv) == 1 and not os.environ.get("MP_DATE"):
     now = datetime.now(ZoneInfo("Asia/Shanghai"))
     t = now.time()
