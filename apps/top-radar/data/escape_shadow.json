@@ -2,7 +2,7 @@
  "version": "escape-2026-11",
  "mode": "live",
  "push_policy": "state_change",
- "generated_at": "2026-12-09 17:33",
+ "generated_at": "2026-12-10 06:21",
  "note": "创业板指为主监测，科创50为固定参考；光模块、存储、半导体设备、国产光刻机独立跟踪。逃命顶不替换旧档位，也不改变 V2 影子。",
  "primary": {
   "id": "399006",
@@ -12,7 +12,7 @@
   "state_name": "深跌后等待反弹",
   "action": "等待反弹成形，不操作",
   "trigger": "深跌 -50.1% 已满足；当前仅自低点反弹 5.5%，等待反弹成形",
-  "index": 2304.29,
+  "index": 2304.291,
   "crash_dd": -0.5006,
   "rebound_gain": 0.0553,
   "retracement": 0.0552,
@@ -29,23 +29,23 @@
    "color": "#8A7A55",
    "trigger": "深跌 -50.1% 已满足；当前仅自低点反弹 5.5%，等待反弹成形",
    "as_of": "2026-12-09",
-   "index": 2304.29,
-   "crash_high": 4371.99,
-   "crash_low": 2183.58,
+   "index": 2304.291,
+   "crash_high": 4371.989,
+   "crash_low": 2183.584,
    "crash_dd": -0.5006,
    "peak_date": "2026-06-25",
    "low_date": "2026-11-25",
    "days_since_low": 10,
-   "rebound_high": 2542.18,
+   "rebound_high": 2542.182,
    "rebound_gain": 0.0553,
    "retracement": 0.0552,
    "high_drawdown": -0.0936,
-   "fib_382": 3019.5526,
-   "fib_500": 3277.785,
-   "fib_618": 3536.0174,
-   "ma20": 2349.8370000000004,
-   "ma60": 2716.4005,
-   "ma120": 3202.90075,
+   "fib_382": 3019.5547,
+   "fib_500": 3277.7865,
+   "fib_618": 3536.0183,
+   "ma20": 2349.83855,
+   "ma60": 2716.4015000000004,
+   "ma120": 3202.9014,
    "nearest_res": "MA60",
    "res_distance": 0.1517,
    "maturity_count": 0,
@@ -60,7 +60,7 @@
   "history": [
    {
     "d": "2026-06-25",
-    "idx": 4371.99,
+    "idx": 4371.989,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -69,7 +69,7 @@
    },
    {
     "d": "2026-06-26",
-    "idx": 4194.21,
+    "idx": 4194.209,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -78,7 +78,7 @@
    },
    {
     "d": "2026-06-29",
-    "idx": 4216.7,
+    "idx": 4216.699,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -87,7 +87,7 @@
    },
    {
     "d": "2026-06-30",
-    "idx": 4342.71,
+    "idx": 4342.712,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -96,7 +96,7 @@
    },
    {
     "d": "2026-07-01",
-    "idx": 4260.72,
+    "idx": 4260.721,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -105,7 +105,7 @@
    },
    {
     "d": "2026-07-02",
-    "idx": 4017.27,
+    "idx": 4017.273,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -114,7 +114,7 @@
    },
    {
     "d": "2026-07-03",
-    "idx": 4019.93,
+    "idx": 4019.934,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -132,7 +132,7 @@
    },
    {
     "d": "2026-07-07",
-    "idx": 3911.91,
+    "idx": 3911.907,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -141,7 +141,7 @@
    },
    {
     "d": "2026-07-08",
-    "idx": 3845.35,
+    "idx": 3845.351,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -150,7 +150,7 @@
    },
    {
     "d": "2026-07-09",
-    "idx": 4018.17,
+    "idx": 4018.174,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -159,7 +159,7 @@
    },
    {
     "d": "2026-07-10",
-    "idx": 3842.73,
+    "idx": 3842.731,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -168,7 +168,7 @@
    },
    {
     "d": "2026-07-13",
-    "idx": 3723.52,
+    "idx": 3723.517,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -177,7 +177,7 @@
    },
    {
     "d": "2026-07-14",
-    "idx": 3851.14,
+    "idx": 3851.137,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -186,7 +186,7 @@
    },
    {
     "d": "2026-07-15",
-    "idx": 3804.7,
+    "idx": 3804.704,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -195,7 +195,7 @@
    },
    {
     "d": "2026-07-16",
-    "idx": 3692.46,
+    "idx": 3692.457,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -213,7 +213,7 @@
    },
    {
     "d": "2026-07-20",
-    "idx": 3443.1,
+    "idx": 3443.102,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -222,7 +222,7 @@
    },
    {
     "d": "2026-07-21",
-    "idx": 3685.97,
+    "idx": 3685.969,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -231,7 +231,7 @@
    },
    {
     "d": "2026-07-22",
-    "idx": 3566.73,
+    "idx": 3566.732,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -258,7 +258,7 @@
    },
    {
     "d": "2026-07-27",
-    "idx": 3590.79,
+    "idx": 3590.787,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -276,7 +276,7 @@
    },
    {
     "d": "2026-07-29",
-    "idx": 3378.7,
+    "idx": 3378.696,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -285,7 +285,7 @@
    },
    {
     "d": "2026-07-30",
-    "idx": 3244.62,
+    "idx": 3244.618,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -294,7 +294,7 @@
    },
    {
     "d": "2026-07-31",
-    "idx": 3343.96,
+    "idx": 3343.964,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -303,7 +303,7 @@
    },
    {
     "d": "2026-08-03",
-    "idx": 3302.55,
+    "idx": 3302.553,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -312,7 +312,7 @@
    },
    {
     "d": "2026-08-04",
-    "idx": 3488.97,
+    "idx": 3488.966,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -321,7 +321,7 @@
    },
    {
     "d": "2026-08-05",
-    "idx": 3535.14,
+    "idx": 3535.143,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -339,7 +339,7 @@
    },
    {
     "d": "2026-08-07",
-    "idx": 3563.12,
+    "idx": 3563.116,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -348,7 +348,7 @@
    },
    {
     "d": "2026-08-10",
-    "idx": 3537.21,
+    "idx": 3537.214,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -357,7 +357,7 @@
    },
    {
     "d": "2026-08-11",
-    "idx": 3549.16,
+    "idx": 3549.164,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -366,7 +366,7 @@
    },
    {
     "d": "2026-08-12",
-    "idx": 3602.08,
+    "idx": 3602.083,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -375,7 +375,7 @@
    },
    {
     "d": "2026-08-13",
-    "idx": 3586.04,
+    "idx": 3586.043,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -384,7 +384,7 @@
    },
    {
     "d": "2026-08-14",
-    "idx": 3626.3,
+    "idx": 3626.296,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -393,7 +393,7 @@
    },
    {
     "d": "2026-08-17",
-    "idx": 3740.16,
+    "idx": 3740.157,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -402,7 +402,7 @@
    },
    {
     "d": "2026-08-18",
-    "idx": 3705.56,
+    "idx": 3705.564,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -411,7 +411,7 @@
    },
    {
     "d": "2026-08-19",
-    "idx": 3473.49,
+    "idx": 3473.493,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -420,7 +420,7 @@
    },
    {
     "d": "2026-08-20",
-    "idx": 3495.59,
+    "idx": 3495.589,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -429,7 +429,7 @@
    },
    {
     "d": "2026-08-21",
-    "idx": 3545.58,
+    "idx": 3545.577,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -438,7 +438,7 @@
    },
    {
     "d": "2026-08-24",
-    "idx": 3431.89,
+    "idx": 3431.885,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -447,7 +447,7 @@
    },
    {
     "d": "2026-08-25",
-    "idx": 3397.52,
+    "idx": 3397.515,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -456,7 +456,7 @@
    },
    {
     "d": "2026-08-26",
-    "idx": 3414.88,
+    "idx": 3414.883,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -465,7 +465,7 @@
    },
    {
     "d": "2026-08-27",
-    "idx": 3473.35,
+    "idx": 3473.355,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -474,7 +474,7 @@
    },
    {
     "d": "2026-08-28",
-    "idx": 3424.4,
+    "idx": 3424.401,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -483,7 +483,7 @@
    },
    {
     "d": "2026-08-31",
-    "idx": 3438.68,
+    "idx": 3438.681,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -501,7 +501,7 @@
    },
    {
     "d": "2026-09-02",
-    "idx": 3312.24,
+    "idx": 3312.243,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -510,7 +510,7 @@
    },
    {
     "d": "2026-09-03",
-    "idx": 3312.54,
+    "idx": 3312.541,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -519,7 +519,7 @@
    },
    {
     "d": "2026-09-04",
-    "idx": 3286.55,
+    "idx": 3286.546,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -528,7 +528,7 @@
    },
    {
     "d": "2026-09-07",
-    "idx": 3398.68,
+    "idx": 3398.681,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -537,7 +537,7 @@
    },
    {
     "d": "2026-09-08",
-    "idx": 3359.72,
+    "idx": 3359.716,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -546,7 +546,7 @@
    },
    {
     "d": "2026-09-09",
-    "idx": 3354.97,
+    "idx": 3354.969,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -555,7 +555,7 @@
    },
    {
     "d": "2026-09-10",
-    "idx": 3338.42,
+    "idx": 3338.422,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -564,7 +564,7 @@
    },
    {
     "d": "2026-09-11",
-    "idx": 3322.04,
+    "idx": 3322.039,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -573,7 +573,7 @@
    },
    {
     "d": "2026-09-14",
-    "idx": 3285.58,
+    "idx": 3285.583,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -582,7 +582,7 @@
    },
    {
     "d": "2026-09-15",
-    "idx": 3247.92,
+    "idx": 3247.918,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -591,7 +591,7 @@
    },
    {
     "d": "2026-09-16",
-    "idx": 3311.47,
+    "idx": 3311.474,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -609,7 +609,7 @@
    },
    {
     "d": "2026-09-18",
-    "idx": 3372.68,
+    "idx": 3372.676,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -645,7 +645,7 @@
    },
    {
     "d": "2026-09-24",
-    "idx": 3288.95,
+    "idx": 3288.948,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -654,7 +654,7 @@
    },
    {
     "d": "2026-09-28",
-    "idx": 3139.82,
+    "idx": 3139.825,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -663,7 +663,7 @@
    },
    {
     "d": "2026-09-29",
-    "idx": 3142.56,
+    "idx": 3142.563,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -672,7 +672,7 @@
    },
    {
     "d": "2026-09-30",
-    "idx": 3135.28,
+    "idx": 3135.277,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -681,7 +681,7 @@
    },
    {
     "d": "2026-10-08",
-    "idx": 3036.66,
+    "idx": 3036.657,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -690,7 +690,7 @@
    },
    {
     "d": "2026-10-09",
-    "idx": 3043.33,
+    "idx": 3043.335,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -699,7 +699,7 @@
    },
    {
     "d": "2026-10-12",
-    "idx": 2963.82,
+    "idx": 2963.824,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -708,7 +708,7 @@
    },
    {
     "d": "2026-10-13",
-    "idx": 2958.34,
+    "idx": 2958.344,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -717,7 +717,7 @@
    },
    {
     "d": "2026-10-14",
-    "idx": 2866.76,
+    "idx": 2866.763,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -726,7 +726,7 @@
    },
    {
     "d": "2026-10-15",
-    "idx": 2783.17,
+    "idx": 2783.175,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -735,7 +735,7 @@
    },
    {
     "d": "2026-10-16",
-    "idx": 2772.38,
+    "idx": 2772.384,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -744,7 +744,7 @@
    },
    {
     "d": "2026-10-19",
-    "idx": 2746.29,
+    "idx": 2746.291,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -753,7 +753,7 @@
    },
    {
     "d": "2026-10-20",
-    "idx": 2739.2,
+    "idx": 2739.203,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -762,7 +762,7 @@
    },
    {
     "d": "2026-10-21",
-    "idx": 2694.71,
+    "idx": 2694.713,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -771,7 +771,7 @@
    },
    {
     "d": "2026-10-22",
-    "idx": 2576.9,
+    "idx": 2576.901,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -780,7 +780,7 @@
    },
    {
     "d": "2026-10-23",
-    "idx": 2684.1,
+    "idx": 2684.097,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -789,7 +789,7 @@
    },
    {
     "d": "2026-10-26",
-    "idx": 2638.23,
+    "idx": 2638.231,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -798,7 +798,7 @@
    },
    {
     "d": "2026-10-27",
-    "idx": 2548.15,
+    "idx": 2548.149,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -816,7 +816,7 @@
    },
    {
     "d": "2026-10-29",
-    "idx": 2517.59,
+    "idx": 2517.588,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -825,7 +825,7 @@
    },
    {
     "d": "2026-10-30",
-    "idx": 2413.63,
+    "idx": 2413.629,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -834,7 +834,7 @@
    },
    {
     "d": "2026-11-02",
-    "idx": 2458.7,
+    "idx": 2458.698,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -843,7 +843,7 @@
    },
    {
     "d": "2026-11-03",
-    "idx": 2391.65,
+    "idx": 2391.652,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -861,7 +861,7 @@
    },
    {
     "d": "2026-11-05",
-    "idx": 2566.8,
+    "idx": 2566.803,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -870,7 +870,7 @@
    },
    {
     "d": "2026-11-06",
-    "idx": 2465.23,
+    "idx": 2465.232,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -879,7 +879,7 @@
    },
    {
     "d": "2026-11-09",
-    "idx": 2458.56,
+    "idx": 2458.562,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -888,7 +888,7 @@
    },
    {
     "d": "2026-11-10",
-    "idx": 2494.4,
+    "idx": 2494.397,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -897,7 +897,7 @@
    },
    {
     "d": "2026-11-11",
-    "idx": 2572.07,
+    "idx": 2572.067,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -906,7 +906,7 @@
    },
    {
     "d": "2026-11-12",
-    "idx": 2509.43,
+    "idx": 2509.429,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -915,7 +915,7 @@
    },
    {
     "d": "2026-11-13",
-    "idx": 2426.08,
+    "idx": 2426.084,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -933,7 +933,7 @@
    },
    {
     "d": "2026-11-17",
-    "idx": 2292.2,
+    "idx": 2292.204,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -942,7 +942,7 @@
    },
    {
     "d": "2026-11-18",
-    "idx": 2311.62,
+    "idx": 2311.621,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -951,7 +951,7 @@
    },
    {
     "d": "2026-11-19",
-    "idx": 2293.34,
+    "idx": 2293.342,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -960,7 +960,7 @@
    },
    {
     "d": "2026-11-20",
-    "idx": 2212.13,
+    "idx": 2212.127,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -969,7 +969,7 @@
    },
    {
     "d": "2026-11-23",
-    "idx": 2280.2,
+    "idx": 2280.204,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -978,7 +978,7 @@
    },
    {
     "d": "2026-11-24",
-    "idx": 2278.99,
+    "idx": 2278.994,
     "phase": "crash",
     "state": "waiting",
     "rebound_gain": null,
@@ -987,7 +987,7 @@
    },
    {
     "d": "2026-11-25",
-    "idx": 2183.58,
+    "idx": 2183.584,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.0,
@@ -996,7 +996,7 @@
    },
    {
     "d": "2026-11-26",
-    "idx": 2189.82,
+    "idx": 2189.823,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.0029,
@@ -1005,7 +1005,7 @@
    },
    {
     "d": "2026-11-27",
-    "idx": 2443.96,
+    "idx": 2443.964,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.1192,
@@ -1014,7 +1014,7 @@
    },
    {
     "d": "2026-11-30",
-    "idx": 2542.18,
+    "idx": 2542.182,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.1642,
@@ -1023,7 +1023,7 @@
    },
    {
     "d": "2026-12-01",
-    "idx": 2469.09,
+    "idx": 2469.092,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.1308,
@@ -1041,7 +1041,7 @@
    },
    {
     "d": "2026-12-03",
-    "idx": 2464.51,
+    "idx": 2464.506,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.1287,
@@ -1050,7 +1050,7 @@
    },
    {
     "d": "2026-12-04",
-    "idx": 2354.09,
+    "idx": 2354.088,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.0781,
@@ -1059,7 +1059,7 @@
    },
    {
     "d": "2026-12-07",
-    "idx": 2301.07,
+    "idx": 2301.073,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.0538,
@@ -1068,7 +1068,7 @@
    },
    {
     "d": "2026-12-08",
-    "idx": 2335.84,
+    "idx": 2335.843,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.0697,
@@ -1077,7 +1077,7 @@
    },
    {
     "d": "2026-12-09",
-    "idx": 2304.29,
+    "idx": 2304.291,
     "phase": "rebound",
     "state": "waiting",
     "rebound_gain": 0.0553,
@@ -1095,7 +1095,7 @@
    "state_name": "深跌后等待反弹",
    "action": "等待反弹成形，不操作",
    "trigger": "深跌 -50.1% 已满足；当前仅自低点反弹 5.5%，等待反弹成形",
-   "index": 2304.29,
+   "index": 2304.291,
    "crash_dd": -0.5006,
    "rebound_gain": 0.0553,
    "retracement": 0.0552,
@@ -1112,23 +1112,23 @@
     "color": "#8A7A55",
     "trigger": "深跌 -50.1% 已满足；当前仅自低点反弹 5.5%，等待反弹成形",
     "as_of": "2026-12-09",
-    "index": 2304.29,
-    "crash_high": 4371.99,
-    "crash_low": 2183.58,
+    "index": 2304.291,
+    "crash_high": 4371.989,
+    "crash_low": 2183.584,
     "crash_dd": -0.5006,
     "peak_date": "2026-06-25",
     "low_date": "2026-11-25",
     "days_since_low": 10,
-    "rebound_high": 2542.18,
+    "rebound_high": 2542.182,
     "rebound_gain": 0.0553,
     "retracement": 0.0552,
     "high_drawdown": -0.0936,
-    "fib_382": 3019.5526,
-    "fib_500": 3277.785,
-    "fib_618": 3536.0174,
-    "ma20": 2349.8370000000004,
-    "ma60": 2716.4005,
-    "ma120": 3202.90075,
+    "fib_382": 3019.5547,
+    "fib_500": 3277.7865,
+    "fib_618": 3536.0183,
+    "ma20": 2349.83855,
+    "ma60": 2716.4015000000004,
+    "ma120": 3202.9014,
     "nearest_res": "MA60",
     "res_distance": 0.1517,
     "maturity_count": 0,
@@ -1143,7 +1143,7 @@
    "history": [
     {
      "d": "2026-06-25",
-     "idx": 4371.99,
+     "idx": 4371.989,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1152,7 +1152,7 @@
     },
     {
      "d": "2026-06-26",
-     "idx": 4194.21,
+     "idx": 4194.209,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1161,7 +1161,7 @@
     },
     {
      "d": "2026-06-29",
-     "idx": 4216.7,
+     "idx": 4216.699,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1170,7 +1170,7 @@
     },
     {
      "d": "2026-06-30",
-     "idx": 4342.71,
+     "idx": 4342.712,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1179,7 +1179,7 @@
     },
     {
      "d": "2026-07-01",
-     "idx": 4260.72,
+     "idx": 4260.721,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1188,7 +1188,7 @@
     },
     {
      "d": "2026-07-02",
-     "idx": 4017.27,
+     "idx": 4017.273,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1197,7 +1197,7 @@
     },
     {
      "d": "2026-07-03",
-     "idx": 4019.93,
+     "idx": 4019.934,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1215,7 +1215,7 @@
     },
     {
      "d": "2026-07-07",
-     "idx": 3911.91,
+     "idx": 3911.907,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1224,7 +1224,7 @@
     },
     {
      "d": "2026-07-08",
-     "idx": 3845.35,
+     "idx": 3845.351,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1233,7 +1233,7 @@
     },
     {
      "d": "2026-07-09",
-     "idx": 4018.17,
+     "idx": 4018.174,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1242,7 +1242,7 @@
     },
     {
      "d": "2026-07-10",
-     "idx": 3842.73,
+     "idx": 3842.731,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1251,7 +1251,7 @@
     },
     {
      "d": "2026-07-13",
-     "idx": 3723.52,
+     "idx": 3723.517,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1260,7 +1260,7 @@
     },
     {
      "d": "2026-07-14",
-     "idx": 3851.14,
+     "idx": 3851.137,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1269,7 +1269,7 @@
     },
     {
      "d": "2026-07-15",
-     "idx": 3804.7,
+     "idx": 3804.704,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1278,7 +1278,7 @@
     },
     {
      "d": "2026-07-16",
-     "idx": 3692.46,
+     "idx": 3692.457,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1296,7 +1296,7 @@
     },
     {
      "d": "2026-07-20",
-     "idx": 3443.1,
+     "idx": 3443.102,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1305,7 +1305,7 @@
     },
     {
      "d": "2026-07-21",
-     "idx": 3685.97,
+     "idx": 3685.969,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1314,7 +1314,7 @@
     },
     {
      "d": "2026-07-22",
-     "idx": 3566.73,
+     "idx": 3566.732,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1341,7 +1341,7 @@
     },
     {
      "d": "2026-07-27",
-     "idx": 3590.79,
+     "idx": 3590.787,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1359,7 +1359,7 @@
     },
     {
      "d": "2026-07-29",
-     "idx": 3378.7,
+     "idx": 3378.696,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1368,7 +1368,7 @@
     },
     {
      "d": "2026-07-30",
-     "idx": 3244.62,
+     "idx": 3244.618,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1377,7 +1377,7 @@
     },
     {
      "d": "2026-07-31",
-     "idx": 3343.96,
+     "idx": 3343.964,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1386,7 +1386,7 @@
     },
     {
      "d": "2026-08-03",
-     "idx": 3302.55,
+     "idx": 3302.553,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1395,7 +1395,7 @@
     },
     {
      "d": "2026-08-04",
-     "idx": 3488.97,
+     "idx": 3488.966,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1404,7 +1404,7 @@
     },
     {
      "d": "2026-08-05",
-     "idx": 3535.14,
+     "idx": 3535.143,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1422,7 +1422,7 @@
     },
     {
      "d": "2026-08-07",
-     "idx": 3563.12,
+     "idx": 3563.116,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1431,7 +1431,7 @@
     },
     {
      "d": "2026-08-10",
-     "idx": 3537.21,
+     "idx": 3537.214,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1440,7 +1440,7 @@
     },
     {
      "d": "2026-08-11",
-     "idx": 3549.16,
+     "idx": 3549.164,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1449,7 +1449,7 @@
     },
     {
      "d": "2026-08-12",
-     "idx": 3602.08,
+     "idx": 3602.083,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1458,7 +1458,7 @@
     },
     {
      "d": "2026-08-13",
-     "idx": 3586.04,
+     "idx": 3586.043,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1467,7 +1467,7 @@
     },
     {
      "d": "2026-08-14",
-     "idx": 3626.3,
+     "idx": 3626.296,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1476,7 +1476,7 @@
     },
     {
      "d": "2026-08-17",
-     "idx": 3740.16,
+     "idx": 3740.157,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1485,7 +1485,7 @@
     },
     {
      "d": "2026-08-18",
-     "idx": 3705.56,
+     "idx": 3705.564,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1494,7 +1494,7 @@
     },
     {
      "d": "2026-08-19",
-     "idx": 3473.49,
+     "idx": 3473.493,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1503,7 +1503,7 @@
     },
     {
      "d": "2026-08-20",
-     "idx": 3495.59,
+     "idx": 3495.589,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1512,7 +1512,7 @@
     },
     {
      "d": "2026-08-21",
-     "idx": 3545.58,
+     "idx": 3545.577,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1521,7 +1521,7 @@
     },
     {
      "d": "2026-08-24",
-     "idx": 3431.89,
+     "idx": 3431.885,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1530,7 +1530,7 @@
     },
     {
      "d": "2026-08-25",
-     "idx": 3397.52,
+     "idx": 3397.515,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1539,7 +1539,7 @@
     },
     {
      "d": "2026-08-26",
-     "idx": 3414.88,
+     "idx": 3414.883,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1548,7 +1548,7 @@
     },
     {
      "d": "2026-08-27",
-     "idx": 3473.35,
+     "idx": 3473.355,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1557,7 +1557,7 @@
     },
     {
      "d": "2026-08-28",
-     "idx": 3424.4,
+     "idx": 3424.401,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1566,7 +1566,7 @@
     },
     {
      "d": "2026-08-31",
-     "idx": 3438.68,
+     "idx": 3438.681,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1584,7 +1584,7 @@
     },
     {
      "d": "2026-09-02",
-     "idx": 3312.24,
+     "idx": 3312.243,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1593,7 +1593,7 @@
     },
     {
      "d": "2026-09-03",
-     "idx": 3312.54,
+     "idx": 3312.541,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1602,7 +1602,7 @@
     },
     {
      "d": "2026-09-04",
-     "idx": 3286.55,
+     "idx": 3286.546,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1611,7 +1611,7 @@
     },
     {
      "d": "2026-09-07",
-     "idx": 3398.68,
+     "idx": 3398.681,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1620,7 +1620,7 @@
     },
     {
      "d": "2026-09-08",
-     "idx": 3359.72,
+     "idx": 3359.716,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1629,7 +1629,7 @@
     },
     {
      "d": "2026-09-09",
-     "idx": 3354.97,
+     "idx": 3354.969,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1638,7 +1638,7 @@
     },
     {
      "d": "2026-09-10",
-     "idx": 3338.42,
+     "idx": 3338.422,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1647,7 +1647,7 @@
     },
     {
      "d": "2026-09-11",
-     "idx": 3322.04,
+     "idx": 3322.039,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1656,7 +1656,7 @@
     },
     {
      "d": "2026-09-14",
-     "idx": 3285.58,
+     "idx": 3285.583,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1665,7 +1665,7 @@
     },
     {
      "d": "2026-09-15",
-     "idx": 3247.92,
+     "idx": 3247.918,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1674,7 +1674,7 @@
     },
     {
      "d": "2026-09-16",
-     "idx": 3311.47,
+     "idx": 3311.474,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1692,7 +1692,7 @@
     },
     {
      "d": "2026-09-18",
-     "idx": 3372.68,
+     "idx": 3372.676,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1728,7 +1728,7 @@
     },
     {
      "d": "2026-09-24",
-     "idx": 3288.95,
+     "idx": 3288.948,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1737,7 +1737,7 @@
     },
     {
      "d": "2026-09-28",
-     "idx": 3139.82,
+     "idx": 3139.825,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1746,7 +1746,7 @@
     },
     {
      "d": "2026-09-29",
-     "idx": 3142.56,
+     "idx": 3142.563,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1755,7 +1755,7 @@
     },
     {
      "d": "2026-09-30",
-     "idx": 3135.28,
+     "idx": 3135.277,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1764,7 +1764,7 @@
     },
     {
      "d": "2026-10-08",
-     "idx": 3036.66,
+     "idx": 3036.657,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1773,7 +1773,7 @@
     },
     {
      "d": "2026-10-09",
-     "idx": 3043.33,
+     "idx": 3043.335,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1782,7 +1782,7 @@
     },
     {
      "d": "2026-10-12",
-     "idx": 2963.82,
+     "idx": 2963.824,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1791,7 +1791,7 @@
     },
     {
      "d": "2026-10-13",
-     "idx": 2958.34,
+     "idx": 2958.344,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1800,7 +1800,7 @@
     },
     {
      "d": "2026-10-14",
-     "idx": 2866.76,
+     "idx": 2866.763,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1809,7 +1809,7 @@
     },
     {
      "d": "2026-10-15",
-     "idx": 2783.17,
+     "idx": 2783.175,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1818,7 +1818,7 @@
     },
     {
      "d": "2026-10-16",
-     "idx": 2772.38,
+     "idx": 2772.384,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1827,7 +1827,7 @@
     },
     {
      "d": "2026-10-19",
-     "idx": 2746.29,
+     "idx": 2746.291,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1836,7 +1836,7 @@
     },
     {
      "d": "2026-10-20",
-     "idx": 2739.2,
+     "idx": 2739.203,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1845,7 +1845,7 @@
     },
     {
      "d": "2026-10-21",
-     "idx": 2694.71,
+     "idx": 2694.713,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1854,7 +1854,7 @@
     },
     {
      "d": "2026-10-22",
-     "idx": 2576.9,
+     "idx": 2576.901,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1863,7 +1863,7 @@
     },
     {
      "d": "2026-10-23",
-     "idx": 2684.1,
+     "idx": 2684.097,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1872,7 +1872,7 @@
     },
     {
      "d": "2026-10-26",
-     "idx": 2638.23,
+     "idx": 2638.231,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1881,7 +1881,7 @@
     },
     {
      "d": "2026-10-27",
-     "idx": 2548.15,
+     "idx": 2548.149,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1899,7 +1899,7 @@
     },
     {
      "d": "2026-10-29",
-     "idx": 2517.59,
+     "idx": 2517.588,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1908,7 +1908,7 @@
     },
     {
      "d": "2026-10-30",
-     "idx": 2413.63,
+     "idx": 2413.629,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1917,7 +1917,7 @@
     },
     {
      "d": "2026-11-02",
-     "idx": 2458.7,
+     "idx": 2458.698,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1926,7 +1926,7 @@
     },
     {
      "d": "2026-11-03",
-     "idx": 2391.65,
+     "idx": 2391.652,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1944,7 +1944,7 @@
     },
     {
      "d": "2026-11-05",
-     "idx": 2566.8,
+     "idx": 2566.803,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1953,7 +1953,7 @@
     },
     {
      "d": "2026-11-06",
-     "idx": 2465.23,
+     "idx": 2465.232,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1962,7 +1962,7 @@
     },
     {
      "d": "2026-11-09",
-     "idx": 2458.56,
+     "idx": 2458.562,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1971,7 +1971,7 @@
     },
     {
      "d": "2026-11-10",
-     "idx": 2494.4,
+     "idx": 2494.397,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1980,7 +1980,7 @@
     },
     {
      "d": "2026-11-11",
-     "idx": 2572.07,
+     "idx": 2572.067,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1989,7 +1989,7 @@
     },
     {
      "d": "2026-11-12",
-     "idx": 2509.43,
+     "idx": 2509.429,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -1998,7 +1998,7 @@
     },
     {
      "d": "2026-11-13",
-     "idx": 2426.08,
+     "idx": 2426.084,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2016,7 +2016,7 @@
     },
     {
      "d": "2026-11-17",
-     "idx": 2292.2,
+     "idx": 2292.204,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2025,7 +2025,7 @@
     },
     {
      "d": "2026-11-18",
-     "idx": 2311.62,
+     "idx": 2311.621,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2034,7 +2034,7 @@
     },
     {
      "d": "2026-11-19",
-     "idx": 2293.34,
+     "idx": 2293.342,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2043,7 +2043,7 @@
     },
     {
      "d": "2026-11-20",
-     "idx": 2212.13,
+     "idx": 2212.127,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2052,7 +2052,7 @@
     },
     {
      "d": "2026-11-23",
-     "idx": 2280.2,
+     "idx": 2280.204,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2061,7 +2061,7 @@
     },
     {
      "d": "2026-11-24",
-     "idx": 2278.99,
+     "idx": 2278.994,
      "phase": "crash",
      "state": "waiting",
      "rebound_gain": null,
@@ -2070,7 +2070,7 @@
     },
     {
      "d": "2026-11-25",
-     "idx": 2183.58,
+     "idx": 2183.584,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.0,
@@ -2079,7 +2079,7 @@
     },
     {
      "d": "2026-11-26",
-     "idx": 2189.82,
+     "idx": 2189.823,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.0029,
@@ -2088,7 +2088,7 @@
     },
     {
      "d": "2026-11-27",
-     "idx": 2443.96,
+     "idx": 2443.964,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.1192,
@@ -2097,7 +2097,7 @@
     },
     {
      "d": "2026-11-30",
-     "idx": 2542.18,
+     "idx": 2542.182,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.1642,
@@ -2106,7 +2106,7 @@
     },
     {
      "d": "2026-12-01",
-     "idx": 2469.09,
+     "idx": 2469.092,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.1308,
@@ -2124,7 +2124,7 @@
     },
     {
      "d": "2026-12-03",
-     "idx": 2464.51,
+     "idx": 2464.506,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.1287,
@@ -2133,7 +2133,7 @@
     },
     {
      "d": "2026-12-04",
-     "idx": 2354.09,
+     "idx": 2354.088,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.0781,
@@ -2142,7 +2142,7 @@
     },
     {
      "d": "2026-12-07",
-     "idx": 2301.07,
+     "idx": 2301.073,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.0538,
@@ -2151,7 +2151,7 @@
     },
     {
      "d": "2026-12-08",
-     "idx": 2335.84,
+     "idx": 2335.843,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.0697,
@@ -2160,7 +2160,7 @@
     },
     {
      "d": "2026-12-09",
-     "idx": 2304.29,
+     "idx": 2304.291,
      "phase": "rebound",
      "state": "waiting",
      "rebound_gain": 0.0553,
@@ -2177,7 +2177,7 @@
    "state_name": "逃命确认",
    "action": "再减 1/3；不接飞刀，等重新站上 MA20",
    "trigger": "已跌破 MA20 / 自高点回落 2.9%；逃命确认",
-   "index": 1381.0,
+   "index": 1381.002,
    "crash_dd": -0.4786,
    "rebound_gain": 0.1995,
    "retracement": 0.2174,
@@ -2194,23 +2194,23 @@
     "color": "#7A1F1A",
     "trigger": "已跌破 MA20 / 自高点回落 2.9%；逃命确认",
     "as_of": "2026-12-09",
-    "index": 1381.0,
-    "crash_high": 2207.86,
-    "crash_low": 1151.28,
+    "index": 1381.002,
+    "crash_high": 2207.865,
+    "crash_low": 1151.283,
     "crash_dd": -0.4786,
     "peak_date": "2026-06-30",
     "low_date": "2026-11-03",
     "days_since_low": 26,
-    "rebound_high": 1422.0,
+    "rebound_high": 1422.001,
     "rebound_gain": 0.1995,
     "retracement": 0.2174,
     "high_drawdown": -0.0288,
-    "fib_382": 1554.8936,
-    "fib_500": 1679.57,
-    "fib_618": 1804.2464,
-    "ma20": 1298.291,
-    "ma60": 1377.2026666666668,
-    "ma120": 1589.8785833333334,
+    "fib_382": 1554.8973,
+    "fib_500": 1679.574,
+    "fib_618": 1804.2507,
+    "ma20": 1298.2919499999998,
+    "ma60": 1377.2029499999999,
+    "ma120": 1589.8789000000002,
     "nearest_res": "MA60",
     "res_distance": 0.0028,
     "maturity_count": 1,
@@ -2232,7 +2232,7 @@
   "state_name": "深跌后等待反弹",
   "action": "等待反弹成形，不操作",
   "trigger": "深跌 -50.1% 已满足；当前仅自低点反弹 5.5%，等待反弹成形",
-  "index": 2304.29,
+  "index": 2304.291,
   "crash_dd": -0.5006,
   "rebound_gain": 0.0553,
   "retracement": 0.0552,
@@ -2249,23 +2249,23 @@
    "color": "#8A7A55",
    "trigger": "深跌 -50.1% 已满足；当前仅自低点反弹 5.5%，等待反弹成形",
    "as_of": "2026-12-09",
-   "index": 2304.29,
-   "crash_high": 4371.99,
-   "crash_low": 2183.58,
+   "index": 2304.291,
+   "crash_high": 4371.989,
+   "crash_low": 2183.584,
    "crash_dd": -0.5006,
    "peak_date": "2026-06-25",
    "low_date": "2026-11-25",
    "days_since_low": 10,
-   "rebound_high": 2542.18,
+   "rebound_high": 2542.182,
    "rebound_gain": 0.0553,
    "retracement": 0.0552,
    "high_drawdown": -0.0936,
-   "fib_382": 3019.5526,
-   "fib_500": 3277.785,
-   "fib_618": 3536.0174,
-   "ma20": 2349.8370000000004,
-   "ma60": 2716.4005,
-   "ma120": 3202.90075,
+   "fib_382": 3019.5547,
+   "fib_500": 3277.7865,
+   "fib_618": 3536.0183,
+   "ma20": 2349.83855,
+   "ma60": 2716.4015000000004,
+   "ma120": 3202.9014,
    "nearest_res": "MA60",
    "res_distance": 0.1517,
    "maturity_count": 0,
@@ -2287,7 +2287,7 @@
    "state_name": "深跌后等待反弹",
    "action": "等待反弹成形，不操作",
    "trigger": "反弹 16.2%，但未同时满足成熟度与阻力位条件（成熟 0/4）",
-   "index": 4.8559,
+   "index": 4.1725,
    "crash_dd": -0.5313,
    "rebound_gain": 0.1622,
    "retracement": 0.1431,
@@ -2304,23 +2304,23 @@
     "color": "#8A7A55",
     "trigger": "反弹 16.2%，但未同时满足成熟度与阻力位条件（成熟 0/4）",
     "as_of": "2026-12-09",
-    "index": 4.8559,
-    "crash_high": 8.9152,
-    "crash_low": 4.1782,
+    "index": 4.1725,
+    "crash_high": 7.6606,
+    "crash_low": 3.5902,
     "crash_dd": -0.5313,
     "peak_date": "2026-06-25",
     "low_date": "2026-11-20",
     "days_since_low": 13,
-    "rebound_high": 5.2959,
+    "rebound_high": 4.5506,
     "rebound_gain": 0.1622,
     "retracement": 0.1431,
     "high_drawdown": -0.0831,
-    "fib_382": 5.9877,
-    "fib_500": 6.5467,
-    "fib_618": 7.1057,
-    "ma20": 4.74734641071366,
-    "ma60": 5.663368358657268,
-    "ma120": 6.3875738685422006,
+    "fib_382": 5.1451,
+    "fib_500": 5.6254,
+    "fib_618": 6.1057,
+    "ma20": 4.07925685951273,
+    "ma60": 4.866367908788669,
+    "ma120": 5.488657639974004,
     "nearest_res": "MA60",
     "res_distance": 0.1426,
     "maturity_count": 0,
@@ -2437,7 +2437,7 @@
    "state_name": "深跌后等待反弹",
    "action": "等待反弹成形，不操作",
    "trigger": "反弹 21.8%，但未同时满足成熟度与阻力位条件（成熟 1/4）",
-   "index": 3.3874,
+   "index": 2.7843,
    "crash_dd": -0.571,
    "rebound_gain": 0.2182,
    "retracement": 0.1639,
@@ -2454,23 +2454,23 @@
     "color": "#8A7A55",
     "trigger": "反弹 21.8%，但未同时满足成熟度与阻力位条件（成熟 1/4）",
     "as_of": "2026-12-09",
-    "index": 3.3874,
-    "crash_high": 6.4823,
-    "crash_low": 2.7807,
+    "index": 2.7843,
+    "crash_high": 5.3281,
+    "crash_low": 2.2856,
     "crash_dd": -0.571,
     "peak_date": "2026-06-30",
     "low_date": "2026-11-26",
     "days_since_low": 9,
-    "rebound_high": 3.519,
+    "rebound_high": 2.8924,
     "rebound_gain": 0.2182,
     "retracement": 0.1639,
     "high_drawdown": -0.0374,
-    "fib_382": 4.1947,
-    "fib_500": 4.6315,
-    "fib_618": 5.0683,
-    "ma20": 3.2205817065096567,
-    "ma60": 3.6798355096176847,
-    "ma120": 4.284639952247277,
+    "fib_382": 3.4479,
+    "fib_500": 3.8069,
+    "fib_618": 4.1659,
+    "ma20": 2.6471773511504577,
+    "ma60": 3.0246638976212323,
+    "ma120": 3.521774263571493,
     "nearest_res": "MA60",
     "res_distance": 0.0795,
     "maturity_count": 1,
