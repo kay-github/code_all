@@ -1,6 +1,6 @@
 {
-  "source_manifest_hash": "1c328cc85146e89c64c945043c9020858e786862bcb240b34a6fc4e5bd5155b4",
-  "exchange_history_hash": "74f20f257e1fb65d9adcae4f2cca0cf0de10fd39993a9c283212664327684999",
+  "source_manifest_hash": "feb1c21a9eef8a2c5d3aa14557f9be5ffa9a1a692f1b00f6da6a3273d2487de3",
+  "exchange_history_hash": "c94f16190acd43c8d5a85281e6d3659cb7c9f1fb757a814d30f828da35b0c04d",
   "exchange_history": {
     "version": 1,
     "items": {
@@ -130,75 +130,75 @@
           },
           "2026-11-23": {
             "shares": 27815086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-24T20:26:17+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-24": {
             "shares": 27719086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-25T16:16:26+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-25": {
             "shares": 27170086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-26T17:46:06+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-26": {
             "shares": 26471086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-27T16:26:41+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-27": {
             "shares": 27536086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-28T10:42:25+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-30": {
             "shares": 26567086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-30T23:47:39+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-01": {
             "shares": 26408086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-02T10:29:28+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-02": {
             "shares": 25418086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-03T10:33:21+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-03": {
             "shares": 25169086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-04T11:16:22+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-04": {
             "shares": 24821086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-05T09:03:18+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-07": {
             "shares": 25016086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-08": {
             "shares": 24824086600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-21&txtEnd=2026-12-09"
           }
         }
       },
@@ -328,75 +328,75 @@
           },
           "2026-11-23": {
             "shares": 2655425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-24T20:26:17+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-24": {
             "shares": 2430425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-25T16:16:26+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-25": {
             "shares": 2379425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-26T17:46:06+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-26": {
             "shares": 2334425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-27T16:26:41+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-27": {
             "shares": 4059425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-28T10:42:25+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-30": {
             "shares": 3888425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-30T23:47:39+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-01": {
             "shares": 3534425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-02T10:29:28+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-02": {
             "shares": 3240425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-03T10:33:21+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-03": {
             "shares": 3138425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-04T11:16:22+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-04": {
             "shares": 2838425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-05T09:03:18+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-07": {
             "shares": 2814425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-08": {
             "shares": 3093425600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-21&txtEnd=2026-12-09"
           }
         }
       },
@@ -526,75 +526,75 @@
           },
           "2026-11-23": {
             "shares": 53915454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-24T20:26:17+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-24": {
             "shares": 53463454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-25T16:16:26+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-25": {
             "shares": 54886454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-26T17:46:06+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-26": {
             "shares": 56987454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-27T16:26:41+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-27": {
             "shares": 57747454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-28T10:42:25+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-30": {
             "shares": 57728454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-30T23:47:39+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-01": {
             "shares": 57934454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-02T10:29:28+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-02": {
             "shares": 58605454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-03T10:33:21+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-03": {
             "shares": 57817454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-04T11:16:22+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-04": {
             "shares": 58493454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-05T09:03:18+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-07": {
             "shares": 59989454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-08": {
             "shares": 59938454900.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-21&txtEnd=2026-12-09"
           }
         }
       },
@@ -724,75 +724,75 @@
           },
           "2026-11-23": {
             "shares": 21614616600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-24T20:26:17+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-24": {
             "shares": 21332916600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-25T16:16:26+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-25": {
             "shares": 21332016600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-26T17:46:06+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-26": {
             "shares": 21332016600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-27T16:26:41+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-27": {
             "shares": 21569616600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-28T10:42:25+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-30": {
             "shares": 21390516600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-11-30T23:47:39+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-01": {
             "shares": 21386916600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-02T10:29:28+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-02": {
             "shares": 21335616600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-03T10:33:21+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-03": {
             "shares": 21356316600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-04T11:16:22+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-04": {
             "shares": 21288816600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-05T09:03:18+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-07": {
             "shares": 21330216600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-08": {
             "shares": 21306816600.0,
-            "fetched_at": "2026-12-09T10:47:34+08:00",
+            "fetched_at": "2026-12-09T18:16:18+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-21&txtEnd=2026-12-09"
           }
         }
       },
@@ -922,75 +922,75 @@
           },
           "2026-11-23": {
             "shares": 25114785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-11-24T20:26:21+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-24": {
             "shares": 24839785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-11-25T16:16:29+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-25": {
             "shares": 25207785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-11-26T17:46:09+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-26": {
             "shares": 25576785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-11-27T16:26:45+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-27": {
             "shares": 25477785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-11-28T10:42:27+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-11-30": {
             "shares": 25772785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-11-30T23:47:43+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-01": {
             "shares": 25711785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-12-02T10:29:31+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-02": {
             "shares": 25639785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-12-03T10:33:24+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-03": {
             "shares": 25443785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-12-04T11:16:27+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-04": {
             "shares": 25725785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-12-05T09:03:19+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-07": {
             "shares": 25669785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-12-08T10:47:43+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           },
           "2026-12-08": {
             "shares": 25664785100.0,
-            "fetched_at": "2026-12-09T10:47:37+08:00",
+            "fetched_at": "2026-12-09T18:16:21+08:00",
             "first_seen_at": "2026-12-09T10:47:37+08:00",
-            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-20&txtEnd=2026-12-08"
+            "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-21&txtEnd=2026-12-09"
           }
         }
       },
@@ -2676,7 +2676,7 @@
       }
     },
     "revisions": [],
-    "end": "2026-12-08",
-    "parent_manifest_hash": "73bb3fa62f3cd3ce2f4b0cb537543fac3ecf06fcca750705298844df8fdea68c"
+    "end": "2026-12-09",
+    "parent_manifest_hash": "cbd1e976bc93da3a44415a91b5c62103741ac0dc9b102a6e0e0ac515bbb6b09b"
   }
 }
