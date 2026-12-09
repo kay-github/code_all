@@ -14,6 +14,9 @@
       "includeFiles": "apps/top-radar/**/*.json"
     }
   },
+  "crons": [
+    { "path": "/api/index-turn/cron", "schedule": "10 8 * * *" }
+  ],
   "schedules": {
     "investment-goals": {
       "schedule": "*/15 * * * *",
@@ -198,6 +201,18 @@
     {
       "src": "^/api/top-radar/?$",
       "dest": "/api/health?tool=top-radar"
+    },
+    {
+      "src": "^/api/index-turn/cron/?$",
+      "dest": "/api/investment-market?view=index-turn&scheduled=1"
+    },
+    {
+      "src": "^/api/index-turn/?$",
+      "dest": "/api/investment-market?view=index-turn"
+    },
+    {
+      "src": "^/bianpan/?$",
+      "dest": "/tools/index-turn/index.html"
     },
     {
       "src": "^/(?:tools/ssq-tracker(?:/.*)?|api/ssq-tracker/?)$",

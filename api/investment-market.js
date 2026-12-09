@@ -127,6 +127,9 @@ module.exports = async function handler(req, res) {
     const authorization = req.headers?.authorization;
     const cron = req.query?.scheduled === '1' &&
       matchesSecret(authorization, process.env.CRON_SECRET && 'Bearer ' + process.env.CRON_SECRET);
+    if (req.query?.view === 'index-turn') {
+      return require('../lib/indexTurnApi')(req, res, { store, cron, sendJson });
+    }
     if (req.query?.view === 'quote-health' && req.method === 'POST') {
       if (!matchesSecret(req.headers?.authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET)) {
         return sendJson(res, 401, { error: '未授权' });

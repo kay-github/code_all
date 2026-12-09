@@ -3,6 +3,7 @@
   const RETIRED_TOOL_IDS = new Set(['ssqTracker', 'stocks', 'waveTracker']);
   const toolPaths = {
     taoding: '/taoding',
+    indexTurn: '/bianpan',
     investment: '/tools/investment-theory/',
     notes: '/notes',
     grid: '/tools/grid-trading-manager/',

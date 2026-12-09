@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用完成的收盘日线跟踪 A 股宽基指数的上涨反转和下跌风险。">
+  <title>宽基变盘提醒</title>
+  <script src="/assets/site-theme.js"></script>
+  <link rel="stylesheet" href="/assets/workspace-theme.css">
+  <link rel="stylesheet" href="/tools/index-turn/style.css">
+  <script src="/tools/index-turn/app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="hero">
+      <a class="home" href="/" target="_top">← 工具站</a>
+      <div class="heading">
+        <div>
+          <h1>宽基变盘提醒</h1>
+          <p>收盘后检查宽基指数。新触发上涨反转或下跌风险才发微信。</p>
+        </div>
+        <button id="refresh" type="button">查看最新状态</button>
+      </div>
+      <div class="meta" aria-live="polite">
+        <span id="status" class="status" data-state="refreshing">读取收盘快照</span>
+        <span id="asof">收盘数据日待载入</span>
+        <span id="updated"></span>
+      </div>
+    </header>
+
+    <section class="tiles" aria-label="收盘信号摘要">
+      <article>
+        <h2>上涨反转</h2>
+        <strong class="up value" id="up-count">—</strong>
+        <p id="up-list">等待数据</p>
+      </article>
+      <article>
+        <h2>下跌风险</h2>
+        <strong class="down value" id="down-count">—</strong>
+        <p id="down-list">等待数据</p>
+      </article>
+      <article>
+        <h2>覆盖指数</h2>
+        <strong class="value" id="coverage">—</strong>
+        <p id="source">价格指数收盘日线</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="monitor">
+      <div class="section-head">
+        <h2 id="monitor">指数监测</h2>
+        <div class="filters" aria-label="过滤指数">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="signals" aria-pressed="false">仅新信号</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th scope="col">指数</th><th scope="col">收盘</th><th scope="col">已确认阶段</th><th scope="col">距阶段极值</th><th scope="col">近 5 日</th><th scope="col">当日信号</th></tr>
+        </thead>
+        <tbody id="index-rows"></tbody>
+      </table>
+      <p class="empty" id="index-empty">正在载入收盘信号。</p>
+    </section>
+
+    <details class="panel">
+      <summary>近期触发记录</summary>
+      <ol class="history" id="history"></ol>
+      <p id="history-empty" class="empty" hidden>暂无触发记录。</p>
+    </details>
+
+    <details class="panel rules">
+      <summary>触发规则与历史表现</summary>
+      <dl>
+        <dt>划分阶段</dt>
+        <dd>从阶段低点涨满 15% 确认上涨，从阶段高点跌满 15% 确认下跌。每个指数单独计算。</dd>
+        <dt>发出提醒</dt>
+        <dd>已确认下跌时，从最低收盘反弹 8.5%–11.5%，且近 5 日为涨，触发上涨反转。已确认上涨时，从最高收盘回撤 8.5%–11.5%，且近 5 日为跌，触发下跌风险。</dd>
+        <dt>时间要求</dt>
+        <dd>阶段极值距当前不超过 70 个交易日。相同指数及方向的提醒相隔至少 20 个交易日。</dd>
+        <dt>2022–2026 年历史回测</dt>
+        <dd>上涨提醒命中 72/134，覆盖 72/94 次转折。下跌提醒命中 66/174，覆盖 66/93 次转折。命中要求至少提前 5 个交易日，且提醒后仍至少走出 4% 的同向涨跌幅。</dd>
+      </dl>
+    </details>
+    <footer id="version"></footer>
+  </main>
+</body>
+</html>
