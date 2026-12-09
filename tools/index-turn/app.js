@@ -70,10 +70,26 @@
       const row = document.createElement('li');
       const time = text('time', item.date);
       time.dateTime = item.date;
-      row.append(time, text('span', item.name), text('strong', kinds[item.direction], item.direction));
+      const link = text('a', item.name);
+      link.href = '/bianpan/alert?date=' + encodeURIComponent(item.date);
+      row.append(time, link, text('strong', kinds[item.direction], item.direction));
       return row;
     }));
     el('history-empty').hidden = data.recent.length > 0;
+    const study = data.research;
+    if (study) {
+      el('research-meta').textContent = study.asOf
+        ? `自 ${study.from} 起跟踪 · 截至 ${study.asOf} · 仍在观察 ${study.pending} 条`
+        : `实盘跟踪从 ${study.from} 起记录。提醒满 63 个交易日后计入命中统计。`;
+      const line = outcomes => Object.keys(kinds).map(side => {
+        const r = outcomes[side];
+        return `${kinds[side]}命中 ${r.matched}/${r.alerts} 条，覆盖 ${r.covered}/${r.turns} 次转折`;
+      });
+      el('research-counts').replaceChildren(...line(study.outcomes).map(label => text('li', label)));
+      el('research-history').hidden = !study.weekly.length;
+      el('research-weeks').replaceChildren(...study.weekly.map(week =>
+        text('li', `${week.asOf} · ${line(week.outcomes).join('；')} · 观察中 ${week.pending} 条`)));
+    }
     renderRows();
   }
 

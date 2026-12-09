@@ -46,6 +46,11 @@ details[open] summary { border-bottom: 1px solid var(--line); }
 .history li { padding: 10px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(86px, auto) 1fr auto; align-items: baseline; gap: 8px 12px; }
 .history li:last-child { border-bottom: 0; }
 .history time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.history a { color: var(--accent); text-underline-offset: 3px; }
+.live-study { padding: 13px 16px; }
+.live-study p { color: var(--muted); }
+.live-study ul { padding-left: 1.3em; margin: 7px 0; }
+.live-study summary { padding-left: 0; }
 .rules dl { display: grid; grid-template-columns: minmax(85px, auto) 1fr; gap: 12px; padding: 14px 16px; margin: 0; }
 .rules dt { font-weight: 600; }
 .rules dd { line-height: 1.55; margin: 0; }

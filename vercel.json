@@ -207,12 +207,20 @@
       "dest": "/api/investment-market?view=index-turn&scheduled=1"
     },
     {
+      "src": "^/api/index-turn/(alert|first|receipt)/?$",
+      "dest": "/api/investment-market?view=index-turn&mode=$1"
+    },
+    {
       "src": "^/api/index-turn/?$",
       "dest": "/api/investment-market?view=index-turn"
     },
     {
       "src": "^/bianpan/?$",
       "dest": "/tools/index-turn/index.html"
+    },
+    {
+      "src": "^/bianpan/alert/?$",
+      "dest": "/tools/index-turn/alert.html"
     },
     {
       "src": "^/(?:tools/ssq-tracker(?:/.*)?|api/ssq-tracker/?)$",

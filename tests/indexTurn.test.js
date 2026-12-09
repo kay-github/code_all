@@ -4,6 +4,8 @@ const test = require('node:test');
 const seed = require('../lib/indexTurnSeed.json');
 const { REGISTRY, VERSION, initialState, consume } = require('../lib/indexTurnModel');
 const { PATH, clockInfo, normalize, refresh, readPublic, verifySource } = require('../lib/indexTurnService');
+const { acceptReceipt, archiveNew, notify, publicBatch, publicFirst } = require('../lib/indexTurnNotices');
+const { advanceResearch, publicResearch } = require('../lib/indexTurnResearch');
 
 test('observes both directions only as they enter the frozen alert band', () => {
   function runs(prices) {
@@ -77,7 +79,7 @@ test('a full same-day close advances state only once and notifies only the trigg
   const second = await refresh(options);
   assert.equal(second.delivery, 'accepted');
   assert.equal(sent.length, 1);
-  assert.match(sent[0].content, /沪深300 下跌风险/);
+  assert.match(sent[0].content, /沪深300 · 下跌风险/);
   const { summary } = await readPublic(options);
   assert.equal(summary.indexes.length, REGISTRY.length);
   assert.equal(summary.version, VERSION);
@@ -118,4 +120,76 @@ test('the production source probe checks all closes without persisting a snapsho
     state: 'source_verified', asOf: seed.asOf, coverage: REGISTRY.length,
   });
   assert.equal(await store.read(PATH), null);
+});
+
+test('first live alert remains dated, and provider acceptance is distinct from a valid delivered callback', async () => {
+  const store = memoryStore();
+  const date = '2026-12-10';
+  const now = new Date(date + 'T08:18:00Z');
+  const event = { code: '000300', name: '沪深300', date, direction: 'down', close: 3990,
+    distance: -.092, momentum: -.028, extremeDate: '2026-11-30', extremeAge: 8 };
+  const snapshot = { ...seed, asOf: date, generatedAt: now.toISOString(), recent: [event] };
+  await archiveNew(store, snapshot, [event]);
+  assert.equal((await publicFirst(store, seed, now)).state, 'watching');
+  assert.equal((await publicFirst(store, snapshot, now)).signals[0].code, '000300');
+  let sent = 0;
+  let parameters;
+  const send = async packet => {
+    sent++;
+    assert.match(packet.content, /bianpan\/alert\?date=2026-12-10/);
+    assert.match(packet.content, /下跌风险/);
+    parameters = Object.fromEntries(new URL(packet.callbackUrl).searchParams.entries());
+    return { serial: 'sample_serial' };
+  };
+  assert.equal(await notify(store, snapshot, date, send, now), 'accepted');
+  assert.equal((await publicBatch(store, snapshot, date)).delivery.state, 'accepted');
+  const callback = { ...parameters, body: { event: 'message_complate',
+    messageInfo: { shortCode: 'sample_serial', sendStatus: 2 } }, now };
+  assert.equal(await acceptReceipt(store, { ...callback, key: 'x'.repeat(43) }), 401);
+  assert.equal(await acceptReceipt(store, callback), 200);
+  assert.equal(await acceptReceipt(store, callback), 200);
+  const first = await publicFirst(store, { ...snapshot, asOf: '2027-01-05', recent: [] });
+  assert.equal(first.date, date);
+  assert.equal(first.delivery.state, 'sent');
+  assert.equal(first.delivery.serial, undefined);
+  assert.equal(first.delivery.digest, undefined);
+  assert.equal(await notify(store, snapshot, date, send, now), 'sent');
+  assert.equal(sent, 1);
+});
+
+test('a correlated callback that arrives before the send response cannot be overwritten by acceptance', async () => {
+  const store = memoryStore();
+  const date = '2026-12-10';
+  const snapshot = { ...seed, asOf: date, recent: [{ code: '000300', name: '沪深300', date,
+    direction: 'up', close: 4010, distance: .09, momentum: .03 }] };
+  const now = new Date(date + 'T08:18:00Z');
+  const send = async packet => {
+    const parameters = Object.fromEntries(new URL(packet.callbackUrl).searchParams.entries());
+    assert.equal(await acceptReceipt(store, { ...parameters, now, body: { event: 'message_complate',
+      messageInfo: { shortCode: 'early_serial', sendStatus: 3 } } }), 200);
+    return { serial: 'early_serial' };
+  };
+  assert.equal(await notify(store, snapshot, date, send, now), 'failed');
+  assert.equal((await publicBatch(store, snapshot, date)).delivery.state, 'failed');
+});
+
+test('live research counts a turn once, and matures a successful alert only after 63 sessions', () => {
+  const state = (bar, phase, close, peakBar = 0) => ({
+    bar, phase, recent: [close], high: { bar: peakBar }, low: { bar: peakBar },
+  });
+  const pack = row => ({ '000300': row });
+  const first = pack(state(0, 1, 110));
+  let result = advanceResearch(null, first, first, '2026-12-10', []);
+  const previous = pack(state(20, 1, 100, 12));
+  result = advanceResearch(result, previous, previous, '2027-01-08',
+    [{ code: '000300', direction: 'down', close: 100 }]);
+  result = advanceResearch(result, previous, pack(state(27, -1, 95, 27)), '2027-01-19', []);
+  assert.equal(result.totals.down.turns, 1);
+  assert.equal(result.totals.down.covered, 1);
+  assert.equal(result.totals.down.alerts, 0);
+  const horizon = pack(state(83, -1, 98, 27));
+  result = advanceResearch(result, horizon, horizon, '2027-04-12', []);
+  assert.deepEqual(publicResearch(result).outcomes.down, { alerts: 1, matched: 1, turns: 1, covered: 1 });
+  assert.equal(result.pending.length, 0);
+  assert.ok(result.weekly.length);
 });

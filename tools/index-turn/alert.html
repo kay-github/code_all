@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按交易日查看宽基变盘信号、触发依据和微信发送状态。">
+  <title>收盘信号详情 · 宽基变盘提醒</title>
+  <script src="/assets/site-theme.js"></script>
+  <link rel="stylesheet" href="/assets/workspace-theme.css">
+  <link rel="stylesheet" href="/tools/index-turn/alert.css">
+  <script src="/tools/index-turn/alert.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <nav><a href="/bianpan">← 宽基变盘提醒</a></nav>
+    <header class="hero">
+      <time id="date"></time>
+      <h1 id="heading">收盘信号</h1>
+      <p id="summary">读取这一交易日的记录。</p>
+    </header>
+    <aside class="receipt" id="receipt" aria-live="polite" hidden>
+      <div>
+        <span class="label">微信发送状态</span>
+        <strong id="delivery"></strong>
+      </div>
+      <time id="receipt-time"></time>
+    </aside>
+    <section aria-label="触发指数" id="signals" class="signals"></section>
+    <p class="empty" id="empty" role="status">正在读取信号档案。</p>
+    <details class="method" id="method" hidden>
+      <summary>规则如何触发</summary>
+      <p>指数先从上一阶段极值走出 15% 的涨跌幅，确认所处阶段。随后在 70 个交易日内，朝反方向走出 8.5%–11.5%，同时近 5 日收益也朝反方向，才会触发。相同指数及方向需间隔至少 20 个交易日。</p>
+    </details>
+    <footer class="footer">
+      <span id="source"></span>
+      <a href="/bianpan">查看全部 19 个指数与实盘跟踪 →</a>
+    </footer>
+  </main>
+</body>
+</html>
