@@ -1,23 +1,23 @@
 import { CAMPS, LIMITS, additions, applyOperation, exportBoard, readImport, statistics } from './model.mjs';
 
-const api = '/api/grid/state?tool=market-opinions';
-const auth = '/api/grid/auth';
+const api = '/api/market-opinions';
 const $ = id => document.getElementById(id);
 const camps = Object.keys(CAMPS);
 const columns = Object.fromEntries([...document.querySelectorAll('.column')].map(column => [column.dataset.camp, column]));
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23' });
 const openLevels = new Set();
-const state = { user: null, rev: null, people: [], pending: null, busy: false };
+const state = { ready: false, rev: null, people: [], pending: null, busy: false };
 let selection = null;
 let editing = null;
 let drag = null;
 let dropMark = null;
 
-async function request(url, { method = 'GET', body, account } = {}) {
+async function request({ method = 'GET', body } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (account) headers['X-Opinions-Account'] = account;
-  const response = await fetch(url, { method, headers, body: JSON.stringify(body), cache: 'no-store' });
+  const response = await fetch(api, {
+    method, headers, body: JSON.stringify(body), cache: 'no-store', credentials: 'omit',
+  });
   const data = await response.json().catch(() => null);
   if (!response.ok || !data) {
     throw Object.assign(new Error(data?.error || (response.status === 413 ? '请求超过容量上限' : '云端连接失败，请稍后重试')), {
@@ -36,16 +36,15 @@ function feedback(message, { error = false, retry = '', reload = false } = {}) {
 }
 
 function canChange() {
-  return Boolean(state.user && !state.busy && !state.pending);
+  return state.ready && !state.busy && !state.pending;
 }
 
 function peopleNow() {
-  return state.user ? state.pending?.preview ?? state.people : [];
+  return state.pending?.preview ?? state.people;
 }
 
 function updateControls() {
   document.querySelectorAll('[data-mutation]').forEach(button => { button.disabled = !canChange(); });
-  $('logout').disabled = !canChange();
 }
 
 function textElement(tag, text, className) {
@@ -139,44 +138,23 @@ function renderCards(people = peopleNow()) {
 }
 
 function render() {
-  $('toolbar').hidden = $('board').hidden = $('logout').hidden = $('account-name').hidden = !state.user;
-  $('account-name').textContent = state.user?.username ?? '';
+  $('toolbar').hidden = $('board').hidden = !state.ready;
   const people = peopleNow();
   renderStats(people);
   renderCards(people);
   updateControls();
 }
 
-function authFailure(error) {
-  return error.status === 401;
-}
-
-async function loadBoard({ discard = false } = {}) {
+async function loadBoard() {
   state.busy = true;
   updateControls();
   feedback('正在读取云端看板…');
   try {
-    const { user, rev, people } = await request(api);
-    if (discard || state.pending?.account !== user.id) state.pending = null;
-    if (state.user?.id !== user.id) {
-      $('search').value = '';
-      openLevels.clear();
-    }
-    Object.assign(state, { user, rev, people });
-    $('login-panel').hidden = true;
-    if (state.pending) {
-      feedback('登录已恢复，可重试保存刚才的修改。', { retry: '重试保存', reload: true });
-    } else {
-      feedback('已连接云端');
-    }
+    const { rev, people } = await request();
+    Object.assign(state, { ready: true, rev, people, pending: null });
+    feedback('已连接云端');
   } catch (error) {
-    if (authFailure(error)) {
-      Object.assign(state, { user: null, people: [], rev: null });
-      $('login-panel').hidden = false;
-      feedback(state.pending ? '登录已失效，请使用原账号登录以恢复待保存的修改。' : '');
-    } else {
-      feedback(error.message, { error: true, retry: '重试读取', reload: Boolean(state.pending && state.user) });
-    }
+    feedback(error.message, { error: true, retry: state.pending ? '' : '重试读取', reload: Boolean(state.pending) });
   } finally {
     state.busy = false;
     render();
@@ -185,24 +163,20 @@ async function loadBoard({ discard = false } = {}) {
 
 async function savePending() {
   const pending = state.pending;
-  if (!pending || !state.user || state.busy) return;
+  if (!pending || state.busy) return;
   state.busy = true;
   updateControls();
   feedback('正在保存…');
   try {
-    const { rev, people } = await request(api, {
-      method: 'PUT', account: pending.account,
+    const { rev, people } = await request({
+      method: 'PUT',
       body: { operationId: pending.id, baseRev: pending.rev, operation: pending.operation },
     });
     Object.assign(state, { people, rev, pending: null });
     feedback('已保存到云端');
   } catch (error) {
     if (error.code === 'conflict') {
-      feedback('其他设备已更新看板。可导出当前修改，或加载云端版本。', { error: true, reload: true });
-    } else if (authFailure(error)) {
-      Object.assign(state, { user: null, people: [], rev: null });
-      $('login-panel').hidden = false;
-      feedback('会话已失效，请使用原账号登录以恢复待保存的修改。', { error: true });
+      feedback('看板已有更新。可导出当前修改，或加载云端版本。', { error: true, reload: true });
     } else if ([400, 413].includes(error.status)) {
       state.pending = null;
       feedback(`保存失败，已恢复上次保存的数据。${error.message}`, { error: true });
@@ -222,7 +196,7 @@ function commit(operation) {
   if (new Blob([JSON.stringify(exportBoard(preview))]).size > LIMITS.bytes) {
     throw new Error('看板容量已满，请导出备份后精简记录');
   }
-  state.pending = { id: crypto.randomUUID(), rev: state.rev, account: state.user.id, operation, preview };
+  state.pending = { id: crypto.randomUUID(), rev: state.rev, operation, preview };
   render();
   void savePending();
   return true;
@@ -469,22 +443,20 @@ $('import-file').addEventListener('change', async event => {
   const file = input.files[0];
   input.value = '';
   if (!file || !canChange()) return;
-  const account = state.user.id;
   try {
     if (file.size > LIMITS.bytes) throw new Error('JSON 文件超过 3.5 MB');
     let json;
     try { json = JSON.parse(await file.text()); }
     catch { throw new Error('文件内容不是合法 JSON'); }
     const incoming = readImport(json);
-    if (!canChange() || state.user.id !== account) return;
+    if (!canChange()) return;
     const fresh = additions(state.people, incoming);
     if (!fresh.length) {
       feedback(incoming.length ? '文件中的人物均已存在。' : '文件中没有人物。');
       return;
     }
     const skipped = incoming.length - fresh.length;
-    if (await confirmAction('导入 JSON', `将新增 ${fresh.length} 人，跳过 ${skipped} 条已有 ID 的记录。`, '确认导入')
-      && canChange() && state.user.id === account) {
+    if (await confirmAction('导入 JSON', `将新增 ${fresh.length} 人，跳过 ${skipped} 条已有 ID 的记录。`, '确认导入')) {
       submitOperation({ action: 'import', backup: exportBoard(fresh) });
     }
   } catch (error) {
@@ -503,47 +475,13 @@ $('export').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 });
 
-$('login-form').addEventListener('submit', async event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector('button');
-  button.disabled = true;
-  feedback('正在登录…');
-  try {
-    const { username, password } = form.elements;
-    await request(auth, { method: 'POST', body: { action: 'login', username: username.value, password: password.value } });
-    form.reset();
-    await loadBoard();
-  } catch (error) {
-    feedback(error.message, { error: true });
-  } finally {
-    button.disabled = false;
-  }
-});
-$('logout').addEventListener('click', async () => {
-  state.busy = true;
-  updateControls();
-  try {
-    await request(auth, { method: 'POST', body: { action: 'logout' } });
-    Object.assign(state, { user: null, people: [], rev: null, busy: false });
-    $('login-panel').hidden = false;
-    $('search').value = '';
-    openLevels.clear();
-    feedback('已退出登录');
-    render();
-  } catch (error) {
-    state.busy = false;
-    feedback(error.message, { error: true });
-    updateControls();
-  }
-});
 $('retry').addEventListener('click', () => {
   if ($('retry').textContent === '重试保存') void savePending();
   else void loadBoard();
 });
 $('reload').addEventListener('click', async () => {
   if (!state.pending || await confirmAction('加载云端版本', '加载后将放弃本页待保存的修改。', '加载云端版本')) {
-    await loadBoard({ discard: true });
+    await loadBoard();
   }
 });
 window.addEventListener('beforeunload', event => {

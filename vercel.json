@@ -164,6 +164,10 @@
       "dest": "/api/investment-market?view=$1&scheduled=1"
     },
     {
+      "src": "^/api/market-opinions/?$",
+      "dest": "/api/grid/state?tool=market-opinions"
+    },
+    {
       "src": "^/(?:market-opinions/?|tools/market-opinions/index\\.html)$",
       "headers": {
         "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'",

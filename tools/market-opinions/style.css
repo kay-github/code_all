@@ -40,7 +40,7 @@ button.danger { color: var(--positive); }
 .title-row, .toolbar, .column-head, .card-title { justify-content: space-between; }
 .actions { flex-wrap: wrap; }
 .title-row h1 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -.02em; }
-.account { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 13px; }
+.sharing { color: var(--muted); font-size: 13px; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr) .8fr 1.15fr; gap: 8px; }
 [data-camp="bull"] { --camp-ink: var(--positive); --camp-bar: #b95850; --stripe: #fff1f1; }
 [data-camp="neutral"] { --camp-ink: var(--muted); --camp-bar: #88929b; --stripe: #f0f2f5; }
@@ -128,10 +128,7 @@ dt { color: var(--muted); overflow-wrap: anywhere; }
 dd { margin: 0; font-variant-numeric: tabular-nums; }
 .empty { margin: 9px 4px; color: var(--muted); font-size: 13px; }
 
-.login { width: min(720px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-.login h2, dialog h2 { font-size: 20px; overflow-wrap: anywhere; }
-.login p, .login a { font-size: 13px; color: var(--muted); }
-.login form { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+dialog h2 { font-size: 20px; overflow-wrap: anywhere; }
 label { display: grid; gap: 3px; min-width: 0; font-size: 13px; }
 label input, label textarea, label select { width: 100%; font-size: 15px; }
 dialog {

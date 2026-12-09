@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
-import grid from '../lib/gridService.js';
-import http from '../lib/gridHttp.js';
 import api from '../lib/marketOpinionsApi.js';
 import { applyOperation, exportBoard, readImport, statistics } from '../tools/market-opinions/model.mjs';
 
@@ -51,8 +49,10 @@ test('JSON 往返保留顺序和历史，校验失败或 ID 冲突时保留已�
   assert.throws(() => readImport({ format: 'other', version: 1, people }), /本看板导出/);
 });
 
-test('API 验证会话和请求来源，拒绝跨账号修改与并发覆盖，重试不会重复应用', async () => {
-  const rows = new Map();
+test('访客共享同一份看板，写入检验来源和版本，重试不会重复应用', async () => {
+  const oldPath = `market-opinions/v1/accounts/${randomUUID()}.json`;
+  const privateRow = { value: { rev: 1, people: applyOperation([], create(), at) }, etag: randomUUID() };
+  const rows = new Map([[oldPath, privateRow]]);
   const storage = {
     async read(path) { return structuredClone(rows.get(path)); },
     async write(path, value, etag = null) {
@@ -61,44 +61,36 @@ test('API 验证会话和请求来源，拒绝跨账号修改与并发覆盖，�
     },
     isConflict(error) { return error.code === 'conflict'; },
   };
-  const service = grid.makeGridService({ store: storage, secret: 'market-opinions-test-secret-at-least-32' });
-  const owner = await service.register({ username: 'owner', password: 'local-password' });
-  const other = await service.register({ username: 'other', password: 'local-password' });
-  const handler = api.makeMarketOpinionsHandler({
-    authenticate: request => service.me(http.sessionToken(request)), storage, now: () => Date.parse(at),
-  });
+  const handler = api.makeMarketOpinionsHandler({ storage, now: () => Date.parse(at) });
 
-  async function call(method, account, body, { origin = 'https://site.test', accountId = account?.user.id } = {}) {
-    const headers = { host: 'site.test', origin, 'content-type': 'application/json', 'x-opinions-account': accountId };
-    if (account) headers.cookie = `grid_session=${account.token}`;
+  async function call(method, body, { origin = 'https://site.test', cookie } = {}) {
+    const headers = { host: 'site.test', origin, 'content-type': 'application/json' };
+    if (cookie) headers.cookie = cookie;
     const response = { setHeader() {}, end(value) { this.data = JSON.parse(value); } };
     await handler({ method, headers, body }, response);
     return { status: response.statusCode, data: response.data };
   }
   const first = create();
   const op = { operationId: randomUUID(), baseRev: null, operation: first };
-  assert.equal((await call('GET')).status, 401);
-  assert.equal((await call('PUT', null, op)).status, 401);
-  assert.equal((await call('PUT', owner, op, { origin: 'https://unrelated.test' })).status, 403);
-  assert.equal((await call('PUT', other, op, { accountId: owner.user.id })).status, 401);
+  assert.deepEqual(await call('GET'), { status: 200, data: { rev: null, people: [] } });
+  assert.equal((await call('PUT', op, { origin: 'https://unrelated.test' })).status, 403);
   const results = await Promise.all([
-    call('PUT', owner, op),
-    call('PUT', owner, { ...op, operationId: randomUUID(), operation: create() }),
+    call('PUT', op),
+    call('PUT', { ...op, operationId: randomUUID(), operation: create() }),
   ]);
   assert.deepEqual(results.map(result => result.status).sort(), [200, 409]);
   const original = results.find(result => result.status === 200).data.people[0];
-  if (original.id === first.personId) assert.equal((await call('PUT', owner, op)).data.rev, 1);
-  const anotherLogin = await service.login({ username: 'owner', password: 'local-password' });
-  assert.equal((await call('GET', anotherLogin)).data.people[0].id, original.id);
-  assert.deepEqual((await call('GET', other)).data.people, []);
-  assert.deepEqual(await service.pull(anotherLogin.token), { kind: 'empty' });
+  if (original.id === first.personId) assert.equal((await call('PUT', op)).data.rev, 1);
+  assert.equal((await call('GET')).data.people[0].id, original.id);
+  assert.equal((await call('GET', undefined, { cookie: 'grid_session=expired' })).data.people[0].id, original.id);
   const move = {
     operationId: randomUUID(), baseRev: 1,
     operation: { action: 'move', personId: original.id, target: { camp: 'bear', anchorId: null, side: 'after' } },
   };
-  const saved = await call('PUT', owner, move);
-  const repeated = await call('PUT', owner, move);
+  const saved = await call('PUT', move);
+  const repeated = await call('PUT', move);
   assert.deepEqual(saved, repeated);
   assert.equal(repeated.data.people[0].history.length, 1);
   assert.equal(repeated.data.people[0].camp, 'bear');
+  assert.deepEqual(rows.get(oldPath), privateRow);
 });

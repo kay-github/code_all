@@ -16,8 +16,7 @@
       <div class="title-row">
         <h1>市场多空观点看板</h1>
         <div class="actions">
-          <span id="account-name" class="account" hidden></span>
-          <button id="logout" type="button" class="text-button" hidden>退出登录</button>
+          <span class="sharing">公开共享 · 访客可编辑</span>
           <button id="theme" type="button" class="tool-standalone text-button">深色模式</button>
           <a href="/" class="tool-home tool-standalone">工具站</a>
         </div>
@@ -44,17 +43,6 @@
       </div>
       <p class="basis">情绪值范围 −100 至 +100，仅反映看板内记录的人数分布。</p>
     </header>
-
-    <section id="login-panel" class="login" hidden aria-labelledby="login-heading">
-      <h2 id="login-heading">登录查看看板</h2>
-      <p>使用网格交易或 333 投资理论的账号。数据随账号跨设备同步。</p>
-      <form id="login-form">
-        <label>账号<input name="username" autocomplete="username" required maxlength="32"></label>
-        <label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
-        <button type="submit" class="primary">登录</button>
-      </form>
-      <a href="/tools/grid-trading-manager/">注册或找回账号</a>
-    </section>
 
     <div id="toolbar" class="toolbar" hidden>
       <input id="search" type="search" aria-label="搜索人物、观点或点位" placeholder="搜索人物、观点或点位">
