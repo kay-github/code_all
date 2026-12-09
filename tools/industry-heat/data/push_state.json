@@ -1,20 +1,20 @@
 {
   "solar": {
     "phase": "deep_pullback",
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "heat": 0.0,
-    "drawdown": -0.6886126564181125,
-    "profit_growth_1y": 0.3392646067124463,
-    "pb_percentile_3y": 8.73015873015873,
+    "drawdown": -0.6925932284656171,
+    "profit_growth_1y": 0.3392646059291715,
+    "pb_percentile_3y": 7.01058201058201,
     "quality_ok": true
   },
   "optical": {
     "phase": "deep_pullback",
-    "date": "2026-12-08",
-    "heat": 14.1,
-    "drawdown": -0.6328331987662896,
-    "profit_growth_1y": 1.3169376606987662,
-    "pb_percentile_3y": 60.84656084656085,
+    "date": "2026-12-09",
+    "heat": 13.5,
+    "drawdown": -0.6411625435389305,
+    "profit_growth_1y": 1.316937660459348,
+    "pb_percentile_3y": 60.18518518518518,
     "quality_ok": true
   }
 }
