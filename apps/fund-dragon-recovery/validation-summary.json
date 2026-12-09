@@ -1,42 +1,41 @@
 {
-  "build_id": "20261208T225316_0800_d488ac8eac",
+  "build_id": "20261209T225443_0800_083bc197de",
   "passed": true,
-  "checks": 3306,
-  "verified_at": "2026-12-08T22:53:44+08:00",
+  "checks": 3405,
+  "verified_at": "2026-12-09T22:55:31+08:00",
   "summary": {
     "groups": 3077,
     "share_entries": 3123,
-    "latest_nav_count": 2917,
+    "latest_nav_count": 2968,
     "categories": {
       "active_domestic": 2768,
       "enhanced_index": 309
     },
-    "latest_nav_coverage": 0.9480012999675008,
+    "latest_nav_coverage": 0.9645758856028599,
     "states": {
-      "较强回补/增配线索": 3,
-      "初步升温，个基资料不足": 4,
-      "初步升温线索": 3,
-      "点估计升温，证据不足": 121,
-      "负向关联缓和，不足以指向回补": 171,
-      "升温未获个基对照支持": 7,
-      "模型分歧，保留线索": 17,
-      "暂无清晰升温证据": 1000,
-      "保持正向收益关联": 183,
-      "收益关联走弱": 1093,
+      "初步升温线索": 10,
+      "初步升温，个基资料不足": 11,
+      "点估计升温，证据不足": 282,
+      "升温未获个基对照支持": 17,
+      "负向关联缓和，不足以指向回补": 173,
+      "模型分歧，保留线索": 20,
+      "保持正向收益关联": 187,
+      "暂无清晰升温证据": 1135,
+      "收益关联走弱": 822,
       "指数增强，仅作披露与收益观察": 309,
-      "数据或口径不足": 159,
-      "数据不足": 7
+      "数据或口径不足": 106,
+      "数据不足": 5
     },
     "verified_portfolios": 1,
     "confirmed_current_positions": 0,
     "fund_review_states": {
-      "passed": 6,
-      "insufficient": 4,
-      "not_reviewed": 3060,
-      "not_supported": 7
+      "passed": 10,
+      "insufficient": 11,
+      "not_reviewed": 3039,
+      "not_supported": 17
     },
-    "model_usable": 2911,
-    "identifiable": 2910
+    "model_usable": 2963,
+    "identifiable": 2963
   },
   "limitations": [
     "无真实实时持仓真值，不证明市场仓位识别准确率",
