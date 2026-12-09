@@ -1,6 +1,6 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-09T18:35:24+08:00",
+  "updated_at": "2026-12-09T18:41:57+08:00",
   "latest": "2026-12-09",
   "count": 15,
   "dates": [
@@ -10,8 +10,8 @@
       "am": null,
       "pm": {
         "label": "收盘后",
-        "rendered_at": "2026-12-09T18:35:24+08:00",
-        "generated_at": "2026-12-09T18:35:24+08:00",
+        "rendered_at": "2026-12-09T18:41:57+08:00",
+        "generated_at": "2026-12-09T18:41:57+08:00",
         "is_final": true,
         "headline": "探底回稳：ETF 在托底，杠杆仍在出清",
         "weekday": "周三",

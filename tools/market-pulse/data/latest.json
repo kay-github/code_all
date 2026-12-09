@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-09T18:35:24+08:00",
+  "generated_at": "2026-12-09T18:41:57+08:00",
   "headline": "探底回稳：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -292,14 +292,15 @@
     },
     "em_sh": {
       "date": "2026-12-09",
-      "main_yi": 0.0,
-      "super_yi": 0.0,
-      "large_yi": 0.0,
-      "medium_yi": 0.0,
-      "small_yi": 0.0,
-      "close": 3635.07,
-      "chg": -0.12,
-      "note": "今日未取到东财 push2 沪市资金流快照（收盘后接口限流）；该口径留空，不用 0 值替代真实数据。"
+      "main_yi": 143.62,
+      "super_yi": 86.88,
+      "large_yi": 56.74,
+      "medium_yi": -59.06,
+      "small_yi": -84.55,
+      "stocks": 500,
+      "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
+      "fetched_at": "2026-12-09T18:37:02",
+      "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
       "ths": -1342.8,
@@ -3312,18 +3313,6 @@
       "tone": "neg"
     },
     {
-      "name": "AI智能体",
-      "chg": -0.88,
-      "net": -58.13,
-      "net5": 41.32,
-      "stocks": 476,
-      "leader": "伟创电气",
-      "prior4": 99.45,
-      "ratio": -58.45,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "智慧城市",
       "chg": -0.88,
       "net": -81.4,
@@ -3332,6 +3321,18 @@
       "leader": "*ST启环",
       "prior4": 144.46,
       "ratio": -56.35,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "AI智能体",
+      "chg": -0.88,
+      "net": -58.13,
+      "net5": 41.32,
+      "stocks": 476,
+      "leader": "伟创电气",
+      "prior4": 99.45,
+      "ratio": -58.45,
       "label": "转出",
       "tone": "neg"
     },
@@ -3348,18 +3349,6 @@
       "tone": "neg"
     },
     {
-      "name": "农机",
-      "chg": -0.89,
-      "net": -4.3,
-      "net5": -14.81,
-      "stocks": 101,
-      "leader": "征和工业",
-      "prior4": -10.51,
-      "ratio": -40.91,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "无线充电",
       "chg": -0.89,
       "net": -8.13,
@@ -3369,6 +3358,18 @@
       "prior4": 7.07,
       "ratio": -114.99,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "农机",
+      "chg": -0.89,
+      "net": -4.3,
+      "net5": -14.81,
+      "stocks": 101,
+      "leader": "征和工业",
+      "prior4": -10.51,
+      "ratio": -40.91,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -3696,18 +3697,6 @@
       "tone": "neg"
     },
     {
-      "name": "PM2.5",
-      "chg": -0.99,
-      "net": -1.2,
-      "net5": -0.41,
-      "stocks": 35,
-      "leader": "美埃科技",
-      "prior4": 0.79,
-      "ratio": -151.9,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "人工智能",
       "chg": -0.99,
       "net": -120.19,
@@ -3716,6 +3705,18 @@
       "leader": "伟创电气",
       "prior4": 143.19,
       "ratio": -83.94,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "PM2.5",
+      "chg": -0.99,
+      "net": -1.2,
+      "net5": -0.41,
+      "stocks": 35,
+      "leader": "美埃科技",
+      "prior4": 0.79,
+      "ratio": -151.9,
       "label": "转出",
       "tone": "neg"
     },
@@ -3756,26 +3757,14 @@
       "tone": "neg"
     },
     {
-      "name": "供销社",
+      "name": "职业教育",
       "chg": -1.0,
-      "net": -2.14,
-      "net5": 0.73,
-      "stocks": 15,
-      "leader": "天鹅股份",
-      "prior4": 2.87,
-      "ratio": -74.56,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
-      "name": "MLOps概念",
-      "chg": -1.0,
-      "net": -3.54,
-      "net5": -0.74,
-      "stocks": 18,
-      "leader": "科大国创",
-      "prior4": 2.8,
-      "ratio": -126.43,
+      "net": -19.11,
+      "net5": 6.49,
+      "stocks": 137,
+      "leader": "ST东时",
+      "prior4": 25.6,
+      "ratio": -74.65,
       "label": "转出",
       "tone": "neg"
     },
@@ -3788,6 +3777,18 @@
       "leader": "伟创电气",
       "prior4": 39.38,
       "ratio": -151.32,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "MLOps概念",
+      "chg": -1.0,
+      "net": -3.54,
+      "net5": -0.74,
+      "stocks": 18,
+      "leader": "科大国创",
+      "prior4": 2.8,
+      "ratio": -126.43,
       "label": "转出",
       "tone": "neg"
     },
@@ -4296,15 +4297,15 @@
       "tone": "neg"
     },
     {
-      "name": "水泥概念",
+      "name": "超导概念",
       "chg": -1.19,
-      "net": -1.24,
-      "net5": -5.44,
-      "stocks": 47,
-      "leader": "福建水泥",
-      "prior4": -4.2,
-      "ratio": -29.52,
-      "label": "继续流出",
+      "net": -9.02,
+      "net5": 3.38,
+      "stocks": 33,
+      "leader": "博菲电气",
+      "prior4": 12.4,
+      "ratio": -72.74,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4320,15 +4321,15 @@
       "tone": "neg"
     },
     {
-      "name": "超导概念",
+      "name": "水泥概念",
       "chg": -1.19,
-      "net": -9.02,
-      "net5": 3.38,
-      "stocks": 33,
-      "leader": "博菲电气",
-      "prior4": 12.4,
-      "ratio": -72.74,
-      "label": "转出",
+      "net": -1.24,
+      "net5": -5.44,
+      "stocks": 47,
+      "leader": "福建水泥",
+      "prior4": -4.2,
+      "ratio": -29.52,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -4524,18 +4525,6 @@
       "tone": "neg"
     },
     {
-      "name": "ChatGPT概念",
-      "chg": -1.26,
-      "net": -38.95,
-      "net5": 15.95,
-      "stocks": 140,
-      "leader": "慧博云通",
-      "prior4": 54.9,
-      "ratio": -70.95,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "2026三季报预增",
       "chg": -1.26,
       "net": -33.49,
@@ -4544,6 +4533,18 @@
       "leader": "峰岹科技",
       "prior4": 4.38,
       "ratio": -764.61,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "ChatGPT概念",
+      "chg": -1.26,
+      "net": -38.95,
+      "net5": 15.95,
+      "stocks": 140,
+      "leader": "慧博云通",
+      "prior4": 54.9,
+      "ratio": -70.95,
       "label": "转出",
       "tone": "neg"
     },
@@ -4836,18 +4837,6 @@
       "tone": "neg"
     },
     {
-      "name": "AI眼镜",
-      "chg": -1.36,
-      "net": -38.48,
-      "net5": -23.87,
-      "stocks": 196,
-      "leader": "菲沃泰",
-      "prior4": 14.61,
-      "ratio": -263.38,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "虚拟现实",
       "chg": -1.36,
       "net": -68.62,
@@ -4856,6 +4845,18 @@
       "leader": "慧博云通",
       "prior4": 62.46,
       "ratio": -109.86,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "AI眼镜",
+      "chg": -1.36,
+      "net": -38.48,
+      "net5": -23.87,
+      "stocks": 196,
+      "leader": "菲沃泰",
+      "prior4": 14.61,
+      "ratio": -263.38,
       "label": "转出",
       "tone": "neg"
     },
@@ -5160,18 +5161,6 @@
       "tone": "neg"
     },
     {
-      "name": "小红书概念",
-      "chg": -1.46,
-      "net": -6.94,
-      "net5": 7.1,
-      "stocks": 55,
-      "leader": "慧博云通",
-      "prior4": 14.04,
-      "ratio": -49.43,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "细胞免疫治疗",
       "chg": -1.46,
       "net": -8.95,
@@ -5180,6 +5169,18 @@
       "leader": "阳光诺和",
       "prior4": 8.01,
       "ratio": -111.74,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "小红书概念",
+      "chg": -1.46,
+      "net": -6.94,
+      "net5": 7.1,
+      "stocks": 55,
+      "leader": "慧博云通",
+      "prior4": 14.04,
+      "ratio": -49.43,
       "label": "转出",
       "tone": "neg"
     },
@@ -5424,18 +5425,6 @@
       "tone": "neg"
     },
     {
-      "name": "NFT概念",
-      "chg": -1.56,
-      "net": -22.27,
-      "net5": -0.76,
-      "stocks": 70,
-      "leader": "神州信息",
-      "prior4": 21.51,
-      "ratio": -103.53,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "HJT电池",
       "chg": -1.56,
       "net": -7.73,
@@ -5444,6 +5433,18 @@
       "leader": "鹿山新材",
       "prior4": 11.89,
       "ratio": -65.01,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "NFT概念",
+      "chg": -1.56,
+      "net": -22.27,
+      "net5": -0.76,
+      "stocks": 70,
+      "leader": "神州信息",
+      "prior4": 21.51,
+      "ratio": -103.53,
       "label": "转出",
       "tone": "neg"
     },
@@ -6168,18 +6169,6 @@
       "tone": "neg"
     },
     {
-      "name": "智能音箱",
-      "chg": -1.89,
-      "net": -23.61,
-      "net5": -12.91,
-      "stocks": 62,
-      "leader": "慧博云通",
-      "prior4": 10.7,
-      "ratio": -220.65,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "禽流感",
       "chg": -1.89,
       "net": -2.46,
@@ -6188,6 +6177,18 @@
       "leader": "温氏股份",
       "prior4": 1.63,
       "ratio": -150.92,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "智能音箱",
+      "chg": -1.89,
+      "net": -23.61,
+      "net5": -12.91,
+      "stocks": 62,
+      "leader": "慧博云通",
+      "prior4": 10.7,
+      "ratio": -220.65,
       "label": "转出",
       "tone": "neg"
     },
@@ -6264,18 +6265,6 @@
       "tone": "neg"
     },
     {
-      "name": "猪肉",
-      "chg": -2.03,
-      "net": -4.29,
-      "net5": -0.87,
-      "stocks": 32,
-      "leader": "双汇发展",
-      "prior4": 3.42,
-      "ratio": -125.44,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "成飞概念",
       "chg": -2.03,
       "net": -2.66,
@@ -6284,6 +6273,18 @@
       "leader": "日发精机",
       "prior4": 2.69,
       "ratio": -98.88,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "猪肉",
+      "chg": -2.03,
+      "net": -4.29,
+      "net5": -0.87,
+      "stocks": 32,
+      "leader": "双汇发展",
+      "prior4": 3.42,
+      "ratio": -125.44,
       "label": "转出",
       "tone": "neg"
     },
@@ -8526,5 +8527,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-09 · 周三"
   },
-  "rendered_at": "2026-12-09T18:35:24+08:00"
+  "rendered_at": "2026-12-09T18:41:57+08:00"
 }
