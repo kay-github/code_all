@@ -164,6 +164,18 @@
       "dest": "/api/investment-market?view=$1&scheduled=1"
     },
     {
+      "src": "^/(?:market-opinions/?|tools/market-opinions/index\\.html)$",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/market-opinions/?$",
+      "dest": "/tools/market-opinions/index.html"
+    },
+    {
       "src": "^/api/dual-etf/?$",
       "dest": "/api/health?tool=dual-etf"
     },

@@ -2,8 +2,10 @@ const {
   sendJson, sameOrigin, jsonBody, sessionToken, service, handleError,
 } = require('../../lib/gridHttp');
 const { GridError } = require('../../lib/gridService');
+const { marketOpinions } = require('../../lib/marketOpinionsApi');
 
 module.exports = async function handler(req, res) {
+  if (req.query?.tool === 'market-opinions') return marketOpinions(req, res);
   try {
     const grid = service();
     const token = sessionToken(req);

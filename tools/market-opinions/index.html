@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>市场多空观点看板</title>
+  <script src="/assets/site-theme.js"></script>
+  <link rel="stylesheet" href="/assets/workspace-theme.css">
+  <link rel="stylesheet" href="/tools/market-opinions/style.css">
+  <script type="module" src="/tools/market-opinions/app.mjs"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="overview">
+      <div class="title-row">
+        <h1>市场多空观点看板</h1>
+        <div class="actions">
+          <span id="account-name" class="account" hidden></span>
+          <button id="logout" type="button" class="text-button" hidden>退出登录</button>
+          <button id="theme" type="button" class="tool-standalone text-button">深色模式</button>
+          <a href="/" class="tool-home tool-standalone">工具站</a>
+        </div>
+      </div>
+      <section class="metrics" aria-label="观点分布">
+        <div class="metric" data-camp="bull">
+          <span class="metric-label">多方</span><div><strong data-count>0</strong><span class="metric-unit">人</span><span data-percent>—</span></div>
+        </div>
+        <div class="metric" data-camp="neutral">
+          <span class="metric-label">中性</span><div><strong data-count>0</strong><span class="metric-unit">人</span><span data-percent>—</span></div>
+        </div>
+        <div class="metric" data-camp="bear">
+          <span class="metric-label">空方</span><div><strong data-count>0</strong><span class="metric-unit">人</span><span data-percent>—</span></div>
+        </div>
+        <div class="metric total">
+          <span class="metric-label">总人数</span><div><strong id="total">0</strong><span class="metric-unit">人</span></div>
+        </div>
+        <div class="metric sentiment">
+          <span class="metric-label">多空情绪值</span><div><strong id="sentiment" class="no-data">暂无数据</strong><span id="sentiment-label"></span></div>
+        </div>
+      </section>
+      <div class="distribution" id="distribution" role="img" aria-label="暂无数据">
+        <span data-camp="bull"></span><span data-camp="neutral"></span><span data-camp="bear"></span>
+      </div>
+      <p class="basis">情绪值范围 −100 至 +100，仅反映看板内记录的人数分布。</p>
+    </header>
+
+    <section id="login-panel" class="login" hidden aria-labelledby="login-heading">
+      <h2 id="login-heading">登录查看看板</h2>
+      <p>使用网格交易或 333 投资理论的账号。数据随账号跨设备同步。</p>
+      <form id="login-form">
+        <label>账号<input name="username" autocomplete="username" required maxlength="32"></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <button type="submit" class="primary">登录</button>
+      </form>
+      <a href="/tools/grid-trading-manager/">注册或找回账号</a>
+    </section>
+
+    <div id="toolbar" class="toolbar" hidden>
+      <input id="search" type="search" aria-label="搜索人物、观点或点位" placeholder="搜索人物、观点或点位">
+      <div class="actions">
+        <button id="import" type="button" data-mutation>导入 JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <button id="export" type="button">导出 JSON</button>
+        <button type="button" class="primary" data-add="neutral" data-mutation>＋ 新增人物</button>
+      </div>
+    </div>
+    <div class="feedback">
+      <span id="status" role="status">正在连接云端…</span>
+      <button id="retry" type="button" class="text-button" hidden>重试</button>
+      <button id="reload" type="button" class="text-button" hidden>加载云端版本</button>
+    </div>
+
+    <section class="board" id="board" aria-label="阵营看板" hidden>
+      <section class="column" data-camp="bull" aria-labelledby="bull-title">
+        <div class="column-head"><h2 id="bull-title">多方 <span data-column-count>0 人</span></h2><button type="button" data-add="bull" data-mutation aria-label="新增多方人物">＋ 新增</button></div>
+        <div class="card-list" tabindex="0" aria-label="多方人物"></div>
+      </section>
+      <section class="column" data-camp="neutral" aria-labelledby="neutral-title">
+        <div class="column-head"><h2 id="neutral-title">中性 <span data-column-count>0 人</span></h2><button type="button" data-add="neutral" data-mutation aria-label="新增中性人物">＋ 新增</button></div>
+        <div class="card-list" tabindex="0" aria-label="中性人物"></div>
+      </section>
+      <section class="column" data-camp="bear" aria-labelledby="bear-title">
+        <div class="column-head"><h2 id="bear-title">空方 <span data-column-count>0 人</span></h2><button type="button" data-add="bear" data-mutation aria-label="新增空方人物">＋ 新增</button></div>
+        <div class="card-list" tabindex="0" aria-label="空方人物"></div>
+      </section>
+    </section>
+  </main>
+
+  <template id="person-template">
+    <article class="person">
+      <div class="card-title">
+        <h3></h3>
+        <button type="button" class="card-menu text-button">操作 <span aria-hidden="true">▾</span></button>
+      </div>
+      <p class="opinion"></p>
+      <details class="levels"><summary>查看点位</summary><dl></dl></details>
+      <time></time>
+    </article>
+  </template>
+
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="editor-form">
+      <h2 id="editor-heading">新增人物</h2>
+      <div class="form-row">
+        <label>人物名称<input name="personName" required maxlength="80" autofocus></label>
+        <label>阵营<select name="camp"><option value="bull">多方</option><option value="neutral">中性</option><option value="bear">空方</option></select></label>
+      </div>
+      <label>核心观点<textarea name="opinion" rows="5" required maxlength="3000"></textarea></label>
+      <fieldset>
+        <legend>具体点位（可选）</legend>
+        <div id="level-rows"></div>
+        <button id="add-level" type="button">＋ 添加点位</button>
+      </fieldset>
+      <p class="dialog-error" id="editor-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" data-close>取消</button><button type="submit" class="primary">保存</button></div>
+    </form>
+  </dialog>
+  <template id="level-template">
+    <div class="level-row">
+      <label>说明<input class="level-label" maxlength="80" placeholder="目标位"></label>
+      <label>点位<input class="level-value" type="number" step="any" required placeholder="4200"></label>
+      <button type="button" class="remove-level" aria-label="移除此点位">移除</button>
+    </div>
+  </template>
+
+  <dialog id="menu" aria-labelledby="menu-heading">
+    <h2 id="menu-heading"></h2>
+    <div class="menu-actions">
+      <button type="button" id="edit-person" data-mutation>编辑人物</button>
+      <button type="button" id="show-history">查看变更历史</button>
+      <fieldset class="move-options">
+        <legend>切换阵营</legend>
+        <button type="button" data-move="bull" data-mutation>移至多方</button>
+        <button type="button" data-move="neutral" data-mutation>移至中性</button>
+        <button type="button" data-move="bear" data-mutation>移至空方</button>
+      </fieldset>
+      <div class="order-actions">
+        <button type="button" id="move-up" data-mutation>上移一位</button>
+        <button type="button" id="move-down" data-mutation>下移一位</button>
+      </div>
+      <button type="button" id="delete-person" class="danger" data-mutation>删除人物</button>
+    </div>
+    <div class="dialog-actions"><button type="button" data-close>关闭</button></div>
+  </dialog>
+  <dialog id="history" aria-labelledby="history-heading">
+    <h2 id="history-heading"></h2>
+    <div id="history-entries"></div>
+    <div class="dialog-actions"><button type="button" data-close autofocus>关闭</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-heading" aria-describedby="confirm-text">
+    <form method="dialog">
+      <h2 id="confirm-heading"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>取消</button>
+        <button id="confirm-ok" value="ok" class="primary">确认</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
