@@ -19,6 +19,11 @@ on:
   # No reverse workflow_run on Market tracker updates: market-trackers already
   # listens to this workflow; a reverse listener would create a loop.
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Trading date to build (YYYY-MM-DD). Leave empty to auto-resolve.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -40,6 +45,35 @@ jobs:
           cache: 'pip'
           cache-dependency-path: tools/market-pulse/pipeline/requirements.txt
 
+      - name: Resolve trading date
+        id: resolve
+        env:
+          TZ: Asia/Shanghai
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          req = (os.environ.get("INPUT_DATE") or "").strip()
+          if req:
+              out = req
+          else:
+              now = datetime.now(ZoneInfo("Asia/Shanghai"))
+              event = os.environ.get("EVENT_NAME", "")
+              if event == "schedule" and now.hour < 15:
+                  d = now.date() - timedelta(days=1)
+                  while d.weekday() >= 5:
+                      d -= timedelta(days=1)
+                  out = d.isoformat()
+              else:
+                  out = ""
+          print(f"resolved MP_DATE={out or '(auto: today)'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"date={out}\n")
+          PY
+
       - name: Install dependencies
         run: pip install -r tools/market-pulse/pipeline/requirements.txt
 
@@ -47,6 +81,7 @@ jobs:
         env:
           TZ: Asia/Shanghai
           MP_SESSION: pm
+          MP_DATE: ${{ steps.resolve.outputs.date }}
           MP_ROOT: ${{ github.workspace }}/tools/market-pulse/pipeline
           MP_OUT_DIR: ${{ github.workspace }}/tools/market-pulse
           MP_ONLINE: '1'
