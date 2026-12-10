@@ -53,15 +53,14 @@
   {
    "id": "ai_edge",
    "name": "AI端侧",
-   "enabled": false,
+   "enabled": true,
    "pool": "pools/ai_edge.json",
    "order": 5,
-   "shadow_until": "2026-12-24",
    "push": {
-    "enabled": false,
+    "enabled": true,
     "min_tier": 3,
     "orange": "stage",
-    "escape": false
+    "escape": true
    }
   }
  ]

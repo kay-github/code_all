@@ -655,7 +655,7 @@ function renderSectors() {
       <div class="action">${esc(s.action || l.action || '—')}${s.stale ? ' · 数据 stale' : ''}</div>
     </div>`;
   }).join('');
-  $('#sectorNote').textContent = `${sectors.length} 个行业各自独立跟踪；标「影子」的板块只记录状态与事件，暂不进微信；光模块、存储、AI端侧在旧档位未启用，但逃命顶不按 enabled 过滤。`;
+  $('#sectorNote').textContent = `${sectors.length} 个行业各自独立跟踪；标「影子」的板块只记录状态与事件，暂不进微信；逃命顶不按 enabled 过滤，未启用的板块也照常记录。`;
 }
 
 function renderAll() {

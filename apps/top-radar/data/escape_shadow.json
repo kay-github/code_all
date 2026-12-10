@@ -2,7 +2,7 @@
  "version": "escape-2026-11",
  "mode": "live",
  "push_policy": "state_change",
- "generated_at": "2026-12-10 19:27",
+ "generated_at": "2026-12-10 19:33",
  "note": "创业板指为主监测，科创50为固定参考；光模块、存储、半导体设备、国产光刻机、AI端侧独立跟踪。AI端侧为自建等权池（无官方专属指数），影子期不进微信。逃命顶不替换旧档位，也不改变 V2 影子。",
  "primary": {
   "id": "399006",
@@ -2509,10 +2509,10 @@
    "state_name": "无深跌场景",
    "action": "正常跟踪，不操作",
    "trigger": "近 500 日最大回撤 -32.2%，未达 38% 深跌门槛",
-   "index": 1.3796,
-   "crash_dd": -0.3216,
+   "index": 1.4113,
+   "crash_dd": -0.3217,
    "rebound_gain": 0.0635,
-   "retracement": 0.1339,
+   "retracement": 0.1338,
    "high_drawdown": null,
    "color": "#6D675B",
    "warn_date": null,
@@ -2526,17 +2526,17 @@
     "color": "#6D675B",
     "trigger": "近 500 日最大回撤 -32.2%，未达 38% 深跌门槛",
     "as_of": "2026-12-10",
-    "crash_high": 1.9122,
-    "crash_low": 1.2973,
-    "crash_dd": -0.3216,
+    "crash_high": 1.9563,
+    "crash_low": 1.3271,
+    "crash_dd": -0.3217,
     "peak_date": "2026-06-30",
     "low_date": "2026-11-26",
     "days_since_low": 10,
-    "index": 1.3796,
+    "index": 1.4113,
     "rebound_gain": 0.0635,
-    "retracement": 0.1339
+    "retracement": 0.1338
    },
-   "escape_push": false
+   "escape_push": true
   }
  ],
  "events": [
@@ -2681,7 +2681,7 @@
    "from_name": null,
    "to": "idle",
    "to_name": "无深跌场景",
-   "index": 1.3796,
+   "index": 1.4113,
    "trigger": "近 500 日最大回撤 -32.2%，未达 38% 深跌门槛"
   }
  ]

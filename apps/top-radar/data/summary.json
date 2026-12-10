@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-10 19:27",
- "source": "remote+local",
+ "updated_at": "2026-12-10 19:33",
+ "source": "local",
  "escape_reference": {
   "id": "399006",
   "name": "创业板指",
@@ -291,26 +291,26 @@
   {
    "id": "ai_edge",
    "name": "AI端侧",
-   "enabled": false,
+   "enabled": true,
    "order": 5,
    "status": "ok",
    "as_of": "2026-12-10",
-   "escape_push": false,
+   "escape_push": true,
    "tier": 0,
    "tier_name": "正常",
    "action": "正常持有",
-   "R": 36.2,
-   "idx": 1.3796,
-   "dd250": -0.2785,
+   "R": 36.3,
+   "idx": 1.4113,
+   "dd250": -0.2786,
    "coverage": 1.0,
    "stale": false,
    "v2_tier": 1,
    "v2_tier_name": "观察",
    "v2_action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "v2_R": 36.2,
+   "v2_R": 36.3,
    "v2_E": 3,
    "v2_vol20": 0.5948,
-   "v2_updated_at": "2026-12-10 19:27",
+   "v2_updated_at": "2026-12-10 19:33",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -318,7 +318,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-10 19:27"
+   "updated_at": "2026-12-10 19:33"
   }
  ]
 }
