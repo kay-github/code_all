@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T07:36:06.878981+08:00",
+  "generated_at": "2026-12-10T08:08:53.332334+08:00",
   "groups": {
     "solar": {
       "config": {
@@ -66,8 +66,8 @@
       },
       "latest": {
         "basket": 2.3198120966582887,
-        "benchmark": null,
-        "etf": null,
+        "benchmark": 1901.49,
+        "etf": 0.647,
         "pe_positive_median": 30.59474235,
         "pb_median": 1.694103165,
         "net_profit": -36623041211.71509,
@@ -38231,8 +38231,8 @@
         {
           "date": "2026-12-09",
           "basket": 2.3198120966582887,
-          "benchmark": null,
-          "etf": null,
+          "benchmark": 1901.49,
+          "etf": 0.647,
           "pe_positive_median": 30.59474235,
           "pb_median": 1.694103165,
           "net_profit": -36623041211.71509,
@@ -38304,8 +38304,8 @@
             "start": "2025-04-09",
             "end": "2026-12-09",
             "basket_return": -0.0458542223414804,
-            "benchmark_return": null,
-            "etf_return": null,
+            "benchmark_return": 0.004150758067837934,
+            "etf_return": 0.02535657686212356,
             "net_profit_change": 1.0669649466260922,
             "pb_start": 1.819557375,
             "pb_end": 1.694103165,
@@ -38605,7 +38605,7 @@
           ]
         },
         "latest_date": "2026-12-09",
-        "benchmark_peak_to_latest": null
+        "benchmark_peak_to_latest": -0.6773055422619108
       },
       "validation": {
         "hot": {
