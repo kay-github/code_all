@@ -619,6 +619,9 @@ def write_escape_shadow(summary_sectors, built, reference=None, references=None)
             sid, s.get("name") or sid, latest,
             stale=s.get("stale", False), coverage=s.get("coverage"),
         )
+        # Shadow sectors still record state and events, but stay out of WeChat
+        # until `push.escape` is switched on in the registry.
+        entry["escape_push"] = bool(s.get("escape_push", True))
         entries.append(entry)
         record(old_by.get(sid), entry)
 
@@ -649,7 +652,7 @@ def write_escape_shadow(summary_sectors, built, reference=None, references=None)
         "mode": "live",
         "push_policy": "state_change",
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "note": "创业板指为主监测，科创50为固定参考；光模块、存储、半导体设备、国产光刻机独立跟踪。逃命顶不替换旧档位，也不改变 V2 影子。",
+        "note": "创业板指为主监测，科创50为固定参考；光模块、存储、半导体设备、国产光刻机、AI端侧独立跟踪。AI端侧为自建等权池（无官方专属指数），影子期不进微信。逃命顶不替换旧档位，也不改变 V2 影子。",
         "primary": primary,
         "references": ref_entries,
         "reference": reference_summary,
@@ -734,6 +737,7 @@ def main():
             "order": sector.get("order", 99),
             "status": "ok",
             "as_of": latest["date"],
+            "escape_push": bool((sector.get("push") or {}).get("escape", True)),
             "tier": latest["tier"],
             "tier_name": latest["tier_name"],
             "action": latest["action"],

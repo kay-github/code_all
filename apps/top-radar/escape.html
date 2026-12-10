@@ -649,13 +649,13 @@ function renderSectors() {
     const l = s.latest || {};
     const st = s.state || l.state || 'waiting';
     return `<div class="sector-card">
-      <div class="top"><div class="name">${esc(s.name || s.id)}</div><span class="tag ${esc(st)}">${esc(s.state_name || stateName[st] || st)}</span></div>
+      <div class="top"><div class="name">${esc(s.name || s.id)}</div><span class="tag ${esc(st)}">${esc(s.state_name || stateName[st] || st)}</span>${s.escape_push === false ? '<span class="tag" style="color:var(--muted)">影子</span>' : ''}</div>
       <div class="facts"><span>深跌 <b>${pct(s.crash_dd)}</b></span><span>反弹 <b>${signedPct(s.rebound_gain)}</b></span><span>成熟 <b>${l.maturity_count ?? 0} / 4</b></span><span>阻力 <b>${pct(l.res_distance)}</b></span></div>
       <div class="why">${esc(s.trigger || l.trigger || '—')}</div>
       <div class="action">${esc(s.action || l.action || '—')}${s.stale ? ' · 数据 stale' : ''}</div>
     </div>`;
   }).join('');
-  $('#sectorNote').textContent = '四个行业各自独立跟踪；光模块、存储在旧档位未启用，但逃命顶不按 enabled 过滤，仍按状态变化记录和推送。';
+  $('#sectorNote').textContent = `${sectors.length} 个行业各自独立跟踪；标「影子」的板块只记录状态与事件，暂不进微信；光模块、存储、AI端侧在旧档位未启用，但逃命顶不按 enabled 过滤。`;
 }
 
 function renderAll() {

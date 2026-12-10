@@ -183,6 +183,10 @@ def push_escape(dry_run=False):
         else:
             should = (new_state in ("watch", "warn", "confirm", "trend", "failed")
                       and new_state != old_state) or is_cancel
+        # Shadow sectors (registry push.escape=false) still record state, so that
+        # switching them on later does not replay a backlog of old transitions.
+        if should and s.get("escape_push") is False:
+            should = False
         if not should:
             st["last_state"] = new_state
             st["last_event_key"] = key
