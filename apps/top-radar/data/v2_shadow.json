@@ -2,7 +2,7 @@
  "version": "v2-shadow-2026-11",
  "mode": "shadow",
  "push_policy": "legacy_only",
- "generated_at": "2026-12-10 19:33",
+ "generated_at": "2026-12-11 08:02",
  "note": "V2 只计算、展示、留痕；PushPlus 仍由旧规则触发。",
  "sectors": [
   {
@@ -66,7 +66,7 @@
    "tier": 1,
    "tier_name": "观察",
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "R": 36.6,
+   "R": 36.7,
    "E": 3,
    "vol20": 0.8509,
    "trigger": "E≥3 已出现，但近高未过",
@@ -84,7 +84,7 @@
    "tier": 1,
    "tier_name": "观察",
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "R": 36.3,
+   "R": 36.2,
    "E": 3,
    "vol20": 0.5948,
    "trigger": "E≥3 已出现，但近高未过",

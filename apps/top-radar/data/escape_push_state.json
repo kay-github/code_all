@@ -25,5 +25,9 @@
  "storage": {
   "last_state": "waiting",
   "last_event_key": "storage|2026-12-10|waiting"
+ },
+ "ai_edge": {
+  "last_state": "idle",
+  "last_event_key": "ai_edge|2026-12-10|idle"
  }
 }

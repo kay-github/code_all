@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-10 19:33",
- "source": "local",
+ "updated_at": "2026-12-11 08:02",
+ "source": "remote+local",
  "escape_reference": {
   "id": "399006",
   "name": "创业板指",
@@ -182,7 +182,7 @@
    "v2_R": 25.3,
    "v2_E": 3,
    "v2_vol20": 0.8218,
-   "v2_updated_at": "2026-12-10 17:29",
+   "v2_updated_at": "2026-12-11 07:59",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -190,7 +190,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-10 17:29"
+   "updated_at": "2026-12-11 07:59"
   },
   {
    "id": "semi_equip",
@@ -214,7 +214,7 @@
    "v2_R": 45.3,
    "v2_E": 3,
    "v2_vol20": 0.953,
-   "v2_updated_at": "2026-12-10 17:29",
+   "v2_updated_at": "2026-12-11 08:00",
    "escape_state": "watch",
    "escape_state_name": "反弹观察",
    "escape_action": "只观察，不新增；记录反弹高点与阻力位",
@@ -222,7 +222,7 @@
    "escape_color": "#C77A2E",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-10 17:29"
+   "updated_at": "2026-12-11 08:00"
   },
   {
    "id": "litho_cn",
@@ -246,7 +246,7 @@
    "v2_R": 40.1,
    "v2_E": 3,
    "v2_vol20": 0.9605,
-   "v2_updated_at": "2026-12-10 17:29",
+   "v2_updated_at": "2026-12-11 08:00",
    "escape_state": "watch",
    "escape_state_name": "反弹观察",
    "escape_action": "只观察，不新增；记录反弹高点与阻力位",
@@ -254,7 +254,7 @@
    "escape_color": "#C77A2E",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-10 17:29"
+   "updated_at": "2026-12-11 08:00"
   },
   {
    "id": "storage",
@@ -267,18 +267,18 @@
    "tier": 0,
    "tier_name": "正常",
    "action": "正常持有",
-   "R": 36.6,
-   "idx": 3.4631,
+   "R": 36.7,
+   "idx": 3.0831,
    "dd250": -0.4658,
    "coverage": 1.0,
    "stale": false,
    "v2_tier": 1,
    "v2_tier_name": "观察",
    "v2_action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "v2_R": 36.6,
+   "v2_R": 36.7,
    "v2_E": 3,
    "v2_vol20": 0.8509,
-   "v2_updated_at": "2026-12-10 17:29",
+   "v2_updated_at": "2026-12-11 08:01",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -286,7 +286,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-10 17:29"
+   "updated_at": "2026-12-11 08:01"
   },
   {
    "id": "ai_edge",
@@ -299,18 +299,18 @@
    "tier": 0,
    "tier_name": "正常",
    "action": "正常持有",
-   "R": 36.3,
-   "idx": 1.4113,
-   "dd250": -0.2786,
+   "R": 36.2,
+   "idx": 1.3796,
+   "dd250": -0.2785,
    "coverage": 1.0,
    "stale": false,
    "v2_tier": 1,
    "v2_tier_name": "观察",
    "v2_action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "v2_R": 36.3,
+   "v2_R": 36.2,
    "v2_E": 3,
    "v2_vol20": 0.5948,
-   "v2_updated_at": "2026-12-10 19:33",
+   "v2_updated_at": "2026-12-11 08:02",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -318,7 +318,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-10 19:33"
+   "updated_at": "2026-12-11 08:02"
   }
  ]
 }
