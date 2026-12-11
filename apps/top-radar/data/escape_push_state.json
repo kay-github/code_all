@@ -1,33 +1,33 @@
 {
  "399006": {
   "last_state": "waiting",
-  "last_event_key": "399006|2026-12-10|waiting"
+  "last_event_key": "399006|2026-12-11|waiting"
  },
  "000688": {
   "last_state": "confirm",
-  "last_event_key": "000688|2026-12-10|confirm",
+  "last_event_key": "000688|2026-12-11|confirm",
   "last_push_at": "2026-12-07"
  },
  "optical": {
   "last_state": "waiting",
-  "last_event_key": "optical|2026-12-10|waiting"
+  "last_event_key": "optical|2026-12-11|waiting"
  },
  "semi_equip": {
-  "last_state": "watch",
-  "last_event_key": "semi_equip|2026-12-10|watch",
-  "last_push_at": "2026-12-10"
+  "last_state": "warn",
+  "last_event_key": "semi_equip|2026-12-11|warn",
+  "last_push_at": "2026-12-11"
  },
  "litho_cn": {
-  "last_state": "watch",
-  "last_event_key": "litho_cn|2026-12-10|watch",
-  "last_push_at": "2026-12-10"
+  "last_state": "confirm",
+  "last_event_key": "litho_cn|2026-12-11|confirm",
+  "last_push_at": "2026-12-11"
  },
  "storage": {
   "last_state": "waiting",
-  "last_event_key": "storage|2026-12-10|waiting"
+  "last_event_key": "storage|2026-12-11|waiting"
  },
  "ai_edge": {
   "last_state": "idle",
-  "last_event_key": "ai_edge|2026-12-10|idle"
+  "last_event_key": "ai_edge|2026-12-11|idle"
  }
 }
