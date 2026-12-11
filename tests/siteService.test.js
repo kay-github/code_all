@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { scryptSync } = require('node:crypto');
+const { readFileSync } = require('node:fs');
+const { runInNewContext } = require('node:vm');
 const { makeSiteService, validateConfig, CONFIG_KEY, SECURITY_KEY, SESSION_MS, WINDOW_MS, MAX_ITEMS } = require('../lib/siteService');
 const defaults = require('../assets/site-defaults');
 
@@ -107,6 +109,40 @@ test('existing configs infer built-in categories without a database rewrite', as
   assert.deepEqual(store.rows.get(CONFIG_KEY).value, saved);
 });
 
+test('only the national-team tracker starts pinned, and legacy configs can override the default', async () => {
+  const { site, store } = setup();
+  const tracker = defaults.items.find(item => item.id === 'gjd');
+  const { pinned, ...legacyTracker } = tracker;
+  const external = { ...legacyTracker, id: 'external', url: 'https://example.com/' };
+  assert.deepEqual(defaults.items.filter(item => item.pinned).map(item => item.id), ['gjd']);
+  await store.write(CONFIG_KEY, { ...defaults, version: 7, items: [legacyTracker, external] }, null);
+  const data = await site.read();
+  assert.deepEqual(data.items.map(item => item.pinned), [true, false]);
+  assert.equal(Object.hasOwn(store.rows.get(CONFIG_KEY).value.items[0], 'pinned'), false);
+  data.items[0].pinned = false;
+  data.items[1].pinned = true;
+  const session = await site.login(password, 'ip');
+  await site.save(session.token, session.csrf, data);
+  assert.deepEqual((await site.read()).items.map(item => item.pinned), [false, true]);
+});
+
+test('shared card grouping puts visible pins first, once, in catalog order', () => {
+  const window = { ToolSiteDefaults: defaults };
+  runInNewContext(readFileSync(require.resolve('../assets/site-cards'), 'utf8'), { window, URL });
+  const { group } = window.ToolSiteCards;
+  const tracker = defaults.items.find(item => item.id === 'gjd');
+  const investment = defaults.items.find(item => item.id === 'investment');
+  const first = defaults.items[0];
+  const grouped = group([first, { ...investment, pinned: true }, tracker, { ...first, id: 'hidden', pinned: true, visible: false }]);
+  const ids = entries => Array.from(entries, item => item.id);
+  assert.deepEqual(Array.from(grouped.keys()), ['置顶', first.category]);
+  assert.deepEqual(ids(grouped.get('置顶')), ['investment', 'gjd']);
+  assert.deepEqual(ids(grouped.get(first.category)), [first.id]);
+  const unpinned = group([first, { ...tracker, pinned: false }]);
+  assert.equal(unpinned.has('置顶'), false);
+  assert.deepEqual(ids(unpinned.get(tracker.category)), [first.id, 'gjd']);
+});
+
 test('retired tool entries are removed from old configurations and subsequent saves', async () => {
   const { site, store } = setup();
   assert.ok(defaults.items.every(item => !['ssqTracker', 'stocks', 'waveTracker'].includes(item.id)));
@@ -167,6 +203,7 @@ test('validation rejects script URLs, credentials, invalid images, duplicate IDs
     data => { data.items[0].category = '中'.repeat(25); },
     data => { data.items[0].description = '中'.repeat(201); },
     data => { data.items[0].visible = 'true'; },
+    data => { data.items[0].pinned = 'true'; },
     data => { data.items[0].color = 'red;evil'; },
     data => { data.items[0].icon = '123456789'; },
     data => { data.title = ''; },
@@ -222,8 +259,13 @@ test('HTTP APIs enforce CSRF, origin, host, secure cookies, logout and hidden it
     assert.equal((await request(config, 'PUT', defaults, { cookie })).status, 403);
     const data = (await request(config, 'GET', null, headers, { admin: '1' })).body;
     data.items[0].visible = false;
+    data.items[0].pinned = true;
+    data.items.find(item => item.id === 'gjd').pinned = false;
     assert.equal((await request(config, 'PUT', data, headers)).status, 200);
-    assert.deepEqual((await request(config, 'GET')).body.items.map(item => item.id), publicIds.slice(1));
+    const published = (await request(config, 'GET')).body;
+    assert.deepEqual(published.items.map(item => item.id), publicIds.slice(1));
+    assert.deepEqual(published.hiddenBuiltInIds, [data.items[0].id, 'marketPulseHistory']);
+    assert.equal(published.items.find(item => item.id === 'gjd').pinned, false);
     assert.equal((await request(config, 'GET', null, headers, { admin: '1' })).body.items.length, defaults.items.length);
     assert.equal((await request(config, 'PUT', { ...data, version: 1 }, { ...headers, origin: 'https://b.688680.xyz' })).status, 403);
     const oldEntries = [

@@ -1,4 +1,5 @@
 const { SiteError } = require('../../lib/siteService');
+const defaults = require('../../assets/site-defaults');
 const { token, adminHost, sameOrigin, jsonBody, sendJson, handleError, service } = require('../../lib/siteHttp');
 
 function isPublicEntry(item) {
@@ -18,7 +19,10 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 200, await site.read());
       }
       const config = await site.read();
-      return sendJson(res, 200, { ...config, items: config.items.filter(isPublicEntry) });
+      const urlKey = url => url.replace(/\/+$/, '');
+      const hiddenUrls = new Set(config.items.filter(item => !item.visible).map(item => urlKey(item.url)));
+      const hiddenBuiltInIds = defaults.items.filter(item => hiddenUrls.has(urlKey(item.url))).map(item => item.id);
+      return sendJson(res, 200, { ...config, items: config.items.filter(isPublicEntry), hiddenBuiltInIds });
     }
     if (req.method !== 'PUT') {
       res.setHeader('Allow', 'GET, PUT');

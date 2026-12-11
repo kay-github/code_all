@@ -1,4 +1,5 @@
 (function () {
+  const PINNED_CATEGORY = '置顶';
   const CATEGORY_META = {
     盯盘与资金: { color: 'board', hint: '盘中异动、资金流向与仓位变化' },
     研究与情景: { color: 'research', hint: '回撤、周期与产业推演' },
@@ -57,13 +58,20 @@
   }
   function group(items) {
     const categories = new Map();
+    const pinned = [];
     for (const item of items) {
       if (!item.visible || !safeUrl(item.url)) continue;
-      const name = item.category?.trim() || '其他工具';
+      if (item.pinned === true) {
+        pinned.push(item);
+        continue;
+      }
+      const category = item.category?.trim();
+      const name = category && category !== PINNED_CATEGORY ? category : '其他工具';
       if (!categories.has(name)) categories.set(name, []);
       categories.get(name).push(item);
     }
     const sorted = new Map();
+    if (pinned.length) sorted.set(PINNED_CATEGORY, pinned);
     for (const name of order()) if (categories.has(name)) sorted.set(name, categories.get(name));
     for (const [name, entries] of categories) if (!sorted.has(name)) sorted.set(name, entries);
     return sorted;
@@ -71,7 +79,7 @@
   function render(container, items, preview = false) {
     const sections = [];
     for (const [name, entries] of group(items)) {
-      const meta = CATEGORY_META[name] || FALLBACK;
+      const meta = name === PINNED_CATEGORY ? { color: 'flow' } : CATEGORY_META[name] || FALLBACK;
       const section = document.createElement('section');
       section.className = 'tool-group';
       section.dataset.color = meta.color;

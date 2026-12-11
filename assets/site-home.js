@@ -45,16 +45,17 @@
   document.addEventListener('sitethemechange', updateThemeButton);
   updateThemeButton();
 
-  // 代码里的目录是权威版本：后台配置只补充未登记的外部链接，并保留显隐开关。
+  // 站内工具使用代码目录，显隐、置顶和外部入口可以在后台设置。
   // 这样新加的功能页不会因为后台配置陈旧而从首页消失。
   function normalize(config) {
     const base = window.ToolSiteDefaults;
     const configured = Array.isArray(config?.items) ? config.items : [];
+    const hidden = new Set(config?.hiddenBuiltInIds);
     const key = value => String(value || '').replace(/\/+$/, '');
     const byUrl = new Map(configured.filter(item => item && item.url).map(item => [key(item.url), item]));
     const items = base.items.filter(item => !RETIRED_TOOL_IDS.has(item.id)).map(item => {
       const remote = byUrl.get(key(item.url));
-      return remote && typeof remote.visible === 'boolean' ? { ...item, visible: remote.visible } : { ...item };
+      return { ...item, visible: !hidden.has(item.id) && (remote?.visible ?? item.visible), pinned: remote?.pinned ?? item.pinned };
     });
     const known = new Set(items.map(item => key(item.url)));
     for (const item of configured) {
@@ -174,7 +175,7 @@
 
   function matches(entry, query) {
     if (!query) return true;
-    return [entry.name, entry.description, entry.category, entry.badge]
+    return [entry.name, entry.description, entry.category, entry.badge, entry.pinned ? '置顶' : '']
       .filter(Boolean).join(' ').toLowerCase().includes(query);
   }
 

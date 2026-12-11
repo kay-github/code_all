@@ -7,7 +7,7 @@
     categoryOrder: ['盯盘与资金', '研究与情景', '投资管理与工具'],
     items: [
       { id: 'taoding', category: '盯盘与资金', name: '逃顶雷达', description: '顶部信号分档，触发微信提醒', badge: '每日 15:10', url: '/taoding', icon: '顶', color: 'board', tone: 'ember', kicker: '顶部风险', visible: true, image: '', newTab: false },
-      { id: 'indexTurn', category: '盯盘与资金', name: '宽基变盘提醒', description: '跟踪宽基上涨反转与下跌风险', badge: '交易日收盘后', url: '/bianpan', icon: '转', color: 'board', tone: 'cyan', kicker: '变盘信号', visible: true, pinned: true, image: '', newTab: false },
+      { id: 'indexTurn', category: '盯盘与资金', name: '宽基变盘提醒', description: '跟踪宽基上涨反转与下跌风险', badge: '交易日收盘后', url: '/bianpan', icon: '转', color: 'board', tone: 'cyan', kicker: '变盘信号', visible: true, image: '', newTab: false },
       { id: 'optical', category: '盯盘与资金', name: '光通信跌幅榜', description: '产业链个股跌幅排行', badge: '盘中实时', url: '/tools/optical-decline-board/', icon: '光', color: 'board', tone: 'rose', kicker: '产业链', visible: true, image: '', newTab: false },
       { id: 'volume', category: '盯盘与资金', name: '量能观察台', description: '盘中量能与历史均量对比', badge: '盘中实时', url: '/tools/volume-lab/', icon: '量', color: 'board', tone: 'teal', kicker: '量能', visible: true, image: '', newTab: false },
       { id: 'marketPulse', category: '盯盘与资金', name: '资金面盘面说明', description: '午盘与收盘资金面复盘', badge: '11:30 / 15:00', url: '/pulse', icon: '盘', color: 'board', tone: 'cyan', kicker: '资金面', visible: true, image: '', newTab: false },
@@ -15,7 +15,7 @@
       { id: 'trendSignals', category: '盯盘与资金', name: '趋势买卖点', description: '核心指数趋势买卖点与回测', badge: '每日 15:35', url: '/trend', icon: '势', color: 'board', tone: 'amber', kicker: '趋势信号', visible: true, image: '', newTab: false },
       { id: 'waveDiscovery', category: '盯盘与资金', name: '主升浪发现器', description: '行业 ETF 主升浪早期线索', badge: '每日 15:35', url: '/wave', icon: '升', color: 'board', tone: 'rose', kicker: '主升浪', visible: true, image: '', newTab: false },
       { id: 'marketPulseHistory', category: '盯盘与资金', name: '资金面历史档案', description: '按日回看午盘与收盘归档', badge: '每日归档', url: '/pulse/history', icon: '档', color: 'board', tone: 'violet', kicker: '历史', visible: false, image: '', newTab: false },
-      { id: 'gjd', category: '盯盘与资金', name: '国家队ETF追踪', description: '汇金 ETF 申赎与托底进度', badge: '次日更新', url: '/tools/national-team-etf/', icon: '国', color: 'board', tone: 'blue', kicker: '托底', visible: true, image: '', newTab: false },
+      { id: 'gjd', category: '盯盘与资金', name: '国家队ETF追踪', description: '汇金 ETF 申赎与托底进度', badge: '次日更新', url: '/tools/national-team-etf/', icon: '国', color: 'board', tone: 'blue', kicker: '托底', visible: true, pinned: true, image: '', newTab: false },
       { id: 'fundRecovery', category: '盯盘与资金', name: '光模块双龙仓位回补', description: '根据净值与定报观察双龙回补线索，区分收益关联和已披露持仓。', badge: '每日 08:43', url: '/tools/fund-dragon-recovery/', icon: '仓', color: 'board', tone: 'indigo', kicker: '机构仓位', visible: true, image: '', newTab: false },
       { id: 'industryHeat', category: '研究与情景', name: '产业温度计', description: '光伏与光通信周期风险监测', badge: '收盘后更新', url: '/industry-heat', icon: '温', color: 'research', tone: 'amber', kicker: '产业周期', visible: true, image: '', newTab: false },
       { id: 'marketOpinions', category: '研究与情景', name: '市场多空观点看板', description: '追踪人物立场、点位与观点变更', url: '/market-opinions/', icon: '多', color: 'research', tone: 'rose', kicker: '市场观点', visible: true, image: '', newTab: false },

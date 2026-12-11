@@ -7,9 +7,9 @@
   <title>入口管理 · 大杂烩工具站</title>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/site-admin.css">
-  <script src="/assets/site-defaults.js" defer></script>
-  <script src="/assets/site-cards.js" defer></script>
-  <script src="/assets/site-admin.js" defer></script>
+  <script src="/assets/site-defaults.js?v=20261211" defer></script>
+  <script src="/assets/site-cards.js?v=20261211" defer></script>
+  <script src="/assets/site-admin.js?v=20261211" defer></script>
 </head>
 <body>
   <main class="admin-page">
@@ -20,8 +20,8 @@
     <p id="status" class="status" role="status" aria-live="polite">正在检查登录状态…</p>
     <section id="login-panel" class="login-panel" hidden>
       <span class="eyebrow">站点后台</span>
-      <h1>控制入口显示</h1>
-      <p class="muted">站内工具的分类与文案由代码目录统一维护；这里控制是否显示，也可以新增外部入口。</p>
+      <h1>管理功能入口</h1>
+      <p class="muted">设置首页显示与置顶，或添加外部入口。</p>
       <form id="login-form">
         <label for="password">管理员密码</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="请输入密码">
@@ -29,7 +29,7 @@
       </form>
     </section>
     <form id="editor" hidden>
-      <div class="heading"><div><span class="eyebrow">首页设置</span><h1>入口显示与外部链接</h1><p class="muted">站内工具跟随代码目录；保存后只影响显示设置。</p></div><span id="save-state" class="badge">已保存</span></div>
+      <div class="heading"><div><span class="eyebrow">首页设置</span><h1>管理功能入口</h1></div><span id="save-state" class="badge">已保存</span></div>
       <div class="workspace">
         <div class="editor-column">
           <section class="panel site-settings" aria-labelledby="settings-title">
@@ -40,7 +40,7 @@
           </section>
           <section aria-labelledby="entries-title">
             <div class="section-heading"><h2 id="entries-title">功能入口 <span id="count" class="count"></span></h2><button id="add" type="button" class="secondary">＋ 新增入口</button></div>
-            <p class="hint">站内工具的名称、分类、文案与图标由 <code>assets/site-defaults.js</code> 维护，后台只控制显示；外部入口可自由编辑。「↑ ↓」排序只对外部入口生效。</p>
+            <p class="hint">勾选「首页置顶」后，显示中的入口会排在首页顶部的「置顶」分类。取消置顶后，入口回到原分类。外部入口可用「↑ ↓」调整顺序。</p>
             <datalist id="category-options"></datalist>
             <div id="entries"></div>
             <p id="empty-editor" class="panel muted" hidden>还没有入口，点击「新增入口」添加第一个。</p>

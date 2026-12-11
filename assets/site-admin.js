@@ -4,17 +4,17 @@
   const dirty = () => config && JSON.stringify(config) !== saved;
   const urlKey = value => String(value || '').replace(/\/+$/, '');
   const isManaged = item => (window.ToolSiteDefaults?.items || []).some(entry => urlKey(entry.url) === urlKey(item.url));
-  // 后台与首页共用一份目录：站内工具用代码默认值，后台只合并显隐和外部入口。
+  // 站内工具使用代码目录，显隐、置顶和外部入口可以在后台设置。
   function mergeCatalog(remote) {
     const base = window.ToolSiteDefaults || { title: '', subtitle: '', items: [] };
     const incoming = Array.isArray(remote?.items) ? remote.items : [];
     const byUrl = new Map(incoming.filter(item => item && item.url).map(item => [urlKey(item.url), item]));
     const items = base.items.map(item => {
       const stored = byUrl.get(urlKey(item.url));
-      return stored && typeof stored.visible === 'boolean' ? { ...item, visible: stored.visible } : { ...item };
+      return { ...item, visible: stored?.visible ?? item.visible, pinned: stored?.pinned ?? item.pinned ?? false };
     });
     const known = new Set(base.items.map(item => urlKey(item.url)));
-    for (const item of incoming) if (item?.url && !known.has(urlKey(item.url))) items.push(item);
+    for (const item of incoming) if (item?.url && !known.has(urlKey(item.url))) items.push({ ...item, pinned: item.pinned ?? false });
     return { ...(remote || {}), title: base.title, subtitle: base.subtitle, items };
   }
   function message(text, type = '') {
@@ -141,6 +141,7 @@
     label.className = 'check';
     const input = document.createElement('input');
     input.type = 'checkbox';
+    input.id = `${item.id}-${key}`;
     input.checked = item[key];
     if (locked) { input.disabled = true; input.dataset.locked = '1'; }
     input.addEventListener('change', () => {
@@ -330,14 +331,14 @@
       if (managed) {
         const note = document.createElement('p');
         note.className = 'field-help';
-        note.textContent = '名称、分类、文案与图标由 assets/site-defaults.js 维护；这里只控制「首页显示」。';
+        note.textContent = '名称、分类、文案与图标由代码目录维护。';
         fields.append(note);
       }
       const upload = imageUpload(item, managed);
       fields.append(upload);
       const options = document.createElement('div');
       options.className = 'entry-options';
-      options.append(check(item, 'visible', '首页显示', article), check(item, 'newTab', '新窗口打开', article, managed));
+      options.append(check(item, 'visible', '首页显示', article), check(item, 'pinned', '首页置顶', article), check(item, 'newTab', '新窗口打开', article, managed));
       fields.append(options);
       const details = document.createElement('details');
       const summary = document.createElement('summary');
@@ -380,7 +381,7 @@
   for (const [id, key] of [['site-title', 'title'], ['site-subtitle', 'subtitle']]) $(''+id).addEventListener('input', () => { config[key] = $(id).value; sync(); });
   $('add').addEventListener('click', () => {
     if (config.items.length >= 50) return;
-    const item = { id: `entry-${crypto.randomUUID()}`, category: '', name: '', description: '', url: '', icon: '新', image: '', color: 'blue', visible: true, newTab: false };
+    const item = { id: `entry-${crypto.randomUUID()}`, category: '', name: '', description: '', url: '', icon: '新', image: '', color: 'blue', visible: true, pinned: false, newTab: false };
     config.items.push(item);
     renderEntries();
     $(`${item.id}-name`).focus();
