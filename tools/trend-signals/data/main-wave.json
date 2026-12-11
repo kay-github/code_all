@@ -146,7 +146,7 @@
     "r20": 0.116323,
     "relative5": 0.02768,
     "relative20": 0.122994,
-    "amount_ratio": 1.984223,
+    "amount_ratio": 1.936139,
     "to_high20": 0.015358,
     "to_ma20": 0.107286,
     "ma20": 0.53735,
@@ -226,7 +226,7 @@
     "r20": 0.02706,
     "relative5": 0.003452,
     "relative20": 0.033732,
-    "amount_ratio": 1.462202,
+    "amount_ratio": 1.487248,
     "to_high20": -0.021102,
     "to_ma20": 0.060048,
     "ma20": 0.7877,
@@ -380,7 +380,7 @@
     "r20": -0.048193,
     "relative5": 0.011332,
     "relative20": -0.041521,
-    "amount_ratio": 0.885278,
+    "amount_ratio": 0.883279,
     "to_high20": -0.048193,
     "to_ma20": 0.03054,
     "ma20": 1.3032,
@@ -581,7 +581,7 @@
     "r20": -0.079903,
     "relative5": 0.017209,
     "relative20": -0.073231,
-    "amount_ratio": 0.461121,
+    "amount_ratio": 0.459526,
     "to_high20": -0.079903,
     "to_ma20": 0.012793,
     "ma20": 0.7504,
@@ -621,7 +621,7 @@
     "r20": -0.038835,
     "relative5": 0.030249,
     "relative20": -0.032163,
-    "amount_ratio": 2.121217,
+    "amount_ratio": 2.120954,
     "to_high20": -0.038835,
     "to_ma20": 0.035417,
     "ma20": 1.05175,
@@ -1412,7 +1412,7 @@
  ],
  "latest_event_date": "2026-12-08",
  "data_sources": {
-  "eastmoney": 9,
-  "tencent": 53
+  "tencent": 53,
+  "eastmoney": 9
  }
 }
