@@ -4,7 +4,7 @@
   "name": "AI端侧",
   "enabled": true,
   "as_of": "2026-12-11",
-  "generated_at": "2026-12-11 17:33",
+  "generated_at": "2026-12-12 08:26",
   "data_start": "2020-12-01",
   "data_end": "2026-12-11",
   "n_constituents": 20,
@@ -17,7 +17,7 @@
    "002241"
   ],
   "sources": {
-   "tencent": 16
+   "tencent": 22
   },
   "site": "https://1.688680.xyz/taoding"
  },

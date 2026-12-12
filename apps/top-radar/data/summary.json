@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 17:33",
+ "updated_at": "2026-12-12 08:26",
  "source": "remote+local",
  "escape_reference": {
   "id": "399006",
@@ -172,7 +172,7 @@
    "tier_name": "正常",
    "action": "正常持有",
    "R": 23.0,
-   "idx": 4.7794,
+   "idx": 4.1217,
    "dd250": -0.462,
    "coverage": 0.989,
    "stale": false,
@@ -182,7 +182,7 @@
    "v2_R": 23.0,
    "v2_E": 3,
    "v2_vol20": 0.812,
-   "v2_updated_at": "2026-12-11 17:32",
+   "v2_updated_at": "2026-12-12 08:25",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -190,7 +190,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-11 17:32"
+   "updated_at": "2026-12-12 08:25"
   },
   {
    "id": "semi_equip",
@@ -214,7 +214,7 @@
    "v2_R": 38.5,
    "v2_E": 3,
    "v2_vol20": 0.9536,
-   "v2_updated_at": "2026-12-11 17:32",
+   "v2_updated_at": "2026-12-12 08:25",
    "escape_state": "warn",
    "escape_state_name": "逃命预警",
    "escape_action": "减 1/3；剩余止损上移至反弹高点下方",
@@ -222,7 +222,7 @@
    "escape_color": "#B3392C",
    "escape_warn_date": "2026-12-11",
    "escape_confirm_date": null,
-   "updated_at": "2026-12-11 17:32"
+   "updated_at": "2026-12-12 08:25"
   },
   {
    "id": "litho_cn",
@@ -246,7 +246,7 @@
    "v2_R": 35.5,
    "v2_E": 4,
    "v2_vol20": 0.9627,
-   "v2_updated_at": "2026-12-11 17:33",
+   "v2_updated_at": "2026-12-12 08:25",
    "escape_state": "confirm",
    "escape_state_name": "逃命确认",
    "escape_action": "再减 1/3；不接飞刀，等重新站上 MA20",
@@ -254,7 +254,7 @@
    "escape_color": "#7A1F1A",
    "escape_warn_date": "2026-12-11",
    "escape_confirm_date": "2026-12-11",
-   "updated_at": "2026-12-11 17:33"
+   "updated_at": "2026-12-12 08:25"
   },
   {
    "id": "storage",
@@ -278,7 +278,7 @@
    "v2_R": 30.9,
    "v2_E": 3,
    "v2_vol20": 0.8486,
-   "v2_updated_at": "2026-12-11 17:33",
+   "v2_updated_at": "2026-12-12 08:26",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -286,7 +286,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-11 17:33"
+   "updated_at": "2026-12-12 08:26"
   },
   {
    "id": "ai_edge",
@@ -310,7 +310,7 @@
    "v2_R": 32.1,
    "v2_E": 3,
    "v2_vol20": 0.5927,
-   "v2_updated_at": "2026-12-11 17:33",
+   "v2_updated_at": "2026-12-12 08:26",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -318,7 +318,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2026-12-11 17:33"
+   "updated_at": "2026-12-12 08:26"
   }
  ]
 }

@@ -4,7 +4,7 @@
   "name": "国产光刻机",
   "enabled": true,
   "as_of": "2026-12-11",
-  "generated_at": "2026-12-11 17:33",
+  "generated_at": "2026-12-12 08:25",
   "data_start": "2020-12-01",
   "data_end": "2026-12-11",
   "n_constituents": 28,
@@ -17,7 +17,7 @@
    "600895"
   ],
   "sources": {
-   "tencent": 13
+   "tencent": 30
   },
   "site": "https://1.688680.xyz/taoding"
  },
