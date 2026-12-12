@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:41:07.476798+08:00",
+  "generated_at": "2026-12-12T08:52:14.944063+08:00",
   "groups": {
     "solar": {
       "config": {
@@ -38720,26 +38720,26 @@
         ]
       },
       "latest": {
-        "basket": 16.76221720596086,
+        "basket": 20.26395498058889,
         "benchmark": null,
         "etf": null,
         "pe_positive_median": 55.74224041,
-        "pb_median": 6.408215595,
-        "net_profit": 34115351046.271523,
-        "profit_growth_1y": 0.6219330040561184,
-        "drawdown": -0.7050507084230366,
-        "return_20d": -0.15891636948853693,
-        "return_60d": -0.5977774709726805,
-        "return_120d": -0.6875814778978143,
+        "pb_median": 7.48516493,
+        "net_profit": 48733912834.55711,
+        "profit_growth_1y": 1.316937660584351,
+        "drawdown": -0.6434338552809868,
+        "return_20d": 0.016791550555352197,
+        "return_60d": -0.5137505307179921,
+        "return_120d": -0.6223151872337342,
         "breadth_ma60": 0.0,
-        "pb_percentile_3y": 52.77777777777778,
+        "pb_percentile_3y": 59.523809523809526,
         "pe_percentile_3y": 32.01058201058201,
         "heat": null
       },
       "latest_date": "2026-12-11",
       "phase": "deep_pullback",
       "phase_label": "深调观察",
-      "heat_score": 6.913580246913581,
+      "heat_score": 12.910052910052912,
       "history": [
         {
           "date": "2018-01-02",
@@ -77785,26 +77785,26 @@
         },
         {
           "date": "2026-12-11",
-          "basket": 16.76221720596086,
+          "basket": 20.26395498058889,
           "benchmark": null,
           "etf": null,
           "pe_positive_median": 55.74224041,
-          "pb_median": 6.408215595,
-          "net_profit": 34115351046.271523,
-          "profit_growth_1y": 0.6219330040561184,
-          "drawdown": -0.7050507084230366,
-          "return_20d": -0.15891636948853693,
-          "return_60d": -0.5977774709726805,
-          "return_120d": -0.6875814778978143,
+          "pb_median": 7.48516493,
+          "net_profit": 48733912834.55711,
+          "profit_growth_1y": 1.316937660584351,
+          "drawdown": -0.6434338552809868,
+          "return_20d": 0.016791550555352197,
+          "return_60d": -0.5137505307179921,
+          "return_120d": -0.6223151872337342,
           "breadth_ma60": 0.0,
-          "pb_percentile_3y": 52.77777777777778,
+          "pb_percentile_3y": 59.523809523809526,
           "pe_percentile_3y": 32.01058201058201,
           "heat": null
         }
       ],
       "quality": {
         "valuation_coverage": 1.0,
-        "valuation_coverage_positive_pe": 0.9,
+        "valuation_coverage_positive_pe": 0.9166666666666666,
         "note": "固定当前成分池，存在幸存者偏差；负PE不进入PE中位数，但计入隐含净利润。"
       },
       "research": {
@@ -77844,15 +77844,15 @@
             "stage": "低点至最新",
             "start": "2026-11-23",
             "end": "2026-12-11",
-            "basket_return": -0.09705223759988246,
+            "basket_return": 0.09157950778687574,
             "benchmark_return": null,
             "etf_return": null,
-            "net_profit_change": -0.2999669212464021,
+            "net_profit_change": -1.4618128929555496e-10,
             "pb_start": 6.6267319350000005,
-            "pb_end": 6.408215595,
+            "pb_end": 7.48516493,
             "pe_start": 50.55971058,
             "pe_end": 55.74224041,
-            "max_drawdown": -0.32481874935813937
+            "max_drawdown": -0.19041140922193112
           }
         ],
         "decomposition": {
@@ -78205,7 +78205,11 @@
             },
             {
               "symbol": "sz300502",
-              "status": "亏损或数据不足，PE分解不适用"
+              "price_return": -0.7051548755917378,
+              "eps_return": -0.7827000676027831,
+              "multiple_return": 0.356857874531205,
+              "pe_start": 79.25604173,
+              "pe_end": 17.22233251
             },
             {
               "symbol": "sz300570",
@@ -78217,7 +78221,11 @@
             },
             {
               "symbol": "sz301205",
-              "status": "亏损或数据不足，PE分解不适用"
+              "price_return": -0.6382923299565846,
+              "eps_return": -0.23581181801466844,
+              "multiple_return": -0.5266772261464281,
+              "pe_start": 514.06158432,
+              "pe_end": 392.83978755
             }
           ]
         },
@@ -78232,8 +78240,8 @@
         },
         "normal": {
           "n": 1035,
-          "median_forward_max_dd_60d": -0.10689777829635061,
-          "loss_rate_60d": 0.3864734299516908
+          "median_forward_max_dd_60d": -0.10275012493267666,
+          "loss_rate_60d": 0.37971014492753624
         }
       }
     }

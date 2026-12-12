@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:41:09.608158+08:00",
+  "generated_at": "2026-12-12T08:52:16.777234+08:00",
   "groups": {
     "solar": {
       "phase": "deep_pullback",
@@ -13,10 +13,10 @@
     "optical": {
       "phase": "deep_pullback",
       "date": "2026-12-11",
-      "heat": 6.9,
-      "drawdown": -0.7050507084230366,
-      "profit_growth_1y": 0.6219330040561184,
-      "pb_percentile_3y": 52.77777777777778,
+      "heat": 12.9,
+      "drawdown": -0.6434338552809868,
+      "profit_growth_1y": 1.316937660584351,
+      "pb_percentile_3y": 59.523809523809526,
       "quality_ok": true
     }
   },
