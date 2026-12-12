@@ -1,8 +1,8 @@
 {
   "version": "2.2.0",
-  "build_id": "20261211T090631_0800_1f230039df",
-  "business_date": "2026-12-10",
-  "built_at": "2026-12-11T09:06:31+08:00",
+  "build_id": "20261212T103758_0800_fa909c97b9",
+  "business_date": "2026-12-11",
+  "built_at": "2026-12-12T10:37:58+08:00",
   "data_stage": "次晨复核",
   "core_members": [
     "159338",
@@ -22,99 +22,99 @@
     "588080"
   ],
   "latest": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "valid_members": 15,
     "expected_members": 15,
     "complete": true,
-    "net_estimate": 30.6560654247712,
-    "partial_net_estimate": 30.6560654247712,
+    "net_estimate": 137.31690201827462,
+    "partial_net_estimate": 137.31690201827462,
     "share_change_members": 15,
-    "outflow_count": 3,
-    "inflow_count": 12
+    "outflow_count": 1,
+    "inflow_count": 14
   },
   "w5": {
     "complete": true,
-    "net_estimate": 355.6359980962718
+    "net_estimate": 276.50397347922575
   },
   "unit": "亿元；份额为原生份额",
   "valuation": "份额变化×当日成交均价，仅表示证券敞口变化估算，不是实际现金流",
   "identity": "当日买卖主体未确认",
   "inventory": {
     "version": "1.0",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "complete": true,
     "latest": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "complete": true,
       "valid_members": 15,
       "expected_members": 15,
       "missing": [],
-      "current_yi": 13054.161765511495,
-      "net_added_yi": 8712.73141665028,
-      "total_units": 7.445775130095869,
-      "net_added_units": 4.969529262973532,
-      "current_ratio": 0.744577513009587,
-      "alternative_units": 7.049898961781938,
+      "current_yi": 13123.685555305718,
+      "net_added_yi": 8782.2552064445,
+      "total_units": 7.485429802245518,
+      "net_added_units": 5.009183935123179,
+      "current_ratio": 0.7485429802245518,
+      "alternative_units": 7.087445278603624,
       "components": [
         {
           "code": "159338",
-          "current_yi": 255.07530909135082
+          "current_yi": 255.58249089163232
         },
         {
           "code": "159845",
-          "current_yi": 73.63186003259983
+          "current_yi": 71.80855368852458
         },
         {
           "code": "159915",
-          "current_yi": 1463.0277354814816
+          "current_yi": 1456.8065705162523
         },
         {
           "code": "159919",
-          "current_yi": 905.4448982608696
+          "current_yi": 912.23874
         },
         {
           "code": "159949",
-          "current_yi": 281.03247469437656
+          "current_yi": 279.66683537859006
         },
         {
           "code": "510050",
-          "current_yi": 723.3560914107883
+          "current_yi": 723.8775988294313
         },
         {
           "code": "510300",
-          "current_yi": 2420.7415806428576
+          "current_yi": 2435.134263423913
         },
         {
           "code": "510310",
-          "current_yi": 1329.5779126229506
+          "current_yi": 1329.4004439130435
         },
         {
           "code": "510330",
-          "current_yi": 997.3410175757576
+          "current_yi": 999.6233651282051
         },
         {
           "code": "510500",
-          "current_yi": 934.8222348920864
+          "current_yi": 949.7003119565218
         },
         {
           "code": "512050",
-          "current_yi": 178.05933342756182
+          "current_yi": 178.01301783050846
         },
         {
           "code": "512100",
-          "current_yi": 852.3689654516129
+          "current_yi": 851.971531472868
         },
         {
           "code": "563360",
-          "current_yi": 410.09333339246126
+          "current_yi": 413.54761099319734
         },
         {
           "code": "588000",
-          "current_yi": 1401.1736543478262
+          "current_yi": 1412.3080799131692
         },
         {
           "code": "588080",
-          "current_yi": 828.415364186916
+          "current_yi": 854.006141369863
         }
       ]
     },
@@ -158,19 +158,19 @@
     ],
     "official_correction": {
       "version": "1.0",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "latest": {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "complete": true,
         "valid_members": 15,
         "expected_members": 15,
         "missing": [],
-        "shares_total": 544265779200.0,
-        "shares_total_yi": 5442.657792,
-        "value_yi": 13061.557484763003,
-        "units": 7.449993467777078,
-        "standard_units": 7.445775130095869,
-        "delta_units": 0.004218337681208162
+        "shares_total": 551343879200.0,
+        "shares_total_yi": 5513.438792,
+        "value_yi": 13200.301824763004,
+        "units": 7.5291298516192695,
+        "standard_units": 7.485429802245518,
+        "delta_units": 0.043700049373751604
       },
       "series": [
         {
@@ -819,6 +819,19 @@
           "units": 7.449993467777078,
           "standard_units": 7.445775130095869,
           "delta_units": 0.004218337681208162
+        },
+        {
+          "date": "2026-12-11",
+          "complete": true,
+          "valid_members": 15,
+          "expected_members": 15,
+          "missing": [],
+          "shares_total": 551343879200.0,
+          "shares_total_yi": 5513.438792,
+          "value_yi": 13200.301824763004,
+          "units": 7.5291298516192695,
+          "standard_units": 7.485429802245518,
+          "delta_units": 0.043700049373751604
         }
       ],
       "baseline_units": 10.0,
@@ -826,8 +839,8 @@
       "reference_yi": 17532.307298331496,
       "price_date": "2026-11-13",
       "standard_latest": {
-        "date": "2026-12-10",
-        "units": 7.445775130095869
+        "date": "2026-12-11",
+        "units": 7.485429802245518
       },
       "source": "exchange_disclosed_total",
       "method": "按同日15只交易所正式份额合计×固定价格权重，以同一10份基准归一；只与同日标准刻度并排，不并入换手率反推历史序列",
@@ -839,11 +852,11 @@
     }
   },
   "source_urls": {
-    "159338": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-22&txtEnd=2026-12-10",
-    "159845": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-22&txtEnd=2026-12-10",
-    "159915": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-22&txtEnd=2026-12-10",
-    "159919": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-22&txtEnd=2026-12-10",
-    "159949": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-22&txtEnd=2026-12-10",
+    "159338": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-23&txtEnd=2026-12-11",
+    "159845": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-23&txtEnd=2026-12-11",
+    "159915": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-23&txtEnd=2026-12-11",
+    "159919": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-23&txtEnd=2026-12-11",
+    "159949": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-23&txtEnd=2026-12-11",
     "510050": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1",
     "510300": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1",
     "510310": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1",
