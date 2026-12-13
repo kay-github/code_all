@@ -323,6 +323,10 @@
       }
     },
     {
+      "src": "^/pullback/?$",
+      "dest": "/tools/ai-pullback/index.html"
+    },
+    {
       "src": "^/mirror/?$",
       "dest": "/tools/cycle-mirror/index.html"
     },

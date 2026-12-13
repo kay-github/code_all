@@ -13,6 +13,7 @@
     marketPulse: '/pulse',
     marketPulseHistory: '/pulse/history',
     industryHeat: '/industry-heat',
+    aiPullback: '/pullback',
     cycleMirror: '/mirror',
     trendSignals: '/trend',
     waveDiscovery: '/wave',
