@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
 
 // 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
@@ -108,8 +108,30 @@ test('固定指数已更新时仍检查逃顶雷达的每个行业板块', () =>
 
 test('ETF 回执的模型日与份额日必须一致', () => {
   const business_date = '2026-12-11';
-  assert.equal(verifiedEtfDate({business_date,position_date:business_date}),business_date);
+  assert.equal(verifiedEtfDate({business_date,position_date:business_date,position_version:etfModel.version}),business_date);
+  assert.equal(verifiedEtfDate({business_date,position_date:business_date}),null);
+  assert.equal(verifiedEtfDate({business_date,position_date:business_date,position_version:'1.1'}),null);
   assert.equal(verifiedEtfDate({business_date,position_date:'2026-12-10'}),null);
   assert.equal(verifiedEtfDate({business_date}),null);
   assert.equal(verifiedEtfDate(undefined),null);
+});
+
+test('国家队 ETF 巡检与真实模型、回执、三档结构一致', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = async name => JSON.parse(await readFile(new URL('../'+name,import.meta.url),'utf8'));
+  const { version, multiple, comparisons } = await read('apps/national-team-etf/config/position.json');
+  assert.deepEqual(etfModel,{version,multiple,comparisons});
+  const receipt=await read('tools/national-team-etf/data/release.json');
+  const {business_date,position}=await read('tools/national-team-etf/data/latest.json');
+  assert.equal(verifiedEtfDate(receipt),business_date);
+  const close={business_date,official:{complete:true},position};
+  assert.equal(etfStageDate(close),business_date);
+  position.comparisons['2.0'].date='2000-01-01';
+  assert.equal(etfStageDate(close),null);
+  const live={business_date,freshness:'fresh',position_signal:{position_version:version,date:business_date,
+    multiple,complete:true,all_hits:[],comparisons:{'1.5':{multiple:1.5,all_hits:[]},'2.0':{multiple:2,all_hits:[]}}}};
+  assert.equal(etfStageDate(live,true),business_date);
+  delete live.position_signal.comparisons['1.5'];
+  assert.equal(etfStageDate(live,true),null);
+  assert.equal(etfStageDate({business_date},true),null);
 });

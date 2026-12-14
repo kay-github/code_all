@@ -88,9 +88,26 @@ function topRadarDate(data) {
  *   previousSession —— 取报告日期前的最近交易日，按下一自然日到期
  *   soft   —— 延迟仅供观察，不进入推送告警
  */
-// 只把与同日多口径结果一起通过验收的正式回执视为已覆盖。
+// The server probe downloads this file alone. CI checks these expectations against position.json.
+const etfModel = { version: '1.2', multiple: 1.8, comparisons: [1.5, 2.0] };
 function verifiedEtfDate(data) {
-  return data?.business_date && data.position_date === data.business_date ? data.business_date : null;
+  return data?.business_date && data.position_date === data.business_date &&
+    data.position_version === etfModel.version ? data.business_date : null;
+}
+function etfStageDate(data, intraday = false) {
+  const day = data?.business_date;
+  if (!day) return null;
+  if (!intraday && data.superseded_by && !data.pending_review) return day;
+  const p = intraday ? data.position_signal : data.position;
+  const valid = (row, k) => intraday
+    ? row?.multiple === k && Array.isArray(row.all_hits)
+    : row?.date === day && row.complete && row.version === etfModel.version &&
+      row.rule?.multiple === k && Number.isFinite(row.retained_units) && row.groups?.retained?.length;
+  if (intraday && (data.freshness !== 'fresh' || data.out_of_session ||
+      p?.position_version !== etfModel.version || !p.complete || p.date !== day)) return null;
+  if (!intraday && !data.official?.complete) return null;
+  return valid(p, etfModel.multiple) && etfModel.comparisons.every(k =>
+    valid(p.comparisons?.[k.toFixed(1)], k)) ? day : null;
 }
 
 const JOBS = [
@@ -175,13 +192,14 @@ const JOBS = [
   {
     key: 'national-team-close', label: '国家队 ETF（盘后初值）', path: '/gjd',
     url: '/tools/national-team-etf/data/postclose/latest.json',
-    pick: data => data?.business_date, ready: '20:00',
+    pick: data => etfStageDate(data), ready: '20:00',
     workflow: 'market-trackers.yml', inputs: { task: 'etf-close' },
   },
   {
     key: 'national-team-intraday', label: '国家队 ETF（盘中留档）', path: '/gjd',
     url: '/tools/national-team-etf/data/intraday/latest.json',
-    pick: data => data?.freshness === 'fresh' && !data.out_of_session ? data.business_date : null,
+    pick: data => etfStageDate(data, true),
+    archive: '/apps/national-team-etf/cloud-state/intraday-latest.json',
     ready: '14:15', intraday: true,
     workflow: 'market-trackers.yml', inputs: { task: 'etf-intraday' },
   },
@@ -292,7 +310,7 @@ async function awaitingDeployment(job, expected) {
   // while Vercel is still serving the previous deployment.
   if (!/^\/(?:apps|tools)\//.test(job.url)) return false;
   try {
-    const response = await fetch(`https://api.github.com/repos/${REPO}/contents${job.url}?ref=main`, {
+    const response = await fetch(`https://api.github.com/repos/${REPO}/contents${job.archive || job.url}?ref=main`, {
       headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github.raw+json' },
       signal: AbortSignal.timeout(12_000),
     });
@@ -506,4 +524,4 @@ if (entry) {
   });
 }
 
-export { verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

@@ -127,7 +127,7 @@ def publish(paths, name, message, strict=True):
         parent = git('rev-parse', 'HEAD^')
         # Disjoint site updates can land while the collector runs. Never rebuild
         # the commit on top of newer inputs or outputs of the same pipeline.
-        protected = [f'apps/{name}', f'tools/{name}', *files]
+        protected = [f'apps/{name}', f'tools/{name}', 'scripts/market-cloud-update.py', *files]
         if git('diff', '--name-only', parent, 'origin/main', '--', *protected):
             raise RuntimeError(f'{name} 有更新的源码或产物，请从 main 重新运行')
         git('rebase', 'origin/main')
@@ -235,6 +235,28 @@ def save_etf_history(state):
     return output
 
 
+def position_config():
+    return read(app(ETF) / 'config/position.json')
+
+
+def matches_release(receipt):
+    config = app(ETF) / 'config/position.json'
+    return (receipt.get('position_version') == position_config()['version']
+            and receipt.get('position_date') == receipt.get('business_date')
+            and receipt.get('files', {}).get(config.relative_to(REPO).as_posix()) == sha(config.read_bytes()))
+
+
+def matches_position(pos, day):
+    cfg = position_config()
+    def valid(item, k):
+        rule = item.get('rule') or {}
+        return (item.get('complete') and item.get('date') == day and item.get('version') == cfg['version']
+                and rule.get('multiple') == k and all(rule.get(f) == cfg[f] for f in ('minimum','volume_days'))
+                and item.get('retained_units') is not None and bool(item.get('groups', {}).get('retained')))
+    return (valid(pos, cfg['multiple']) and pos['rule'].get('comparisons') == cfg['comparisons']
+            and all(valid(pos.get('comparisons', {}).get(str(k), {}), k) for k in cfg['comparisons']))
+
+
 def position_summary(snapshot, day, provisional=False):
     pos = snapshot.get('position') or {}
     prefix = '盘后试算' if provisional else '次晨复核'
@@ -245,6 +267,8 @@ def position_summary(snapshot, day, provisional=False):
             summary(f"{day} · 等待完整交易所份额 · {pos.get('reason')}")
             return
         raise RuntimeError(f"{prefix} · 缺少多口径持仓 · {pos.get('reason')}")
+    if not matches_position(pos, day):
+        raise RuntimeError(f'{prefix} · 持仓模型版本、日期或对照档与当前配置不一致')
     for k in ('1.8','1.5','2.0'):
         p = pos if k=='1.8' else pos.get('comparisons',{}).get(k,{})
         if not p.get('complete') or p.get('date')!=day or p['rule']['multiple']!=float(k):
@@ -271,6 +295,8 @@ def etf_work(task, end, state, rebuild):
     public_postclose = web(ETF) / 'data/postclose/latest.json'
     official = release(ETF)
     if task == 'etf-close':
+        if not matches_release(official):
+            raise RuntimeError('正式页与当前持仓配置不一致，须先复核正式版')
         prior = read(public_postclose)
         prior_close = prior.get('business_date') or ''
         official_day = official['business_date']
@@ -284,9 +310,7 @@ def etf_work(task, end, state, rebuild):
             complete_evening = (
                 prior.get('stage') == 'postclose_evening'
                 and bool((prior.get('official') or {}).get('complete'))
-                and bool((prior.get('position') or {}).get('complete'))
-                and prior['position'].get('date') == end
-                and prior['position'].get('version') == official.get('position_version')
+                and matches_position(prior.get('position') or {}, end)
             )
             if complete_evening:
                 summary(f'晚间值已完整覆盖 {end}，核对生产文件')
@@ -299,6 +323,7 @@ def etf_work(task, end, state, rebuild):
         if analysis['end'] != end:
             raise RuntimeError('采集构建的业务日与盘后业务日不一致')
         result = publish_provisional(analysis, path, False)
+        result['position_version'] = position_config()['version']
         position_summary(result, end, provisional=True)
         write_json(public_postclose, result)
         files = [public_postclose, save_etf_history(state)]
@@ -318,7 +343,8 @@ def etf_work(task, end, state, rebuild):
         return
 
     if end < official['business_date'] or (end == official['business_date'] and not rebuild
-            and official.get('position_date') == end):
+            and matches_release(official)
+            and matches_position(read(web(ETF) / 'data/latest.json').get('position') or {}, end)):
         summary(f'ETF 正式区已覆盖 {end}')
         return
     run(ETF, 'update.py', '--phase', 'final', '--end', end)
@@ -326,6 +352,8 @@ def etf_work(task, end, state, rebuild):
     if analysis['end'] != end:
         raise RuntimeError('ETF 正式构建业务日偏离已确认交易日')
     position_summary(analysis, end)
+    if not matches_release(release(ETF)) or read(web(ETF) / 'data/latest.json')['position'] != analysis['position']:
+        raise RuntimeError('持仓结果与正式回执或网页快照不一致，阻止发布')
     files = release_files(ETF) + [save_etf_history(state)]
     if supersede_previous(analysis):
         shutil.copyfile(POSTCLOSE, public_postclose)
@@ -344,7 +372,19 @@ def etf_intraday(state, today):
         summary('实际运行时间已离开连续竞价，跳过盘中留档')
         return
     output = state / 'intraday-latest.json'
-    if output.exists() and read(output)['business_date'] == today:
+    baseline = read(web(ETF) / 'data/latest.json').get('position') or {}
+    receipt = release(ETF)
+    if not matches_release(receipt) or not matches_position(baseline, receipt['business_date']):
+        raise RuntimeError('盘中基准与当前正式模型不一致，暂停使用旧门槛')
+    saved = read(output) if output.exists() else {}
+    prior = saved.get('position_signal') or {}
+    if (saved.get('business_date') == today and prior.get('complete')
+            and prior.get('position_version') == baseline['version']
+            and prior.get('base_date') == baseline['date']
+            and prior.get('date') == today and prior.get('all_hits') is not None
+            and prior.get('multiple') == baseline['rule']['multiple']
+            and all((prior.get('comparisons') or {}).get(k, {}).get('multiple') == float(k)
+                    and prior['comparisons'][k].get('all_hits') is not None for k in baseline['comparisons'])):
         summary(f'已有 {today} 的盘中留档')
         return
     # Do not hydrate the older public snapshot for this one-shot collector.
@@ -360,8 +400,8 @@ def etf_intraday(state, today):
     if record['freshness'] != 'fresh' or record['out_of_session']:
         raise RuntimeError('交易时段内盘中快照未通过鲜度检查')
     from v2_position import intraday_signal
-    baseline = read(web(ETF) / 'data/latest.json').get('position') or {}
     signal = intraday_signal(baseline, record)
+    signal['position_version'] = baseline['version']
     record['position_signal'] = signal
     summary('盘中观察 · '+signal['note'])
     write_json(output, record)
