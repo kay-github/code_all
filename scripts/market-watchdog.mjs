@@ -88,6 +88,11 @@ function topRadarDate(data) {
  *   previousSession —— 取报告日期前的最近交易日，按下一自然日到期
  *   soft   —— 延迟仅供观察，不进入推送告警
  */
+// 只把与同日多口径结果一起通过验收的正式回执视为已覆盖。
+function verifiedEtfDate(data) {
+  return data?.business_date && data.position_date === data.business_date ? data.business_date : null;
+}
+
 const JOBS = [
   {
     key: 'dual-etf', label: '双创ETF策略', path: '/dual-etf',
@@ -164,7 +169,7 @@ const JOBS = [
   {
     key: 'national-team', label: '国家队 ETF（正式值）', path: '/gjd',
     url: '/tools/national-team-etf/data/release.json',
-    pick: data => data?.business_date, ready: '10:40', previousSession: true,
+    pick: verifiedEtfDate, ready: '10:40', previousSession: true,
     workflow: 'market-trackers.yml', inputs: { task: 'etf-final' },
   },
   {
@@ -501,4 +506,4 @@ if (entry) {
   });
 }
 
-export { beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

@@ -27,7 +27,7 @@ PAGES = {
     FUND: {'/jjhc': 'index.html', '/fund-dragon-recovery': 'index.html'},
 }
 MARKET_DATA = {
-    ETF: ('latest.json', 'official_flow.csv', 'inventory.csv', 'intraday/baseline15.json',
+    ETF: ('latest.json', 'official_flow.csv', 'inventory.csv', 'position.csv', 'position-reference.json', 'intraday/baseline15.json',
           'intraday/latest.json', 'intraday/postclose.json'),
     FUND: ('latest.json', 'observations.csv'),
 }
@@ -235,6 +235,25 @@ def save_etf_history(state):
     return output
 
 
+def position_summary(snapshot, day, provisional=False):
+    pos = snapshot.get('position') or {}
+    prefix = '盘后试算' if provisional else '次晨复核'
+    if pos.get('date') != day:
+        raise RuntimeError(f'{prefix} · 持仓模型业务日不一致')
+    if not pos.get('complete'):
+        if provisional and not snapshot.get('official', {}).get('complete'):
+            summary(f"{day} · 等待完整交易所份额 · {pos.get('reason')}")
+            return
+        raise RuntimeError(f"{prefix} · 缺少多口径持仓 · {pos.get('reason')}")
+    groups = pos['groups']['neutral']
+    shares = '、'.join(f"{r['name']} {r['ratio']:.1%}" for r in groups if r['ratio'] is not None)
+    summary(f"{day} {prefix} · 身份未知 · 中性 {pos['neutral_units']:.2f} 份 · "
+            f"放量净增 {pos['pulse_units']:.2f} 份 · 宽松 {pos['relaxed_units']:.2f} 份 · "
+            f"今日放量 {len(pos['hits'])}/10 · {shares or '占比不可用'}")
+    for warning in pos['warnings']:
+        summary('复核提示 · '+warning)
+
+
 def etf_work(task, end, state, rebuild):
     from v2_common import write_json
     from pipeline import latest
@@ -256,6 +275,8 @@ def etf_work(task, end, state, rebuild):
             complete_evening = (
                 prior.get('stage') == 'postclose_evening'
                 and bool((prior.get('official') or {}).get('complete'))
+                and bool((prior.get('position') or {}).get('complete'))
+                and prior['position'].get('date') == end
             )
             if complete_evening:
                 summary(f'晚间值已完整覆盖 {end}，核对生产文件')
@@ -268,6 +289,7 @@ def etf_work(task, end, state, rebuild):
         if analysis['end'] != end:
             raise RuntimeError('采集构建的业务日与盘后业务日不一致')
         result = publish_provisional(analysis, path, False)
+        position_summary(result, end, provisional=True)
         write_json(public_postclose, result)
         files = [public_postclose, save_etf_history(state)]
         try:
@@ -285,13 +307,15 @@ def etf_work(task, end, state, rebuild):
         verify(ETF, provisional=True)
         return
 
-    if end < official['business_date'] or (end == official['business_date'] and not rebuild):
+    if end < official['business_date'] or (end == official['business_date'] and not rebuild
+            and official.get('position_date') == end):
         summary(f'ETF 正式区已覆盖 {end}')
         return
     run(ETF, 'update.py', '--phase', 'final', '--end', end)
     analysis, _ = latest()
     if analysis['end'] != end:
         raise RuntimeError('ETF 正式构建业务日偏离已确认交易日')
+    position_summary(analysis, end)
     files = release_files(ETF) + [save_etf_history(state)]
     if supersede_previous(analysis):
         shutil.copyfile(POSTCLOSE, public_postclose)
@@ -325,6 +349,11 @@ def etf_intraday(state, today):
         return
     if record['freshness'] != 'fresh' or record['out_of_session']:
         raise RuntimeError('交易时段内盘中快照未通过鲜度检查')
+    from v2_position import intraday_signal
+    baseline = read(web(ETF) / 'data/latest.json').get('position') or {}
+    signal = intraday_signal(baseline, record)
+    record['position_signal'] = signal
+    summary('盘中观察 · '+signal['note'])
     write_json(output, record)
     summary(f'盘中留档 {today} · {record["level"]} · 核心覆盖 {record["coverage"]["core_received"]}/15')
     publish([output], ETF, f'Archive low-frequency ETF snapshot for {today}')

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
 
 // 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
@@ -104,4 +104,12 @@ test('固定指数已更新时仍检查逃顶雷达的每个行业板块', () =>
   const refs = [{ as_of: '2026-12-04' }, { as_of: '2026-12-04' }];
   assert.equal(topRadarDate({ escape_references: refs, sectors: [{ as_of: '2026-12-03' }] }), '2026-12-03');
   assert.equal(topRadarDate({ escape_references: refs, sectors: [{ status: 'pending' }] }), null);
+});
+
+test('ETF 回执的模型日与份额日必须一致', () => {
+  const business_date = '2026-12-11';
+  assert.equal(verifiedEtfDate({business_date,position_date:business_date}),business_date);
+  assert.equal(verifiedEtfDate({business_date,position_date:'2026-12-10'}),null);
+  assert.equal(verifiedEtfDate({business_date}),null);
+  assert.equal(verifiedEtfDate(undefined),null);
 });
