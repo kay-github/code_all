@@ -106,6 +106,22 @@ def validate():
     check('当日身份结论符合独立证据约束',all(x['identity_evidence']==identity(c,a['end'],configuration['evidence']['items'],c in CORE) for c,x in a['instruments'].items()),
         dict(identities=dict(Counter(x['identity_evidence']['level'] for x in a['instruments'].values())),
         behavior_candidates=sum(x['behavior_clues']['label']=='优先核查的资金行为候选' for x in a['instruments'].values())))
+    pos=a['position']
+    check('多口径持仓样本与日期一致',pos['complete'] and pos['date']==a['end'] and
+          len(pos['members'])==10 and set(pos['members'])<=CORE,pos.get('reason'))
+    if pos['complete']:
+        sums={'neutral':pos['neutral_yi'],'pulse':pos['pulse_yi'],
+              'reference':pos['reference_yi'],'channel':pos['channel_yi']}
+        check('持仓分指数加总与四个分母一致',all(
+            abs(sum(x['value_yi'] for x in pos['groups'][name])-v)<1e-6 and
+            (v<=0 or abs(sum(x['ratio'] for x in pos['groups'][name])-1)<1e-9)
+            for name,v in sums.items()),sums)
+        with (path/'position.csv').open(encoding='utf-8-sig') as f:
+            rows=list(csv.DictReader(f))
+        check('窗口累计与持仓导出一致',rows[-1]['date']==a['end'] and
+              abs(sum(float(r['change_yi']) for r in rows if r['in_window']=='True')-pos['pulse_yi'])<1e-6 and
+              abs(float(rows[-1]['neutral_units'])-pos['neutral_units'])<1e-8 and
+              abs(float(rows[-1]['pulse_units'])-pos['pulse_units'])<1e-8,len(rows))
     inv=a['inventory'];ic=configuration['inventory'];ir=inv['latest']
     def fixed_value(code,shares,day):
         lo,hi=sorted([day,ic['price_date']])
@@ -151,7 +167,7 @@ def validate():
             if self.active:self.parts.append(s)
             if self.dataset:self.data.append(s)
     parser=Scripts();parser.feed((path/'report.html').read_text(encoding='utf8'))
-    data=json.loads(''.join(parser.data));check('页面与计算同版本同数字',data['build_id']==a['build_id'] and data['pools']['core15']['latest']['net']==core['latest']['net'] and data['inventory']==inv,a['build_id'])
+    data=json.loads(''.join(parser.data));check('页面与计算同版本同数字',data['build_id']==a['build_id'] and data['pools']['core15']['latest']['net']==core['latest']['net'] and data['inventory']==inv and data['position']==pos,a['build_id'])
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/'report.js';p.write_text('\n'.join(parser.parts),encoding='utf8')
         result=subprocess.run(['node','--check',str(p)],capture_output=True,text=True)
@@ -160,7 +176,7 @@ def validate():
         smoke=Path(tmp)/'smoke.js'
         smoke.write_text('const vm=require("node:vm"),assert=require("node:assert/strict");\n'+
             'const ids='+json.dumps(parser.ids)+';const data='+json.dumps(data,ensure_ascii=False)+';\n'+
-            'const nodes=Object.fromEntries(ids.map(id=>[id,{innerHTML:"",textContent:"",value:"",checked:false,clientWidth:1000,handlers:{},addEventListener(k,f){this.handlers[k]=f;}}]));\n'+
+            'const nodes=Object.fromEntries(ids.map(id=>[id,{innerHTML:"",textContent:"",value:"",checked:false,clientWidth:1000,handlers:{},setAttribute(k,v){this[k]=v;},addEventListener(k,f){this.handlers[k]=f;}}]));\n'+
             'nodes.dataset.textContent=JSON.stringify(data);nodes.pool.value="core";nodes.direction.value="out";\n'+
             'const context={document:{getElementById:id=>nodes[id]},window:{addEventListener(){}},setTimeout};\n'+
             'vm.runInNewContext('+json.dumps('\n'.join(parser.parts),ensure_ascii=False)+',context);\n'+

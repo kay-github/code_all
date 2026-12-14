@@ -12,6 +12,12 @@ def assess(a,at=None):
     if not a.get('discovery',{}).get('scanned'):problems.append('扩展发现扫描未执行')
     if o.get('issues'):problems.append('正式份额有未解决异常')
     if 'inventory' in a and not a['inventory'].get('complete'):problems.append('核心存量对照数据不完整')
+    if 'inventory' in a:
+        pos=a.get('position') or {}
+        if not pos.get('complete') or pos.get('date')!=a['end']:
+            problems.append('多口径持仓未通过校验 '+pos.get('reason','缺失或日期错位'))
+        elif abs(pos['channel_yi']-((a['inventory'].get('official_correction') or {}).get('latest') or {}).get('value_yi',-1))>1e-6:
+            problems.append('指数归类与交易所恒价总额不一致')
     current=datetime.fromisoformat(at or now())
     for code,x in o.get('instruments',{}).items():
         if x.get('error'):problems.append(code+'本次正式份额采集失败')

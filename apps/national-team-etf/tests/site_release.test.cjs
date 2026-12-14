@@ -288,7 +288,7 @@ test('page keeps the three-stage contract and reads the provisional snapshot sep
 function renderLive(dataset=data,provisional=null){
  const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  const nodes=Object.fromEntries(ids.map(id=>[id,{innerHTML:'',textContent:'',value:'',checked:false,clientWidth:1440,
-  handlers:{},addEventListener(k,f){this.handlers[k]=f;}}]));
+  handlers:{},setAttribute(k,v){this[k]=v;},addEventListener(k,f){this.handlers[k]=f;}}]));
  nodes.dataset.textContent=JSON.stringify(dataset);nodes.pool.value='core';nodes.direction.value='out';
  const jsonp=[],intervals=[],rejections=[];let timerId=0;
  const head={appendChild(s){jsonp.push(s);}};
@@ -465,4 +465,59 @@ test('segment page computes live, sample, and missing-baseline branches without 
   assert.match(missing.nodes.segStatus.innerHTML,/基线缺失/);
   assert.match(missing.nodes.segScope.textContent,/尚未同步/);
  }finally{missing.off();}
+});
+
+test('position models reconcile to the disclosed sample and daily window ledger',()=>{
+ const p=data.position;
+ assert.equal(p.complete,true);assert.equal(p.date,data.end);
+ assert.deepEqual(publicData.position,p);
+ const release=JSON.parse(fs.readFileSync(path.join(root,'data/release.json'),'utf8'));
+ assert.equal(release.position_date,p.date);
+ const series=fs.readFileSync(path.join(root,'data/position.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+ assert.equal(series.length,p.series.length);
+ const total=series.reduce((sum,row)=>sum+Number(row.split(',')[4]),0);
+ assert.ok(Math.abs(total/p.reference_yi*10-p.pulse_units)<1e-8);
+ assert.ok(Math.abs(p.channel_yi-data.inventory.official_correction.latest.value_yi)<1e-7);
+ assert.equal(p.series.at(-1).neutral_units,p.neutral_units);
+ assert.equal(p.members.length,10);
+ for(const [key,rows] of Object.entries(p.groups)){
+  const sum=rows.reduce((acc,x)=>acc+x.value_yi,0);
+  assert.ok(Math.abs(sum-p[key+'_yi'])<1e-7);
+  if(sum>0)assert.ok(Math.abs(rows.reduce((acc,x)=>acc+x.ratio,0)-1)<1e-8);
+ }
+});
+for(const width of [320,390,1440])test('position modes and disclosure dates at '+width,()=>{
+ const {nodes}=render(width),p=data.position;
+ assert.ok(nodes.posKpis.innerHTML.includes(p.neutral_units.toFixed(2)));
+ assert.match(nodes.posBreakdown.innerHTML,/科创50/);
+ assert.match(nodes.posChart.innerHTML,/<svg/);
+ assert.doesNotMatch(nodes.posChart.innerHTML,/NaN|Infinity/);
+ nodes.posPulse.onclick();
+ assert.match(nodes.posBasis.textContent,/净贡献/);
+ assert.equal(nodes.posPulse.attributes['aria-pressed'],'true');
+ nodes.posReference.onclick();
+ assert.match(nodes.posMembers.innerHTML,/159915/);
+ assert.doesNotMatch(nodes.posMembers.innerHTML,/588000/);
+ nodes.posChannel.onclick();
+ assert.match(nodes.posMembers.innerHTML,/588000/);
+ assert.match(nodes.posBreakdown.innerHTML,/创业板50/);
+ nodes.posPrev.onclick();
+ assert.ok(nodes.posDay.textContent.includes(p.series.at(-2).date.slice(5)));
+ const copy=structuredClone(data);copy.position.date='2026-01-01';
+ assert.match(render(width,copy).nodes.posKpis.textContent,/暂停/);
+});
+
+test('only a later pending close can show a separate scenario preview',async()=>{
+ const next='2099-12-31';
+ const preview={business_date:next,pending_review:true,stage:'postclose_evening',primary:'official',
+  official:{complete:true,coverage:15,expected:15},position:{...data.position,date:next,neutral_units:8.87}};
+ for(const pending of [true,false]){
+  const e=renderLive(data,{...preview,pending_review:pending});
+  try{
+   for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r));
+   assert.equal(e.nodes.positionPreview.textContent.includes('8.87'),pending);
+   assert.ok(e.nodes.posKpis.innerHTML.includes(data.position.neutral_units.toFixed(2)));
+   assert.equal(e.rejections.length,0);
+  }finally{e.off();}
+ }
 });

@@ -1,0 +1,287 @@
+{
+  "version": "1.0",
+  "cycle_anchor_date": "2026-07-15",
+  "price_date": "2026-11-13",
+  "reference_date": "2025-12-31",
+  "inventory_version": "1.0",
+  "sample": [
+    "510300",
+    "510310",
+    "510330",
+    "159919",
+    "510050",
+    "510500",
+    "512100",
+    "159845",
+    "159915",
+    "588080"
+  ],
+  "identity": "I2 上轮可见的中央汇金投资及中央汇金资产管理两主体直接持有，未合并资管计划。I0 本轮身份未确认",
+  "dates": [
+    "2024-06-30",
+    "2024-12-31",
+    "2025-06-30",
+    "2025-12-31"
+  ],
+  "volume_days": 20,
+  "multiple": 1.5,
+  "minimum": 5,
+  "source_start": {
+    "szse": "2026-10-26",
+    "sse": "2026-11-02"
+  },
+  "groups": {
+    "510300": "沪深300",
+    "510310": "沪深300",
+    "510330": "沪深300",
+    "159919": "沪深300",
+    "510050": "上证50",
+    "510500": "中证500",
+    "512100": "中证1000",
+    "159845": "中证1000",
+    "159915": "创业板",
+    "588080": "科创50",
+    "159338": "中证A500",
+    "159949": "创业板50",
+    "512050": "中证A500",
+    "563360": "中证A500",
+    "588000": "科创50"
+  },
+  "notes": "原生份额，未折算。每条记录依次为期末总份额、两家汇金直接署名合计及持有人报告页。早于 510310 份额合并的记录通过 actions 转换至价格日。",
+  "reports": {
+    "510300": {
+      "2024-06-30": {
+        "total": 60739687690,
+        "visible": 36382640359,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-31/4034651.pdf#page=62"
+      },
+      "2024-12-31": {
+        "total": 89386687690,
+        "visible": 62275927203,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4395416.pdf#page=72"
+      },
+      "2025-06-30": {
+        "total": 94042387690,
+        "visible": 73513073833,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4723239.pdf#page=58"
+      },
+      "2025-12-31": {
+        "total": 88829587690,
+        "visible": 73513073833,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5129309.pdf#page=75"
+      }
+    },
+    "510310": {
+      "2024-06-30": {
+        "total": 82425215244,
+        "visible": 55331715774,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4010158.pdf#page=61"
+      },
+      "2024-12-31": {
+        "total": 64093388464,
+        "visible": 46963159223,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4393413.pdf#page=71"
+      },
+      "2025-06-30": {
+        "total": 68424767476,
+        "visible": 55894085452,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4716213.pdf#page=11"
+      },
+      "2025-12-31": {
+        "total": 65934431663,
+        "visible": 55894085452,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5115668.pdf#page=75"
+      }
+    },
+    "510330": {
+      "2024-06-30": {
+        "total": 27828249828,
+        "visible": 21109327372,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4012389.pdf#page=55"
+      },
+      "2024-12-31": {
+        "total": 39827949828,
+        "visible": 32583093795,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4395501.pdf#page=64"
+      },
+      "2025-06-30": {
+        "total": 47965749828,
+        "visible": 42028022295,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4718145.pdf#page=53"
+      },
+      "2025-12-31": {
+        "total": 47424849828,
+        "visible": 42028022295,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5128309.pdf#page=68"
+      }
+    },
+    "159919": {
+      "2024-06-30": {
+        "total": 28667016676,
+        "visible": 20357270712,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4021616.pdf#page=48"
+      },
+      "2024-12-31": {
+        "total": 37903716676,
+        "visible": 29841489578,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-28/4376523.pdf#page=62"
+      },
+      "2025-06-30": {
+        "total": 41240916676,
+        "visible": 35498494985,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-29/4699608.pdf#page=51"
+      },
+      "2025-12-31": {
+        "total": 40818816676,
+        "visible": 35498494985,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-30/5105299.pdf#page=66"
+      }
+    },
+    "510050": {
+      "2024-06-30": {
+        "total": 46275966757,
+        "visible": 28791513899,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4019408.pdf#page=42"
+      },
+      "2024-12-31": {
+        "total": 55332666757,
+        "visible": 40576341430,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4395450.pdf#page=55"
+      },
+      "2025-06-30": {
+        "total": 58952466757,
+        "visible": 48759031776,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4723721.pdf#page=40"
+      },
+      "2025-12-31": {
+        "total": 56664666757,
+        "visible": 48759031776,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5123891.pdf#page=53"
+      }
+    },
+    "510500": {
+      "2024-06-30": {
+        "total": 14773768617,
+        "visible": 8324541253,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-31/4036673.pdf#page=103"
+      },
+      "2024-12-31": {
+        "total": 17492568617,
+        "visible": 10850991388,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4404925.pdf#page=86"
+      },
+      "2025-06-30": {
+        "total": 19012168617,
+        "visible": 14217079151,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4719177.pdf#page=57"
+      },
+      "2025-12-31": {
+        "total": 19064568617,
+        "visible": 14217079151,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5118587.pdf#page=87"
+      }
+    },
+    "512100": {
+      "2024-06-30": {
+        "total": 12157217646,
+        "visible": 8956692256,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-31/4036531.pdf#page=146"
+      },
+      "2024-12-31": {
+        "total": 22253217646,
+        "visible": 16513724222,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4404862.pdf#page=114"
+      },
+      "2025-06-30": {
+        "total": 25343217646,
+        "visible": 22168879050,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4721257.pdf#page=69"
+      },
+      "2025-12-31": {
+        "total": 25651217646,
+        "visible": 22168879050,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5118366.pdf#page=112"
+      }
+    },
+    "159845": {
+      "2024-06-30": {
+        "total": 6704425606,
+        "visible": 4797801550,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4019372.pdf#page=109"
+      },
+      "2024-12-31": {
+        "total": 11830425606,
+        "visible": 9921077180,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4395091.pdf#page=77"
+      },
+      "2025-06-30": {
+        "total": 14654425606,
+        "visible": 13725910280,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4718830.pdf#page=70"
+      },
+      "2025-12-31": {
+        "total": 15932425606,
+        "visible": 13725910280,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5118816.pdf#page=83"
+      }
+    },
+    "159915": {
+      "2024-06-30": {
+        "total": 31248123559,
+        "visible": 11963238886,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4009858.pdf#page=51"
+      },
+      "2024-12-31": {
+        "total": 43572123559,
+        "visible": 14931797206,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4393753.pdf#page=63"
+      },
+      "2025-06-30": {
+        "total": 40126123559,
+        "visible": 17019784206,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4716427.pdf#page=48"
+      },
+      "2025-12-31": {
+        "total": 31507123559,
+        "visible": 17019784206,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5115787.pdf#page=64"
+      }
+    },
+    "588080": {
+      "2024-06-30": {
+        "total": 48448628122,
+        "visible": 11806564625,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2024/2024-8/2024-08-30/4009695.pdf#page=48"
+      },
+      "2024-12-31": {
+        "total": 58135628122,
+        "visible": 17460721199,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-3/2025-03-31/4393897.pdf#page=61"
+      },
+      "2025-06-30": {
+        "total": 60931628122,
+        "visible": 21606708460,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2025/2025-8/2025-08-30/4716550.pdf#page=47"
+      },
+      "2025-12-31": {
+        "total": 51511628122,
+        "visible": 21606708460,
+        "source": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5115480.pdf#page=64"
+      }
+    }
+  },
+  "extended_total": {
+    "159338": 31286086664,
+    "159949": 20140785113,
+    "512050": 35419992187,
+    "563360": 39229987426,
+    "588000": 53710168177
+  },
+  "extended_reports": {
+    "159338": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-30/5103177.pdf",
+    "159949": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5124119.pdf",
+    "512050": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5129740.pdf",
+    "563360": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5127618.pdf",
+    "588000": "https://static.howbuy.com/gkxx/ggfile/2026/2026-3/2026-03-31/5123970.pdf"
+  }
+}

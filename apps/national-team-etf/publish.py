@@ -14,7 +14,7 @@ from v2_release import assess
 REPO=Path(os.environ.get('GJD_SITE_REPO',ROOT.parents[1] if (ROOT.parents[1]/'.git').exists() else 'D:/code_all'))
 DEST=REPO/'tools/national-team-etf'
 SOURCE=REPO/'apps/national-team-etf'
-MODULES=['cfg.py','v2_common.py','v2_sources.py','v2_engine.py','v2_exchange.py','v2_tracking.py','v2_inventory.py',
+MODULES=['cfg.py','v2_common.py','v2_sources.py','v2_engine.py','v2_exchange.py','v2_tracking.py','v2_inventory.py','v2_position.py',
     'v2_intraday_baseline.py',
     'v2_stages.py','v2_release.py','v2_report.py','collect_data.py','pipeline.py','validate_v2.py','publish.py',
     'update.py','serve_preview.py','compat_v2.py','monitor.py','intraday.py',
@@ -50,6 +50,8 @@ def stage():
     if current_hash!=bm['code_hash']:raise RuntimeError('计算或页面代码已修改，请重新构建并验收')
     if digest(read_json(ROOT/'config/inventory.json'))!=digest(read_json(path/'configuration.json').get('inventory')):
         raise RuntimeError('存量基准已修改，请重新构建并验收')
+    if digest(read_json(ROOT/'config/position.json'))!=digest(read_json(path/'configuration.json').get('position')):
+        raise RuntimeError('历史持有人口径已修改，请重新构建并验收')
     files=[]
     for src,dst in [('report.html','index.html'),('cycle.html','cycle.html'),('segments.html','segments.html')]:
         page=(path/src).read_text(encoding='utf8')
@@ -57,12 +59,14 @@ def stage():
         files.append(copy(path/src,DEST/dst))
     files.append(copy(path/'official_flow.csv',DEST/'data/official_flow.csv'))
     files.append(copy(path/'inventory.csv',DEST/'data/inventory.csv'))
+    files.append(copy(path/'position.csv',DEST/'data/position.csv'))
+    files.append(copy(ROOT/'config/position.json',DEST/'data/position-reference.json'))
     # The auxiliary ETF workflow publishes its own data independently.
     inventory={k:v for k,v in a['inventory'].items() if k not in {'series','history','components','provenance'}}
     public=dict(version=a['version'],build_id=a['build_id'],business_date=a['end'],built_at=a['built_at'],
         data_stage=a['exchange']['stage'],core_members=a['pools']['core15']['members'],
         latest=a['exchange']['latest'],w5=a['exchange']['w5'],unit='亿元；份额为原生份额',
-        valuation=a['exchange']['valuation'],identity='当日买卖主体未确认',inventory=inventory,
+        valuation=a['exchange']['valuation'],identity='当日买卖主体未确认',inventory=inventory,position=a['position'],
         source_urls={c:x['url'] for c,x in a['exchange']['instruments'].items()})
     write_json(DEST/'data/latest.json',public);files.append('tools/national-team-etf/data/latest.json')
     # 盘中采集器快照：低频随正式发布同步。实时行情由页面 JSONP 直连供应商，
@@ -127,6 +131,7 @@ def stage():
     files.append('apps/national-team-etf/.gitignore')
     files.append(copy(ROOT/'tests/site_release.test.cjs',REPO/'tests/nationalTeamEtf.test.cjs'))
     receipt=dict(build_id=a['build_id'],business_date=a['end'],version=a['version'],checked_at=now(),
+        position_date=a['position']['date'],position_version=a['position']['version'],
         official_net_yi=a['exchange']['latest']['net_estimate'],official_net5_yi=a['exchange']['w5']['net_estimate'],
         checks=len(acceptance['checks']),hash_format='sha256; UTF-8 text CRLF normalized to LF; gzip raw bytes',
         files={f:content_hash(REPO/f) for f in sorted(set(files))})

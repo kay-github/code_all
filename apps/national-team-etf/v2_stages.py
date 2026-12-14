@@ -207,6 +207,7 @@ def build(a, series, at=None):
             comparable=stage == 'postclose_provisional',
             note=inventory_note,
         ),
+        position=provisional_position(a, official_complete),
         flattened=dict(count=len(flat), members=flat,
                        near_count=len(near),
                        ratio_median=None if median is None else round(median, 6),
@@ -217,6 +218,16 @@ def build(a, series, at=None):
         identity='I0 当日买卖主体未确认',
         limitation='盘后值只反映 T 日收盘口径的通道变化，不能归属到国家队实名账户',
     )
+
+
+def provisional_position(analysis, complete):
+    pos = analysis.get('position') or {}
+    if pos.get('date') != analysis['end']:
+        return None
+    if complete and pos.get('complete'):
+        return {**{k:v for k,v in pos.items() if k!='series'}, 'provisional': True}
+    return dict(date=analysis['end'],provisional=True,complete=False,hits=pos.get('hits'),
+                reason=pos.get('reason') or '待交易所完整披露')
 
 
 def mark_superseded(summary, build_id):

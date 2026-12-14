@@ -519,7 +519,7 @@ def compute_signals(records, state, baseline, baseline15=None, business_date=Non
         if rel is not None:
             direction = 'support_clue' if rel > 0 else 'retreat_clue'
         rows.append(dict(code=code, name=r.get('name', ''), family=fam,
-                         price=r['price'], pct=r['pct'], index_pct=ip,
+                         vol_hand=r.get('vol_hand'), price=r['price'], pct=r['pct'], index_pct=ip,
                          relative=rel, relative_peer=rel_peer,
                          premium=r.get('premium_pct'), iopv=r.get('iopv'),
                          premium_delta_5m=prem_d5, premium_delta_15m=prem_d15,

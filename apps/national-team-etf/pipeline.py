@@ -240,13 +240,16 @@ def build(manifest_path=None):
             note='历史披露锚点，不代表当日全样本登记份额对账'))
     from v2_inventory import summarize as summarize_inventory
     inventory=summarize_inventory(series,calendar,end,actions,inventory_config,CORE)
-    config_hash=digest([registry,rules,actions,evidence,official,inventory_config])
+    position_config=read_json(CONFIG/'position.json')
+    config_hash=digest([registry,rules,actions,evidence,official,inventory_config,position_config])
     from v2_exchange import summarize as summarize_exchange
     exchange=summarize_exchange(raw['exchange'],series,calendar,end,actions,instrument,raw['exchange_history'])
     from v2_tracking import attach as attach_official_tracking
     attach_official_tracking(exchange,series,calendar,actions,rules)
     from v2_inventory import official_correction as summarize_official_correction
     inventory['official_correction']=summarize_official_correction(inventory,exchange,inventory_config,actions)
+    from v2_position import summarize as summarize_position
+    position=summarize_position(series,calendar,end,actions,inventory_config,exchange,position_config)
     code_hash=digest({p.name:__import__('hashlib').sha256(p.read_bytes()).hexdigest() for p in code_files()})
     build_id=now().replace(':','').replace('-','').replace('+','_')+'_'+digest([manifest,config_hash,code_hash])[:10]
     folder=DATA/'builds'/build_id
@@ -257,7 +260,7 @@ def build(manifest_path=None):
     analysis=dict(version=VERSION,rule_version=rules['version'],build_id=build_id,end=end,requested_end=manifest['end'],
         built_at=now(),raw_run=manifest['run_id'],method=ledger['method'],rules=rules,
         raw_manifest=str(manifest_path),
-        calendar=calendar,pools=pools,families=families,instruments=instruments,exchange=exchange,inventory=inventory,
+        calendar=calendar,pools=pools,families=families,instruments=instruments,exchange=exchange,inventory=inventory,position=position,
         discovery=dict(catalogue_complete=manifest['catalogue_complete'],catalogue_count=manifest['catalogue_count'],
             scanned=len(discovery_queue),requested=len(raw['discovery']),valid_current=sum(r['current'] for r in discovery_queue),
             queue=discovery_queue,scope='境内股票ETF候选，按当前目录识别；非历史时点全市场',
@@ -272,7 +275,7 @@ def build(manifest_path=None):
             '份额变化不能识别全部二级市场交易；身份未知不意味着没有行动',
             '净申赎金额为证券敞口估算；不输出国家队实际成本或已实现收益'])
     write_json(folder/'ledger.json.gz',ledger);write_json(folder/'analysis.json.gz',analysis)
-    configuration=dict(registry=registry,rules=rules,actions=actions,evidence=evidence,official_shares=dict(items=official),inventory=inventory_config)
+    configuration=dict(registry=registry,rules=rules,actions=actions,evidence=evidence,official_shares=dict(items=official),inventory=inventory_config,position=position_config)
     write_json(folder/'configuration.json',configuration)
     write_json(folder/'raw_manifest.json',manifest)
     write_json(folder/'manifest.json',dict(version=VERSION,build_id=build_id,raw_run=manifest['run_id'],
@@ -302,6 +305,11 @@ def build(manifest_path=None):
             for r in item['series']:
                 w.writerow([c,r['date'],r['previous_date'],r['shares'],r['previous_shares'],
                     r['share_change'],r['vwap'],r['net_estimate'],r['source_url'],r['fetched_at'],build_id])
+    with (folder/'position.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        keys=['date','hits','triggered','in_window','change_yi','pulse_units','neutral_units']
+        writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(position.get('series',[]))
     with (folder/'inventory.csv').open('w',newline='',encoding='utf-8-sig') as f:
         w=csv.writer(f);w.writerow(['date','reference_date','price_date','cycle_anchor_date','baseline_units','current_total_units',
             'cycle_start_units','cycle_net_added_units','current_constant_price_yi','cycle_net_added_constant_price_yi','complete',

@@ -58,7 +58,29 @@ FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productT
 <h1 id="productTitle">正式数据 <time class="focus-date mono" datetime="__END__">__END__</time></h1>
 <span id="builtTime"></span>
 </div>
-<div class="focus-grid overview-grid">
+<div id="positionPreview" class="pos-preview" hidden></div>
+<div class="focus-grid pos-grid" id="positions">
+<section class="focus-card" aria-labelledby="posTitle">
+<div class="focus-card-head"><h2 id="posTitle">本轮持仓推算</h2><a href="#inventory" class="focus-more" id="posLink">9·24 走势 ↓</a></div>
+<div class="pos-kpis" id="posKpis"></div>
+<p class="note pos-scope">上轮汇金两家主体披露持仓折合 10 份 · 本轮资金身份未知</p>
+<div class="pos-legend"><span id="posStart">中性持仓</span><span>累计放量净增</span><small id="posWindow"></small></div>
+<div class="dashboard-chart" id="posChart" role="slider" aria-label="本轮中性估算和放量净增，左右键切换交易日" aria-valuemin="1" tabindex="0"></div>
+<div class="trend-reader" id="posReader"><button type="button" id="posPrev" aria-label="前一天持仓估算">‹</button><output id="posDay"></output><button type="button" id="posNext" aria-label="后一天持仓估算">›</button></div>
+<p id="posWarning" class="note" role="status"></p>
+<details><summary>估算方法、取值范围与逐日数据</summary><div class="pos-method" id="posMethod"></div>
+<p class="note"><a href="/tools/national-team-etf/data/position.csv" download>逐日推算 CSV</a>　<a href="/tools/national-team-etf/data/position-reference.json" download>四期基准及报告来源</a></p></details>
+</section>
+<section class="focus-card" id="posMix" aria-labelledby="posMixTitle">
+<div class="focus-card-head"><h2 id="posMixTitle">持仓类型</h2><span class="note">恒价权重 · 指数</span></div>
+<div class="pos-switch" role="group" aria-label="指数结构口径">
+<button id="posNeutral" aria-pressed="true">中性持仓</button><button id="posPulse" aria-pressed="false">放量净增</button><button id="posReference" aria-pressed="false">上轮披露</button><button id="posChannel" aria-pressed="false">全部通道</button>
+</div>
+<div id="posBreakdown" aria-live="polite"></div>
+<p class="note" id="posBasis"></p>
+<details><summary>所选口径包含哪些 ETF</summary><div class="pos-members" id="posMembers"></div></details>
+</section>
+</div><div class="focus-grid overview-grid">
 <section id="inventory" class="focus-card" aria-labelledby="inventoryTitle">
 <div class="focus-card-head"><h2 id="inventoryTitle">核心 15 只 ETF 存量</h2><span class="note">恒价折算 · 份</span></div>
 <div class="inventory-dual" id="inventoryDual" aria-label="标准刻度与正式修正刻度"></div>
@@ -573,12 +595,42 @@ header.product-header{gap:12px}
 .market-flow-kpis .kpi{background:var(--inset)}
 .market-flow-kpis .note{margin-top:4px}
 @media(max-width:760px){.market-flow-kpis{grid-template-columns:1fr}}
+
+.pos-grid{grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);margin-bottom:16px}
+.pos-kpis{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:8px}
+.pos-kpis>div{border-radius:12px;background:var(--inset);padding:12px;min-width:0}
+.pos-kpis>div:first-child{color:var(--accent);background:var(--accent-soft)}
+.pos-kpis span,.pos-kpis small,.pos-legend small,.pos-members{color:var(--muted);font-size:12px}
+.pos-kpis strong{display:block;font-size:clamp(25px,2.8vw,36px);line-height:1.3;letter-spacing:-.04em}
+.pos-kpis strong small{margin-left:3px;font-weight:500;color:inherit}
+.pos-scope,#posBasis,#posWarning,.pos-method{font-size:12px;line-height:1.65;margin:9px 0}
+.pos-legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;margin:14px 0 0}
+.pos-legend span:before{content:"";display:inline-block;width:14px;height:3px;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:5px}
+.pos-legend span+span:before{background:var(--amber)}
+.pos-legend small{margin-left:auto}
+#posChart .pulse-path{stroke:var(--amber);stroke-width:2.1;fill:none}
+#posWarning:empty{display:none}
+.pos-switch{display:grid;grid-template-columns:repeat(4,1fr);background:var(--inset);gap:2px;padding:3px;border-radius:10px}
+.pos-switch button{padding:4px 0;background:none;border:none;color:var(--muted);font-size:13px;min-height:38px;white-space:nowrap;cursor:pointer}
+.pos-switch button[aria-pressed=true]{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:var(--shadow-sm);border-radius:8px}
+.pos-line{display:grid;grid-template-columns:minmax(76px,1.2fr) 1fr .86fr 1fr;align-items:center;gap:3px 6px;padding:9px 0;text-align:right;font-size:13px}
+.pos-line:first-child{color:var(--muted);font-size:12px;padding-bottom:4px}
+.pos-line span:first-child{text-align:left}
+.pos-line b{font-size:15px}
+.pos-line i{display:block;grid-column:1/-1;background:var(--inset);height:5px;border-radius:8px;overflow:hidden}
+.pos-line i:before{content:"";display:block;width:var(--w);height:100%;background:var(--accent);border-radius:8px}
+.pos-line i.neg:before{background:var(--green)}
+.pos-preview{margin-bottom:12px;padding:10px 14px;background:var(--accent-soft);border-radius:12px;font-size:13px;overflow-wrap:anywhere}
+.pos-members p{margin:8px 0}
+@media(max-width:900px){.pos-grid{grid-template-columns:minmax(0,1fr)}.pos-switch button{min-height:44px}}
+@media(max-width:520px){.pos-kpis{gap:5px}.pos-kpis>div{padding:9px 7px}.pos-kpis strong{font-size:clamp(22px,6.8vw,30px)}.pos-kpis small{font-size:11px}.pos-legend{gap:4px 8px}.pos-legend small{margin-left:0}.pos-switch button,.pos-line{font-size:12px}.pos-line b{font-size:14px}#posDay{font-size:12px}.pos-kpis strong small{margin-left:1px}}
+@media(max-width:359px){.pos-line{gap:4px;grid-template-columns:76px 1fr 1fr 1fr}.pos-kpis small,.pos-kpis span{font-size:10px}.pos-kpis>div{padding:8px 5px}.pos-switch button{font-size:11px}}
 </style></head><body>
 <button id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
 <header class="product-header">
 <a class="product-brand" href="/gjd/"><span class="product-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 15v-4m6 4V5m6 10V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>国家队 ETF 追踪</a>
 <nav aria-label="ETF 追踪导航">
-<a href="#focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-6 4 4 6-8"/></svg>份额</a>
+<a href="#focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 14l5-6 4 4 6-8"/></svg>持仓</a>
 <a href="#focusMovers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h3v7zM11 20V4h3v16zM18 20V9h3v11z"/></svg>贡献</a>
 <a href="#stages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 14h5"/></svg>数据明细</a>
 <a href="/gjd/cycle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>历史复盘</a>
@@ -592,7 +644,7 @@ __FOCUS_BLOCK__
 <section id="intraday"><h2>盘中观察</h2>
 <details><summary>行情与通道线索</summary>
 <div class="statusline"><span class="pill" id="intradayStage">等待行情</span><span class="intraday-meta" id="intradayStatus"></span></div>
-<div class="kpis" id="intradayKpis"></div>
+<div class="kpis" id="intradayKpis"></div><p id="positionLive" class="note"></p>
 <div class="scroll"><table><thead><tr><th>ETF / 家族</th><th>现价</th><th>涨跌%</th><th>相对指数</th><th>折溢价%</th><th>通道线索</th><th>反向证据</th></tr></thead><tbody id="intradayRows"></tbody></table></div>
 <p class="note">行情约每 60 秒刷新。盘中只观察价格与成交线索，买卖主体未知。<a href="/tools/national-team-etf/segments.html">查看分段成交与放量</a></p>
 <details><summary>云端留档与事件</summary><p class="note" id="intradayEvents"></p></details></details></section>
@@ -923,7 +975,86 @@ for(const [key,button] of Object.entries(periods)){
   drawInventoryTrend();
  });
 }
-function drawDashboardCharts(){drawFlowTrend();drawInventoryTrend();}
+const P=D.position,ocNow=I?.official_correction?.latest;
+const posOK=P?.complete&&P.date===D.end&&of?.complete&&of.date===D.end&&of.valid_members===15&&ocNow?.complete&&ocNow.date===D.end
+ &&P.series?.at(-1)?.date===D.end&&Math.abs(P.channel_yi-ocNow.value_yi)<1e-6;
+const posButtons={neutral:'posNeutral',pulse:'posPulse',reference:'posReference',channel:'posChannel'};
+function positionMix(key){
+ if(!posOK)return;
+ for(const [name,id] of Object.entries(posButtons))$(id).setAttribute('aria-pressed',name===key?'true':'false');
+ const rows=P.groups[key],target=$('posBreakdown');
+ const expected={neutral:P.neutral_yi,pulse:P.pulse_yi,reference:P.reference_yi,channel:P.channel_yi}[key];
+ const active=key==='neutral'||key==='pulse';
+ const ratios=expected>0;
+ const pct=v=>Number.isFinite(v)?(100*v).toFixed(2)+'%':'—';
+ const reference=new Map(P.groups.reference.map(r=>[r.name,r.ratio]));
+ if(!rows?.length||!rows.every(r=>Number.isFinite(r.value_yi)&&(!ratios||Number.isFinite(r.ratio)))||
+     Math.abs(rows.reduce((s,r)=>s+r.value_yi,0)-expected)>1e-6){
+   target.textContent='指数分类未齐，暂停显示。';$('posMembers').innerHTML='';$('posBasis').textContent='';return;
+ }
+ const head=active?'较上轮¹':'折合份';
+ const line=(r)=>{
+   const diff=reference.get(r.name);
+   const last=active?(ratios&&Number.isFinite(diff)?num((r.ratio-diff)*100,1):'—'):ip(r.value_yi*10/expected);
+   const label=key==='pulse'?num(r.value_yi,0):r.value_yi.toLocaleString('zh-CN',{maximumFractionDigits:0});
+   const w=ratios?Math.min(100,Math.abs(r.ratio)*100):0;
+   return `<div class="pos-line mono"><span>${esc(r.name)}</span><b>${ratios?pct(r.ratio):'—'}</b><span>${label}</span><span>${last}</span><i aria-hidden="true" style="--w:${w}%" class="${r.value_yi<0?'neg':''}"></i></div>`;
+ };
+ target.innerHTML=`<div class="pos-line"><span>指数</span><span>${key==='pulse'?'净贡献':'占比'}</span><span>折算亿</span><span>${head}</span></div>`+rows.map(line).join('');
+ const basis={neutral:'10 只中性估算，按同一组历史日期扣除各指数其他持有人的规模。',pulse:'10 只放量窗口的净贡献，包含净赎回，可能为负或超过 100%。',reference:'2025 年末两家汇金在 10 只 ETF 中的直接署名持仓。',channel:'15 只 ETF 全部持有人的交易所存量，创业板和创业板 50 分列。'}[key];
+ $('posBasis').textContent=`${basis}合计 ${ip(expected)} 亿元。`+(active?'¹ 与上轮披露权重相差的百分点。':'')+(ratios?'':'合计非正，暂不计算占比。');
+ const codes=key==='channel'?I.members:P.members;
+ $('posMembers').innerHTML=rows.map(r=>`<p><b>${esc(r.name)}</b>　${codes.filter(c=>D.instruments[c]?.family===r.name).map(c=>esc(c+' '+D.instruments[c].name)).join('、')}</p>`).join('');
+}
+function renderPosition(){
+ if(!posOK){
+  $('posKpis').textContent='正式份额或基准未齐，暂停推算。';$('posReader').hidden=true;
+  $('posBasis').textContent='等待同日完整数据，缺失不填零。';
+  return;
+ }
+ const metric=(label,n,detail)=>`<div><span>${label}</span><strong class="mono">${ip(n)}<small>份</small></strong><small>${detail}</small></div>`;
+ $('posLink').textContent=`15 只通道 ${ip(ocNow.units)} 份 · 9·24 ↓`;
+ const prev=P.series.at(-2)?.neutral_units;
+ $('posKpis').innerHTML=metric('中性持仓',P.neutral_units,Number.isFinite(prev)?'较前日 '+num(P.neutral_units-prev,2):'10 只估算')
+   +metric('放量净增',P.pulse_units,`${P.trigger_days} 次放量`)
+   +metric('宽松情景',P.relaxed_units,'上年末底量');
+ const first=P.series.find(r=>Number.isFinite(r.neutral_units));
+ if(first)$('posStart').textContent='中性自 '+first.date.slice(5);
+ $('posWindow').textContent=`当日 ${P.hits.length}/10 放量`+(P.triggered?' · 已触发':P.in_window?' · 昨日延续':'');
+ $('posWarning').textContent=P.warnings.join('。')||`最近触发 ${P.last_trigger??'暂无'} · ${P.window_days} 个窗口日中 ${P.estimated_days} 日含历史反推。`;
+ $('posMethod').innerHTML=`<p>以 ${esc(P.reference_date)} 汇金投资和汇金资管两家在 10 只 ETF 的直接署名份额作基准，按 ${esc(P.price_date)} 价格折合 ${ip(P.reference_yi)} 亿元。下方 15 只通道以全部持有人为基准，两种刻度不能加减。</p>
+ <p><b>中性持仓</b>　从 10 只交易所存量中扣除历史其他持有人规模的中位数 ${ip(P.background_yi)} 亿元。以组合居中的两期分别计算各指数，负估算按零处理。完整交易所数据起始日前留空。</p>
+ <p><b>放量净增</b>　从 ${esc(P.anchor_date)} 收盘起，至少 ${P.rule.minimum} 只成交量达到各自前 ${P.rule.volume_days} 日中位数的 ${P.rule.multiple} 倍，累计当日和下一交易日的净变化，重叠只计一次。只看放量当日为 ${ip(P.direct_units)} 份。深市自 ${esc(P.source_start.szse)}、沪市自 ${esc(P.source_start.sse)} 留存份额，首个完整相邻日对起使用交易所差分，此前按换手率反推。</p>
+ <p><b>宽松情景</b>　假定其他持有人维持 2025 年末的底量。若再将样本扩至 15 只并保留相同的上轮汇金分母，估算为 ${ip(P.expanded_units)} 份。其他资金和场内换手都可能影响结果。</p>
+ <p>沿用不同历史底量所得结果如下。属于假设敏感性，不能解释为置信区间。</p>
+ <table><thead><tr><th>参考期</th><th>其他持有人 / 亿</th><th>本轮 / 份</th></tr></thead><tbody>${P.history.map(r=>`<tr><td>${esc(r.date)}</td><td>${ip(r.other_yi)}</td><td>${ip(r.scenario_units)}</td></tr>`).join('')}</tbody></table>`;
+ for(const [key,id] of Object.entries(posButtons))$(id).onclick=()=>positionMix(key);
+ positionMix('neutral');
+}
+function drawPosition(){
+ if(!posOK)return;
+ const el=$('posChart'),rows=P.series,dates=rows.map(r=>r.date);
+ const values=rows.flatMap(r=>[r.neutral_units,r.pulse_units]).filter(Number.isFinite);
+ const lo=Math.floor(Math.min(0,...values)),hi=Math.ceil(Math.max(1,...values));
+ const step=Math.max(1,Math.ceil((hi-lo)/5)),frame=chartFrame(el,dates,lo,lo+Math.ceil((hi-lo)/step)*step,step);
+ const {x,y,top,bottom}=frame;
+ function curve(key,style){
+  let path='',pen=false;
+  rows.forEach((r,i)=>{const v=r[key];if(Number.isFinite(v)){path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true;}else pen=false;});
+  return `<path class="${style}" d="${path}"/>`;
+ }
+ const paths=curve('pulse_units','pulse-path')+curve('neutral_units','trend-line');
+ dayPicker(el,dates,$('posPrev'),$('posNext'),p=>(p-x(0))/(x(1)-x(0)),j=>{
+  const r=rows[j],cx=x(j);
+  const dot=(v,col)=>Number.isFinite(v)?`<circle cx="${cx}" cy="${y(v)}" r="4" fill="var(--${col})"/>`:'';
+  frame.draw('本轮中性持仓与放量净增，单位为份',paths+`<line x1="${cx}" x2="${cx}" y1="${top}" y2="${bottom}" class="trend-reference"/>`+dot(r.neutral_units,'accent')+dot(r.pulse_units,'amber'));
+  const text=`${r.date.slice(5)}　中性 ${ip(r.neutral_units)}　净增 ${ip(r.pulse_units)} 份`;
+  $('posDay').textContent=text+(r.triggered?' · 放量':r.in_window?' · 次日':'');
+  return text;
+ });
+}
+renderPosition();
+function drawDashboardCharts(){drawFlowTrend();drawInventoryTrend();drawPosition();}
 drawDashboardCharts();
 window.addEventListener('resize',drawDashboardCharts);
 
@@ -1149,6 +1280,16 @@ window.StageCards=(function(){
         ['官方份额覆盖',(o.coverage??0)+'/'+(o.expected??15)],
       ];
     }
+    const position=x.position;
+    if(position?.date===x.business_date && x.pending_review && !x.superseded_by && x.business_date>D.end){
+      const ready=position.complete&&o.complete&&primary==='official'&&Number.isFinite(position.neutral_units)&&Number.isFinite(position.pulse_units);
+      const trial=ready?`中性 ${ip(position.neutral_units)} 份 · 放量净增 ${ip(position.pulse_units)} 份`:
+       (position.hits?`${position.hits.length}/10 只放量 · 份额待齐`:'份额待齐');
+      const banner=$('positionPreview');
+      if(banner){banner.hidden=false;banner.textContent=`${x.business_date} 盘后试算　${trial}，待次晨复核。下方沿用正式数据。`;}
+      rows.push(['盘后试算 · 未定稿',trial]);
+      if(ready && position.groups?.neutral)rows.push(['试算结构',position.groups.neutral.map(r=>r.name+' '+(Number.isFinite(r.ratio)?(r.ratio*100).toFixed(1)+'%':'—')).join(' · ')]);
+    }
     const diagnostics=[
       ['口径',primary==='vendor'?'供应商换手率反推':'交易所正式份额差分'],
       ['生成时间',x.generated_at||'—'],
@@ -1196,7 +1337,7 @@ window.StageCards=(function(){
     const v=window['v_'+sym];if(typeof v!=='string')return null;
     const f=v.split('~');if(f.length<40)return null;
     const g=i=>{const x=parseFloat(f[i]);return isFinite(x)?x:null;};
-    return {price:g(3),pct:g(32),premium:f.length>77?g(77):null,qt:f[30]||''};
+    return {vol:g(6),price:g(3),pct:g(32),premium:f.length>77?g(77):null,qt:f[30]||''};
   }
   function qtDate(s){return s&&s.length>=14?`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)} ${s.slice(8,10)}:${s.slice(10,12)}:${s.slice(12,14)}`:'—';}
   function fetchLive(){
@@ -1215,7 +1356,7 @@ window.StageCards=(function(){
     const rows=CORE.map(c=>{
       const r=parseVar(symOf(c));if(!r)return null;
       const fam=famOf(c),ip=(idxPct[fam]===undefined?null:idxPct[fam]);
-      return {code:c,name:nameOf(c),family:fam,price:r.price,pct:r.pct,
+      return {code:c,name:nameOf(c),family:fam,vol:r.vol,price:r.price,pct:r.pct,
         relative:(r.pct!==null&&ip!==null)?r.pct-ip:null,premium:r.premium,qt:r.qt};
     }).filter(Boolean);
     const keyTime=rows.length?rows.map(r=>r.qt).sort().pop():'';
@@ -1237,6 +1378,17 @@ window.StageCards=(function(){
       ['观察方向',rows.length?leader:'—'],
       ['同步广度',rows.length?(breadth*100).toFixed(0)+'%':'—'],
     ].map(([a,b])=>`<div class="kpi"><div class="label">${esc(a)}</div><div class="value" style="font-size:20px">${esc(b)}</div></div>`).join('');
+    const previous=new Date(now);
+    do{previous.setDate(previous.getDate()-1);}while(previous.getDay()===0||previous.getDay()===6);
+    const prior=`${previous.getFullYear()}-${String(previous.getMonth()+1).padStart(2,'0')}-${String(previous.getDate()).padStart(2,'0')}`;
+    const core=rows.filter(r=>P?.members?.includes(r.code)&&P.volume_baseline?.[r.code]>0&&Number.isFinite(r.vol)&&r.vol>0
+      &&Math.abs(now-new Date(qtDate(r.qt).replace(' ','T')))<180000);
+    const hit=core.filter(r=>r.vol>=P.volume_baseline[r.code]*P.rule.multiple);
+    const hhmm=now.getHours()*100+now.getMinutes();
+    const inSession=(hhmm>=930&&hhmm<=1130)||(hhmm>=1300&&hhmm<1500);
+    $('positionLive').textContent=liveOK&&!stale&&inSession&&posOK&&prior===D.end&&core.length===P.members.length
+      ?`盘中已达全天放量门槛 ${hit.length}/10 只 · ${[...new Set(hit.map(r=>r.family))].join('、')||'暂无'}。仅为成交量线索，份额待盘后。`
+      :'盘中放量仅在交易时段、基准和十只行情均齐全时显示。';
     $('intradayRows').innerHTML=rows.map(r=>{
       const ch=[];if(r.relative!==null&&Math.abs(r.relative)>=0.15)ch.push(r.relative>0?'相对指数偏强':'相对指数偏弱');
       if(r.premium!==null&&Math.abs(r.premium)>=0.25)ch.push('折溢价偏离');

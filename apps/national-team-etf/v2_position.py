@@ -1,0 +1,200 @@
+"""Anonymous ETF scenarios. The historical sample and reference are frozen together."""
+from __future__ import annotations
+
+import math
+from collections import defaultdict
+from statistics import median
+
+from v2_inventory import convert_units
+
+
+def summarize(series, calendar, end, actions, inventory, exchange, config):
+    """No cross-source differences, no forward fill, never use tomorrow's observations."""
+    sample = config['sample']
+    members = sorted(inventory['items'])
+    dates = config['dates']
+    ref = config['reference_date']
+    anchor = config['cycle_anchor_date']
+    price_day = config['price_date']
+    if (len(sample) != len(set(sample)) or len(sample) != 10 or len(members) != 15
+            or set(sample) != set(config['reports']) or set(config['groups']) != set(members)
+            or set(config['extended_total']) != set(members) - set(sample)
+            or config['inventory_version'] != inventory['version']
+            or any(inventory[k] != config[k] for k in ('reference_date','cycle_anchor_date','price_date'))
+            or len(dates) != 4 or dates != sorted(set(dates)) or dates[-1] != ref):
+        raise ValueError('持仓情景与固定样本、基准或版本不一致')
+    prices = {c: float(inventory['items'][c]['fixed_price']) for c in members}
+    names = config['groups']
+    def amount(c, shares, d):
+        q = float(shares)
+        if not math.isfinite(q) or q <= 0:
+            raise ValueError('无效份额 '+c+' '+d)
+        return convert_units(c,q,d,price_day,actions)*prices[c]/1e8
+
+    def grouped(mapping):
+        result = defaultdict(float)
+        for c,v in mapping.items():
+            result[names[c]] += v
+        return dict(result)
+
+    def composition(values):
+        total = sum(values.values())
+        return [dict(name=k, value_yi=v, ratio=v/total if total>0 else None)
+                for k,v in sorted(values.items(),key=lambda item:-item[1])]
+
+    other = {}
+    history = []
+    for date in dates:
+        reports = {c:config['reports'][c][date] for c in sample}
+        if any(not 0 < r['visible'] <= r['total'] or not r['source'] for r in reports.values()):
+            raise ValueError('持有人披露记录不完整 '+date)
+        visible = {c:amount(c,r['visible'],date) for c,r in reports.items()}
+        other[date] = grouped({c:amount(c,r['total'],date)-visible[c] for c,r in reports.items()})
+        history.append(dict(date=date,other_yi=sum(other[date].values()),visible_yi=sum(visible.values())))
+    base = history[-1]['visible_yi']
+    # Use the same two middle portfolio dates across all groups so the rows add up.
+    order = sorted(dates,key=lambda d:sum(other[d].values()))
+    middle = order[1:3]
+    background = {g:sum(other[d][g] for d in middle)/2 for g in other[ref]}
+    n = config['volume_days']
+    multiple = config['multiple']
+    minimum = config['minimum']
+    info = dict(version=config['version'],date=end,identity=config['identity'],members=sample,
+                reference_date=ref,reference_yi=base,price_date=price_day,anchor_date=anchor,
+                history=history,background_dates=middle,background_yi=sum(background.values()),
+                rule=dict(volume_days=n,multiple=multiple,minimum=minimum,following_days=1),
+                source_start=config['source_start'])
+    pending = dict(info,complete=False,reason='缺少完整数据',series=[])
+    if end < price_day or anchor not in calendar or end not in calendar or calendar.index(anchor)<n-1:
+        return dict(pending,reason='缺少本轮锚点或成交量历史')
+    days = calendar[:calendar.index(end)+1]
+    raw = {c:{r['date']:r for r in series.get(c,[])} for c in sample}
+    official = {c:{r['date']:r for r in exchange['instruments'].get(c,{}).get('series',[])}
+                for c in members}
+    start = {c:config['source_start']['szse' if c.startswith('1') else 'sse'] for c in members}
+
+    def stock(day, codes):
+        if any(day not in official[c] or official[c][day].get('share_action_quarantined')
+               or not official[c][day].get('shares') for c in codes):
+            return None
+        return {c:amount(c,official[c][day]['shares'],day) for c in codes}
+
+    def scenario(funds):
+        gross = grouped({c:funds[c] for c in sample})
+        # Censor negative group estimates, record censored groups separately.
+        return {k:max(v-background[k],0.) for k,v in gross.items()}
+
+    def volume(c,d):
+        row = raw[c].get(d,{})
+        v = row.get('vol_hand')
+        if (not v or v<=0 or not math.isfinite(v)
+                or 'unregistered_share_action_quarantined' in row.get('flags',[])):
+            raise ValueError('成交量缺失或份额行动未核验 '+c+' '+d)
+        return convert_units(c,v,d,price_day,actions)
+
+    def pair(c,previous,d):
+        # Freeze the first usable official pair. A subsequent archive hole is a failure.
+        if previous >= start[c]:
+            a,b = official[c].get(previous),official[c].get(d)
+            if (not a or not b or a.get('share_action_quarantined') or b.get('share_action_quarantined')
+                    or b.get('previous_date') != previous or b.get('share_change') is None):
+                raise ValueError('缺少相邻交易所份额 '+c+' '+d)
+        else:
+            a,b = raw[c][previous],raw[c][d]
+            if any(r.get('share_source')!='vendor_turnover_estimate' for r in (a,b)):
+                raise ValueError('历史份额来源不匹配 '+c+' '+d)
+        return amount(c,b['shares'],d)-amount(c,a['shares'],previous)
+
+    scale = 10/base
+    flows = dict.fromkeys(sample,0.)
+    direct = 0.
+    triggers = covered = mixed = 0
+    last_trigger = None
+    points = []
+    try:
+        for j in range(days.index(anchor)+1,len(days)):
+            d = days[j]
+            previous = days[j-1]
+            hits = [c for c in sample if volume(c,d) >= multiple*median(
+                volume(c,t) for t in days[j-n:j])]
+            fired = len(hits)>=minimum
+            event = fired or last_trigger == previous
+            if fired:
+                triggers += 1
+                last_trigger = d
+            if d == end:
+                pending.update(hits=hits,triggered=fired,in_window=event,last_trigger=last_trigger)
+            delta = 0.
+            if event:
+                for c in sample:
+                    value = pair(c,previous,d)
+                    flows[c] += value
+                    delta += value
+                if fired:
+                    direct += delta
+                covered += 1
+                mixed += int(any(previous<start[c] for c in sample))
+            values = stock(d,members)
+            neutral = sum(scenario(values).values())*scale if values else None
+            points.append(dict(date=d,hits=len(hits),triggered=fired,in_window=event,change_yi=delta if event else None,
+                               pulse_units=sum(flows.values())*scale,neutral_units=neutral))
+        if not points or not values or not exchange['latest'].get('complete') or exchange['latest'].get('date')!=end:
+            return dict(pending,reason='当日 15 只交易所份额未齐，仅观察放量信号')
+        if any(t['neutral_units'] is None and t['date']>=max(start.values()) for t in points):
+            return dict(pending,reason='交易所存量历史有缺口')
+    except ValueError as exc:
+        return dict(pending,reason=str(exc))
+    components = scenario(values)
+    gross = grouped({c:values[c] for c in sample})
+    total = sum(gross.values())
+    neutral = sum(components.values())
+    for row in history:
+        row['scenario_units'] = max(0.,total-row['other_yi'])*scale
+    extra = sum(amount(c,v,ref) for c,v in config['extended_total'].items())
+    broad = max(0.,sum(values.values())-history[-1]['other_yi']-extra)*scale
+    pulse = sum(flows.values())
+    warnings = []
+    if any(gross[g]<background[g] for g in gross):
+        warnings.append('部分指数的历史其他持有人规模高于当前总量，已按零估算并标记')
+    if abs(neutral-pulse)*scale>=1:
+        warnings.append('放量净增与中性存量相差至少 1 份，请复核底仓与窗口外变化')
+    if points[-1]['triggered']:
+        warnings.append('今日触发放量，下一交易日的份额尚未计入')
+    # Today's final close becomes tomorrow's full-day benchmark. Only compare
+    # unadjusted quantities after converting all 20 bars to the end day's unit.
+    baseline = {c:median(convert_units(c,volume(c,d),price_day,end,actions) for d in days[-n:])
+                for c in sample}
+    return dict(info,complete=True,volume_baseline=baseline,neutral_units=neutral*scale,neutral_yi=neutral,
+                pulse_units=pulse*scale,pulse_yi=pulse,direct_units=direct*scale,
+                relaxed_units=history[-1]['scenario_units'],expanded_units=broad,
+                low_units=min(r['scenario_units'] for r in history),
+                high_units=max(r['scenario_units'] for r in history),
+                channel_yi=sum(values.values()),trigger_days=triggers,window_days=covered,
+                estimated_days=mixed,last_trigger=last_trigger,triggered=fired,in_window=event,
+                hits=hits,warnings=warnings,series=points,
+                groups=dict(neutral=composition(components),pulse=composition(grouped(flows)),
+                            reference=composition(grouped(visible)),channel=composition(grouped(values))))
+
+
+def intraday_signal(position, record):
+    """Only a full-session volume threshold. A single frame cannot certify flows."""
+    from datetime import date, timedelta
+    day = record['business_date']
+    previous = date.fromisoformat(day)-timedelta(days=1)
+    while previous.weekday() >= 5:
+        previous -= timedelta(days=1)
+    pending = dict(complete=False,date=day,note='基线、交易日或行情不完整，不作放量判断')
+    if (record.get('freshness')!='fresh' or record.get('out_of_session') or
+            not position.get('complete') or position.get('date')!=previous.isoformat()):
+        return pending
+    members = position['members']
+    basis = position.get('volume_baseline',{})
+    quotes = {r['code']:r for r in record['rows'] if r.get('data_status')=='ok'}
+    if len(members)!=10 or any(not basis.get(c) or not (quotes.get(c) or {}).get('vol_hand')
+                               or quotes[c]['vol_hand'] <= 0 for c in members):
+        return pending
+    rule = position['rule']
+    hits = [c for c in members if quotes[c]['vol_hand']>=basis[c]*rule['multiple']]
+    return dict(complete=True,date=day,base_date=previous.isoformat(),hits=hits,
+                triggered=len(hits)>=rule['minimum'],groups=sorted({quotes[c]['family'] for c in hits}),
+                note=f'累计成交量达到全天放量门槛 {len(hits)}/10 只，份额待盘后')

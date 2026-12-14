@@ -1,8 +1,8 @@
 {
   "version": "2.2.0",
-  "build_id": "20261212T103758_0800_fa909c97b9",
+  "build_id": "20261214T174645_0800_dddc369acf",
   "business_date": "2026-12-11",
-  "built_at": "2026-12-12T10:37:58+08:00",
+  "built_at": "2026-12-14T17:46:45+08:00",
   "data_stage": "次晨复核",
   "core_members": [
     "159338",
@@ -848,6 +848,1150 @@
         "正式份额只覆盖近期披露日，不能回填到历史起点",
         "正式披露时点与供应商反推口径不同；两值差额不是误差修正，也不是现金流入",
         "正式数据未齐的日期留空，不插值、不补0"
+      ]
+    }
+  },
+  "position": {
+    "version": "1.0",
+    "date": "2026-12-11",
+    "identity": "I2 上轮可见的中央汇金投资及中央汇金资产管理两主体直接持有，未合并资管计划。I0 本轮身份未确认",
+    "members": [
+      "510300",
+      "510310",
+      "510330",
+      "159919",
+      "510050",
+      "510500",
+      "512100",
+      "159845",
+      "159915",
+      "588080"
+    ],
+    "reference_date": "2025-12-31",
+    "reference_yi": 12490.77020792688,
+    "price_date": "2026-11-13",
+    "anchor_date": "2026-07-15",
+    "history": [
+      {
+        "date": "2024-06-30",
+        "other_yi": 4181.303047324283,
+        "visible_yi": 6528.11507543395,
+        "scenario_units": 5.178687723498133
+      },
+      {
+        "date": "2024-12-31",
+        "other_yi": 4728.71812827982,
+        "visible_yi": 10226.85679327928,
+        "scenario_units": 4.740432058040341
+      },
+      {
+        "date": "2025-06-30",
+        "other_yi": 3626.0231756185003,
+        "visible_yi": 12490.77020792688,
+        "scenario_units": 5.623239870773561
+      },
+      {
+        "date": "2025-12-31",
+        "other_yi": 2918.32849320053,
+        "visible_yi": 12490.77020792688,
+        "scenario_units": 6.189813965595074
+      }
+    ],
+    "background_dates": [
+      "2025-06-30",
+      "2024-06-30"
+    ],
+    "background_yi": 3903.6631114713914,
+    "rule": {
+      "volume_days": 20,
+      "multiple": 1.5,
+      "minimum": 5,
+      "following_days": 1
+    },
+    "source_start": {
+      "szse": "2026-10-26",
+      "sse": "2026-11-02"
+    },
+    "complete": true,
+    "volume_baseline": {
+      "510300": 18456504.5,
+      "510310": 5503569.0,
+      "510330": 1569133.0,
+      "159919": 1859144.0,
+      "510050": 8417894.5,
+      "510500": 6211955.0,
+      "512100": 24367425.0,
+      "159845": 7800294.0,
+      "159915": 59183462.0,
+      "588080": 37853642.0
+    },
+    "neutral_units": 5.400963797135848,
+    "neutral_yi": 6746.219769135609,
+    "pulse_units": 5.3020289208003595,
+    "pulse_yi": 6622.642488549985,
+    "direct_units": 4.728479844185215,
+    "relaxed_units": 6.189813965595074,
+    "expanded_units": 6.575939241560593,
+    "low_units": 4.740432058040341,
+    "high_units": 6.189813965595074,
+    "channel_yi": 13200.301824763004,
+    "trigger_days": 19,
+    "window_days": 30,
+    "estimated_days": 17,
+    "last_trigger": "2026-12-04",
+    "triggered": false,
+    "in_window": false,
+    "hits": [],
+    "warnings": [],
+    "series": [
+      {
+        "date": "2026-07-16",
+        "hits": 4,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.0,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-17",
+        "hits": 10,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 213.27929492171182,
+        "pulse_units": 0.17074951453863166,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-20",
+        "hits": 8,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 254.9193935861815,
+        "pulse_units": 0.3748357232693029,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-21",
+        "hits": 7,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 53.33001996675959,
+        "pulse_units": 0.41753126492046183,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-22",
+        "hits": 4,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": -113.76709576840808,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-23",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-24",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-27",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-28",
+        "hits": 2,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-29",
+        "hits": 2,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-30",
+        "hits": 2,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-07-31",
+        "hits": 4,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-03",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-04",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-05",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-06",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-07",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-10",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-11",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-12",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-13",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-14",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-17",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-18",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-19",
+        "hits": 3,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-20",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-21",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-24",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-25",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-26",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-27",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-28",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-08-31",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-01",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-02",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-03",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-04",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-07",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-08",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-09",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-10",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-11",
+        "hits": 3,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-14",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-15",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-16",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-17",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-18",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-21",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-22",
+        "hits": 3,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-23",
+        "hits": 2,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-24",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-28",
+        "hits": 3,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-29",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-09-30",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-08",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.32645033566262516,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-09",
+        "hits": 9,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 71.80475791318823,
+        "pulse_units": 0.38393658888632115,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-12",
+        "hits": 0,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 31.8695223989008,
+        "pulse_units": 0.4094510462563525,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-13",
+        "hits": 4,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.4094510462563525,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-14",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.4094510462563525,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-15",
+        "hits": 7,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 242.69824679833505,
+        "pulse_units": 0.6037531131091348,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-16",
+        "hits": 4,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 240.4806349592588,
+        "pulse_units": 0.796279779564535,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-19",
+        "hits": 4,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 0.796279779564535,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-20",
+        "hits": 6,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 96.00842594957511,
+        "pulse_units": 0.8731432750507032,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-21",
+        "hits": 4,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 66.0647222373625,
+        "pulse_units": 0.9260341065507787,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-22",
+        "hits": 7,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 304.8817644251021,
+        "pulse_units": 1.170119746867513,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-23",
+        "hits": 10,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 445.0108948565505,
+        "pulse_units": 1.5263915279095965,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-26",
+        "hits": 6,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 254.4445457439727,
+        "pulse_units": 1.7300975776634357,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-27",
+        "hits": 2,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 82.45332326338423,
+        "pulse_units": 1.7961089779941037,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-28",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 1.7961089779941037,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-29",
+        "hits": 5,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 82.80792984991308,
+        "pulse_units": 1.862404273217261,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-10-30",
+        "hits": 4,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 134.78477580634427,
+        "pulse_units": 1.9703117709637232,
+        "neutral_units": null
+      },
+      {
+        "date": "2026-11-02",
+        "hits": 7,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 339.69613964185214,
+        "pulse_units": 2.242269491734436,
+        "neutral_units": 2.109903394345137
+      },
+      {
+        "date": "2026-11-03",
+        "hits": 8,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 660.8382140000001,
+        "pulse_units": 2.7713307129396902,
+        "neutral_units": 2.613692186022929
+      },
+      {
+        "date": "2026-11-04",
+        "hits": 8,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 348.23895,
+        "pulse_units": 3.050127732021028,
+        "neutral_units": 2.8930564079173897
+      },
+      {
+        "date": "2026-11-05",
+        "hits": 5,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 0.5406460000000379,
+        "pulse_units": 3.050560568420226,
+        "neutral_units": 2.8816094965084154
+      },
+      {
+        "date": "2026-11-06",
+        "hits": 0,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 42.615594999999956,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.9117882560024273
+      },
+      {
+        "date": "2026-11-09",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.91988995896513
+      },
+      {
+        "date": "2026-11-10",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.891856959064309
+      },
+      {
+        "date": "2026-11-11",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.8704318030855234
+      },
+      {
+        "date": "2026-11-12",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.7872667049604485
+      },
+      {
+        "date": "2026-11-13",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.7193049575366355
+      },
+      {
+        "date": "2026-11-16",
+        "hits": 3,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.8336013929233017
+      },
+      {
+        "date": "2026-11-17",
+        "hits": 3,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 2.969750021205708
+      },
+      {
+        "date": "2026-11-18",
+        "hits": 2,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 3.0846782363386986,
+        "neutral_units": 3.1006389594204595
+      },
+      {
+        "date": "2026-11-19",
+        "hits": 6,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 534.287061,
+        "pulse_units": 3.5124237252925594,
+        "neutral_units": 3.5093320693337247
+      },
+      {
+        "date": "2026-11-20",
+        "hits": 8,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 941.5674839999999,
+        "pulse_units": 4.266234313692035,
+        "neutral_units": 4.263142657733201
+      },
+      {
+        "date": "2026-11-23",
+        "hits": 3,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 136.1633069999998,
+        "pulse_units": 4.375245451302738,
+        "neutral_units": 4.3721537953439045
+      },
+      {
+        "date": "2026-11-24",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 4.375245451302738,
+        "neutral_units": 4.327974467663231
+      },
+      {
+        "date": "2026-11-25",
+        "hits": 5,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 468.6866650000003,
+        "pulse_units": 4.750471844229703,
+        "neutral_units": 4.703200860590196
+      },
+      {
+        "date": "2026-11-26",
+        "hits": 2,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 132.28195399999993,
+        "pulse_units": 4.856375605005041,
+        "neutral_units": 4.809104621365533
+      },
+      {
+        "date": "2026-11-27",
+        "hits": 6,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 368.25423900000044,
+        "pulse_units": 5.151196687188028,
+        "neutral_units": 5.10392570354852
+      },
+      {
+        "date": "2026-11-30",
+        "hits": 3,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": -154.82132100000052,
+        "pulse_units": 5.0272481088195375,
+        "neutral_units": 4.9799771251800315
+      },
+      {
+        "date": "2026-12-01",
+        "hits": 2,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.0272481088195375,
+        "neutral_units": 5.0028966918067805
+      },
+      {
+        "date": "2026-12-02",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.0272481088195375,
+        "neutral_units": 5.006595606223659
+      },
+      {
+        "date": "2026-12-03",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.0272481088195375,
+        "neutral_units": 5.00836774754333
+      },
+      {
+        "date": "2026-12-04",
+        "hits": 5,
+        "triggered": true,
+        "in_window": true,
+        "change_yi": 224.9408440000001,
+        "pulse_units": 5.207333756266041,
+        "neutral_units": 5.188453394989834
+      },
+      {
+        "date": "2026-12-07",
+        "hits": 0,
+        "triggered": false,
+        "in_window": true,
+        "change_yi": 118.28155399999964,
+        "pulse_units": 5.3020289208003595,
+        "neutral_units": 5.283148559524152
+      },
+      {
+        "date": "2026-12-08",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.3020289208003595,
+        "neutral_units": 5.306457502459891
+      },
+      {
+        "date": "2026-12-09",
+        "hits": 1,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.3020289208003595,
+        "neutral_units": 5.300709685567508
+      },
+      {
+        "date": "2026-12-10",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.3020289208003595,
+        "neutral_units": 5.3100059954080585
+      },
+      {
+        "date": "2026-12-11",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 5.3020289208003595,
+        "neutral_units": 5.400963797135848
+      }
+    ],
+    "groups": {
+      "neutral": [
+        {
+          "name": "沪深300",
+          "value_yi": 3678.6839878687438,
+          "ratio": 0.5452956046138551
+        },
+        {
+          "name": "创业板",
+          "value_yi": 997.1136033005401,
+          "ratio": 0.14780330873037953
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 806.14361028397,
+          "ratio": 0.11949560463063019
+        },
+        {
+          "name": "中证500",
+          "value_yi": 583.8232215157498,
+          "ratio": 0.08654079491847845
+        },
+        {
+          "name": "科创50",
+          "value_yi": 355.8293111489599,
+          "ratio": 0.052744992503342684
+        },
+        {
+          "name": "上证50",
+          "value_yi": 324.6260350176451,
+          "ratio": 0.04811969460331402
+        }
+      ],
+      "pulse": [
+        {
+          "name": "沪深300",
+          "value_yi": 3519.5902323096207,
+          "ratio": 0.5314480191848961
+        },
+        {
+          "name": "创业板",
+          "value_yi": 941.6843648809553,
+          "ratio": 0.14219163521344413
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 726.0603334516919,
+          "ratio": 0.10963302559469151
+        },
+        {
+          "name": "中证500",
+          "value_yi": 611.1394376765089,
+          "ratio": 0.09228030030808998
+        },
+        {
+          "name": "上证50",
+          "value_yi": 485.06874132919233,
+          "ratio": 0.07324398714981778
+        },
+        {
+          "name": "科创50",
+          "value_yi": 339.0993789020148,
+          "ratio": 0.051203032549060334
+        }
+      ],
+      "reference": [
+        {
+          "name": "沪深300",
+          "value_yi": 8523.89404157247,
+          "ratio": 0.6824154075113035
+        },
+        {
+          "name": "上证50",
+          "value_yi": 1408.64842800864,
+          "ratio": 0.11277514553223346
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 935.7253021826,
+          "ratio": 0.07491333893796004
+        },
+        {
+          "name": "中证500",
+          "value_yi": 923.39929085745,
+          "ratio": 0.07392652938819123
+        },
+        {
+          "name": "创业板",
+          "value_yi": 415.62313031052,
+          "ratio": 0.03327441970285849
+        },
+        {
+          "name": "科创50",
+          "value_yi": 283.4800149952,
+          "ratio": 0.022695158927453343
+        }
+      ],
+      "channel": [
+        {
+          "name": "沪深300",
+          "value_yi": 5681.618001791,
+          "ratio": 0.43041576451930924
+        },
+        {
+          "name": "科创50",
+          "value_yi": 2266.8912081,
+          "ratio": 0.17173025573153514
+        },
+        {
+          "name": "创业板",
+          "value_yi": 1514.7104486580001,
+          "ratio": 0.11474816778935246
+        },
+        {
+          "name": "中证500",
+          "value_yi": 948.98241057,
+          "ratio": 0.07189096303766054
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 925.966174064,
+          "ratio": 0.07014734862553985
+        },
+        {
+          "name": "中证A500",
+          "value_yi": 857.681799138,
+          "ratio": 0.06497440820095784
+        },
+        {
+          "name": "上证50",
+          "value_yi": 724.433124852,
+          "ratio": 0.05488004247698378
+        },
+        {
+          "name": "创业板50",
+          "value_yi": 280.01865759000003,
+          "ratio": 0.02121304961866109
+        }
       ]
     }
   },
