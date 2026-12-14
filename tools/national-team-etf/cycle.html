@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="gjd-build-id" content="20261214T174645_0800_dddc369acf"><title>ETF通道历史复盘 2026-12-11</title>
+<meta name="gjd-build-id" content="20261214T183323_0800_acd6259d2c"><title>ETF通道历史复盘 2026-12-11</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e639c'/%3E%3Cpath d='M6 23l6-7 4 4 9-11' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <script src="/assets/site-theme.js"></script><link rel="stylesheet" href="/assets/workspace-theme.css">
 <style>
@@ -460,8 +460,11 @@ header.product-header{gap:12px}
 .pos-legend small{margin-left:auto}
 #posChart .pulse-path{stroke:var(--amber);stroke-width:2.1;fill:none}
 #posWarning:empty{display:none}
-.pos-switch{display:grid;grid-template-columns:repeat(4,1fr);background:var(--inset);gap:2px;padding:3px;border-radius:10px}
-.pos-switch button{padding:4px 0;background:none;border:none;color:var(--muted);font-size:13px;min-height:38px;white-space:nowrap;cursor:pointer}
+.pos-legend span:nth-child(3):before{background:var(--muted)}
+#posChart .neutral-path{stroke:var(--muted);stroke-width:1.7;stroke-dasharray:4 3;fill:none}
+.pos-switch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--inset);gap:2px;padding:3px;border-radius:10px}
+.pos-switch button:nth-child(-n+3){grid-column:span 4}
+.pos-switch button{grid-column:span 3;padding:4px 0;background:none;border:none;color:var(--muted);font-size:13px;min-height:38px;white-space:nowrap;cursor:pointer}
 .pos-switch button[aria-pressed=true]{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:var(--shadow-sm);border-radius:8px}
 .pos-line{display:grid;grid-template-columns:minmax(76px,1.2fr) 1fr .86fr 1fr;align-items:center;gap:3px 6px;padding:9px 0;text-align:right;font-size:13px}
 .pos-line:first-child{color:var(--muted);font-size:12px;padding-bottom:4px}
@@ -487,7 +490,7 @@ header.product-header{gap:12px}
 <a href="/tools/national-team-etf/segments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>分段成交</a></nav>
 <div class="product-actions"><a class="product-home" href="/">工具站</a><button onclick="window.ToolSiteTheme?.toggle()" aria-label="切换深浅色">主题</button></div></header>
 <main>
-    <div class="eyebrow">历史复盘 · 与当日追踪共用构建 20261214T174645_0800_dddc369acf</div>
+    <div class="eyebrow">历史复盘 · 与当日追踪共用构建 20261214T183323_0800_acd6259d2c</div>
     <h1>ETF 通道变化的历史底稿</h1><p class="lead">截至 2026-12-11，当前核心15只回溯；区间名称仅供展示，不作为状态引擎的先验。</p>
     <div class="notice">旧版“国家队成本、浮亏、实现收益”已撤回。份额净变化无法还原同一账户的库存与成交批次，也看不到全部二级市场换手。</div>
     <section><h2>统一口径后的区间估算</h2><div class="scroll"><table><thead><tr><th>区间</th><th>起点</th><th>终点</th><th>有效观测净申赎估算</th><th>有效/预期基金日</th></tr></thead><tbody><tr><td>早期区间</td><td>2024-06-03</td><td>2025-12-31</td><td>+4,723.6 亿</td><td>5514/5517</td></tr><tr><td>2026上半年区间</td><td>2026-01-05</td><td>2026-07-15</td><td>-15,736.5 亿</td><td>1905/1905</td></tr><tr><td>7月中旬以来</td><td>2026-07-16</td><td>2026-12-11</td><td>+9,034.1 亿</td><td>1515/1515</td></tr></tbody></table></div>

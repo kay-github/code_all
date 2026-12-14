@@ -110,14 +110,25 @@ def validate():
     check('多口径持仓样本与日期一致',pos['complete'] and pos['date']==a['end'] and
           len(pos['members'])==10 and set(pos['members'])<=CORE,pos.get('reason'))
     if pos['complete']:
-        sums={'neutral':pos['neutral_yi'],'pulse':pos['pulse_yi'],
+        sums={'neutral':pos['neutral_yi'],'pulse':pos['pulse_yi'],'expanded_pulse':pos['expanded_pulse_yi'],
+              'retained':pos['retained_yi'],'window':pos['window_yi'],
               'reference':pos['reference_yi'],'channel':pos['channel_yi']}
-        check('持仓分指数加总与四个分母一致',all(
+        check('持仓分指数加总与七个分母一致',all(
             abs(sum(x['value_yi'] for x in pos['groups'][name])-v)<1e-6 and
             (v<=0 or abs(sum(x['ratio'] for x in pos['groups'][name])-1)<1e-9)
             for name,v in sums.items()),sums)
         with (path/'position.csv').open(encoding='utf-8-sig') as f:
             rows=list(csv.DictReader(f))
+        sync=sum(float(r['broad_change_yi']) for r in rows if r['in_window']=='True')
+        single=sum(float(r['single_change_yi'] or 0) for r in rows)
+        check('十五只放量窗口互斥与留存核对',
+              all(not (r['broad_change_yi'] and r['single_change_yi']) for r in rows) and
+              abs(sync-pos['expanded_pulse_yi'])<1e-6 and abs(sync+single-pos['window_yi'])<1e-6 and
+              abs(float(rows[-1]['retained_units'])-pos['retained_units'])<1e-8 and
+              abs(pos['retained_units']*pos['reference_yi']/10-pos['retained_yi'])<1e-6 and
+              all(0<=r['value_yi']<=max(0.,next(x['value_yi'] for x in pos['groups']['window']
+                                                 if x['name']==r['name']))+1e-6 for r in pos['groups']['retained']),
+              pos['retained_yi'])
         check('窗口累计与持仓导出一致',rows[-1]['date']==a['end'] and
               abs(sum(float(r['change_yi']) for r in rows if r['in_window']=='True')-pos['pulse_yi'])<1e-6 and
               abs(float(rows[-1]['neutral_units'])-pos['neutral_units'])<1e-8 and

@@ -245,11 +245,13 @@ def position_summary(snapshot, day, provisional=False):
             summary(f"{day} · 等待完整交易所份额 · {pos.get('reason')}")
             return
         raise RuntimeError(f"{prefix} · 缺少多口径持仓 · {pos.get('reason')}")
-    groups = pos['groups']['neutral']
-    shares = '、'.join(f"{r['name']} {r['ratio']:.1%}" for r in groups if r['ratio'] is not None)
-    summary(f"{day} {prefix} · 身份未知 · 中性 {pos['neutral_units']:.2f} 份 · "
-            f"放量净增 {pos['pulse_units']:.2f} 份 · 宽松 {pos['relaxed_units']:.2f} 份 · "
-            f"今日放量 {len(pos['hits'])}/10 · {shares or '占比不可用'}")
+    groups = pos['groups']['retained']
+    shares = '、'.join(f"{r['name']} {r['ratio']:.2%}" for r in groups if r['ratio'] is not None)
+    summary(f"{day} {prefix} · 资金身份未知 · 15 只放量留存 {pos['retained_units']:.2f} 份 · "
+            f"仅同步留存 {pos['sync_retained_units']:.2f} 份 · 窗口净增 {pos['window_units']:.2f} 份 · "
+            f"今日达标 {len(pos['all_hits'])}/15 · 留存结构 {shares or '占比不可用'}")
+    summary(f"10 只原口径 · 中性 {pos['neutral_units']:.2f} 份 · 同步净增 {pos['pulse_units']:.2f} 份 · "
+            f"宽松 {pos['relaxed_units']:.2f} 份 · 各口径不可相加")
     for warning in pos['warnings']:
         summary('复核提示 · '+warning)
 

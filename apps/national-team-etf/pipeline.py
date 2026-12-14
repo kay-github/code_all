@@ -306,7 +306,8 @@ def build(manifest_path=None):
                 w.writerow([c,r['date'],r['previous_date'],r['shares'],r['previous_shares'],
                     r['share_change'],r['vwap'],r['net_estimate'],r['source_url'],r['fetched_at'],build_id])
     with (folder/'position.csv').open('w',newline='',encoding='utf-8-sig') as f:
-        keys=['date','hits','triggered','in_window','change_yi','pulse_units','neutral_units']
+        keys=['date','hits','triggered','in_window','change_yi','pulse_units','neutral_units',
+              'broad_change_yi','hit_codes','window_codes','single_change_yi','window_units','retained_units']
         writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
         writer.writeheader()
         writer.writerows(position.get('series',[]))

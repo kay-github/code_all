@@ -43,7 +43,10 @@ class PositionTests(unittest.TestCase):
         self.assertAlmostEqual(r['reference_yi'],12490.770207927)
         self.assertAlmostEqual(r['background_yi'],3903.66311147)
         for bucket,rows in r['groups'].items():
-            self.assertAlmostEqual(sum(x['ratio'] for x in rows),1)
+            if r[bucket+'_yi']>0:
+                self.assertAlmostEqual(sum(x['ratio'] for x in rows),1)
+            else:
+                self.assertTrue(all(x['ratio'] is None for x in rows))
             self.assertAlmostEqual(sum(x['value_yi'] for x in rows),r[bucket+'_yi'])
         self.assertIsNone(r['series'][0]['neutral_units'])
         self.assertEqual(len(r['groups']['neutral']),6)
@@ -85,6 +88,36 @@ class PositionTests(unittest.TestCase):
         self.assertFalse(intraday_signal(p,record)['complete'])
         record['business_date']='2026-07-28'
         self.assertFalse(intraday_signal(p,record)['complete'])
+
+    def test_individual_event_signed_overlapping_and_capped(self):
+        c='588000'
+        self.source[c][22]['vol_hand']=200
+        self.source[c][24]['vol_hand']=200
+        r=self.compute()
+        self.assertTrue(r['complete'])
+        self.assertEqual(15,len(r['series'][2]['window_codes'].split('|')))
+        self.assertEqual(2,r['single_days'])
+        self.assertEqual(c,r['series'][-1]['window_codes'])
+        delta=self.inv['items'][c]['fixed_price']*.1
+        self.assertAlmostEqual(r['window_yi'],r['expanded_pulse_yi']-2*delta)
+        self.assertLess(r['series'][-1]['single_change_yi'],0)
+        for row in r['groups']['retained']:
+            flow=next(x for x in r['groups']['window'] if x['name']==row['name'])
+            self.assertLessEqual(row['value_yi'],max(0,flow['value_yi'])+1e-8)
+        self.assertEqual(r['series'][:-1],self.compute(self.days[-2])['series'])
+
+    def test_quiet_redemption_then_rebound_cannot_restore_balance(self):
+        c='159949'
+        self.inv['items'][c]['cycle_start_shares']=1e10
+        def amount():
+            return next(x['value_yi'] for x in self.compute()['groups']['retained'] if x['name']=='创业板50')
+        rows=self.exchange['instruments'][c]['series']
+        rows[2]['shares']=rows[1]['shares']
+        rows[3]['shares']=rows[2]['shares']+1e8
+        before=amount()
+        self.assertGreater(before,0)
+        rows[2]['shares']-=1e8
+        self.assertEqual(0,amount())
 
     def test_changed_reference_rejected(self):
         self.inv['version']='new'

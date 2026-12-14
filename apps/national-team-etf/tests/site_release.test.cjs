@@ -480,6 +480,11 @@ test('position models reconcile to the disclosed sample and daily window ledger'
  assert.ok(Math.abs(p.channel_yi-data.inventory.official_correction.latest.value_yi)<1e-7);
  assert.equal(p.series.at(-1).neutral_units,p.neutral_units);
  assert.equal(p.members.length,10);
+ assert.equal(Object.keys(p.volume_baseline).length,15);
+ const merged=p.series.reduce((s,r)=>s+(r.broad_change_yi??r.single_change_yi??0),0);
+ assert.ok(Math.abs(merged-p.window_yi)<1e-6);
+ assert.equal(p.series.at(-1).retained_units,p.retained_units);
+ assert.ok(p.series.every(r=>r.broad_change_yi===null||r.single_change_yi===null));
  for(const [key,rows] of Object.entries(p.groups)){
   const sum=rows.reduce((acc,x)=>acc+x.value_yi,0);
   assert.ok(Math.abs(sum-p[key+'_yi'])<1e-7);
@@ -492,6 +497,15 @@ for(const width of [320,390,1440])test('position modes and disclosure dates at '
  assert.match(nodes.posBreakdown.innerHTML,/科创50/);
  assert.match(nodes.posChart.innerHTML,/<svg/);
  assert.doesNotMatch(nodes.posChart.innerHTML,/NaN|Infinity/);
+ assert.equal(nodes.posRetained.attributes['aria-pressed'],'true');
+ assert.match(nodes.posMembers.innerHTML,/588000/);
+ assert.ok(nodes.posKpis.innerHTML.includes(p.retained_units.toFixed(2)));
+ nodes.posWindowMix.onclick();
+ assert.match(nodes.posBasis.textContent,/去重/);
+ nodes.posExpanded.onclick();
+ assert.match(nodes.posBasis.textContent,/同步窗口/);
+ nodes.posNeutral.onclick();
+ assert.doesNotMatch(nodes.posMembers.innerHTML,/588000/);
  nodes.posPulse.onclick();
  assert.match(nodes.posBasis.textContent,/净贡献/);
  assert.equal(nodes.posPulse.attributes['aria-pressed'],'true');

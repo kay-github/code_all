@@ -1,8 +1,8 @@
 {
   "version": "2.2.0",
-  "build_id": "20261214T174645_0800_dddc369acf",
+  "build_id": "20261214T183323_0800_acd6259d2c",
   "business_date": "2026-12-11",
-  "built_at": "2026-12-14T17:46:45+08:00",
+  "built_at": "2026-12-14T18:33:23+08:00",
   "data_stage": "次晨复核",
   "core_members": [
     "159338",
@@ -852,7 +852,7 @@
     }
   },
   "position": {
-    "version": "1.0",
+    "version": "1.1",
     "date": "2026-12-11",
     "identity": "I2 上轮可见的中央汇金投资及中央汇金资产管理两主体直接持有，未合并资管计划。I0 本轮身份未确认",
     "members": [
@@ -914,15 +914,20 @@
     },
     "complete": true,
     "volume_baseline": {
+      "159338": 53631224.5,
+      "159845": 7800294.0,
+      "159915": 59183462.0,
+      "159919": 1859144.0,
+      "159949": 22719849.5,
+      "510050": 8417894.5,
       "510300": 18456504.5,
       "510310": 5503569.0,
       "510330": 1569133.0,
-      "159919": 1859144.0,
-      "510050": 8417894.5,
       "510500": 6211955.0,
+      "512050": 10370929.0,
       "512100": 24367425.0,
-      "159845": 7800294.0,
-      "159915": 59183462.0,
+      "563360": 54850145.0,
+      "588000": 77921041.0,
       "588080": 37853642.0
     },
     "neutral_units": 5.400963797135848,
@@ -951,7 +956,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.0,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159845|510050|510500|512100",
+        "window_codes": "159845|510050|510500|512100",
+        "single_change_yi": 64.19568116021931,
+        "window_units": 0.0513944937674696,
+        "retained_units": null
       },
       {
         "date": "2026-07-17",
@@ -960,7 +971,13 @@
         "in_window": true,
         "change_yi": 213.27929492171182,
         "pulse_units": 0.17074951453863166,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 287.27791946182333,
+        "hit_codes": "159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 0.2813866517206367,
+        "retained_units": null
       },
       {
         "date": "2026-07-20",
@@ -969,7 +986,13 @@
         "in_window": true,
         "change_yi": 254.9193935861815,
         "pulse_units": 0.3748357232693029,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 392.33734484486945,
+        "hit_codes": "159845|159915|159949|510050|510300|510330|510500|512100|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 0.5954884551433631,
+        "retained_units": null
       },
       {
         "date": "2026-07-21",
@@ -978,7 +1001,13 @@
         "in_window": true,
         "change_yi": 53.33001996675959,
         "pulse_units": 0.41753126492046183,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 68.1552464514841,
+        "hit_codes": "159845|159915|159949|510050|510300|510500|512100|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 0.650052941813874,
+        "retained_units": null
       },
       {
         "date": "2026-07-22",
@@ -987,7 +1016,13 @@
         "in_window": true,
         "change_yi": -113.76709576840808,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": -127.23601484685024,
+        "hit_codes": "159845|159915|510500|512100|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 0.5481889152335884,
+        "retained_units": null
       },
       {
         "date": "2026-07-23",
@@ -996,7 +1031,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "159845|159915|510500|512100|588000",
+        "single_change_yi": -13.364844739612835,
+        "window_units": 0.5374891389050388,
+        "retained_units": null
       },
       {
         "date": "2026-07-24",
@@ -1005,7 +1046,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.5374891389050388,
+        "retained_units": null
       },
       {
         "date": "2026-07-27",
@@ -1014,7 +1061,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.5374891389050388,
+        "retained_units": null
       },
       {
         "date": "2026-07-28",
@@ -1023,7 +1076,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159915|159949|510500",
+        "window_codes": "159915|159949|510500",
+        "single_change_yi": -18.730853260820908,
+        "window_units": 0.5224933836801655,
+        "retained_units": null
       },
       {
         "date": "2026-07-29",
@@ -1032,7 +1091,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159915|159949|512100|588000",
+        "window_codes": "159915|159949|510500|512100|588000",
+        "single_change_yi": 184.57030680696758,
+        "window_units": 0.6702587366043878,
+        "retained_units": null
       },
       {
         "date": "2026-07-30",
@@ -1041,7 +1106,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159915|159949|510500|563360|588000",
+        "window_codes": "159915|159949|510500|512100|563360|588000",
+        "single_change_yi": 95.262691129062,
+        "window_units": 0.7465252033980899,
+        "retained_units": null
       },
       {
         "date": "2026-07-31",
@@ -1050,7 +1121,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159845|159915|159949|510500|512100|588000",
+        "window_codes": "159845|159915|159949|510500|512100|563360|588000",
+        "single_change_yi": 57.77157335530552,
+        "window_units": 0.7927766133540929,
+        "retained_units": null
       },
       {
         "date": "2026-08-03",
@@ -1059,7 +1136,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "159845|159915|159949|510500|512100|588000",
+        "single_change_yi": 15.718575303571967,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-04",
@@ -1068,7 +1151,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-05",
@@ -1077,7 +1166,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-06",
@@ -1086,7 +1181,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-07",
@@ -1095,7 +1196,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-10",
@@ -1104,7 +1211,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-11",
@@ -1113,7 +1226,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-12",
@@ -1122,7 +1241,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-13",
@@ -1131,7 +1256,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-14",
@@ -1140,7 +1271,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-17",
@@ -1149,7 +1286,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8053607655255874,
+        "retained_units": null
       },
       {
         "date": "2026-08-18",
@@ -1158,7 +1301,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510330",
+        "window_codes": "510330",
+        "single_change_yi": -5.800746590693279,
+        "window_units": 0.8007167391812295,
+        "retained_units": null
       },
       {
         "date": "2026-08-19",
@@ -1167,7 +1316,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159915|510300|510310",
+        "window_codes": "159915|510300|510310|510330",
+        "single_change_yi": 61.53544286617256,
+        "window_units": 0.8499814697317291,
+        "retained_units": null
       },
       {
         "date": "2026-08-20",
@@ -1176,7 +1331,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "159915|510300|510310",
+        "single_change_yi": 30.16959960665531,
+        "window_units": 0.8741349839701937,
+        "retained_units": null
       },
       {
         "date": "2026-08-21",
@@ -1185,7 +1346,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8741349839701937,
+        "retained_units": null
       },
       {
         "date": "2026-08-24",
@@ -1194,7 +1361,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8741349839701937,
+        "retained_units": null
       },
       {
         "date": "2026-08-25",
@@ -1203,7 +1376,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8741349839701937,
+        "retained_units": null
       },
       {
         "date": "2026-08-26",
@@ -1212,7 +1391,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510050",
+        "window_codes": "510050",
+        "single_change_yi": -11.065959957550803,
+        "window_units": 0.8652756744373611,
+        "retained_units": null
       },
       {
         "date": "2026-08-27",
@@ -1221,7 +1406,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510310",
+        "window_codes": "510050|510310",
+        "single_change_yi": -15.080316291141827,
+        "window_units": 0.8532025067782751,
+        "retained_units": null
       },
       {
         "date": "2026-08-28",
@@ -1230,7 +1421,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "510310",
+        "single_change_yi": -1.3539166005155607,
+        "window_units": 0.852118573139294,
+        "retained_units": null
       },
       {
         "date": "2026-08-31",
@@ -1239,7 +1436,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.852118573139294,
+        "retained_units": null
       },
       {
         "date": "2026-09-01",
@@ -1248,7 +1451,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510310",
+        "window_codes": "510310",
+        "single_change_yi": -6.661913094784495,
+        "window_units": 0.8467851045189548,
+        "retained_units": null
       },
       {
         "date": "2026-09-02",
@@ -1257,7 +1466,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "510310",
+        "single_change_yi": 1.4224170036419537,
+        "window_units": 0.8479238789739836,
+        "retained_units": null
       },
       {
         "date": "2026-09-03",
@@ -1266,7 +1481,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8479238789739836,
+        "retained_units": null
       },
       {
         "date": "2026-09-04",
@@ -1275,7 +1496,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510500",
+        "window_codes": "510500",
+        "single_change_yi": 10.250714507909322,
+        "window_units": 0.8561305102203131,
+        "retained_units": null
       },
       {
         "date": "2026-09-07",
@@ -1284,7 +1511,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510500",
+        "window_codes": "510500",
+        "single_change_yi": 20.29292476700539,
+        "window_units": 0.8723768460580559,
+        "retained_units": null
       },
       {
         "date": "2026-09-08",
@@ -1293,7 +1526,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "510500",
+        "single_change_yi": -1.9622537967672997,
+        "window_units": 0.8708058830476869,
+        "retained_units": null
       },
       {
         "date": "2026-09-09",
@@ -1302,7 +1541,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8708058830476869,
+        "retained_units": null
       },
       {
         "date": "2026-09-10",
@@ -1311,7 +1556,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8708058830476869,
+        "retained_units": null
       },
       {
         "date": "2026-09-11",
@@ -1320,7 +1571,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510050|510500|588000|588080",
+        "window_codes": "510050|510500|588000|588080",
+        "single_change_yi": 20.873183516935,
+        "window_units": 0.8875167689013778,
+        "retained_units": null
       },
       {
         "date": "2026-09-14",
@@ -1329,7 +1586,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "510050|510500|588000|588080",
+        "single_change_yi": 13.277936233668242,
+        "window_units": 0.8981469670498007,
+        "retained_units": null
       },
       {
         "date": "2026-09-15",
@@ -1338,7 +1601,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.8981469670498007,
+        "retained_units": null
       },
       {
         "date": "2026-09-16",
@@ -1347,7 +1616,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510050|588000",
+        "window_codes": "510050|588000",
+        "single_change_yi": 8.523619643388685,
+        "window_units": 0.9049709014441581,
+        "retained_units": null
       },
       {
         "date": "2026-09-17",
@@ -1356,7 +1631,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "510050|588000",
+        "single_change_yi": 8.414593068534657,
+        "window_units": 0.9117075501283157,
+        "retained_units": null
       },
       {
         "date": "2026-09-18",
@@ -1365,7 +1646,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 0.9117075501283157,
+        "retained_units": null
       },
       {
         "date": "2026-09-21",
@@ -1374,7 +1661,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510330",
+        "window_codes": "510330",
+        "single_change_yi": -0.6242324142422149,
+        "window_units": 0.9112077951861857,
+        "retained_units": null
       },
       {
         "date": "2026-09-22",
@@ -1383,7 +1676,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159919|510310|510330",
+        "window_codes": "159919|510310|510330",
+        "single_change_yi": 7.596826796308562,
+        "window_units": 0.9172897474356053,
+        "retained_units": null
       },
       {
         "date": "2026-09-23",
@@ -1392,7 +1691,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510310|510330",
+        "window_codes": "159919|510310|510330",
+        "single_change_yi": 26.59768866091281,
+        "window_units": 0.9385836214066703,
+        "retained_units": null
       },
       {
         "date": "2026-09-24",
@@ -1401,7 +1706,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510310",
+        "window_codes": "510310|510330",
+        "single_change_yi": -4.446455525103147,
+        "window_units": 0.935023828494716,
+        "retained_units": null
       },
       {
         "date": "2026-09-28",
@@ -1410,7 +1721,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159915|159949|510300|510330|588000",
+        "window_codes": "159915|159949|510300|510310|510330|588000",
+        "single_change_yi": 37.847686214046206,
+        "window_units": 0.9653243508676497,
+        "retained_units": null
       },
       {
         "date": "2026-09-29",
@@ -1419,7 +1736,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "159915|159949|510300|510330|588000",
+        "single_change_yi": 30.270348507863446,
+        "window_units": 0.989558523784107,
+        "retained_units": null
       },
       {
         "date": "2026-09-30",
@@ -1428,7 +1751,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510310",
+        "window_codes": "510310",
+        "single_change_yi": 4.1009227213739905,
+        "window_units": 0.9928416861937168,
+        "retained_units": null
       },
       {
         "date": "2026-10-08",
@@ -1437,7 +1766,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.32645033566262516,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "588000|588080",
+        "window_codes": "510310|588000|588080",
+        "single_change_yi": 41.0491021155006,
+        "window_units": 1.025705233783,
+        "retained_units": null
       },
       {
         "date": "2026-10-09",
@@ -1446,7 +1781,13 @@
         "in_window": true,
         "change_yi": 71.80475791318823,
         "pulse_units": 0.38393658888632115,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 108.25356200864478,
+        "hit_codes": "159845|159915|159919|159949|510050|510300|510330|510500|512100|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 1.11237207674513,
+        "retained_units": null
       },
       {
         "date": "2026-10-12",
@@ -1455,7 +1796,13 @@
         "in_window": true,
         "change_yi": 31.8695223989008,
         "pulse_units": 0.4094510462563525,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 43.55374804275324,
+        "hit_codes": "",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 1.147240821680581,
+        "retained_units": null
       },
       {
         "date": "2026-10-13",
@@ -1464,7 +1811,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.4094510462563525,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159915|159949|510300|512100|588080",
+        "window_codes": "159915|159949|510300|512100|588080",
+        "single_change_yi": 28.8480629839882,
+        "window_units": 1.1703363254035464,
+        "retained_units": null
       },
       {
         "date": "2026-10-14",
@@ -1473,7 +1826,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.4094510462563525,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "512100",
+        "window_codes": "159915|159949|510300|512100|588080",
+        "single_change_yi": 2.0733382903316624,
+        "window_units": 1.171996221675608,
+        "retained_units": null
       },
       {
         "date": "2026-10-15",
@@ -1482,7 +1841,13 @@
         "in_window": true,
         "change_yi": 242.69824679833505,
         "pulse_units": 0.6037531131091348,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 302.6810434756913,
+        "hit_codes": "159915|159919|159949|510050|510300|510310|510330|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 1.4143199842916268,
+        "retained_units": null
       },
       {
         "date": "2026-10-16",
@@ -1491,7 +1856,13 @@
         "in_window": true,
         "change_yi": 240.4806349592588,
         "pulse_units": 0.796279779564535,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 267.3692478732942,
+        "hit_codes": "159915|159949|510050|510300|510310",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 1.6283734360984794,
+        "retained_units": null
       },
       {
         "date": "2026-10-19",
@@ -1500,7 +1871,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 0.796279779564535,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "510050|510300|510500|512100",
+        "window_codes": "159915|159949|510050|510300|510310|510500|512100",
+        "single_change_yi": 120.25589626626996,
+        "window_units": 1.7246492415647852,
+        "retained_units": null
       },
       {
         "date": "2026-10-20",
@@ -1509,7 +1886,13 @@
         "in_window": true,
         "change_yi": 96.00842594957511,
         "pulse_units": 0.8731432750507032,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 126.42653206756404,
+        "hit_codes": "159915|159919|510050|510300|510330|512100|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 1.8258652034014151,
+        "retained_units": null
       },
       {
         "date": "2026-10-21",
@@ -1518,7 +1901,13 @@
         "in_window": true,
         "change_yi": 66.0647222373625,
         "pulse_units": 0.9260341065507787,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 82.28909721705676,
+        "hit_codes": "159915|159919|159949|510300|510330",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 1.8917451258139135,
+        "retained_units": null
       },
       {
         "date": "2026-10-22",
@@ -1527,7 +1916,13 @@
         "in_window": true,
         "change_yi": 304.8817644251021,
         "pulse_units": 1.170119746867513,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 376.8184534085373,
+        "hit_codes": "159915|159919|159949|510050|510300|510330|510500|512100|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 2.1934226422006935,
+        "retained_units": null
       },
       {
         "date": "2026-10-23",
@@ -1536,7 +1931,13 @@
         "in_window": true,
         "change_yi": 445.0108948565505,
         "pulse_units": 1.5263915279095965,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 505.71820342018987,
+        "hit_codes": "159845|159915|159919|159949|510050|510300|510310|510330|510500|512100|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 2.598296156805303,
+        "retained_units": null
       },
       {
         "date": "2026-10-26",
@@ -1545,7 +1946,13 @@
         "in_window": true,
         "change_yi": 254.4445457439727,
         "pulse_units": 1.7300975776634357,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 348.178794545607,
+        "hit_codes": "159915|159919|159949|510300|510310|510330|510500|563360|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 2.8770450159626395,
+        "retained_units": null
       },
       {
         "date": "2026-10-27",
@@ -1554,7 +1961,13 @@
         "in_window": true,
         "change_yi": 82.45332326338423,
         "pulse_units": 1.7961089779941037,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 125.87150108855077,
+        "hit_codes": "159338|510330|510500",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 2.977816624913279,
+        "retained_units": null
       },
       {
         "date": "2026-10-28",
@@ -1563,7 +1976,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 1.7961089779941037,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": null,
+        "hit_codes": "159338|159915|159949",
+        "window_codes": "159338|159915|159949|510330|510500",
+        "single_change_yi": 14.122161517506868,
+        "window_units": 2.989122702346795,
+        "retained_units": null
       },
       {
         "date": "2026-10-29",
@@ -1572,7 +1991,13 @@
         "in_window": true,
         "change_yi": 82.80792984991308,
         "pulse_units": 1.862404273217261,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 138.15157849889468,
+        "hit_codes": "159338|159915|159919|159949|510300|510310|510500|563360|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 3.099725632509757,
+        "retained_units": null
       },
       {
         "date": "2026-10-30",
@@ -1581,7 +2006,13 @@
         "in_window": true,
         "change_yi": 134.78477580634427,
         "pulse_units": 1.9703117709637232,
-        "neutral_units": null
+        "neutral_units": null,
+        "broad_change_yi": 186.21167392721634,
+        "hit_codes": "159338|159915|159919|159949|510300|510310|512050|563360|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 3.248805049413163,
+        "retained_units": null
       },
       {
         "date": "2026-11-02",
@@ -1590,7 +2021,13 @@
         "in_window": true,
         "change_yi": 339.69613964185214,
         "pulse_units": 2.242269491734436,
-        "neutral_units": 2.109903394345137
+        "neutral_units": 2.109903394345137,
+        "broad_change_yi": 444.88585300642086,
+        "hit_codes": "159338|159915|159919|510300|510330|510500|512050|512100|563360|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 3.6049767230575043,
+        "retained_units": 3.288591400264445
       },
       {
         "date": "2026-11-03",
@@ -1599,7 +2036,13 @@
         "in_window": true,
         "change_yi": 660.8382140000001,
         "pulse_units": 2.7713307129396902,
-        "neutral_units": 2.613692186022929
+        "neutral_units": 2.613692186022929,
+        "broad_change_yi": 806.6453940000006,
+        "hit_codes": "159338|159915|159919|510050|510300|510310|510330|510500|512050|512100|563360|588000",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 4.250769881183244,
+        "retained_units": 3.9343845583901844
       },
       {
         "date": "2026-11-04",
@@ -1608,7 +2051,13 @@
         "in_window": true,
         "change_yi": 348.23895,
         "pulse_units": 3.050127732021028,
-        "neutral_units": 2.8930564079173897
+        "neutral_units": 2.8930564079173897,
+        "broad_change_yi": 401.81373999999977,
+        "hit_codes": "159338|159845|159915|159949|510300|510310|510330|510500|512100|563360|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 4.57245840263647,
+        "retained_units": 4.25607307984341
       },
       {
         "date": "2026-11-05",
@@ -1617,7 +2066,13 @@
         "in_window": true,
         "change_yi": 0.5406460000000379,
         "pulse_units": 3.050560568420226,
-        "neutral_units": 2.8816094965084154
+        "neutral_units": 2.8816094965084154,
+        "broad_change_yi": 47.96585600000029,
+        "hit_codes": "159338|159845|159915|159949|510330|512100|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 4.6108594421252596,
+        "retained_units": 4.294474119332199
       },
       {
         "date": "2026-11-06",
@@ -1626,7 +2081,13 @@
         "in_window": true,
         "change_yi": 42.615594999999956,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.9117882560024273
+        "neutral_units": 2.9117882560024273,
+        "broad_change_yi": 38.49751499999999,
+        "hit_codes": "159338",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 4.641680211668814,
+        "retained_units": 4.325294888875753
       },
       {
         "date": "2026-11-09",
@@ -1635,7 +2096,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.91988995896513
+        "neutral_units": 2.91988995896513,
+        "broad_change_yi": null,
+        "hit_codes": "159338",
+        "window_codes": "159338",
+        "single_change_yi": 2.551019999999994,
+        "window_units": 4.643722535686897,
+        "retained_units": 4.327337212893837
       },
       {
         "date": "2026-11-10",
@@ -1644,7 +2111,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.891856959064309
+        "neutral_units": 2.891856959064309,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "159338",
+        "single_change_yi": -0.27998999999999796,
+        "window_units": 4.643498378172717,
+        "retained_units": 4.323832931221411
       },
       {
         "date": "2026-11-11",
@@ -1653,7 +2126,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.8704318030855234
+        "neutral_units": 2.8704318030855234,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 4.643498378172717,
+        "retained_units": 4.323832931221411
       },
       {
         "date": "2026-11-12",
@@ -1662,7 +2141,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.7872667049604485
+        "neutral_units": 2.7872667049604485,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 4.643498378172717,
+        "retained_units": 4.289828467657507
       },
       {
         "date": "2026-11-13",
@@ -1671,7 +2156,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.7193049575366355
+        "neutral_units": 2.7193049575366355,
+        "broad_change_yi": null,
+        "hit_codes": "512100",
+        "window_codes": "512100",
+        "single_change_yi": -37.903760000000034,
+        "window_units": 4.613152963623384,
+        "retained_units": 4.226081490799773
       },
       {
         "date": "2026-11-16",
@@ -1680,7 +2171,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.8336013929233017
+        "neutral_units": 2.8336013929233017,
+        "broad_change_yi": null,
+        "hit_codes": "159919|510330|588080",
+        "window_codes": "159919|510330|512100|588080",
+        "single_change_yi": 71.44406200000009,
+        "window_units": 4.6703504468935995,
+        "retained_units": 4.275040338798746
       },
       {
         "date": "2026-11-17",
@@ -1689,7 +2186,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 2.969750021205708
+        "neutral_units": 2.969750021205708,
+        "broad_change_yi": null,
+        "hit_codes": "159919|510310|510330",
+        "window_codes": "159919|510310|510330|588080",
+        "single_change_yi": 62.062751999999875,
+        "window_units": 4.72003733646636,
+        "retained_units": 4.311381125831392
       },
       {
         "date": "2026-11-18",
@@ -1698,7 +2201,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 3.0846782363386986,
-        "neutral_units": 3.1006389594204595
+        "neutral_units": 3.1006389594204595,
+        "broad_change_yi": null,
+        "hit_codes": "510310|510330",
+        "window_codes": "159919|510310|510330",
+        "single_change_yi": 49.456701000000066,
+        "window_units": 4.759631933258009,
+        "retained_units": 4.345870945340409
       },
       {
         "date": "2026-11-19",
@@ -1707,7 +2216,13 @@
         "in_window": true,
         "change_yi": 534.287061,
         "pulse_units": 3.5124237252925594,
-        "neutral_units": 3.5093320693337247
+        "neutral_units": 3.5093320693337247,
+        "broad_change_yi": 510.845451,
+        "hit_codes": "159919|510310|510330|510500|512100|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 5.1686102768639195,
+        "retained_units": 4.754849288946321
       },
       {
         "date": "2026-11-20",
@@ -1716,7 +2231,13 @@
         "in_window": true,
         "change_yi": 941.5674839999999,
         "pulse_units": 4.266234313692035,
-        "neutral_units": 4.263142657733201
+        "neutral_units": 4.263142657733201,
+        "broad_change_yi": 948.833984,
+        "hit_codes": "159919|510050|510300|510310|510330|510500|512100|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 5.928238360805334,
+        "retained_units": 5.514477372887736
       },
       {
         "date": "2026-11-23",
@@ -1725,7 +2246,13 @@
         "in_window": true,
         "change_yi": 136.1633069999998,
         "pulse_units": 4.375245451302738,
-        "neutral_units": 4.3721537953439045
+        "neutral_units": 4.3721537953439045,
+        "broad_change_yi": 167.69753699999984,
+        "hit_codes": "510050|510310|512100",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 6.062495523661134,
+        "retained_units": 5.648734535743534
       },
       {
         "date": "2026-11-24",
@@ -1734,7 +2261,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 4.375245451302738,
-        "neutral_units": 4.327974467663231
+        "neutral_units": 4.327974467663231,
+        "broad_change_yi": null,
+        "hit_codes": "510330",
+        "window_codes": "510050|510310|510330|512100",
+        "single_change_yi": 6.575369999999907,
+        "window_units": 6.067759706646285,
+        "retained_units": 5.646019931324787
       },
       {
         "date": "2026-11-25",
@@ -1743,7 +2276,13 @@
         "in_window": true,
         "change_yi": 468.6866650000003,
         "pulse_units": 4.750471844229703,
-        "neutral_units": 4.703200860590196
+        "neutral_units": 4.703200860590196,
+        "broad_change_yi": 477.5912550000002,
+        "hit_codes": "510050|510310|510330|510500|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 6.450115035460924,
+        "retained_units": 6.028375260139428
       },
       {
         "date": "2026-11-26",
@@ -1752,7 +2291,13 @@
         "in_window": true,
         "change_yi": 132.28195399999993,
         "pulse_units": 4.856375605005041,
-        "neutral_units": 4.809104621365533
+        "neutral_units": 4.809104621365533,
+        "broad_change_yi": 127.64530400000004,
+        "hit_codes": "510310|512100",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 6.552306735312224,
+        "retained_units": 6.130566959990726
       },
       {
         "date": "2026-11-27",
@@ -1761,7 +2306,13 @@
         "in_window": true,
         "change_yi": 368.25423900000044,
         "pulse_units": 5.151196687188028,
-        "neutral_units": 5.10392570354852
+        "neutral_units": 5.10392570354852,
+        "broad_change_yi": 368.19036900000043,
+        "hit_codes": "159845|159915|159949|510300|510500|512100|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 6.847076683738894,
+        "retained_units": 6.425336908417396
       },
       {
         "date": "2026-11-30",
@@ -1770,7 +2321,13 @@
         "in_window": true,
         "change_yi": -154.82132100000052,
         "pulse_units": 5.0272481088195375,
-        "neutral_units": 4.9799771251800315
+        "neutral_units": 4.9799771251800315,
+        "broad_change_yi": -147.85231100000064,
+        "hit_codes": "159915|159949|510300|588000|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 6.728707433053158,
+        "retained_units": 6.306967657731662
       },
       {
         "date": "2026-12-01",
@@ -1779,7 +2336,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.0272481088195375,
-        "neutral_units": 5.0028966918067805
+        "neutral_units": 5.0028966918067805,
+        "broad_change_yi": null,
+        "hit_codes": "512100|588080",
+        "window_codes": "159915|159949|510300|512100|588000|588080",
+        "single_change_yi": 61.117796000000226,
+        "window_units": 6.7776377992216235,
+        "retained_units": 6.3504250307330095
       },
       {
         "date": "2026-12-02",
@@ -1788,7 +2351,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.0272481088195375,
-        "neutral_units": 5.006595606223659
+        "neutral_units": 5.006595606223659,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "512100|588080",
+        "single_change_yi": 10.601920000000064,
+        "window_units": 6.786125602474358,
+        "retained_units": 6.339264141718214
       },
       {
         "date": "2026-12-03",
@@ -1797,7 +2366,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.0272481088195375,
-        "neutral_units": 5.00836774754333
+        "neutral_units": 5.00836774754333,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 6.786125602474358,
+        "retained_units": 6.335344807747203
       },
       {
         "date": "2026-12-04",
@@ -1806,7 +2381,13 @@
         "in_window": true,
         "change_yi": 224.9408440000001,
         "pulse_units": 5.207333756266041,
-        "neutral_units": 5.188453394989834
+        "neutral_units": 5.188453394989834,
+        "broad_change_yi": 210.97512399999997,
+        "hit_codes": "510050|510300|510310|510500|588080",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 6.955030418180687,
+        "retained_units": 6.504249623453533
       },
       {
         "date": "2026-12-07",
@@ -1815,7 +2396,13 @@
         "in_window": true,
         "change_yi": 118.28155399999964,
         "pulse_units": 5.3020289208003595,
-        "neutral_units": 5.283148559524152
+        "neutral_units": 5.283148559524152,
+        "broad_change_yi": 113.34662399999966,
+        "hit_codes": "",
+        "window_codes": "159338|159845|159915|159919|159949|510050|510300|510310|510330|510500|512050|512100|563360|588000|588080",
+        "single_change_yi": null,
+        "window_units": 7.0457747214647775,
+        "retained_units": 6.594993926737625
       },
       {
         "date": "2026-12-08",
@@ -1824,7 +2411,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.3020289208003595,
-        "neutral_units": 5.306457502459891
+        "neutral_units": 5.306457502459891,
+        "broad_change_yi": null,
+        "hit_codes": "588080",
+        "window_codes": "588080",
+        "single_change_yi": 16.727999999999952,
+        "window_units": 7.059167010107942,
+        "retained_units": 6.603105484176709
       },
       {
         "date": "2026-12-09",
@@ -1833,7 +2426,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.3020289208003595,
-        "neutral_units": 5.300709685567508
+        "neutral_units": 5.300709685567508,
+        "broad_change_yi": null,
+        "hit_codes": "588080",
+        "window_codes": "588080",
+        "single_change_yi": 58.05600000000004,
+        "window_units": 7.105646129516573,
+        "retained_units": 6.636876147873036
       },
       {
         "date": "2026-12-10",
@@ -1842,7 +2441,13 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.3020289208003595,
-        "neutral_units": 5.3100059954080585
+        "neutral_units": 5.3100059954080585,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "588080",
+        "single_change_yi": 0.43295999999998,
+        "window_units": 7.105992753457925,
+        "retained_units": 6.637222771814387
       },
       {
         "date": "2026-12-11",
@@ -1851,9 +2456,24 @@
         "in_window": false,
         "change_yi": null,
         "pulse_units": 5.3020289208003595,
-        "neutral_units": 5.400963797135848
+        "neutral_units": 5.400963797135848,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 7.105992753457925,
+        "retained_units": 6.637222771814387
       }
     ],
+    "expanded_pulse_yi": 7749.139626491749,
+    "expanded_pulse_units": 6.203892552257504,
+    "retained_yi": 8290.402446155302,
+    "retained_units": 6.637222771814387,
+    "sync_retained_units": 6.04081486783942,
+    "window_yi": 8875.932258263656,
+    "window_units": 7.105992753457925,
+    "all_hits": [],
+    "single_days": 46,
     "groups": {
       "neutral": [
         {
@@ -1917,6 +2537,132 @@
           "name": "科创50",
           "value_yi": 339.0993789020148,
           "ratio": 0.051203032549060334
+        }
+      ],
+      "expanded_pulse": [
+        {
+          "name": "沪深300",
+          "value_yi": 3519.590232309621,
+          "ratio": 0.4541910975867959
+        },
+        {
+          "name": "科创50",
+          "value_yi": 1093.6319217500165,
+          "ratio": 0.14112946397445855
+        },
+        {
+          "name": "创业板",
+          "value_yi": 941.6843648809553,
+          "ratio": 0.12152115076900245
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 726.0603334516919,
+          "ratio": 0.09369560602180033
+        },
+        {
+          "name": "中证500",
+          "value_yi": 611.1394376765089,
+          "ratio": 0.07886545695824411
+        },
+        {
+          "name": "上证50",
+          "value_yi": 485.06874132919233,
+          "ratio": 0.06259646421531785
+        },
+        {
+          "name": "中证A500",
+          "value_yi": 260.79079609026746,
+          "ratio": 0.033654161450222146
+        },
+        {
+          "name": "创业板50",
+          "value_yi": 111.1737990034947,
+          "ratio": 0.014346599024158526
+        }
+      ],
+      "window": [
+        {
+          "name": "沪深300",
+          "value_yi": 3829.4897306783823,
+          "ratio": 0.4314464801275446
+        },
+        {
+          "name": "科创50",
+          "value_yi": 1423.981416083945,
+          "ratio": 0.16043175800020243
+        },
+        {
+          "name": "创业板",
+          "value_yi": 1117.87626186446,
+          "ratio": 0.12594465903271138
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 813.7182366775451,
+          "ratio": 0.09167693184228151
+        },
+        {
+          "name": "中证500",
+          "value_yi": 701.0842112385711,
+          "ratio": 0.07898710702595199
+        },
+        {
+          "name": "上证50",
+          "value_yi": 530.6588941517422,
+          "ratio": 0.05978627131338108
+        },
+        {
+          "name": "中证A500",
+          "value_yi": 306.636589366227,
+          "ratio": 0.03454697269469837
+        },
+        {
+          "name": "创业板50",
+          "value_yi": 152.48691820278293,
+          "ratio": 0.01717981996322863
+        }
+      ],
+      "retained": [
+        {
+          "name": "沪深300",
+          "value_yi": 3814.6000023402685,
+          "ratio": 0.46012241590386244
+        },
+        {
+          "name": "科创50",
+          "value_yi": 1383.695770845954,
+          "ratio": 0.1669033294623287
+        },
+        {
+          "name": "创业板",
+          "value_yi": 1022.0308095131313,
+          "ratio": 0.12327879329755591
+        },
+        {
+          "name": "中证1000",
+          "value_yi": 630.4115595385252,
+          "ratio": 0.07604112871877293
+        },
+        {
+          "name": "中证500",
+          "value_yi": 575.1068899400786,
+          "ratio": 0.06937020170918073
+        },
+        {
+          "name": "上证50",
+          "value_yi": 503.8298811934251,
+          "ratio": 0.06077266869319205
+        },
+        {
+          "name": "中证A500",
+          "value_yi": 222.22400914074814,
+          "ratio": 0.02680497244663981
+        },
+        {
+          "name": "创业板50",
+          "value_yi": 138.50352364317186,
+          "ratio": 0.016706489768467545
         }
       ],
       "reference": [

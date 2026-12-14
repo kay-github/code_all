@@ -68,7 +68,7 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
     if end < price_day or anchor not in calendar or end not in calendar or calendar.index(anchor)<n-1:
         return dict(pending,reason='缺少本轮锚点或成交量历史')
     days = calendar[:calendar.index(end)+1]
-    raw = {c:{r['date']:r for r in series.get(c,[])} for c in sample}
+    raw = {c:{r['date']:r for r in series.get(c,[])} for c in members}
     official = {c:{r['date']:r for r in exchange['instruments'].get(c,{}).get('series',[])}
                 for c in members}
     start = {c:config['source_start']['szse' if c.startswith('1') else 'sse'] for c in members}
@@ -100,13 +100,22 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
                     or b.get('previous_date') != previous or b.get('share_change') is None):
                 raise ValueError('缺少相邻交易所份额 '+c+' '+d)
         else:
-            a,b = raw[c][previous],raw[c][d]
+            a,b = raw[c].get(previous),raw[c].get(d)
+            if not a or not b or any('unregistered_share_action_quarantined' in r.get('flags',[]) for r in (a,b)):
+                raise ValueError('历史份额缺失或份额行动未核验 '+c+' '+d)
             if any(r.get('share_source')!='vendor_turnover_estimate' for r in (a,b)):
                 raise ValueError('历史份额来源不匹配 '+c+' '+d)
         return amount(c,b['shares'],d)-amount(c,a['shares'],previous)
 
     scale = 10/base
-    flows = dict.fromkeys(sample,0.)
+    # Same rules for all 15 funds. A fund/day belongs to at most one window.
+    initial = grouped({c:amount(c,inventory['items'][c]['cycle_start_shares'],anchor) for c in members})
+    flows = dict.fromkeys(members,0.)
+    sync = dict.fromkeys(members,0.)
+    growth = dict.fromkeys(initial,0.)
+    retained = dict.fromkeys(initial,0.)
+    sync_retained = dict.fromkeys(initial,0.)
+    previous_hits = set()
     direct = 0.
     triggers = covered = mixed = 0
     last_trigger = None
@@ -115,8 +124,9 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
         for j in range(days.index(anchor)+1,len(days)):
             d = days[j]
             previous = days[j-1]
-            hits = [c for c in sample if volume(c,d) >= multiple*median(
-                volume(c,t) for t in days[j-n:j])]
+            all_hits = {c for c in members if volume(c,d) >= multiple*median(
+                volume(c,t) for t in days[j-n:j])}
+            hits = [c for c in sample if c in all_hits]
             fired = len(hits)>=minimum
             event = fired or last_trigger == previous
             if fired:
@@ -124,20 +134,40 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
                 last_trigger = d
             if d == end:
                 pending.update(hits=hits,triggered=fired,in_window=event,last_trigger=last_trigger)
-            delta = 0.
-            if event:
-                for c in sample:
-                    value = pair(c,previous,d)
-                    flows[c] += value
-                    delta += value
-                if fired:
-                    direct += delta
-                covered += 1
-                mixed += int(any(previous<start[c] for c in sample))
+            selected = set(members) if event else all_hits | previous_hits
+            previous_hits = all_hits
+            daily = {c:pair(c,previous,d) for c in members}
+            window = {c:v if c in selected else 0. for c,v in daily.items()}
+            for c,v in window.items():
+                flows[c] += v
+                if event:
+                    sync[c] += v
+            delta = sum(window[c] for c in sample) if event else 0.
+            if fired:
+                direct += delta
+            covered += int(event)
+            mixed += int(event and any(previous<start[c] for c in sample))
             values = stock(d,members)
             neutral = sum(scenario(values).values())*scale if values else None
+            # Keep signed balances, including negative carry. Lost headroom cannot
+            # reappear on a quiet rebound. Never add a stock to a flow.
+            stock_by_group = grouped(values) if values else {}
+            increments = grouped(window)
+            for g,v in grouped(daily).items():
+                growth[g] += v
+                ceiling = growth[g]
+                if values:
+                    ceiling = min(ceiling,stock_by_group[g]-initial[g])
+                retained[g] = min(retained[g]+increments[g],max(0.,ceiling))
+                sync_retained[g] = min(sync_retained[g]+(increments[g] if event else 0.),max(0.,ceiling))
+            remaining = {g:max(0.,v) for g,v in retained.items()}
             points.append(dict(date=d,hits=len(hits),triggered=fired,in_window=event,change_yi=delta if event else None,
-                               pulse_units=sum(flows.values())*scale,neutral_units=neutral))
+                               pulse_units=sum(sync[c] for c in sample)*scale,neutral_units=neutral,
+                               broad_change_yi=sum(window.values()) if event else None,
+                               hit_codes='|'.join(sorted(all_hits)),window_codes='|'.join(sorted(selected)),
+                               single_change_yi=sum(window.values()) if selected and not event else None,
+                               window_units=sum(flows.values())*scale,
+                               retained_units=sum(remaining.values())*scale if values else None))
         if not points or not values or not exchange['latest'].get('complete') or exchange['latest'].get('date')!=end:
             return dict(pending,reason='当日 15 只交易所份额未齐，仅观察放量信号')
         if any(t['neutral_units'] is None and t['date']>=max(start.values()) for t in points):
@@ -152,7 +182,10 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
         row['scenario_units'] = max(0.,total-row['other_yi'])*scale
     extra = sum(amount(c,v,ref) for c,v in config['extended_total'].items())
     broad = max(0.,sum(values.values())-history[-1]['other_yi']-extra)*scale
-    pulse = sum(flows.values())
+    original_flows = {c:sync[c] for c in sample}
+    pulse = sum(original_flows.values())
+    expanded_delta = sum(sync.values())
+    retained_total = sum(remaining.values())
     warnings = []
     if any(gross[g]<background[g] for g in gross):
         warnings.append('部分指数的历史其他持有人规模高于当前总量，已按零估算并标记')
@@ -163,7 +196,7 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
     # Today's final close becomes tomorrow's full-day benchmark. Only compare
     # unadjusted quantities after converting all 20 bars to the end day's unit.
     baseline = {c:median(convert_units(c,volume(c,d),price_day,end,actions) for d in days[-n:])
-                for c in sample}
+                for c in members}
     return dict(info,complete=True,volume_baseline=baseline,neutral_units=neutral*scale,neutral_yi=neutral,
                 pulse_units=pulse*scale,pulse_yi=pulse,direct_units=direct*scale,
                 relaxed_units=history[-1]['scenario_units'],expanded_units=broad,
@@ -172,7 +205,14 @@ def summarize(series, calendar, end, actions, inventory, exchange, config):
                 channel_yi=sum(values.values()),trigger_days=triggers,window_days=covered,
                 estimated_days=mixed,last_trigger=last_trigger,triggered=fired,in_window=event,
                 hits=hits,warnings=warnings,series=points,
-                groups=dict(neutral=composition(components),pulse=composition(grouped(flows)),
+                expanded_pulse_yi=expanded_delta,expanded_pulse_units=expanded_delta*scale,
+                retained_yi=retained_total,retained_units=retained_total*scale,
+                sync_retained_units=sum(max(0.,v) for v in sync_retained.values())*scale,
+                window_yi=sum(flows.values()),window_units=sum(flows.values())*scale,
+                all_hits=sorted(all_hits),single_days=sum(r['single_change_yi'] is not None for r in points),
+                groups=dict(neutral=composition(components),pulse=composition(grouped(original_flows)),
+                            expanded_pulse=composition(grouped(sync)),window=composition(grouped(flows)),
+                            retained=composition(remaining),
                             reference=composition(grouped(visible)),channel=composition(grouped(values))))
 
 
@@ -195,6 +235,9 @@ def intraday_signal(position, record):
         return pending
     rule = position['rule']
     hits = [c for c in members if quotes[c]['vol_hand']>=basis[c]*rule['multiple']]
-    return dict(complete=True,date=day,base_date=previous.isoformat(),hits=hits,
+    all_hits = sorted(c for c in basis if basis[c]>0 and (quotes.get(c,{}).get('vol_hand') or 0)>=basis[c]*rule['multiple']) if (
+        len(basis)==15 and all((quotes.get(c,{}).get('vol_hand') or 0)>0 and basis[c]>0 for c in basis)) else None
+    extra = ' · 15 只行情未齐' if all_hits is None else ' · 全样本达标 '+('、'.join(all_hits) or '无')
+    return dict(complete=True,date=day,base_date=previous.isoformat(),hits=hits,all_hits=all_hits,
                 triggered=len(hits)>=rule['minimum'],groups=sorted({quotes[c]['family'] for c in hits}),
-                note=f'累计成交量达到全天放量门槛 {len(hits)}/10 只，份额待盘后')
+                note=f'累计成交量达到全天放量门槛 {len(hits)}/10 只'+extra+'，份额待盘后')
