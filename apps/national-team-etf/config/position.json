@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "cycle_anchor_date": "2026-07-15",
   "price_date": "2026-11-13",
   "reference_date": "2025-12-31",
@@ -24,7 +24,8 @@
     "2025-12-31"
   ],
   "volume_days": 20,
-  "multiple": 1.5,
+  "multiple": 1.8,
+  "comparisons": [1.5, 2.0],
   "minimum": 5,
   "source_start": {
     "szse": "2026-10-26",

@@ -9,6 +9,27 @@ from v2_inventory import convert_units
 
 
 def summarize(series, calendar, end, actions, inventory, exchange, config):
+    """Run the same ledger under each threshold. Legacy fields are always primary."""
+    if config['multiple']!=1.8 or config.get('comparisons')!=[1.5,2.0]:
+        raise ValueError('放量门槛与回测版本不一致')
+    main = _one(series,calendar,end,actions,inventory,exchange,config)
+    main['rule']['comparisons'] = config['comparisons']
+    if not main['complete']:
+        return main
+    main['comparisons'] = {}
+    for k in config['comparisons']:
+        other = _one(series,calendar,end,actions,inventory,exchange,dict(config,multiple=k))
+        if not other['complete'] or [r['date'] for r in other['series']] != [r['date'] for r in main['series']]:
+            raise ValueError(f'{k} 倍放量序列缺失或交易日不一致')
+        # Store comparison histories once, aligned with the primary CSV ledger.
+        for row, alt in zip(main['series'],other.pop('series')):
+            for col in ('retained_units','window_units','hit_codes','window_codes'):
+                row[f'{col}_{int(k*10)}'] = alt[col]
+        main['comparisons'][str(k)] = other
+    return main
+
+
+def _one(series, calendar, end, actions, inventory, exchange, config):
     """No cross-source differences, no forward fill, never use tomorrow's observations."""
     sample = config['sample']
     members = sorted(inventory['items'])
@@ -234,10 +255,16 @@ def intraday_signal(position, record):
                                or quotes[c]['vol_hand'] <= 0 for c in members):
         return pending
     rule = position['rule']
-    hits = [c for c in members if quotes[c]['vol_hand']>=basis[c]*rule['multiple']]
-    all_hits = sorted(c for c in basis if basis[c]>0 and (quotes.get(c,{}).get('vol_hand') or 0)>=basis[c]*rule['multiple']) if (
-        len(basis)==15 and all((quotes.get(c,{}).get('vol_hand') or 0)>0 and basis[c]>0 for c in basis)) else None
-    extra = ' · 15 只行情未齐' if all_hits is None else ' · 全样本达标 '+('、'.join(all_hits) or '无')
-    return dict(complete=True,date=day,base_date=previous.isoformat(),hits=hits,all_hits=all_hits,
-                triggered=len(hits)>=rule['minimum'],groups=sorted({quotes[c]['family'] for c in hits}),
-                note=f'累计成交量达到全天放量门槛 {len(hits)}/10 只'+extra+'，份额待盘后')
+    complete = len(basis)==15 and all((quotes.get(c,{}).get('vol_hand') or 0)>0 and basis[c]>0 for c in basis)
+    def measure(k):
+        hits = [c for c in members if quotes[c]['vol_hand']>=basis[c]*k]
+        all_hits = sorted(c for c,v in basis.items() if quotes[c]['vol_hand']>=v*k) if complete else None
+        return dict(multiple=k,hits=hits,all_hits=all_hits,triggered=len(hits)>=rule['minimum'],
+                    groups=sorted({quotes[c]['family'] for c in hits}))
+    main = measure(rule['multiple'])
+    comparisons = {str(k):measure(k) for k in rule.get('comparisons',[])}
+    def label(x):
+        count = str(len(x['all_hits']))+'/15' if complete else '15 只未齐'
+        return f"{x['multiple']:.1f} 倍 {count}（核心 {len(x['hits'])}/10）"
+    note = '主参考 '+' · '.join(label(x) for x in [main,*comparisons.values()])+'，份额待盘后'
+    return dict(main,complete=True,date=day,base_date=previous.isoformat(),comparisons=comparisons,note=note)

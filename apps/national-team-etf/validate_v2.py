@@ -119,6 +119,22 @@ def validate():
             for name,v in sums.items()),sums)
         with (path/'position.csv').open(encoding='utf-8-sig') as f:
             rows=list(csv.DictReader(f))
+        check('主档和对照放量门槛',pos['rule']['multiple']==1.8 and
+              set(pos['comparisons'])=={'1.5','2.0'},pos['rule'])
+        for k,alt in pos['comparisons'].items():
+            suffix=k.replace('.','')
+            check(k+' 倍留存、净增与指数结构核对',alt['complete'] and alt['date']==a['end'] and
+                  alt['rule']['multiple']==float(k) and alt['reference_yi']==pos['reference_yi'] and
+                  abs(alt['retained_units']*alt['reference_yi']/10-alt['retained_yi'])<1e-6 and
+                  all(abs(sum(r['value_yi'] for r in group)-alt[key+'_yi'])<1e-6 and
+                      (alt[key+'_yi']<=0 or abs(sum(r['ratio'] for r in group)-1)<1e-9)
+                      for key,group in alt['groups'].items()) and
+                  all(abs(float(rows[-1][col+'_'+suffix])-alt[col])<1e-8 for col in ['retained_units','window_units']) and
+                  all(bool(r['retained_units_'+suffix])==bool(r['retained_units']) for r in rows),
+                  alt['retained_units'])
+        check('三档达标代码逐日包含关系',all(
+            set(r['hit_codes_20'].split('|'))-{''} <= set(r['hit_codes'].split('|'))-{''} <=
+            set(r['hit_codes_15'].split('|'))-{''} for r in rows),len(rows))
         sync=sum(float(r['broad_change_yi']) for r in rows if r['in_window']=='True')
         single=sum(float(r['single_change_yi'] or 0) for r in rows)
         check('十五只放量窗口互斥与留存核对',

@@ -226,7 +226,7 @@ def provisional_position(analysis, complete):
         return None
     if complete and pos.get('complete'):
         return {**{k:v for k,v in pos.items() if k!='series'}, 'provisional': True}
-    return dict(date=analysis['end'],provisional=True,complete=False,hits=pos.get('hits'),
+    return dict(date=analysis['end'],provisional=True,complete=False,rule=pos.get('rule'),hits=pos.get('hits'),
                 reason=pos.get('reason') or '待交易所完整披露')
 
 

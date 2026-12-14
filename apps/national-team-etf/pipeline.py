@@ -308,6 +308,8 @@ def build(manifest_path=None):
     with (folder/'position.csv').open('w',newline='',encoding='utf-8-sig') as f:
         keys=['date','hits','triggered','in_window','change_yi','pulse_units','neutral_units',
               'broad_change_yi','hit_codes','window_codes','single_change_yi','window_units','retained_units']
+        keys += [f'{col}_{int(k*10)}' for k in position_config['comparisons']
+                 for col in ('retained_units','window_units','hit_codes','window_codes')]
         writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
         writer.writeheader()
         writer.writerows(position.get('series',[]))

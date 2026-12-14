@@ -22,7 +22,7 @@ class PositionTests(unittest.TestCase):
         self.exchange={'instruments':{},'latest':dict(date=self.days[-1],complete=True)}
         for i,c in enumerate(self.inv['items']):
             self.source[c]=[dict(date=d,shares=1e10+(j-20)*1e7,
-                                 vol_hand=150 if j in [21,22] and c in self.members[:5] else 100,
+                                 vol_hand=180 if j in [21,22] and c in self.members[:5] else 100,
                                  share_source='vendor_turnover_estimate') for j,d in enumerate(self.days)]
             self.exchange['instruments'][c]=dict(series=[
                 dict(date=d,shares=5e10-(j-22)*1e7,previous_date=self.days[j-1],
@@ -118,6 +118,29 @@ class PositionTests(unittest.TestCase):
         self.assertGreater(before,0)
         rows[2]['shares']-=1e8
         self.assertEqual(0,amount())
+
+    def test_comparisons_independent_and_aligned(self):
+        r=self.compute()
+        self.assertEqual(1.8,r['rule']['multiple'])
+        self.assertEqual({'1.5','2.0'},set(r['comparisons']))
+        self.assertEqual(2,r['comparisons']['1.5']['trigger_days'])
+        self.assertEqual(0,r['comparisons']['2.0']['trigger_days'])
+        for k,label in [('1.5','15'),('2.0','20')]:
+            alt=r['comparisons'][k]
+            self.assertEqual(alt['date'],r['date'])
+            self.assertEqual(alt['retained_units'],r['series'][-1]['retained_units_'+label])
+            self.assertEqual(alt['window_units'],r['series'][-1]['window_units_'+label])
+            self.assertNotIn('series',alt)
+        self.assertIsNone(r['series'][0]['retained_units_15'])
+        record=dict(business_date='2026-07-23',freshness='fresh',out_of_session=False,
+                    rows=[dict(code=c,vol_hand=150,data_status='ok',family=self.cfg['groups'][c])
+                          for c in self.inv['items']])
+        signal=intraday_signal(r,record)
+        self.assertFalse(signal['triggered'])
+        self.assertTrue(signal['comparisons']['1.5']['triggered'])
+        self.assertEqual([],signal['comparisons']['2.0']['all_hits'])
+        self.assertEqual(15,len(signal['comparisons']['1.5']['all_hits']))
+        self.assertEqual(r['comparisons'],provisional_position({'position':r,'end':r['date']},True)['comparisons'])
 
     def test_changed_reference_rejected(self):
         self.inv['version']='new'

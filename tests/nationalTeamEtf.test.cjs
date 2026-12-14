@@ -500,6 +500,24 @@ for(const width of [320,390,1440])test('position modes and disclosure dates at '
  assert.equal(nodes.posRetained.attributes['aria-pressed'],'true');
  assert.match(nodes.posMembers.innerHTML,/588000/);
  assert.ok(nodes.posKpis.innerHTML.includes(p.retained_units.toFixed(2)));
+ assert.equal(p.rule.multiple,1.8);
+ assert.equal(nodes.posT18.attributes['aria-pressed'],'true');
+ assert.match(nodes.posLegend.innerHTML,/1\.8 倍.*1\.5 倍.*2\.0 倍/);
+ for(const key of ['1.5','2.0','1.8']){
+  const id=key.replace('.',''),t=key==='1.8'?p:p.comparisons[key];
+  nodes['posT'+id].onclick();
+  assert.equal(nodes['posT'+id].attributes['aria-pressed'],'true');
+  assert.ok(nodes.posScope.textContent.includes(key+' 倍'));
+  assert.ok(nodes.posKpis.innerHTML.includes(t.retained_units.toFixed(2)));
+  const star=t.groups.retained.find(g=>g.name==='科创50');
+  if(star.ratio!==null)assert.ok(nodes.posBreakdown.innerHTML.includes((star.ratio*100).toFixed(2)+'%'));
+  nodes.posDetail.onclick();
+  assert.match(nodes.posLegend.innerHTML,/窗口净增/);
+  assert.ok(nodes.posDay.textContent.includes(t.window_units.toFixed(2)));
+  assert.doesNotMatch(nodes.posChart.innerHTML,/NaN|Infinity/);
+  nodes.posCompare.onclick();
+  assert.ok(nodes.posDay.textContent.includes(t.retained_units.toFixed(2)));
+ }
  nodes.posWindowMix.onclick();
  assert.match(nodes.posBasis.textContent,/去重/);
  nodes.posExpanded.onclick();
@@ -523,15 +541,31 @@ for(const width of [320,390,1440])test('position modes and disclosure dates at '
 
 test('only a later pending close can show a separate scenario preview',async()=>{
  const next='2099-12-31';
+ const position={...structuredClone(data.position),date:next,neutral_units:8.87};
+ for(const t of Object.values(position.comparisons))t.date=next;
  const preview={business_date:next,pending_review:true,stage:'postclose_evening',primary:'official',
-  official:{complete:true,coverage:15,expected:15},position:{...data.position,date:next,neutral_units:8.87}};
+  official:{complete:true,coverage:15,expected:15},position};
  for(const pending of [true,false]){
   const e=renderLive(data,{...preview,pending_review:pending});
   try{
    for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r));
    assert.equal(e.nodes.positionPreview.textContent.includes('8.87'),pending);
+   if(pending)assert.match(e.nodes.positionPreview.textContent,/1\.8 倍.*1\.5 倍.*2\.0 倍/);
    assert.ok(e.nodes.posKpis.innerHTML.includes(data.position.neutral_units.toFixed(2)));
    assert.equal(e.rejections.length,0);
   }finally{e.off();}
  }
+});
+
+test('a stale comparison cannot be mixed into a new primary estimate',async()=>{
+ const next='2099-12-31';
+ const preview={business_date:next,pending_review:true,stage:'postclose_evening',primary:'official',
+  official:{complete:true,coverage:15,expected:15},position:{...data.position,date:next,neutral_units:8.87}};
+ const e=renderLive(data,preview);
+ try{
+  for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r));
+  assert.doesNotMatch(e.nodes.positionPreview.textContent,/8\.87/);
+  assert.match(e.nodes.positionPreview.textContent,/待齐/);
+  assert.equal(e.rejections.length,0);
+ }finally{e.off();}
 });

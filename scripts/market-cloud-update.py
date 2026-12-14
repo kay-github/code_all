@@ -245,15 +245,22 @@ def position_summary(snapshot, day, provisional=False):
             summary(f"{day} · 等待完整交易所份额 · {pos.get('reason')}")
             return
         raise RuntimeError(f"{prefix} · 缺少多口径持仓 · {pos.get('reason')}")
-    groups = pos['groups']['retained']
-    shares = '、'.join(f"{r['name']} {r['ratio']:.2%}" for r in groups if r['ratio'] is not None)
-    summary(f"{day} {prefix} · 资金身份未知 · 15 只放量留存 {pos['retained_units']:.2f} 份 · "
-            f"仅同步留存 {pos['sync_retained_units']:.2f} 份 · 窗口净增 {pos['window_units']:.2f} 份 · "
-            f"今日达标 {len(pos['all_hits'])}/15 · 留存结构 {shares or '占比不可用'}")
-    summary(f"10 只原口径 · 中性 {pos['neutral_units']:.2f} 份 · 同步净增 {pos['pulse_units']:.2f} 份 · "
+    for k in ('1.8','1.5','2.0'):
+        p = pos if k=='1.8' else pos.get('comparisons',{}).get(k,{})
+        if not p.get('complete') or p.get('date')!=day or p['rule']['multiple']!=float(k):
+            raise RuntimeError(f'{prefix} · {k} 倍持仓缺失或日期不一致')
+        groups = p['groups']['retained']
+        if abs(sum(r['value_yi'] for r in groups)-p['retained_yi'])>1e-6:
+            raise RuntimeError(f'{prefix} · {k} 倍指数结构未对齐')
+        shares = '、'.join(f"{r['name']} {r['ratio']:.2%}" for r in groups if r['ratio'] is not None)
+        role = '主参考' if k=='1.8' else '对照'
+        summary(f"{day} {prefix} · {role} {k} 倍 · 资金身份未知 · 留存 {p['retained_units']:.2f} 份 · "
+                f"仅同步留存 {p['sync_retained_units']:.2f} 份 · 窗口净增 {p['window_units']:.2f} 份 · "
+                f"今日达标 {len(p['all_hits'])}/15 · 留存结构 {shares or '占比不可用'}")
+        for warning in p['warnings']:
+            summary(f'{k} 倍复核提示 · '+warning)
+    summary(f"10 只历史样本 · 中性 {pos['neutral_units']:.2f} 份 · 1.8 倍同步净增 {pos['pulse_units']:.2f} 份 · "
             f"宽松 {pos['relaxed_units']:.2f} 份 · 各口径不可相加")
-    for warning in pos['warnings']:
-        summary('复核提示 · '+warning)
 
 
 def etf_work(task, end, state, rebuild):
@@ -279,6 +286,7 @@ def etf_work(task, end, state, rebuild):
                 and bool((prior.get('official') or {}).get('complete'))
                 and bool((prior.get('position') or {}).get('complete'))
                 and prior['position'].get('date') == end
+                and prior['position'].get('version') == official.get('position_version')
             )
             if complete_evening:
                 summary(f'晚间值已完整覆盖 {end}，核对生产文件')
