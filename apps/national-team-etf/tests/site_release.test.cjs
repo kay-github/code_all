@@ -193,6 +193,69 @@ test('inventory chart defaults to 924 history and can zoom to the current cycle 
  assert.equal(chart.innerHTML,full);
 });
 
+test('first screen separates the business date, build time, normalized units and ETF shares',()=>{
+ const {nodes}=render(390);
+ const oc=data.inventory.official_correction.latest;
+ assert.ok(page.indexOf('id="inventory"')<page.indexOf('id="flowOverview"'));
+ assert.ok(nodes.builtTime.textContent.includes(data.built_at.slice(11,16)));
+ assert.ok(nodes.inventoryDual.innerHTML.includes(oc.units.toFixed(2)));
+ assert.ok(nodes.inventoryDual.innerHTML.includes((oc.units/data.inventory.baseline_units*100).toFixed(1)+'%'));
+ assert.ok(nodes.shareFacts.innerHTML.includes(oc.shares_total_yi.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' 亿份'));
+ const d=structuredClone(data);
+ d.inventory.official_correction.latest.date=d.calendar.at(-2);
+ const stale=render(390,d).nodes;
+ assert.doesNotMatch(stale.inventoryDual.innerHTML,/%|较前日/);
+ assert.match(stale.inventoryDual.innerHTML,/待复核/);
+ assert.doesNotMatch(stale.shareFacts.innerHTML,/亿份/);
+ d.inventory.official_correction.latest.date=d.end;
+ d.inventory.official_correction.series.find(x=>x.date===d.calendar.filter(day=>day<d.end).at(-1)).complete=false;
+ assert.doesNotMatch(render(390,d).nodes.inventoryDual.innerHTML,/较前日/);
+});
+
+test('compare matches sessions, keeps the initial 924 gap and uses only standard units',()=>{
+ const {nodes}=render(320),chart=nodes.inventoryTrend;
+ const {history,series}=data.inventory;
+ nodes.inventoryCompareButton.handlers.click();
+ assert.equal(nodes.inventoryCompareButton.attributes['aria-pressed'],'true');
+ assert.doesNotMatch(chart.innerHTML,/trend-point|NaN|undefined/);
+ assert.match(chart.innerHTML,/按交易日对齐/);
+ const prior=history.series.filter(r=>r.date<=data.inventory.reference_date);
+ const check=(i)=>{
+  const t=nodes.trendValue.innerHTML;
+  assert.ok(t.includes(series[i].date));
+  if(i<prior.length){
+   assert.ok(t.includes(prior[i].date));
+   assert.ok(t.includes(prior[i].total_units?.toFixed(2)??'—'));
+  }
+ };
+ check(series.length-1);
+ const key=key=>chart.onkeydown({key,preventDefault(){}});
+ key('Home');check(0);
+ assert.equal(nodes.prevDay.disabled,true);
+ assert.match(nodes.trendValue.innerHTML,/2024-09-24　—/);
+ nodes.nextDay.onclick();check(1);
+ key('ArrowLeft');check(0);
+ key('End');check(series.length-1);
+ assert.equal(nodes.nextDay.disabled,true);
+ assert.equal(chart.attributes['aria-valuenow'],series.length);
+ if(series.length>prior.findIndex(r=>Number.isFinite(r.total_units))+1)assert.match(chart.innerHTML,/trend-prior/);
+ nodes.inventoryCycleButton.handlers.click();
+ assert.doesNotMatch(chart.innerHTML,/trend-prior/);
+ assert.match(nodes.trendValue.innerHTML,/标准 .*修正/);
+});
+
+test('daily flow readout keeps missing sessions blank and supports keyboard navigation',()=>{
+ const d=structuredClone(data),dates=d.calendar.filter(x=>x<=d.end).slice(-3);
+ d.exchange.series=dates.map((date,i)=>({date,complete:i!==1,net_estimate:[120,500,-40][i]}));
+ const {nodes}=render(390,d);
+ assert.match(nodes.flowValue.innerHTML,/-40.0 亿元/);
+ nodes.prevFlow.onclick();
+ assert.match(nodes.flowValue.innerHTML,/数据未齐/);
+ assert.ok(nodes.flowValue.innerHTML.includes(dates[1]));
+ nodes.flowTrend.onkeydown({key:'ArrowLeft',preventDefault(){}});
+ assert.match(nodes.flowValue.innerHTML,/\+120.0 亿元/);
+});
+
 test('focus headline follows the sign of the official net estimate',()=>{
  const d=structuredClone(data);
  d.exchange.latest.net_estimate=-100;d.exchange.latest.inflow_count=2;d.exchange.latest.outflow_count=13;
