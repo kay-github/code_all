@@ -3,10 +3,10 @@
   "id": "semi_equip",
   "name": "半导体设备",
   "enabled": true,
-  "as_of": "2026-12-11",
-  "generated_at": "2026-12-12 09:28",
+  "as_of": "2026-12-14",
+  "generated_at": "2026-12-14 17:32",
   "data_start": "2020-12-01",
-  "data_end": "2026-12-11",
+  "data_end": "2026-12-14",
   "n_constituents": 26,
   "effective_n": 25,
   "coverage": 0.962,
@@ -17,37 +17,37 @@
    "688012"
   ],
   "sources": {
-   "tencent": 28
+   "tencent": 26
   },
   "site": "https://1.688680.xyz/taoding"
  },
  "latest": {
-  "date": "2026-12-11",
-  "idx": 5.5387,
-  "R": 38.5,
+  "date": "2026-12-14",
+  "idx": 5.4379,
+  "R": 36.1,
   "tier": 0,
   "tier_name": "正常",
   "action": "正常持有",
   "E": 3,
-  "C": 1,
-  "ret250": 0.6241,
-  "ret60": -0.1754,
-  "dist60": -0.0336,
-  "dd250": -0.4319,
-  "rsi14": 53.0,
+  "C": 0,
+  "ret250": 0.6256,
+  "ret60": -0.17,
+  "dist60": -0.0481,
+  "dd250": -0.4422,
+  "rsi14": 50.9,
   "amt_share": null,
-  "amt_ratio60": 1.43,
+  "amt_ratio60": 0.91,
   "crowd_label": "成交额/60日均",
-  "crowd_value": 1.43,
+  "crowd_value": 0.91,
   "limit_up": 0,
-  "break20_20d": 8,
-  "rebreak20_20d": 2,
+  "break20_20d": 7,
+  "rebreak20_20d": 1,
   "hot": true,
   "near": false,
-  "ma20_slope": 0.0557,
-  "above60_ratio": 0.32,
+  "ma20_slope": 0.0507,
+  "above60_ratio": 0.24,
   "newhigh20_ratio": 0.0,
-  "leader_excess20": -0.0895
+  "leader_excess20": -0.1231
  },
  "gate": {
   "ret250": false,
@@ -63,10 +63,10 @@
   "tier": 1,
   "tier_name": "观察",
   "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-  "R": 38.5,
+  "R": 36.1,
   "E": 3,
-  "C": 1,
-  "vol20": 0.9536,
+  "C": 0,
+  "vol20": 0.9224,
   "quality_c": false,
   "red_trend": false,
   "red_accel": false,
@@ -83,7 +83,7 @@
   },
   "components": {
    "C1": 0,
-   "C2": 1,
+   "C2": 0,
    "C3": 0,
    "C4": 0
   },
@@ -91,35 +91,35 @@
  },
  "escape": {
   "latest": {
-   "state": "warn",
-   "state_name": "逃命预警",
-   "action": "减 1/3；剩余止损上移至反弹高点下方",
-   "color": "#B3392C",
-   "trigger": "自反弹高点回落 3.9%；等待跌破 MA20 或回落 5% 确认",
-   "as_of": "2026-12-11",
-   "index": 5.5387,
+   "state": "confirm",
+   "state_name": "逃命确认",
+   "action": "再减 1/3；不接飞刀，等重新站上 MA20",
+   "color": "#7A1F1A",
+   "trigger": "已跌破 MA20 / 自高点回落 5.7%；逃命确认",
+   "as_of": "2026-12-14",
+   "index": 5.4379,
    "crash_high": 9.749,
    "crash_low": 4.3568,
    "crash_dd": -0.5531,
    "peak_date": "2026-07-01",
    "low_date": "2026-11-26",
-   "days_since_low": 11,
+   "days_since_low": 12,
    "rebound_high": 5.7642,
-   "rebound_gain": 0.2713,
-   "retracement": 0.2192,
-   "high_drawdown": -0.0391,
+   "rebound_gain": 0.2482,
+   "retracement": 0.2005,
+   "high_drawdown": -0.0566,
    "fib_382": 6.4166,
    "fib_500": 7.0529,
    "fib_618": 7.6892,
-   "ma20": 5.221423676370139,
-   "ma60": 5.731273362581473,
-   "ma120": 6.603825462776342,
+   "ma20": 5.25130067588686,
+   "ma60": 5.712704783294529,
+   "ma120": 6.586835709297476,
    "nearest_res": "MA60",
-   "res_distance": 0.0336,
+   "res_distance": 0.0481,
    "maturity_count": 1,
    "watch_date": "2026-12-10",
    "warn_date": "2026-12-11",
-   "confirm_date": null
+   "confirm_date": "2026-12-14"
   },
   "events": [
    {
@@ -135,6 +135,13 @@
     "to_name": "逃命预警",
     "idx": 5.5387,
     "trigger": "跌破 MA10；自反弹高点回落 3%"
+   },
+   {
+    "d": "2026-12-14",
+    "to": "confirm",
+    "to_name": "逃命确认",
+    "idx": 5.4379,
+    "trigger": "自反弹高点回落 5%"
    }
   ],
   "history": [
@@ -233,18 +240,18 @@
     "rebound_gain": 0.2713,
     "retracement": 0.2192,
     "state": "warn"
+   },
+   {
+    "d": "2026-12-14",
+    "idx": 5.4379,
+    "rebound_high": 5.7642,
+    "rebound_gain": 0.2482,
+    "retracement": 0.2005,
+    "state": "confirm"
    }
   ]
  },
  "history": [
-  {
-   "d": "2025-11-18",
-   "idx": 3.4851,
-   "tier": 1,
-   "R": 57.1,
-   "v2t": 1,
-   "E": 3
-  },
   {
    "d": "2025-11-19",
    "idx": 3.4314,
@@ -2316,6 +2323,14 @@
    "R": 38.5,
    "v2t": 1,
    "E": 3
+  },
+  {
+   "d": "2026-12-14",
+   "idx": 5.4379,
+   "tier": 0,
+   "R": 36.1,
+   "v2t": 1,
+   "E": 3
   }
  ],
  "signals": [
@@ -3083,8 +3098,8 @@
   }
  ],
  "stats": {
-  "days": 1463,
+  "days": 1464,
   "start": "2020-12-01",
-  "end": "2026-12-11"
+  "end": "2026-12-14"
  }
 }
