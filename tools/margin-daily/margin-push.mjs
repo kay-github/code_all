@@ -69,7 +69,10 @@ function parseArgs(argv) {
 }
 
 function num(value) {
-  const n = Number(String(value ?? '').replace(/,/g, '').trim());
+  if (value === null || value === undefined) return null;
+  const s = String(value).replace(/,/g, '').trim();
+  if (!s) return null; // 空串不能落成 0：深市未发布时 S_* 为空，当 0 会把沪市当全市场
+  const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
 
@@ -218,7 +221,9 @@ async function fetchEastmoneySeries(endYmd, days = 90) {
       const sRz = num(row.S_RZYE);
       const hTotal = num(row.H_RZRQYE);
       const sTotal = num(row.S_RZRQYE);
-      if (!date || hRz === null || sRz === null || hTotal === null || sTotal === null) return null;
+      if (!date) return null;
+      // 四个分量必须都为正数：深市未发布时 S_* 为空，缺一条腿就不能算全市场
+      if (!(hRz > 0) || !(sRz > 0) || !(hTotal > 0) || !(sTotal > 0)) return null;
       return {
         date,
         sseRz: hRz / 1e8,
@@ -666,6 +671,13 @@ async function main() {
 
 async function send({ args, series, target }) {
   const analysis = analyze(series, target, args.test);
+
+  // 硬闸门：两融余额单日环比极少超过 ±15%，超过一律判为数据残缺（历史事故：深市缺失被当 0）
+  if (!args.test && analysis.pctChange !== null && Math.abs(analysis.pctChange) > 15) {
+    throw new Error(
+      `数据异常拦截：${ymdToIso(analysis.today.date)} 单日环比 ${analysis.pctChange.toFixed(2)}%，超过 ±15% 阈值，拒绝推送`,
+    );
+  }
   const report = buildReport(analysis, { label: args.test ? '测试推送' : '每日两融', test: args.test, fetchedAt: nowStamp() });
 
   const htmlFile = path.join(os.tmpdir(), `margin-report-${target}${args.test ? '-test' : ''}.html`);
