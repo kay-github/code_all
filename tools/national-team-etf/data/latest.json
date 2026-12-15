@@ -1,8 +1,8 @@
 {
   "version": "2.2.0",
-  "build_id": "20261214T185919_0800_4852e16637",
-  "business_date": "2026-12-11",
-  "built_at": "2026-12-14T18:59:19+08:00",
+  "build_id": "20261215T104818_0800_92b3c3b1f7",
+  "business_date": "2026-12-14",
+  "built_at": "2026-12-15T10:48:18+08:00",
   "data_stage": "次晨复核",
   "core_members": [
     "159338",
@@ -22,99 +22,99 @@
     "588080"
   ],
   "latest": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "valid_members": 15,
     "expected_members": 15,
     "complete": true,
-    "net_estimate": 137.31690201827462,
-    "partial_net_estimate": 137.31690201827462,
+    "net_estimate": 51.77631099010258,
+    "partial_net_estimate": 51.77631099010258,
     "share_change_members": 15,
-    "outflow_count": 1,
-    "inflow_count": 14
+    "outflow_count": 7,
+    "inflow_count": 8
   },
   "w5": {
     "complete": true,
-    "net_estimate": 276.50397347922575
+    "net_estimate": 216.89825691997135
   },
   "unit": "亿元；份额为原生份额",
   "valuation": "份额变化×当日成交均价，仅表示证券敞口变化估算，不是实际现金流",
   "identity": "当日买卖主体未确认",
   "inventory": {
     "version": "1.0",
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "complete": true,
     "latest": {
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "complete": true,
       "valid_members": 15,
       "expected_members": 15,
       "missing": [],
-      "current_yi": 13123.685555305718,
-      "net_added_yi": 8782.2552064445,
-      "total_units": 7.485429802245518,
-      "net_added_units": 5.009183935123179,
-      "current_ratio": 0.7485429802245518,
-      "alternative_units": 7.087445278603624,
+      "current_yi": 13222.956692877739,
+      "net_added_yi": 8881.526344016522,
+      "total_units": 7.542051635232365,
+      "net_added_units": 5.065805768110026,
+      "current_ratio": 0.7542051635232365,
+      "alternative_units": 7.141056648086794,
       "components": [
         {
           "code": "159338",
-          "current_yi": 255.58249089163232
+          "current_yi": 265.9017019489685
         },
         {
           "code": "159845",
-          "current_yi": 71.80855368852458
+          "current_yi": 73.30240551483419
         },
         {
           "code": "159915",
-          "current_yi": 1456.8065705162523
+          "current_yi": 1515.295326226415
         },
         {
           "code": "159919",
-          "current_yi": 912.23874
+          "current_yi": 910.0408403076923
         },
         {
           "code": "159949",
-          "current_yi": 279.66683537859006
+          "current_yi": 280.1401376181475
         },
         {
           "code": "510050",
-          "current_yi": 723.8775988294313
+          "current_yi": 724.2910785
         },
         {
           "code": "510300",
-          "current_yi": 2435.134263423913
+          "current_yi": 2436.9332726530615
         },
         {
           "code": "510310",
-          "current_yi": 1329.4004439130435
+          "current_yi": 1326.758817735849
         },
         {
           "code": "510330",
-          "current_yi": 999.6233651282051
+          "current_yi": 996.3277168
         },
         {
           "code": "510500",
-          "current_yi": 949.7003119565218
+          "current_yi": 935.1436851851851
         },
         {
           "code": "512050",
-          "current_yi": 178.01301783050846
+          "current_yi": 177.95291974947807
         },
         {
           "code": "512100",
-          "current_yi": 851.971531472868
+          "current_yi": 844.2063589812332
         },
         {
           "code": "563360",
-          "current_yi": 413.54761099319734
+          "current_yi": 413.9186418513324
         },
         {
           "code": "588000",
-          "current_yi": 1412.3080799131692
+          "current_yi": 1433.3278457091562
         },
         {
           "code": "588080",
-          "current_yi": 854.006141369863
+          "current_yi": 889.4159440963856
         }
       ]
     },
@@ -158,19 +158,19 @@
     ],
     "official_correction": {
       "version": "1.0",
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "latest": {
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "complete": true,
         "valid_members": 15,
         "expected_members": 15,
         "missing": [],
-        "shares_total": 551343879200.0,
-        "shares_total_yi": 5513.438792,
-        "value_yi": 13200.301824763004,
-        "units": 7.5291298516192695,
-        "standard_units": 7.485429802245518,
-        "delta_units": 0.043700049373751604
+        "shares_total": 555706979200.0,
+        "shares_total_yi": 5557.069792,
+        "value_yi": 13250.322414763,
+        "units": 7.557660374812162,
+        "standard_units": 7.542051635232365,
+        "delta_units": 0.015608739579796804
       },
       "series": [
         {
@@ -832,6 +832,19 @@
           "units": 7.5291298516192695,
           "standard_units": 7.485429802245518,
           "delta_units": 0.043700049373751604
+        },
+        {
+          "date": "2026-12-14",
+          "complete": true,
+          "valid_members": 15,
+          "expected_members": 15,
+          "missing": [],
+          "shares_total": 555706979200.0,
+          "shares_total_yi": 5557.069792,
+          "value_yi": 13250.322414763,
+          "units": 7.557660374812162,
+          "standard_units": 7.542051635232365,
+          "delta_units": 0.015608739579796804
         }
       ],
       "baseline_units": 10.0,
@@ -839,8 +852,8 @@
       "reference_yi": 17532.307298331496,
       "price_date": "2026-11-13",
       "standard_latest": {
-        "date": "2026-12-11",
-        "units": 7.485429802245518
+        "date": "2026-12-14",
+        "units": 7.542051635232365
       },
       "source": "exchange_disclosed_total",
       "method": "按同日15只交易所正式份额合计×固定价格权重，以同一10份基准归一；只与同日标准刻度并排，不并入换手率反推历史序列",
@@ -853,7 +866,7 @@
   },
   "position": {
     "version": "1.2",
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "identity": "I2 上轮可见的中央汇金投资及中央汇金资产管理两主体直接持有，未合并资管计划。I0 本轮身份未确认",
     "members": [
       "510300",
@@ -876,25 +889,25 @@
         "date": "2024-06-30",
         "other_yi": 4181.303047324283,
         "visible_yi": 6528.11507543395,
-        "scenario_units": 5.178687723498133
+        "scenario_units": 5.201585494831603
       },
       {
         "date": "2024-12-31",
         "other_yi": 4728.71812827982,
         "visible_yi": 10226.85679327928,
-        "scenario_units": 4.740432058040341
+        "scenario_units": 4.76332982937381
       },
       {
         "date": "2025-06-30",
         "other_yi": 3626.0231756185003,
         "visible_yi": 12490.77020792688,
-        "scenario_units": 5.623239870773561
+        "scenario_units": 5.64613764210703
       },
       {
         "date": "2025-12-31",
         "other_yi": 2918.32849320053,
         "visible_yi": 12490.77020792688,
-        "scenario_units": 6.189813965595074
+        "scenario_units": 6.212711736928544
       }
     ],
     "background_dates": [
@@ -918,32 +931,32 @@
     },
     "complete": true,
     "volume_baseline": {
-      "159338": 53631224.5,
-      "159845": 7800294.0,
+      "159338": 53253181.0,
+      "159845": 7682565.5,
       "159915": 59183462.0,
-      "159919": 1859144.0,
-      "159949": 22719849.5,
-      "510050": 8417894.5,
-      "510300": 18456504.5,
+      "159919": 1794047.0,
+      "159949": 22407323.0,
+      "510050": 7973145.0,
+      "510300": 16004647.0,
       "510310": 5503569.0,
-      "510330": 1569133.0,
+      "510330": 1380578.5,
       "510500": 6211955.0,
-      "512050": 10370929.0,
+      "512050": 10214045.0,
       "512100": 24367425.0,
-      "563360": 54850145.0,
-      "588000": 77921041.0,
-      "588080": 37853642.0
+      "563360": 54312776.5,
+      "588000": 76321269.5,
+      "588080": 39077292.0
     },
-    "neutral_units": 5.400963797135848,
-    "neutral_yi": 6746.219769135609,
+    "neutral_units": 5.423861568469315,
+    "neutral_yi": 6774.820849135608,
     "pulse_units": 4.406252895803344,
     "pulse_yi": 5503.749239949195,
     "direct_units": 4.095765068040924,
-    "relaxed_units": 6.189813965595074,
-    "expanded_units": 6.575939241560593,
-    "low_units": 4.740432058040341,
-    "high_units": 6.189813965595074,
-    "channel_yi": 13200.301824763004,
+    "relaxed_units": 6.212711736928544,
+    "expanded_units": 6.615985282891376,
+    "low_units": 4.76332982937381,
+    "high_units": 6.212711736928544,
+    "channel_yi": 13250.322414763,
     "trigger_days": 14,
     "window_days": 21,
     "estimated_days": 11,
@@ -951,7 +964,9 @@
     "triggered": false,
     "in_window": false,
     "hits": [],
-    "warnings": [],
+    "warnings": [
+      "放量净增与中性存量相差至少 1 份，请复核底仓与窗口外变化"
+    ],
     "series": [
       {
         "date": "2026-07-16",
@@ -3275,6 +3290,29 @@
         "window_units_20": 6.027464076775125,
         "hit_codes_20": "",
         "window_codes_20": ""
+      },
+      {
+        "date": "2026-12-14",
+        "hits": 0,
+        "triggered": false,
+        "in_window": false,
+        "change_yi": null,
+        "pulse_units": 4.406252895803344,
+        "neutral_units": 5.423861568469315,
+        "broad_change_yi": null,
+        "hit_codes": "",
+        "window_codes": "",
+        "single_change_yi": null,
+        "window_units": 6.567441859146593,
+        "retained_units": 6.208141286410599,
+        "retained_units_15": 6.632231950675076,
+        "window_units_15": 7.105992753457925,
+        "hit_codes_15": "",
+        "window_codes_15": "",
+        "retained_units_20": 5.810746094020698,
+        "window_units_20": 6.027464076775125,
+        "hit_codes_20": "",
+        "window_codes_20": ""
       }
     ],
     "expanded_pulse_yi": 6387.1748804320305,
@@ -3290,33 +3328,33 @@
       "neutral": [
         {
           "name": "沪深300",
-          "value_yi": 3678.6839878687438,
-          "ratio": 0.5452956046138551
+          "value_yi": 3680.076233868744,
+          "ratio": 0.5431990477413555
         },
         {
           "name": "创业板",
-          "value_yi": 997.1136033005401,
-          "ratio": 0.14780330873037953
+          "value_yi": 1014.6960033005402,
+          "ratio": 0.14977458827269272
         },
         {
           "name": "中证1000",
-          "value_yi": 806.14361028397,
-          "ratio": 0.11949560463063019
+          "value_yi": 795.07362028397,
+          "ratio": 0.11735714316127083
         },
         {
           "name": "中证500",
-          "value_yi": 583.8232215157498,
-          "ratio": 0.08654079491847845
+          "value_yi": 570.5994015157498,
+          "ratio": 0.08422354099423189
         },
         {
           "name": "科创50",
-          "value_yi": 355.8293111489599,
-          "ratio": 0.052744992503342684
+          "value_yi": 391.72563114895985,
+          "ratio": 0.057820810302155766
         },
         {
           "name": "上证50",
-          "value_yi": 324.6260350176451,
-          "ratio": 0.04811969460331402
+          "value_yi": 322.6499590176451,
+          "ratio": 0.047624869528293375
         }
       ],
       "pulse": [
@@ -3512,50 +3550,50 @@
       "channel": [
         {
           "name": "沪深300",
-          "value_yi": 5681.618001791,
-          "ratio": 0.43041576451930924
+          "value_yi": 5683.0102477909995,
+          "ratio": 0.4288959973878981
         },
         {
           "name": "科创50",
-          "value_yi": 2266.8912081,
-          "ratio": 0.17173025573153514
+          "value_yi": 2324.2348881000003,
+          "ratio": 0.17540968554172137
         },
         {
           "name": "创业板",
-          "value_yi": 1514.7104486580001,
-          "ratio": 0.11474816778935246
+          "value_yi": 1532.2928486580001,
+          "ratio": 0.11564192935794364
         },
         {
           "name": "中证500",
-          "value_yi": 948.98241057,
-          "ratio": 0.07189096303766054
+          "value_yi": 935.75859057,
+          "ratio": 0.07062157140624847
         },
         {
           "name": "中证1000",
-          "value_yi": 925.966174064,
-          "ratio": 0.07014734862553985
+          "value_yi": 914.896184064,
+          "ratio": 0.06904708847270447
         },
         {
           "name": "中证A500",
-          "value_yi": 857.681799138,
-          "ratio": 0.06497440820095784
+          "value_yi": 855.637449138,
+          "ratio": 0.06457483994387046
         },
         {
           "name": "上证50",
-          "value_yi": 724.433124852,
-          "ratio": 0.05488004247698378
+          "value_yi": 722.457048852,
+          "ratio": 0.054523733554367404
         },
         {
           "name": "创业板50",
-          "value_yi": 280.01865759000003,
-          "ratio": 0.02121304961866109
+          "value_yi": 282.03515759000004,
+          "ratio": 0.02128515433524601
         }
       ]
     },
     "comparisons": {
       "1.5": {
         "version": "1.2",
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "identity": "I2 上轮可见的中央汇金投资及中央汇金资产管理两主体直接持有，未合并资管计划。I0 本轮身份未确认",
         "members": [
           "510300",
@@ -3578,25 +3616,25 @@
             "date": "2024-06-30",
             "other_yi": 4181.303047324283,
             "visible_yi": 6528.11507543395,
-            "scenario_units": 5.178687723498133
+            "scenario_units": 5.201585494831603
           },
           {
             "date": "2024-12-31",
             "other_yi": 4728.71812827982,
             "visible_yi": 10226.85679327928,
-            "scenario_units": 4.740432058040341
+            "scenario_units": 4.76332982937381
           },
           {
             "date": "2025-06-30",
             "other_yi": 3626.0231756185003,
             "visible_yi": 12490.77020792688,
-            "scenario_units": 5.623239870773561
+            "scenario_units": 5.64613764210703
           },
           {
             "date": "2025-12-31",
             "other_yi": 2918.32849320053,
             "visible_yi": 12490.77020792688,
-            "scenario_units": 6.189813965595074
+            "scenario_units": 6.212711736928544
           }
         ],
         "background_dates": [
@@ -3616,32 +3654,32 @@
         },
         "complete": true,
         "volume_baseline": {
-          "159338": 53631224.5,
-          "159845": 7800294.0,
+          "159338": 53253181.0,
+          "159845": 7682565.5,
           "159915": 59183462.0,
-          "159919": 1859144.0,
-          "159949": 22719849.5,
-          "510050": 8417894.5,
-          "510300": 18456504.5,
+          "159919": 1794047.0,
+          "159949": 22407323.0,
+          "510050": 7973145.0,
+          "510300": 16004647.0,
           "510310": 5503569.0,
-          "510330": 1569133.0,
+          "510330": 1380578.5,
           "510500": 6211955.0,
-          "512050": 10370929.0,
+          "512050": 10214045.0,
           "512100": 24367425.0,
-          "563360": 54850145.0,
-          "588000": 77921041.0,
-          "588080": 37853642.0
+          "563360": 54312776.5,
+          "588000": 76321269.5,
+          "588080": 39077292.0
         },
-        "neutral_units": 5.400963797135848,
-        "neutral_yi": 6746.219769135609,
+        "neutral_units": 5.423861568469315,
+        "neutral_yi": 6774.820849135608,
         "pulse_units": 5.3020289208003595,
         "pulse_yi": 6622.642488549985,
         "direct_units": 4.728479844185215,
-        "relaxed_units": 6.189813965595074,
-        "expanded_units": 6.575939241560593,
-        "low_units": 4.740432058040341,
-        "high_units": 6.189813965595074,
-        "channel_yi": 13200.301824763004,
+        "relaxed_units": 6.212711736928544,
+        "expanded_units": 6.615985282891376,
+        "low_units": 4.76332982937381,
+        "high_units": 6.212711736928544,
+        "channel_yi": 13250.322414763,
         "trigger_days": 19,
         "window_days": 30,
         "estimated_days": 17,
@@ -3652,8 +3690,8 @@
         "warnings": [],
         "expanded_pulse_yi": 7749.139626491749,
         "expanded_pulse_units": 6.203892552257504,
-        "retained_yi": 8290.402446155302,
-        "retained_units": 6.637222771814387,
+        "retained_yi": 8284.168526155303,
+        "retained_units": 6.632231950675076,
         "sync_retained_units": 6.04081486783942,
         "window_yi": 8875.932258263656,
         "window_units": 7.105992753457925,
@@ -3663,33 +3701,33 @@
           "neutral": [
             {
               "name": "沪深300",
-              "value_yi": 3678.6839878687438,
-              "ratio": 0.5452956046138551
+              "value_yi": 3680.076233868744,
+              "ratio": 0.5431990477413555
             },
             {
               "name": "创业板",
-              "value_yi": 997.1136033005401,
-              "ratio": 0.14780330873037953
+              "value_yi": 1014.6960033005402,
+              "ratio": 0.14977458827269272
             },
             {
               "name": "中证1000",
-              "value_yi": 806.14361028397,
-              "ratio": 0.11949560463063019
+              "value_yi": 795.07362028397,
+              "ratio": 0.11735714316127083
             },
             {
               "name": "中证500",
-              "value_yi": 583.8232215157498,
-              "ratio": 0.08654079491847845
+              "value_yi": 570.5994015157498,
+              "ratio": 0.08422354099423189
             },
             {
               "name": "科创50",
-              "value_yi": 355.8293111489599,
-              "ratio": 0.052744992503342684
+              "value_yi": 391.72563114895985,
+              "ratio": 0.057820810302155766
             },
             {
               "name": "上证50",
-              "value_yi": 324.6260350176451,
-              "ratio": 0.04811969460331402
+              "value_yi": 322.6499590176451,
+              "ratio": 0.047624869528293375
             }
           ],
           "pulse": [
@@ -3812,42 +3850,42 @@
             {
               "name": "沪深300",
               "value_yi": 3814.6000023402685,
-              "ratio": 0.46012241590386244
+              "ratio": 0.460468662642071
             },
             {
               "name": "科创50",
               "value_yi": 1383.695770845954,
-              "ratio": 0.1669033294623287
+              "ratio": 0.16702892589368043
             },
             {
               "name": "创业板",
               "value_yi": 1022.0308095131313,
-              "ratio": 0.12327879329755591
+              "ratio": 0.12337156182739532
             },
             {
               "name": "中证1000",
-              "value_yi": 630.4115595385252,
-              "ratio": 0.07604112871877293
+              "value_yi": 624.1776395385255,
+              "ratio": 0.07534584039035809
             },
             {
               "name": "中证500",
               "value_yi": 575.1068899400786,
-              "ratio": 0.06937020170918073
+              "ratio": 0.06942240348253595
             },
             {
               "name": "上证50",
               "value_yi": 503.8298811934251,
-              "ratio": 0.06077266869319205
+              "ratio": 0.06081840073662208
             },
             {
               "name": "中证A500",
               "value_yi": 222.22400914074814,
-              "ratio": 0.02680497244663981
+              "ratio": 0.02682514345756347
             },
             {
               "name": "创业板50",
               "value_yi": 138.50352364317186,
-              "ratio": 0.016706489768467545
+              "ratio": 0.016719061569773687
             }
           ],
           "reference": [
@@ -3885,50 +3923,50 @@
           "channel": [
             {
               "name": "沪深300",
-              "value_yi": 5681.618001791,
-              "ratio": 0.43041576451930924
+              "value_yi": 5683.0102477909995,
+              "ratio": 0.4288959973878981
             },
             {
               "name": "科创50",
-              "value_yi": 2266.8912081,
-              "ratio": 0.17173025573153514
+              "value_yi": 2324.2348881000003,
+              "ratio": 0.17540968554172137
             },
             {
               "name": "创业板",
-              "value_yi": 1514.7104486580001,
-              "ratio": 0.11474816778935246
+              "value_yi": 1532.2928486580001,
+              "ratio": 0.11564192935794364
             },
             {
               "name": "中证500",
-              "value_yi": 948.98241057,
-              "ratio": 0.07189096303766054
+              "value_yi": 935.75859057,
+              "ratio": 0.07062157140624847
             },
             {
               "name": "中证1000",
-              "value_yi": 925.966174064,
-              "ratio": 0.07014734862553985
+              "value_yi": 914.896184064,
+              "ratio": 0.06904708847270447
             },
             {
               "name": "中证A500",
-              "value_yi": 857.681799138,
-              "ratio": 0.06497440820095784
+              "value_yi": 855.637449138,
+              "ratio": 0.06457483994387046
             },
             {
               "name": "上证50",
-              "value_yi": 724.433124852,
-              "ratio": 0.05488004247698378
+              "value_yi": 722.457048852,
+              "ratio": 0.054523733554367404
             },
             {
               "name": "创业板50",
-              "value_yi": 280.01865759000003,
-              "ratio": 0.02121304961866109
+              "value_yi": 282.03515759000004,
+              "ratio": 0.02128515433524601
             }
           ]
         }
       },
       "2.0": {
         "version": "1.2",
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "identity": "I2 上轮可见的中央汇金投资及中央汇金资产管理两主体直接持有，未合并资管计划。I0 本轮身份未确认",
         "members": [
           "510300",
@@ -3951,25 +3989,25 @@
             "date": "2024-06-30",
             "other_yi": 4181.303047324283,
             "visible_yi": 6528.11507543395,
-            "scenario_units": 5.178687723498133
+            "scenario_units": 5.201585494831603
           },
           {
             "date": "2024-12-31",
             "other_yi": 4728.71812827982,
             "visible_yi": 10226.85679327928,
-            "scenario_units": 4.740432058040341
+            "scenario_units": 4.76332982937381
           },
           {
             "date": "2025-06-30",
             "other_yi": 3626.0231756185003,
             "visible_yi": 12490.77020792688,
-            "scenario_units": 5.623239870773561
+            "scenario_units": 5.64613764210703
           },
           {
             "date": "2025-12-31",
             "other_yi": 2918.32849320053,
             "visible_yi": 12490.77020792688,
-            "scenario_units": 6.189813965595074
+            "scenario_units": 6.212711736928544
           }
         ],
         "background_dates": [
@@ -3989,32 +4027,32 @@
         },
         "complete": true,
         "volume_baseline": {
-          "159338": 53631224.5,
-          "159845": 7800294.0,
+          "159338": 53253181.0,
+          "159845": 7682565.5,
           "159915": 59183462.0,
-          "159919": 1859144.0,
-          "159949": 22719849.5,
-          "510050": 8417894.5,
-          "510300": 18456504.5,
+          "159919": 1794047.0,
+          "159949": 22407323.0,
+          "510050": 7973145.0,
+          "510300": 16004647.0,
           "510310": 5503569.0,
-          "510330": 1569133.0,
+          "510330": 1380578.5,
           "510500": 6211955.0,
-          "512050": 10370929.0,
+          "512050": 10214045.0,
           "512100": 24367425.0,
-          "563360": 54850145.0,
-          "588000": 77921041.0,
-          "588080": 37853642.0
+          "563360": 54312776.5,
+          "588000": 76321269.5,
+          "588080": 39077292.0
         },
-        "neutral_units": 5.400963797135848,
-        "neutral_yi": 6746.219769135609,
+        "neutral_units": 5.423861568469315,
+        "neutral_yi": 6774.820849135608,
         "pulse_units": 3.6207258842749344,
         "pulse_yi": 4522.565500637106,
         "direct_units": 3.4304476784168645,
-        "relaxed_units": 6.189813965595074,
-        "expanded_units": 6.575939241560593,
-        "low_units": 4.740432058040341,
-        "high_units": 6.189813965595074,
-        "channel_yi": 13200.301824763004,
+        "relaxed_units": 6.212711736928544,
+        "expanded_units": 6.615985282891376,
+        "low_units": 4.76332982937381,
+        "high_units": 6.212711736928544,
+        "channel_yi": 13250.322414763,
         "trigger_days": 11,
         "window_days": 16,
         "estimated_days": 9,
@@ -4038,33 +4076,33 @@
           "neutral": [
             {
               "name": "沪深300",
-              "value_yi": 3678.6839878687438,
-              "ratio": 0.5452956046138551
+              "value_yi": 3680.076233868744,
+              "ratio": 0.5431990477413555
             },
             {
               "name": "创业板",
-              "value_yi": 997.1136033005401,
-              "ratio": 0.14780330873037953
+              "value_yi": 1014.6960033005402,
+              "ratio": 0.14977458827269272
             },
             {
               "name": "中证1000",
-              "value_yi": 806.14361028397,
-              "ratio": 0.11949560463063019
+              "value_yi": 795.07362028397,
+              "ratio": 0.11735714316127083
             },
             {
               "name": "中证500",
-              "value_yi": 583.8232215157498,
-              "ratio": 0.08654079491847845
+              "value_yi": 570.5994015157498,
+              "ratio": 0.08422354099423189
             },
             {
               "name": "科创50",
-              "value_yi": 355.8293111489599,
-              "ratio": 0.052744992503342684
+              "value_yi": 391.72563114895985,
+              "ratio": 0.057820810302155766
             },
             {
               "name": "上证50",
-              "value_yi": 324.6260350176451,
-              "ratio": 0.04811969460331402
+              "value_yi": 322.6499590176451,
+              "ratio": 0.047624869528293375
             }
           ],
           "pulse": [
@@ -4260,43 +4298,43 @@
           "channel": [
             {
               "name": "沪深300",
-              "value_yi": 5681.618001791,
-              "ratio": 0.43041576451930924
+              "value_yi": 5683.0102477909995,
+              "ratio": 0.4288959973878981
             },
             {
               "name": "科创50",
-              "value_yi": 2266.8912081,
-              "ratio": 0.17173025573153514
+              "value_yi": 2324.2348881000003,
+              "ratio": 0.17540968554172137
             },
             {
               "name": "创业板",
-              "value_yi": 1514.7104486580001,
-              "ratio": 0.11474816778935246
+              "value_yi": 1532.2928486580001,
+              "ratio": 0.11564192935794364
             },
             {
               "name": "中证500",
-              "value_yi": 948.98241057,
-              "ratio": 0.07189096303766054
+              "value_yi": 935.75859057,
+              "ratio": 0.07062157140624847
             },
             {
               "name": "中证1000",
-              "value_yi": 925.966174064,
-              "ratio": 0.07014734862553985
+              "value_yi": 914.896184064,
+              "ratio": 0.06904708847270447
             },
             {
               "name": "中证A500",
-              "value_yi": 857.681799138,
-              "ratio": 0.06497440820095784
+              "value_yi": 855.637449138,
+              "ratio": 0.06457483994387046
             },
             {
               "name": "上证50",
-              "value_yi": 724.433124852,
-              "ratio": 0.05488004247698378
+              "value_yi": 722.457048852,
+              "ratio": 0.054523733554367404
             },
             {
               "name": "创业板50",
-              "value_yi": 280.01865759000003,
-              "ratio": 0.02121304961866109
+              "value_yi": 282.03515759000004,
+              "ratio": 0.02128515433524601
             }
           ]
         }
@@ -4304,11 +4342,11 @@
     }
   },
   "source_urls": {
-    "159338": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-23&txtEnd=2026-12-11",
-    "159845": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-23&txtEnd=2026-12-11",
-    "159915": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-23&txtEnd=2026-12-11",
-    "159919": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-23&txtEnd=2026-12-11",
-    "159949": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-23&txtEnd=2026-12-11",
+    "159338": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-11-26&txtEnd=2026-12-14",
+    "159845": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-11-26&txtEnd=2026-12-14",
+    "159915": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-11-26&txtEnd=2026-12-14",
+    "159919": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-11-26&txtEnd=2026-12-14",
+    "159949": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-11-26&txtEnd=2026-12-14",
     "510050": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1",
     "510300": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1",
     "510310": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1",
