@@ -1,9 +1,44 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-14T21:24:29+08:00",
-  "latest": "2026-12-14",
-  "count": 18,
+  "updated_at": "2026-12-15T11:47:21+08:00",
+  "latest": "2026-12-15",
+  "count": 19,
   "dates": [
+    {
+      "date": "2026-12-15",
+      "weekday": "周二",
+      "am": {
+        "label": "午盘休市",
+        "rendered_at": "2026-12-15T11:47:21+08:00",
+        "generated_at": "2026-12-15T11:47:21+08:00",
+        "is_final": false,
+        "headline": "指数调整：ETF 在托底",
+        "weekday": "周二",
+        "sh": {
+          "close": 3626.56,
+          "chg": -0.17
+        },
+        "sz": {
+          "close": 10704.92,
+          "chg": -0.41
+        },
+        "cyb": {
+          "close": 2309.35,
+          "chg": -0.57
+        },
+        "k50": {
+          "close": 1341.51,
+          "chg": 0.63
+        },
+        "turnover_yi": 8449.24,
+        "zt_count": 30.0,
+        "etf_date": "2026-12-14",
+        "etf_d5": 216.91,
+        "path": "/tools/market-pulse/data/am/archive/2026-12-15.json",
+        "url": "/pulse?date=2026-12-15&session=am"
+      },
+      "pm": null
+    },
     {
       "date": "2026-12-14",
       "weekday": "周一",
