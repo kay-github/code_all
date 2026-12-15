@@ -74,6 +74,7 @@ def verify_build(folder, expected_build_id=None):
     if expected_build_id and a['build_id']!=expected_build_id:problems.append('build_id mismatch')
     if a['build_id']!=l['build_id'] or manifest['build_id']!=a['build_id']:problems.append('mixed build versions')
     if manifest['ledger_hash']!=digest(l):problems.append('ledger hash mismatch')
+    if 'pulse5' in l and digest(l['pulse5'])!=a['position']['pulse5']['source_hash']:problems.append('pulse source mismatch')
     if manifest['analysis_hash']!=digest(a):problems.append('analysis hash mismatch')
     if manifest.get('configuration_hash') and digest(read_json(folder/'configuration.json'))!=manifest['configuration_hash']:
         problems.append('configuration snapshot hash mismatch')
@@ -249,13 +250,16 @@ def build(manifest_path=None):
     from v2_inventory import official_correction as summarize_official_correction
     inventory['official_correction']=summarize_official_correction(inventory,exchange,inventory_config,actions)
     from v2_position import summarize as summarize_position
-    position=summarize_position(series,calendar,end,actions,inventory_config,exchange,position_config)
+    from v2_pulse5 import ARCHIVE,scan
+    batch=read_json(ARCHIVE/(manifest['run_id']+'.json.gz'),{})
+    pulses=scan(batch,series,calendar,end,position_config['pulse5'])
+    position=summarize_position(series,calendar,end,actions,inventory_config,exchange,position_config,pulses)
     code_hash=digest({p.name:__import__('hashlib').sha256(p.read_bytes()).hexdigest() for p in code_files()})
     build_id=now().replace(':','').replace('-','').replace('+','_')+'_'+digest([manifest,config_hash,code_hash])[:10]
     folder=DATA/'builds'/build_id
     folder.mkdir(parents=True,exist_ok=False)
     ledger=dict(version=VERSION,build_id=build_id,end=end,raw_run=manifest['run_id'],calendar=calendar,
-                series=series,index=index_series,actions=actions,issues=issues,exchange=exchange,inventory=inventory,
+                series=series,index=index_series,actions=actions,issues=issues,exchange=exchange,inventory=inventory,pulse5=batch,
                 method='原生份额/不复权成交均价；合并仅转换相邻日比较单位；估算非实际账户现金流')
     analysis=dict(version=VERSION,rule_version=rules['version'],build_id=build_id,end=end,requested_end=manifest['end'],
         built_at=now(),raw_run=manifest['run_id'],method=ledger['method'],rules=rules,
@@ -310,6 +314,8 @@ def build(manifest_path=None):
               'broad_change_yi','hit_codes','window_codes','single_change_yi','window_units','retained_units']
         keys += [f'{col}_{int(k*10)}' for k in position_config['comparisons']
                  for col in ('retained_units','window_units','hit_codes','window_codes')]
+        for suffix in ('','_15','_20'):
+            keys.extend(k+suffix for k in ('extra_codes','extra_yi','augmented_units'))
         writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
         writer.writeheader()
         writer.writerows(position.get('series',[]))

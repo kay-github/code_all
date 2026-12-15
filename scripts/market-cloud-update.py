@@ -213,6 +213,9 @@ def seed_etf():
         saved = read_json(state / ('intraday-' + filename)) or {}
         chosen = max((current, saved), key=lambda x: x.get('generated_at') or '')
         write_json(DATA.parent / 'intraday' / filename, chosen)
+    from v2_pulse5 import HISTORY
+    pulse = read(web(ETF) / 'data/latest.json')['position'].get('pulse5', {})
+    write_json(HISTORY, {k:pulse[k] for k in ('days','rule') if k in pulse})
     postclose = read(web(ETF) / 'data/postclose/latest.json')
     write_json(DATA.parent / 'postclose/latest.json', postclose)
     return state
@@ -257,9 +260,24 @@ def matches_position(pos, day):
             and all(valid(pos.get('comparisons', {}).get(str(k), {}), k) for k in cfg['comparisons']))
 
 
+def pulse_ready(pos, day):
+    p = pos.get('pulse5') or {}
+    return (p.get('date') == day and p.get('complete') and
+            all(row.get('augmented_units') is not None and row.get('groups',{}).get('augmented')
+                and (row.get('valuation') or (row.get('ledger') or [{}])[-1]).get('date') == day
+                for row in (pos, *pos.get('comparisons',{}).values())))
+
+
 def position_summary(snapshot, day, provisional=False):
     pos = snapshot.get('position') or {}
     prefix = '盘后试算' if provisional else '次晨复核'
+    pulse = pos.get('pulse5') or {}
+    hits = pulse.get('hits', pulse.get('days',{}).get(day))
+    if pulse.get('date') == day and hits is not None:
+        summary('五分钟脉冲 · 方向未知 · '+('、'.join(
+            c+' '+','.join(x['time'] for x in bars) for c,bars in hits.items()) or '无达标'))
+    else:
+        summary('五分钟脉冲缺档，暂停含脉冲试算')
     if pos.get('date') != day:
         raise RuntimeError(f'{prefix} · 持仓模型业务日不一致')
     if not pos.get('complete'):
@@ -281,6 +299,18 @@ def position_summary(snapshot, day, provisional=False):
         summary(f"{day} {prefix} · {role} {k} 倍 · 资金身份未知 · 留存 {p['retained_units']:.2f} 份 · "
                 f"仅同步留存 {p['sync_retained_units']:.2f} 份 · 窗口净增 {p['window_units']:.2f} 份 · "
                 f"今日达标 {len(p['all_hits'])}/15 · 留存结构 {shares or '占比不可用'}")
+        book = p.get('valuation') if provisional else (p.get('ledger') or [None])[-1]
+        if not book or book.get('date')!=day:
+            raise RuntimeError(f'{k} 倍模拟账本与当日数据不一致')
+        for key,name in [('daily','日线'),('augmented','含脉冲')]:
+            if key not in book:
+                continue
+            b=book[key]
+            if abs(b['value']-b['net_cash']-b['pnl'])>1e-6 or abs(b['pnl']-b['realized']-b['floating'])>1e-6:
+                raise RuntimeError('模拟盈亏核对失败')
+            summary(f"{k} 倍{name}模拟 · 剩余成本 {b['cost']:.2f} 亿 · 市值 {b['value']:.2f} 亿 · 浮盈亏 {b['floating']:+.2f} 亿 · 累计 {b['pnl']:+.2f} 亿")
+        if p.get('augmented_units') is not None:
+            summary(f"{k} 倍含脉冲试算 {p['augmented_units']:.2f} 份 · 相对日线 {p['augmented_units']-p['retained_units']:+.2f} 份")
         for warning in p['warnings']:
             summary(f'{k} 倍复核提示 · '+warning)
     summary(f"10 只历史样本 · 中性 {pos['neutral_units']:.2f} 份 · 1.8 倍同步净增 {pos['pulse_units']:.2f} 份 · "
@@ -311,6 +341,7 @@ def etf_work(task, end, state, rebuild):
                 prior.get('stage') == 'postclose_evening'
                 and bool((prior.get('official') or {}).get('complete'))
                 and matches_position(prior.get('position') or {}, end)
+                and pulse_ready(prior.get('position') or {}, end)
             )
             if complete_evening:
                 summary(f'晚间值已完整覆盖 {end}，核对生产文件')
@@ -340,11 +371,17 @@ def etf_work(task, end, state, rebuild):
             summary(f'15 分钟基线刷新失败，沿用已核验基线 · {exc}')
         publish(files, ETF, f'Update provisional ETF data for {end}')
         verify(ETF, provisional=True)
+        if not result.get('official',{}).get('complete'):
+            summary(f"::warning::交易所披露未齐 · {end} 仅 {result['official']['coverage']}/15 · 仅发布部分披露，后续重试")
+        if not result['position'].get('pulse5',{}).get('complete'):
+            raise RuntimeError('盘后分时缺档，已保留日线，等待重试')
         return
 
     if end < official['business_date'] or (end == official['business_date'] and not rebuild
             and matches_release(official)
-            and matches_position(read(web(ETF) / 'data/latest.json').get('position') or {}, end)):
+            and official.get('pulse5_date') == end
+            and matches_position(read(web(ETF) / 'data/latest.json').get('position') or {}, end)
+            and pulse_ready(read(web(ETF) / 'data/latest.json').get('position') or {}, end)):
         summary(f'ETF 正式区已覆盖 {end}')
         return
     run(ETF, 'update.py', '--phase', 'final', '--end', end)
@@ -362,6 +399,8 @@ def etf_work(task, end, state, rebuild):
     verify(ETF)
     if public_postclose in files:
         verify(ETF, provisional=True)
+    if not pulse_ready(analysis['position'], end):
+        raise RuntimeError('正式日线已核验，分时缺档，等待补采')
 
 
 def etf_intraday(state, today):
@@ -378,7 +417,11 @@ def etf_intraday(state, today):
         raise RuntimeError('盘中基准与当前正式模型不一致，暂停使用旧门槛')
     saved = read(output) if output.exists() else {}
     prior = saved.get('position_signal') or {}
+    # One archive per scheduled slot; a successful early poll must not skip the later one.
+    pulse = prior.get('pulse5') or {}
+    target = '14:35' if datetime.now(CHINA).strftime('%H:%M') >= '14:36' else '14:15'
     if (saved.get('business_date') == today and prior.get('complete')
+            and pulse.get('complete') and pulse.get('date') == today and pulse.get('through','') >= target
             and prior.get('position_version') == baseline['version']
             and prior.get('base_date') == baseline['date']
             and prior.get('date') == today and prior.get('all_hits') is not None
@@ -402,11 +445,20 @@ def etf_intraday(state, today):
     from v2_position import intraday_signal
     signal = intraday_signal(baseline, record)
     signal['position_version'] = baseline['version']
+    from v2_pulse5 import live
+    pulse = live(baseline,today) if signal.get('complete') else dict(date=today,through=None,complete=False,version=baseline['version'])
+    signal['pulse5'] = pulse
+    summary(f"五分钟脉冲截至 {pulse['through']} · "+(
+        '、'.join(pulse['hits']) or '未达标' if pulse['complete'] else '数据待补'))
     record['position_signal'] = signal
     summary('盘中观察 · '+signal['note'])
     write_json(output, record)
     summary(f'盘中留档 {today} · {record["level"]} · 核心覆盖 {record["coverage"]["core_received"]}/15')
-    publish([output], ETF, f'Archive low-frequency ETF snapshot for {today}')
+    live_path = web(ETF) / 'data/intraday/pulse5.json'
+    write_json(live_path,pulse)
+    publish([output,live_path], ETF, f'Archive low-frequency ETF snapshot for {today}')
+    if not pulse['complete']:
+        raise RuntimeError('盘中五分钟脉冲数据未齐，等待补采')
 
 
 def release_files(name):
@@ -465,14 +517,17 @@ def main():
     if args.task == 'etf-intraday':
         etf_intraday(seed_etf(), today.isoformat())
         return
-    if args.task == 'etf-close' and (current.hour, current.minute) < (15, 15):
+    late_retry = args.task == 'etf-close' and current.hour < 4
+    if args.task == 'etf-close' and not late_retry and (current.hour, current.minute) < (15, 15):
         summary('尚未到收盘后，跳过盘后初值')
         return
     after_close = (current.hour, current.minute) >= (15, 15)
     cutoff = today if args.task == 'etf-close' or (args.task == 'fund' and after_close) else today - timedelta(days=1)
+    if late_retry:
+        cutoff = today - timedelta(days=1)
     end = day_from_indices(cutoff)
     summary(f'{args.task} · 行情确认的业务日 {end} · 北京时间 {current:%F %R}')
-    if args.task == 'etf-close' and end != today.isoformat():
+    if args.task == 'etf-close' and end != cutoff.isoformat():
         summary('行情未提供当天完整日线，等待下一轮')
         return
     if args.task.startswith('etf-'):

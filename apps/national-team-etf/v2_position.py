@@ -8,28 +8,77 @@ from statistics import median
 from v2_inventory import convert_units
 
 
-def summarize(series, calendar, end, actions, inventory, exchange, config):
+class CostBook:
+    """Model the nonnegative retained balance by group. Amounts are in 亿元."""
+    def __init__(self, names, prices):
+        self.baskets=defaultdict(list)
+        for c in sorted(prices):
+            self.baskets[names[c]].append(c)
+        self.prices=prices
+        self.qty=dict.fromkeys(prices,0.)  # Fixed-price exposure, not cash.
+        self.cost=dict.fromkeys(prices,0.)
+        self.realized=self.cash=0.
+
+    def mark(self, balances, changes, quotes):
+        value=0.
+        for group,codes in self.baskets.items():
+            old=sum(self.qty[c] for c in codes)
+            delta=max(0.,balances[group])-old
+            weight=sum(max(0.,changes[c]) for c in codes)
+            if delta>weight+1e-6:
+                raise ValueError('留存增长超过当日可归入增量')
+            for c in codes:
+                vwap,close=quotes[c]
+                if delta>0 and weight>0:
+                    change=delta*max(0.,changes[c])/weight
+                elif delta<0:
+                    change=self.qty[c]*(delta/old)
+                else:
+                    change=0.
+                cash=change*vwap/self.prices[c]
+                self.cash+=cash
+                if change<0:
+                    removed=self.cost[c]*(-change/self.qty[c])
+                    self.realized+=-cash-removed
+                    self.cost[c]-=removed
+                else:
+                    self.cost[c]+=cash
+                self.qty[c]=max(0.,self.qty[c]+change)
+                value+=self.qty[c]*close/self.prices[c]
+        cost=sum(self.cost.values())
+        if abs((value-self.cash)-(self.realized+value-cost))>1e-6:
+            raise ValueError('模拟账本现金流与损益不平')
+        return dict(cost=cost,value=value,floating=value-cost,realized=self.realized,
+                    net_cash=self.cash,pnl=value-self.cash,rate=(value/cost-1)*100 if cost>1e-8 else None)
+
+
+def summarize(series, calendar, end, actions, inventory, exchange, config, pulses=None):
     """Run the same ledger under each threshold. Legacy fields are always primary."""
     if config['multiple']!=1.8 or config.get('comparisons')!=[1.5,2.0]:
         raise ValueError('放量门槛与回测版本不一致')
-    main = _one(series,calendar,end,actions,inventory,exchange,config)
+    main = _one(series,calendar,end,actions,inventory,exchange,config,pulses)
+    if pulses is not None:
+        main['pulse5']=pulses
     main['rule']['comparisons'] = config['comparisons']
     if not main['complete']:
         return main
     main['comparisons'] = {}
     for k in config['comparisons']:
-        other = _one(series,calendar,end,actions,inventory,exchange,dict(config,multiple=k))
+        other = _one(series,calendar,end,actions,inventory,exchange,dict(config,multiple=k),pulses)
         if not other['complete'] or [r['date'] for r in other['series']] != [r['date'] for r in main['series']]:
             raise ValueError(f'{k} 倍放量序列缺失或交易日不一致')
         # Store comparison histories once, aligned with the primary CSV ledger.
         for row, alt in zip(main['series'],other.pop('series')):
             for col in ('retained_units','window_units','hit_codes','window_codes'):
                 row[f'{col}_{int(k*10)}'] = alt[col]
+            for col in ('extra_codes','extra_yi','augmented_units'):
+                if col in alt:
+                    row[f'{col}_{int(k*10)}'] = alt[col]
         main['comparisons'][str(k)] = other
     return main
 
 
-def _one(series, calendar, end, actions, inventory, exchange, config):
+def _one(series, calendar, end, actions, inventory, exchange, config, pulses=None):
     """No cross-source differences, no forward fill, never use tomorrow's observations."""
     sample = config['sample']
     members = sorted(inventory['items'])
@@ -136,6 +185,12 @@ def _one(series, calendar, end, actions, inventory, exchange, config):
     growth = dict.fromkeys(initial,0.)
     retained = dict.fromkeys(initial,0.)
     sync_retained = dict.fromkeys(initial,0.)
+    augmented = dict.fromkeys(initial,0.)
+    observed = pulses['days'] if pulses else {}
+    first_gap = min(pulses['gaps'],default='9999') if pulses else '9999'
+    books=[CostBook(names,prices),CostBook(names,prices)]
+    ledger=[]
+    priced=all('vwap' in raw[c].get(end,{}) for c in members)
     previous_hits = set()
     direct = 0.
     triggers = covered = mixed = 0
@@ -174,11 +229,16 @@ def _one(series, calendar, end, actions, inventory, exchange, config):
             # reappear on a quiet rebound. Never add a stock to a flow.
             stock_by_group = grouped(values) if values else {}
             increments = grouped(window)
+            # A five-minute pulse opens ONLY its own code/day. Signed exchange
+            # changes are shared with the daily ledger; turnover is never added.
+            extra = set(observed.get(d,{})) - selected
+            added = grouped({c:daily[c] for c in sorted(extra)})
             for g,v in grouped(daily).items():
                 growth[g] += v
                 ceiling = growth[g]
                 if values:
                     ceiling = min(ceiling,stock_by_group[g]-initial[g])
+                augmented[g] = min(augmented[g]+increments[g]+added.get(g,0.),max(0.,ceiling))
                 retained[g] = min(retained[g]+increments[g],max(0.,ceiling))
                 sync_retained[g] = min(sync_retained[g]+(increments[g] if event else 0.),max(0.,ceiling))
             remaining = {g:max(0.,v) for g,v in retained.items()}
@@ -189,6 +249,23 @@ def _one(series, calendar, end, actions, inventory, exchange, config):
                                single_change_yi=sum(window.values()) if selected and not event else None,
                                window_units=sum(flows.values())*scale,
                                retained_units=sum(remaining.values())*scale if values else None))
+            if priced:
+                quotes={}
+                for c in members:
+                    row=raw[c].get(d,{})
+                    factor=convert_units(c,1.,price_day,d,actions)
+                    if not all(math.isfinite(row.get(k) or 0.) and (row.get(k) or 0.)>0 for k in ('vwap','close')):
+                        raise ValueError('缺少模拟估值价格 '+c+' '+d)
+                    quotes[c]=(row['vwap']*factor,row['close']*factor)
+                point=dict(date=d,daily=books[0].mark(retained,window,quotes))
+                if d<first_gap:
+                    alt=books[1].mark(augmented,{c:daily[c] if c in extra else window[c] for c in members},quotes)
+                    if d in observed:
+                        point['augmented']=alt
+                ledger.append(point)
+            if d in observed:
+                points[-1].update(extra_codes='|'.join(sorted(extra)),extra_yi=sum(added.values()),
+                    augmented_units=sum(max(0.,x) for x in augmented.values())*scale if d<first_gap and values else None)
         if not points or not values or not exchange['latest'].get('complete') or exchange['latest'].get('date')!=end:
             return dict(pending,reason='当日 15 只交易所份额未齐，仅观察放量信号')
         if any(t['neutral_units'] is None and t['date']>=max(start.values()) for t in points):
@@ -218,7 +295,7 @@ def _one(series, calendar, end, actions, inventory, exchange, config):
     # unadjusted quantities after converting all 20 bars to the end day's unit.
     baseline = {c:median(convert_units(c,volume(c,d),price_day,end,actions) for d in days[-n:])
                 for c in members}
-    return dict(info,complete=True,volume_baseline=baseline,neutral_units=neutral*scale,neutral_yi=neutral,
+    result = dict(info,complete=True,volume_baseline=baseline,neutral_units=neutral*scale,neutral_yi=neutral,
                 pulse_units=pulse*scale,pulse_yi=pulse,direct_units=direct*scale,
                 relaxed_units=history[-1]['scenario_units'],expanded_units=broad,
                 low_units=min(r['scenario_units'] for r in history),
@@ -235,6 +312,13 @@ def _one(series, calendar, end, actions, inventory, exchange, config):
                             expanded_pulse=composition(grouped(sync)),window=composition(grouped(flows)),
                             retained=composition(remaining),
                             reference=composition(grouped(visible)),channel=composition(grouped(values))))
+    if ledger:
+        result['ledger']=ledger
+    if pulses and pulses['complete']:
+        rest={g:max(0.,v) for g,v in augmented.items()}
+        result.update(augmented_yi=sum(rest.values()),augmented_units=sum(rest.values())*scale)
+        result['groups']['augmented']=composition(rest)
+    return result
 
 
 def intraday_signal(position, record):

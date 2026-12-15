@@ -511,6 +511,24 @@ for(const width of [320,390,1440])test('position modes and disclosure dates at '
   assert.ok(nodes.posKpis.innerHTML.includes(t.retained_units.toFixed(2)));
   const star=t.groups.retained.find(g=>g.name==='科创50');
   if(star.ratio!==null)assert.ok(nodes.posBreakdown.innerHTML.includes((star.ratio*100).toFixed(2)+'%'));
+  assert.match(nodes.bookChart.innerHTML,/<svg/);
+  assert.ok(nodes.bookKpi.innerHTML.includes(t.ledger.at(-1).daily.cost.toFixed(2))||nodes.bookKpi.innerHTML.includes(t.ledger.at(-1).daily.cost.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})));
+  nodes.bookPnl.onclick();
+  assert.match(nodes.bookDay.textContent,/累计盈亏/);
+  assert.doesNotMatch(nodes.bookChart.innerHTML,/NaN|Infinity/);
+  if(p.pulse5.complete){
+   nodes.bookAug.onclick();
+   assert.match(nodes.bookScope.textContent,/含脉冲/);
+   nodes.bookDaily.onclick();
+   nodes.bookCost.onclick();
+   assert.ok(nodes.pulsePanel.innerHTML.includes(t.augmented_units.toFixed(2)));
+   nodes.posAugChart.onclick();
+   assert.match(nodes.posLegend.innerHTML,/含脉冲试算/);
+   assert.ok(nodes.posDay.textContent.includes(t.augmented_units.toFixed(2)));
+   assert.match(nodes.posBreakdown.innerHTML,/科创50/);
+   assert.doesNotMatch(nodes.posChart.innerHTML,/NaN|Infinity/);
+   nodes.posRetained.onclick();
+  }else assert.match(nodes.pulsePanel.textContent,/待补/);
   nodes.posDetail.onclick();
   assert.match(nodes.posLegend.innerHTML,/窗口净增/);
   assert.ok(nodes.posDay.textContent.includes(t.window_units.toFixed(2)));

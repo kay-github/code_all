@@ -121,6 +121,29 @@ def validate():
             rows=list(csv.DictReader(f))
         check('主档和对照放量门槛',pos['rule']['multiple']==1.8 and
               set(pos['comparisons'])=={'1.5','2.0'},pos['rule'])
+        p5=pos['pulse5']
+        check('分时覆盖与交易日一致',p5['date']==a['end'] and
+              set(p5['days']).isdisjoint(p5['gaps']) and
+              set(p5['days'])|set(p5['gaps'])=={r['date'] for r in rows if r['date']>=p5['rule']['start']},
+              p5['gaps'])
+        for suffix,item in [('',pos),('_15',pos['comparisons']['1.5']),('_20',pos['comparisons']['2.0'])]:
+            books=item.get('ledger',[])
+            check('成本市值逐日勾稽'+suffix,[x['date'] for x in books]==[x['date'] for x in rows] and
+                  all(b['cost']>=-1e-6 and b['value']>=-1e-6 and
+                      abs(b['pnl']-b['floating']-b['realized'])<1e-6 and
+                      abs(b['pnl']-b['value']+b['net_cash'])<1e-6
+                      for day in books for k,b in day.items() if k!='date'),len(books))
+            check('分时与日线窗口逐只去重'+suffix,all(
+                (set(row['extra_codes'+suffix].split('|'))-{''})==
+                set(p5['days'].get(row['date'],{}))-set(row['window_codes'+suffix].split('|'))
+                for row in rows),len(rows))
+            if p5['complete']:
+                check('含脉冲留存与逐日及结构一致'+suffix,
+                      abs(float(rows[-1]['augmented_units'+suffix])-item['augmented_units'])<1e-8 and
+                      abs(sum(x['value_yi'] for x in item['groups']['augmented'])-
+                          item['augmented_units']*pos['reference_yi']/10)<1e-6,item['augmented_units'])
+            else:
+                check('缺口不填零'+suffix,'augmented_units' not in item,p5['gaps'])
         for k,alt in pos['comparisons'].items():
             suffix=k.replace('.','')
             check(k+' 倍留存、净增与指数结构核对',alt['complete'] and alt['date']==a['end'] and

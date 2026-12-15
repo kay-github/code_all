@@ -224,9 +224,15 @@ def provisional_position(analysis, complete):
     pos = analysis.get('position') or {}
     if pos.get('date') != analysis['end']:
         return None
+    p=pos.get('pulse5') or {}
+    signal=dict(date=p.get('date'),complete=p.get('complete'),hits=p.get('days',{}).get(analysis['end']))
     if complete and pos.get('complete'):
-        return {**{k:v for k,v in pos.items() if k!='series'}, 'provisional': True}
-    return dict(date=analysis['end'],provisional=True,complete=False,rule=pos.get('rule'),hits=pos.get('hits'),
+        def compact(item):
+            return {**{k:v for k,v in item.items() if k not in ('ledger','series','pulse5','comparisons')},
+                    **({'valuation':item['ledger'][-1]} if item.get('ledger') else {})}
+        return dict(compact(pos),pulse5=signal,provisional=True,
+                    comparisons={k:compact(v) for k,v in pos.get('comparisons',{}).items()})
+    return dict(date=analysis['end'],provisional=True,complete=False,pulse5=signal,rule=pos.get('rule'),hits=pos.get('hits'),
                 reason=pos.get('reason') or '待交易所完整披露')
 
 

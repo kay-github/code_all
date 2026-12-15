@@ -11,6 +11,7 @@ on:
     - cron: '17,39 6 * * 1-5'  # ETF intraday snapshots 14:17 and 14:39
     - cron: '33 11 * * 1-5' # ETF provisional 19:33
     - cron: '13 13 * * 1-5' # ETF provisional 21:13 fallback
+    - cron: '47 15 * * 1-5' # ETF late SZSE disclosure 23:47, valid past midnight
     - cron: '30 14 * * 1-5'  # Fund NAV 22:30 Beijing, same trading day
     - cron: '15 0 * * 1-6'  # Fund NAV 08:15 next morning fallback
     - cron: '11,41 * * * *'  # Catch-up selects tasks by the runner's actual Beijing time
@@ -92,11 +93,14 @@ jobs:
               ;;
             '7 2 * * 1-6'|'20 2 * * 1-6'|'20 3 * * 1-6'|'23 4 * * 1-6') tasks=(etf-final) ;;
             '17,39 6 * * 1-5') tasks=(etf-intraday) ;;
-            '33 11 * * 1-5'|'13 13 * * 1-5') tasks=(etf-close) ;;
+            '33 11 * * 1-5'|'13 13 * * 1-5'|'47 15 * * 1-5') tasks=(etf-close) ;;
             '30 14 * * 1-5'|'15 0 * * 1-6') tasks=(fund) ;;
             '11,41 * * * *')
               if (( weekday <= 6 && (hhmm >= 2210 || hhmm < 900) )); then
                 tasks+=(fund)
+              fi
+              if (( weekday >= 2 && weekday <= 6 && hhmm < 200 )); then
+                tasks+=(etf-close)
               fi
               if (( weekday <= 6 && hhmm >= 1020 && hhmm < 1420 )); then
                 tasks+=(etf-final)
@@ -191,6 +195,7 @@ jobs:
             apps/national-team-etf/data/v2/builds/*/acceptance.json
             apps/national-team-etf/data/v2/builds/*/release_gate.json
             apps/national-team-etf/data/intraday/*/snapshots.jsonl
+            apps/national-team-etf/data/intraday/pulse5/*.json.gz
 
       - name: Retain fund validation and provenance
         if: always() && matrix.task == 'fund'

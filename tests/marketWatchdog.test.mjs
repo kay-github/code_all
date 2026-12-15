@@ -108,7 +108,7 @@ test('固定指数已更新时仍检查逃顶雷达的每个行业板块', () =>
 
 test('ETF 回执的模型日与份额日必须一致', () => {
   const business_date = '2026-12-11';
-  assert.equal(verifiedEtfDate({business_date,position_date:business_date,position_version:etfModel.version}),business_date);
+  assert.equal(verifiedEtfDate({business_date,pulse5_date:business_date,position_date:business_date,position_version:etfModel.version}),business_date);
   assert.equal(verifiedEtfDate({business_date,position_date:business_date}),null);
   assert.equal(verifiedEtfDate({business_date,position_date:business_date,position_version:'1.1'}),null);
   assert.equal(verifiedEtfDate({business_date,position_date:'2026-12-10'}),null);
@@ -126,9 +126,15 @@ test('国家队 ETF 巡检与真实模型、回执、三档结构一致', async 
   assert.equal(verifiedEtfDate(receipt),business_date);
   const close={business_date,official:{complete:true},position};
   assert.equal(etfStageDate(close),business_date);
+  const noBook=structuredClone(close);
+  delete noBook.position.comparisons['1.5'].ledger;
+  assert.equal(etfStageDate(noBook),null);
+  position.pulse5.date='2000-01-01';
+  assert.equal(etfStageDate(close),null);
+  position.pulse5.date=business_date;
   position.comparisons['2.0'].date='2000-01-01';
   assert.equal(etfStageDate(close),null);
-  const live={business_date,freshness:'fresh',position_signal:{position_version:version,date:business_date,
+  const live={business_date,freshness:'fresh',position_signal:{position_version:version,date:business_date,pulse5:{date:business_date,complete:true},
     multiple,complete:true,all_hits:[],comparisons:{'1.5':{multiple:1.5,all_hits:[]},'2.0':{multiple:2,all_hits:[]}}}};
   assert.equal(etfStageDate(live,true),business_date);
   delete live.position_signal.comparisons['1.5'];

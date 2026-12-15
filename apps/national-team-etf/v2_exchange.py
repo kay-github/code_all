@@ -37,6 +37,18 @@ def fetch(code, end):
         # Parsing here makes schema/units/duplicate failures visible in raw provenance.
         parse(record,end)
         record['latest_available']=max(parse(record,'9999-12-31'),default=None)
+        if not sh and (record['latest_available'] or '')<end:
+            # A successful response can still be a cached previous trading day.
+            import time
+            retry_url=url+'&random='+str(time.time_ns())
+            newer=dict(record,url=retry_url,fetched_at=now())
+            try:
+                newer['payload']=json.loads(get(retry_url,referer=page).decode('utf-8'))
+                newer['latest_available']=max(parse(newer,'9999-12-31'),default=None)
+                if newer['latest_available']==end:
+                    record=dict(newer,previous_latest=record['latest_available'])
+            except Exception as exc:
+                record['retry_error']=str(exc)
     except Exception as exc:
         record['error']=str(exc)
     return record

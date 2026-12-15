@@ -58,6 +58,7 @@ FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productT
 <h1 id="productTitle">正式数据 <time class="focus-date mono" datetime="__END__">__END__</time></h1>
 <span id="builtTime"></span>
 </div>
+<div id="pulseLive" class="pos-preview" hidden></div>
 <div id="positionPreview" class="pos-preview" hidden></div>
 <div class="focus-grid pos-grid" id="positions">
 <section class="focus-card" aria-labelledby="posTitle">
@@ -65,8 +66,9 @@ FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productT
 <div class="pos-tiers" id="posTiers" role="group" aria-label="选择放量留存门槛，切换指数结构" hidden>
 <button id="posT18" aria-pressed="true"></button><button id="posT15" aria-pressed="false"></button><button id="posT20" aria-pressed="false"></button></div>
 <div class="pos-kpis" id="posKpis" aria-live="polite"></div>
+<div id="pulsePanel" aria-live="polite"></div>
 <p class="note pos-scope">上轮汇金两家披露持仓折合 10 份。三档均为各类资金留存估算，身份未知。点选上方门槛可切换指数结构。</p>
-<div class="pos-tools"><div role="group" aria-label="走势对照方式"><button id="posCompare" aria-pressed="true">三档留存</button><button id="posDetail" aria-pressed="false">所选档明细</button></div><small id="posWindow"></small></div>
+<div class="pos-tools"><div role="group" aria-label="走势对照方式"><button id="posCompare" aria-pressed="true">三档留存</button><button id="posDetail" aria-pressed="false">所选档明细</button><button id="posAugChart" aria-pressed="false">脉冲对照</button></div><small id="posWindow"></small></div>
 <div class="pos-legend" id="posLegend"></div>
 <div class="dashboard-chart" id="posChart" role="slider" aria-label="放量留存走势，左右键切换交易日" aria-valuemin="1" tabindex="0"></div>
 <div class="trend-reader" id="posReader"><button type="button" id="posPrev" aria-label="前一天持仓估算">‹</button><output id="posDay"></output><button type="button" id="posNext" aria-label="后一天持仓估算">›</button></div>
@@ -77,14 +79,22 @@ FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productT
 <section class="focus-card" id="posMix" aria-labelledby="posMixTitle">
 <div class="focus-card-head"><h2 id="posMixTitle">资金与持仓结构</h2><span class="note" id="posScope">恒价权重 · 指数</span></div>
 <div class="pos-switch" role="group" aria-label="指数结构口径">
-<button id="posRetained" aria-pressed="true">放量留存</button><button id="posWindowMix" aria-pressed="false">窗口净增</button><button id="posExpanded" aria-pressed="false">同步净增</button>
+<button id="posRetained" aria-pressed="true">放量留存</button><button id="posAug" aria-pressed="false">含脉冲</button><button id="posWindowMix" aria-pressed="false">窗口净增</button><button id="posExpanded" aria-pressed="false">同步净增</button>
 <button id="posNeutral" aria-pressed="false">原中性</button><button id="posPulse" aria-pressed="false">10只放量</button><button id="posReference" aria-pressed="false">上轮披露</button><button id="posChannel" aria-pressed="false">全部通道</button>
 </div>
 <div id="posBreakdown" aria-live="polite"></div>
 <p class="note" id="posBasis"></p>
 <details><summary>所选口径包含哪些 ETF</summary><div class="pos-members" id="posMembers"></div></details>
 </section>
-</div><div class="focus-grid overview-grid">
+</div><section class="focus-card" id="bookCard" aria-labelledby="bookTitle">
+<div class="focus-card-head"><h2 id="bookTitle">持仓成本与盈亏</h2><span class="note" id="bookScope"></span></div>
+<div class="pos-tools"><div role="group" aria-label="账本范围"><button id="bookDaily">日线留存</button><button id="bookAug">含脉冲试算</button></div><div role="group" aria-label="账本曲线"><button id="bookCost">成本与市值</button><button id="bookPnl">盈亏走势</button></div></div>
+<div id="bookKpi" class="pos-kpis"></div>
+<div id="bookLegend" class="pos-legend"></div>
+<div id="bookChart" class="dashboard-chart" role="slider" aria-label="模拟账本，左右键切换交易日" aria-valuemin="1" tabindex="0"></div>
+<div class="trend-reader"><button id="bookPrev" aria-label="前一交易日">‹</button><output id="bookDay"></output><button id="bookNext" aria-label="后一交易日">›</button></div>
+<details><summary>模拟账本怎么算</summary><p class="note">从 7 月 15 日收盘起，按所选门槛逐日重算。指数留存增加时按当日入选 ETF 正增量分配，减少时按已有持仓比例减记，使用各自当天成交均价和移动平均成本。收盘市值按收盘价计。浮盈亏是市值减剩余成本，累计盈亏另含已实现损益。未计分红、税费及滑点。早期份额有反推值，含脉冲试算自 11 月 4 日起，之前沿用日线。仅为情景模拟，无法识别账户真实成本。</p></details>
+</section><div class="focus-grid overview-grid">
 <section id="inventory" class="focus-card" aria-labelledby="inventoryTitle">
 <div class="focus-card-head"><h2 id="inventoryTitle">核心 15 只 ETF 存量</h2><span class="note">恒价折算 · 份</span></div>
 <div class="inventory-dual" id="inventoryDual" aria-label="标准刻度与正式修正刻度"></div>
@@ -617,12 +627,22 @@ header.product-header{gap:12px}
 .pos-legend span:before{content:"";display:inline-block;width:14px;height:3px;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:5px}
 .pos-legend span+span:before{background:var(--amber)}
 .pos-legend small{margin-left:auto}
-#posChart .pulse-path{stroke:var(--amber);stroke-width:2.1;stroke-dasharray:8 3;fill:none}
+#bookCard{margin-bottom:16px}#bookKpi b{font-size:17px}#bookChart .pulse-path,#posChart .pulse-path{stroke:var(--amber);stroke-width:2.1;stroke-dasharray:8 3;fill:none}
 #posWarning:empty{display:none}
 .pos-legend span:nth-child(3):before{background:var(--muted)}
 #posChart .neutral-path{stroke:var(--muted);stroke-width:1.7;stroke-dasharray:4 3;fill:none}
 .pos-switch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--inset);gap:2px;padding:3px;border-radius:10px}
-.pos-switch button:nth-child(-n+3){grid-column:span 4}
+#pulsePanel{border-radius:10px;background:var(--inset);padding:10px 12px;margin:10px 0;font-size:13px}
+#pulsePanel:empty{display:none}
+.pulse-head,.pulse-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.pulse-head strong{color:var(--accent);font-size:18px}
+.pulse-row{padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pulse-row small{flex-basis:100%;color:var(--muted);line-height:1.6}
+#pulsePanel summary{min-height:44px;line-height:1.6;padding:11px 0;cursor:pointer}
+#pulsePanel .note{margin:5px 0;line-height:1.6}
+#pulsePanel details{margin:0;padding:0;background:none}
+#posAugChart[hidden]{display:none}
+#posAug:disabled{opacity:.55;cursor:default}
 .pos-switch button{grid-column:span 3;padding:4px 0;background:none;border:none;color:var(--muted);font-size:13px;min-height:38px;white-space:nowrap;cursor:pointer}
 .pos-switch button[aria-pressed=true]{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:var(--shadow-sm);border-radius:8px}
 .pos-line{display:grid;grid-template-columns:minmax(76px,1.2fr) 1fr .86fr 1fr;align-items:center;gap:3px 6px;padding:9px 0;text-align:right;font-size:13px}
@@ -998,7 +1018,8 @@ const tierCol=(col,key)=>key==='1.8'?col:col+'_'+key.replace('.','');
 let chosenTier='1.8',posMode='retained',compareTiers=true;
 const posOK=tierReady(P)&&P.date===D.end&&of?.complete&&of.date===D.end&&of.valid_members===15&&ocNow?.complete&&ocNow.date===D.end
  &&P.series?.at(-1)?.date===D.end&&Math.abs(P.channel_yi-ocNow.value_yi)<1e-6;
-const posButtons={retained:'posRetained',window:'posWindowMix',expanded_pulse:'posExpanded',neutral:'posNeutral',pulse:'posPulse',reference:'posReference',channel:'posChannel'};
+let pulseChart=false,bookAug=false,bookPnl=false;
+const posButtons={retained:'posRetained',augmented:'posAug',window:'posWindowMix',expanded_pulse:'posExpanded',neutral:'posNeutral',pulse:'posPulse',reference:'posReference',channel:'posChannel'};
 function positionMix(key){
  if(!posOK)return;
  for(const [name,id] of Object.entries(posButtons))$(id).setAttribute('aria-pressed',name===key?'true':'false');
@@ -1026,10 +1047,38 @@ function positionMix(key){
    return `<div class="pos-line mono"><span>${esc(r.name)}</span><b>${ratios?pct(r.ratio):'—'}</b><span>${label}</span><span>${last}</span><i aria-hidden="true" style="--w:${w}%" class="${r.value_yi<0?'neg':''}"></i></div>`;
  };
  target.innerHTML=`<div class="pos-line"><span>指数</span><span>${flow?'净贡献':'占比'}</span><span>折算亿</span><span>${head}</span></div>`+rows.map(line).join('');
- const basis={retained:'15 只同步及独立放量的估算留存。按指数用本轮净增限制余额，买方身份未知。',window:'15 只同步和独立放量窗口的净贡献，已去重，含净赎回。',expanded_pulse:'仅看同步窗口内 15 只的净贡献，含净赎回。',neutral:'10 只中性估算，按同一组历史日期扣除各指数其他持有人的规模。',pulse:'10 只放量窗口的净贡献，包含净赎回，可能为负或超过 100%。',reference:'2025 年末两家汇金在 10 只 ETF 中的直接署名持仓。',channel:'15 只全部持有人的交易所存量，折合份以上年末全通道为基准。'}[key];
+ const basis={augmented:'含分时脉冲试算。窗口外仅补当天净份额变化，仍受各指数留存上限约束。',retained:'15 只同步及独立放量的估算留存。按指数用本轮净增限制余额，买方身份未知。',window:'15 只同步和独立放量窗口的净贡献，已去重，含净赎回。',expanded_pulse:'仅看同步窗口内 15 只的净贡献，含净赎回。',neutral:'10 只中性估算，按同一组历史日期扣除各指数其他持有人的规模。',pulse:'10 只放量窗口的净贡献，包含净赎回，可能为负或超过 100%。',reference:'2025 年末两家汇金在 10 只 ETF 中的直接署名持仓。',channel:'15 只全部持有人的交易所存量，折合份以上年末全通道为基准。'}[key];
  $('posBasis').textContent=`${basis}合计 ${ip(expected)} 亿元。`+(active?'¹ 与上轮披露权重相差的百分点。':'')+(ratios?'':'合计非正，暂不计算占比。');
  const codes=active||key==='reference'?P.members:I.members;
  $('posMembers').innerHTML=rows.map(r=>`<p><b>${esc(r.name)}</b>　${codes.filter(c=>D.instruments[c]?.family===r.name).map(c=>esc(c+' '+D.instruments[c].name)).join('、')}</p>`).join('');
+}
+function pulseNames(hits){
+ return Object.entries(hits).map(([c,bars])=>esc(D.instruments[c]?.family||c)+' '+esc(c)+' '+bars.map(b=>esc(b.time)).join('、')).join(' · ')||'未达标';
+}
+function renderPulse(t){
+ const el=$('pulsePanel'),p=P.pulse5,hits=p?.days?.[D.end];
+ const ok=p?.date===D.end&&p.complete&&Number.isFinite(t.augmented_units);
+ $('posAug').disabled=!ok;
+ $('posAugChart').hidden=!ok;
+ if(!ok){
+   el.textContent='五分钟分时数据待补，暂停含脉冲试算。'+(p?.gaps?.length?'缺 '+p.gaps.length+' 个交易日。':'');
+   return;
+ }
+ const col=tierCol('extra_codes',chosenTier),amt=tierCol('extra_yi',chosenTier);
+ const dates=P.series.filter(r=>p.days[r.date]).reverse();
+ const count=dates.reduce((n,r)=>n+(r[col]?r[col].split('|').length:0),0);
+ const lines=dates.map(r=>{
+   const list=Object.entries(p.days[r.date]),extras=r[col]?r[col].split('|'):[];
+   if(!list.length)return '';
+   const entries=list.map(([c,bars])=>`<small>${esc(D.instruments[c]?.family||'')} ${esc(c)} · ${extras.includes(c)?'日线窗口外':'日线已覆盖'}<br>${bars.map(b=>esc(b.time)+'　'+ip(b.ratio)+' 倍　超 '+ip(b.excess_yi)+' 亿').join('<br>')}</small>`).join('');
+   return `<div class="pulse-row"><b>${esc(r.date.slice(5))} · ${list.length} 只</b><span>${extras.length?'窗口外净变化 '+num(r[amt],2)+' 亿':'均已覆盖'}</span>${entries}</div>`;
+ }).join('');
+ const open=el.querySelector?.('details')?.open;
+ el.innerHTML=`<div class="pulse-head"><b>含 5 分钟脉冲试算</b><strong class="mono">${ip(t.augmented_units)} 份</strong></div>
+ <div class="pulse-head"><span>${D.end.slice(5)} · ${Object.keys(hits).length} 只达标</span><span>较 ${chosenTier} 倍留存 ${num(t.augmented_units-t.retained_units,2)} 份</span></div>
+ <p class="note">${pulseNames(hits)}。成交无方向，买卖主体未知。</p>
+ <details ${open?'open':''}><summary>${p.rule.start.slice(5)} 起 · 日线窗口外 ${count} 个 ETF 日</summary>
+ <p class="note">按此前 ${p.rule.days} 日同一时段成交额中位数（至少 ${p.rule.min_days} 日有效），同时达到 ${p.rule.multiple} 倍且超出 ${p.rule.excess_yi} 亿元。时间为时段结束。仅在日线窗口外补计该产品当日交易所净份额变化，按恒价折算，赎回扣减。一天多次只记一次，不延至次日。逐指数留存上限仍适用。分时覆盖前沿用日线。</p>${lines}</details>`;
 }
 function renderPosition(){
  const P=tierData(D.position,chosenTier);
@@ -1038,6 +1087,7 @@ function renderPosition(){
   $('posBasis').textContent='等待同日完整数据，缺失不填零。';
   return;
  }
+ renderPulse(P);
  $('posLink').textContent=`15 只通道 ${ip(ocNow.units)} 份 · 9·24 ↓`;
  $('posTiers').hidden=false;
  const series=D.position.series;
@@ -1055,8 +1105,9 @@ function renderPosition(){
  $('posKpis').innerHTML=`<span>${chosenTier} 倍留存 <b>${ip(P.retained_units)}</b></span><span>窗口净增 <b>${ip(P.window_units)}</b></span><span>原中性 <b>${ip(P.neutral_units)}</b></span>`;
  $('posWindow').textContent=`${chosenTier} 倍 · 当日 ${P.all_hits.length}/15 放量`+(P.triggered?' · 同步':P.in_window?' · 同步延续':'');
  $('posWarning').textContent=P.warnings.join('。')||`${chosenTier} 倍仅同步留存 ${ip(P.sync_retained_units)} 份，计入单只独立放量后 ${ip(P.retained_units)} 份。早期份额由换手率反推。`;
- $('posCompare').onclick=()=>{compareTiers=true;drawPosition();};
- $('posDetail').onclick=()=>{compareTiers=false;drawPosition();};
+ $('posAugChart').onclick=()=>{pulseChart=true;positionMix('augmented');drawPosition();};
+ $('posCompare').onclick=()=>{pulseChart=false;compareTiers=true;drawPosition();};
+ $('posDetail').onclick=()=>{pulseChart=false;compareTiers=false;drawPosition();};
  $('posMethod').innerHTML=`<p><b>主参考 1.8 倍</b>　以 2023 年中为起点，9·24 回测五个披露期的新增份数平均绝对误差约 0.33 份。起点会影响排名。1.5 倍与 2.0 倍用于比较，三档不可相加，也不代表真实持仓上下限。</p><p>以 ${esc(P.reference_date)} 汇金投资和汇金资管两家在 10 只 ETF 的直接署名份额作基准，按 ${esc(P.price_date)} 价格折合 ${ip(P.reference_yi)} 亿元。下方 15 只通道以全部持有人为基准，两种刻度不能加减。</p>
  <p><b>窗口净增</b>　以每只 ETF 前 ${P.rule.volume_days} 日成交量中位数的 ${chosenTier} 倍为门槛。原 10 只中至少 ${P.rule.minimum} 只达标，统计全部 15 只当日及次日净变化，合计 ${ip(P.expanded_pulse_units)} 份。其余日期只计独立达标产品的当日和次日，另计 ${ip(P.window_units-P.expanded_pulse_units)} 份。每只每天只算一次，赎回扣减。</p>
  <p><b>放量留存</b>　按指数逐日累计窗口净变化，以${esc(P.anchor_date)} 收盘以来的同源累计净增为限，交易所数据齐全后再受正式存量相对本轮起点增量限制。上限最低为零，负余额先抵后续净增。窗口外回升不自动补回。仅为资金情景，可能混入普通申购，也可能漏掉换手承接。</p>
@@ -1068,20 +1119,51 @@ function renderPosition(){
  for(const [key,id] of Object.entries(posButtons))$(id).onclick=()=>positionMix(key);
  positionMix(posMode);
 }
+function drawBook(){
+ const t=tierData(P,chosenTier);
+ const days=t.ledger;
+ if(!days?.length||days.at(-1).date!==D.end){$('bookCard').hidden=true;return;}
+ const canAug=!!days.at(-1).augmented;
+ if(!canAug)bookAug=false;
+ const pick=r=>bookAug&&r.augmented?r.augmented:r.daily;
+ const last=pick(days.at(-1)),el=$('bookChart');
+ const names=bookPnl?['累计盈亏','浮动盈亏']:['收盘市值','剩余成本'];
+ const keys=bookPnl?['pnl','floating']:['value','cost'];
+ $('bookAug').disabled=!canAug;
+ for(const [id,on] of [['bookDaily',!bookAug],['bookAug',bookAug],['bookCost',!bookPnl],['bookPnl',bookPnl]]){
+   $(id).setAttribute('aria-pressed',String(on));
+   $(id).onclick=()=>{if(id==='bookDaily'||id==='bookAug')bookAug=id==='bookAug';else bookPnl=id==='bookPnl';drawBook();};
+ }
+ $('bookScope').textContent=D.end+' · '+chosenTier+' 倍 · '+(bookAug?'含脉冲':'日线')+'模拟 · 亿元';
+ $('bookKpi').innerHTML=[['剩余成本',ip(last.cost)],['收盘市值',ip(last.value)],['浮盈亏',num(last.floating,2)],['浮动收益率',Number.isFinite(last.rate)?num(last.rate,2)+'%':'—'],['已实现',num(last.realized,2)],['累计盈亏',num(last.pnl,2)]].map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('');
+ $('bookLegend').innerHTML=names.map(n=>`<span>${n}</span>`).join('');
+ const dates=days.map(x=>x.date),v=days.flatMap(x=>keys.map(k=>pick(x)[k]));
+ const lo=Math.min(0,...v),hi=Math.max(0,...v),step=Math.max(1,Math.ceil((hi-lo)/5));
+ const frame=chartFrame(el,dates,Math.floor(lo/step)*step,Math.max(step,Math.ceil(hi/step)*step),step,true);
+ const {x,y}=frame;
+ const curves=keys.map((k,j)=>`<path class="${j?'pulse-path':'trend-line'}" d="${days.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(pick(r)[k]).toFixed(1)).join('')}"/>`).join('');
+ dayPicker(el,dates,$('bookPrev'),$('bookNext'),p=>(p-x(0))/(x(1)-x(0)),i=>{
+   const row=pick(days[i]),text=dates[i].slice(5)+'　'+keys.map((k,j)=>names[j]+' '+ip(row[k])).join('　');
+   frame.draw('模拟账本 · 亿元',curves+`<line x1="${x(i)}" x2="${x(i)}" y1="${frame.top}" y2="${frame.bottom}" class="trend-reference"/>`);
+   $('bookDay').textContent=text;return text;
+ });
+}
 function drawPosition(){
  if(!posOK)return;
+ drawBook();
  const el=$('posChart');
- const rows=compareTiers?P.series.filter(r=>Number.isFinite(r.retained_units)):P.series;
+ const rows=pulseChart?P.series.filter(r=>Number.isFinite(r.augmented_units)):compareTiers?P.series.filter(r=>Number.isFinite(r.retained_units)):P.series;
  const dates=rows.map(r=>r.date);
- const cols=compareTiers?posTiers.map(k=>tierCol('retained_units',k)):[tierCol('retained_units',chosenTier),tierCol('window_units',chosenTier),'neutral_units'];
- const labels=compareTiers?posTiers.map(k=>k+' 倍'):[chosenTier+' 倍留存','窗口净增','原中性'];
+ const cols=pulseChart?['retained_units','augmented_units'].map(c=>tierCol(c,chosenTier)):compareTiers?posTiers.map(k=>tierCol('retained_units',k)):[tierCol('retained_units',chosenTier),tierCol('window_units',chosenTier),'neutral_units'];
+ const labels=pulseChart?[chosenTier+' 倍留存','含脉冲试算']:compareTiers?posTiers.map(k=>k+' 倍'):[chosenTier+' 倍留存','窗口净增','原中性'];
  $('posLegend').innerHTML=labels.map(s=>`<span>${s}</span>`).join('')+'<small>单位 · 份</small>';
- $('posCompare').setAttribute('aria-pressed',String(compareTiers));
- $('posDetail').setAttribute('aria-pressed',String(!compareTiers));
+ $('posAugChart').setAttribute('aria-pressed',String(pulseChart));
+ $('posCompare').setAttribute('aria-pressed',String(!pulseChart&&compareTiers));
+ $('posDetail').setAttribute('aria-pressed',String(!pulseChart&&!compareTiers));
  const values=rows.flatMap(r=>cols.map(c=>r[c])).filter(Number.isFinite);
  const min=Math.min(...values),max=Math.max(...values);
- const step=compareTiers?Math.max(.1,Math.ceil((max-min)*2)/10):Math.max(1,Math.ceil((Math.max(1,max)-Math.min(0,min))/5));
- const lo=Math.floor((compareTiers?min:Math.min(0,min))/step)*step;
+ const step=pulseChart||compareTiers?Math.max(.1,Math.ceil((max-min)*2)/10):Math.max(1,Math.ceil((Math.max(1,max)-Math.min(0,min))/5));
+ const lo=Math.floor((pulseChart||compareTiers?min:Math.min(0,min))/step)*step;
  const hi=lo+Math.max(1,Math.ceil((max-lo)/step))*step;
  const frame=chartFrame(el,dates,lo,hi,step);
  const {x,y,top,bottom}=frame;
@@ -1090,7 +1172,7 @@ function drawPosition(){
   rows.forEach((r,i)=>{const v=r[key];if(Number.isFinite(v)){path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true;}else pen=false;});
   return `<path class="${style}" d="${path}"/>`;
  }
- const paths=curve(cols[1],'pulse-path')+curve(cols[2],'neutral-path')+curve(cols[0],'trend-line');
+ const paths=curve(cols[1],'pulse-path')+(pulseChart?'':curve(cols[2],'neutral-path'))+curve(cols[0],'trend-line');
  dayPicker(el,dates,$('posPrev'),$('posNext'),p=>(p-x(0))/(x(1)-x(0)),j=>{
   const r=rows[j],cx=x(j);
   const dot=(v,col)=>Number.isFinite(v)?`<circle cx="${cx}" cy="${y(v)}" r="4" fill="var(--${col})"/>`:'';
@@ -1328,12 +1410,21 @@ window.StageCards=(function(){
       ];
     }
     const position=x.position;
-    if(position?.date===x.business_date && x.pending_review && !x.superseded_by && x.business_date>D.end){
+    if(position?.date===x.business_date && (!x.position_version||x.position_version===P.version) && x.pending_review && !x.superseded_by && x.business_date>D.end){
       const ready=tierReady(position)&&o.complete&&primary==='official'&&Number.isFinite(position.neutral_units)&&Number.isFinite(position.pulse_units);
       const trial=ready?posTiers.map(k=>k+' 倍 '+ip(tierData(position,k).retained_units)+' 份').join(' · ')+` · 原中性 ${ip(position.neutral_units)} 份 · 身份未知`:
        (position.hits?`${position.rule?.multiple??''} 倍 ${position.hits.length}/10 只放量 · 份额待齐`:'份额待齐');
+      $('pulseLive').hidden=true;
       const banner=$('positionPreview');
       if(banner){banner.hidden=false;banner.textContent=`${x.business_date} 盘后试算　${trial}，待次晨复核。下方沿用正式数据。`;}
+      const valuation=position.valuation;
+      if(ready&&valuation?.date===x.business_date)rows.push(['日线模拟 · 1.8 倍',`剩余成本 ${ip(valuation.daily.cost)} 亿 · 浮盈亏 ${num(valuation.daily.floating,2)} 亿 · 累计盈亏 ${num(valuation.daily.pnl,2)} 亿`]);
+      const pulse=position.pulse5;
+      if(pulse?.date===x.business_date){
+        const note=pulse.hits?pulseNames(pulse.hits)+(ready&&Number.isFinite(position.augmented_units)?' · 含脉冲试算 '+ip(position.augmented_units)+' 份':' · 等待份额复核'):'分时待补';
+        if(banner)banner.textContent+=' 5 分钟脉冲 · '+note;
+        rows.push(['5 分钟脉冲 · 方向未知',note]);
+      }
       rows.push(['盘后试算 · 未定稿',trial]);
       if(ready)for(const k of posTiers)rows.push([k+' 倍试算结构',tierData(position,k).groups.retained.map(r=>r.name+' '+(Number.isFinite(r.ratio)?(r.ratio*100).toFixed(1)+'%':'—')).join(' · ')]);
     }
@@ -1452,6 +1543,17 @@ window.StageCards=(function(){
         ? `留档 ${snapshot.generated_at||'—'} · 等级 ${snapshot.level||'—'} · 进行中事件 ${snapshot.event_summary?.active??0} 个 · 本次提醒 ${snapshot.alerts?.length??0} 条`
         : '暂无云端留档。';
     });
+  async function refreshPulse(){
+    const el=$('pulseLive');
+    try{
+      const resp=await fetch('/tools/national-team-etf/data/intraday/pulse5.json',{cache:'no-store'});
+      const signal=resp.ok?await resp.json():null;
+      if(!signal||signal.version!==P.version||signal.base_date!==D.end||signal.date<=D.end||!$('positionPreview').hidden){el.hidden=true;return;}
+      el.textContent=signal.date+' 截至 '+signal.through+' · 5 分钟脉冲留档 · '+(signal.complete?pulseNames(signal.hits)+'。方向未知，等待盘后份额。':'数据不全，等待补采。');
+      el.hidden=false;
+    }catch{el.hidden=true;}
+  }
+  refreshPulse();setInterval(refreshPulse,300000);
   async function loop(){render(await fetchLive());}
   loop();setInterval(loop,60000);
 })();

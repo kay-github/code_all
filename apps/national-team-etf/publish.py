@@ -15,7 +15,7 @@ REPO=Path(os.environ.get('GJD_SITE_REPO',ROOT.parents[1] if (ROOT.parents[1]/'.g
 DEST=REPO/'tools/national-team-etf'
 SOURCE=REPO/'apps/national-team-etf'
 MODULES=['cfg.py','v2_common.py','v2_sources.py','v2_engine.py','v2_exchange.py','v2_tracking.py','v2_inventory.py','v2_position.py',
-    'v2_intraday_baseline.py',
+    'v2_intraday_baseline.py','v2_pulse5.py',
     'v2_stages.py','v2_release.py','v2_report.py','collect_data.py','pipeline.py','validate_v2.py','publish.py',
     'update.py','serve_preview.py','compat_v2.py','monitor.py','intraday.py',
     'postclose.py','morning_review.py','weekly_report.py','scheduler.py']
@@ -52,6 +52,10 @@ def stage():
         raise RuntimeError('存量基准已修改，请重新构建并验收')
     if digest(read_json(ROOT/'config/position.json'))!=digest(read_json(path/'configuration.json').get('position')):
         raise RuntimeError('历史持有人口径已修改，请重新构建并验收')
+    from v2_pulse5 import HISTORY, ARCHIVE
+    pulse=a['position']['pulse5']
+    if digest(read_json(ARCHIVE/(a['raw_run']+'.json.gz'),{}))!=pulse['source_hash']:
+        raise RuntimeError('五分钟输入摘要不符')
     files=[]
     for src,dst in [('report.html','index.html'),('cycle.html','cycle.html'),('segments.html','segments.html')]:
         page=(path/src).read_text(encoding='utf8')
@@ -131,12 +135,14 @@ def stage():
     files.append('apps/national-team-etf/.gitignore')
     files.append(copy(ROOT/'tests/site_release.test.cjs',REPO/'tests/nationalTeamEtf.test.cjs'))
     receipt=dict(build_id=a['build_id'],business_date=a['end'],version=a['version'],checked_at=now(),
+        pulse5_date=a['end'] if a['position']['pulse5']['complete'] else None,
         position_date=a['position']['date'],position_version=a['position']['version'],
         official_net_yi=a['exchange']['latest']['net_estimate'],official_net5_yi=a['exchange']['w5']['net_estimate'],
         checks=len(acceptance['checks']),hash_format='sha256; UTF-8 text CRLF normalized to LF; gzip raw bytes',
         files={f:content_hash(REPO/f) for f in sorted(set(files))})
     write_json(DEST/'data/release.json',receipt);files.append('tools/national-team-etf/data/release.json')
     print('已准备本地发布文件',a['build_id'],'白名单',len(files),'个文件',flush=True)
+    write_json(HISTORY,dict(rule=pulse['rule'],days=pulse['days']))
     return a,sorted(set(files))
 
 

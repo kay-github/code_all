@@ -33,6 +33,61 @@ class PositionTests(unittest.TestCase):
         self.exchange['latest']['date']=end
         return summarize(self.source,self.days,end,self.actions,self.inv,self.exchange,self.cfg)
 
+    def test_intrabar_union_deducts_redemptions_once(self):
+        c=self.members[0]
+        hits={c:[{},{}]}
+        p=dict(days={d:hits for d in self.days[-4:]},gaps=[],complete=True)
+        r=summarize(self.source,self.days,self.days[-1],self.actions,self.inv,self.exchange,self.cfg,p)
+        self.assertEqual(r['retained_units'],self.compute()['retained_units'])
+        for suffix in ('','_15','_20'):
+            self.assertEqual(r['series'][-3]['extra_codes'+suffix],c if suffix=='_20' else '')
+            self.assertEqual(r['series'][-1]['extra_codes'+suffix],c)
+            self.assertAlmostEqual(r['series'][-1]['extra_yi'+suffix],-self.inv['items'][c]['fixed_price']*.1)
+        self.assertLessEqual(r['augmented_units'],r['retained_units'])
+
+    def test_mark_sales_cost_and_identity(self):
+        from v2_position import CostBook
+        b=CostBook({'a':'x','b':'x'},{'a':2,'b':1})
+        row=b.mark({'x':6},{'a':4,'b':2},{'a':(2,2.1),'b':(1,1.2)})
+        self.assertAlmostEqual(row['cost'],6)
+        self.assertAlmostEqual(row['floating'],.6)
+        row=b.mark({'x':3},{'a':-3,'b':0},{'a':(3,3),'b':(1,1)})
+        self.assertAlmostEqual(row['cost'],3)
+        self.assertAlmostEqual(row['realized'],1)
+        self.assertAlmostEqual(row['pnl'],2)
+        row=b.mark({'x':-1},{'a':-5,'b':0},{'a':(2,2),'b':(1,1)})
+        self.assertAlmostEqual(row['pnl'],1)
+        self.assertIsNone(row['rate'])
+
+    def test_intrabar_thresholds_and_missing_bars(self):
+        from v2_pulse5 import CORE, detect, valid, baseline
+        rule=self.cfg['pulse5']
+        base={c:[1.]*48 for c in CORE}
+        bars={c:[1.]*48 for c in CORE}
+        bars['510300'][0:3]=[6.,5.99,7.]
+        base['510300'][2]=2.
+        self.assertEqual([x['time'] for x in detect(bars,base,rule)['510300']],['09:35'])
+        self.assertTrue(valid(bars['510300'],sum(bars['510300'])))
+        self.assertFalse(valid(bars['510300'],95))
+        bars['588000'].pop()
+        self.assertIsNone(detect(bars,base,rule))
+        self.assertIsNone(baseline({i:base for i in range(7)},list(range(10)),rule))
+
+    def test_frozen_history_no_future_baseline_or_synthetic_zero(self):
+        from v2_pulse5 import CORE,scan
+        dates=self.days[-11:]
+        cfg=dict(self.cfg['pulse5'],start=dates[-1])
+        bars={d:{c:[1.]*48 for c in CORE} for d in dates}
+        bars[dates[-1]]['588000'][0]=6.
+        series={c:[dict(date=d,amount=sum(bars[d][c])) for d in dates] for c in CORE}
+        p=scan(dict(bars=bars),series,dates,dates[-1],cfg)
+        self.assertTrue(p['complete'])
+        self.assertEqual(p['days'][dates[-1]]['588000'][0]['ratio'],6.)
+        bars[dates[-1]]['588000'].pop()
+        bad=scan(dict(bars=bars,prior=p),series,dates,dates[-1],cfg)
+        self.assertFalse(bad['complete'])
+        self.assertNotIn(dates[-1],bad['days'])
+
     def test_two_triggers_overlap_next_day_signed_no_source_splice(self):
         r=self.compute()
         self.assertTrue(r['complete'])

@@ -89,23 +89,28 @@ function topRadarDate(data) {
  *   soft   —— 延迟仅供观察，不进入推送告警
  */
 // The server probe downloads this file alone. CI checks these expectations against position.json.
-const etfModel = { version: '1.2', multiple: 1.8, comparisons: [1.5, 2.0] };
+const etfModel = { version: '1.3', multiple: 1.8, comparisons: [1.5, 2.0] };
 function verifiedEtfDate(data) {
   return data?.business_date && data.position_date === data.business_date &&
-    data.position_version === etfModel.version ? data.business_date : null;
+    data.pulse5_date === data.business_date && data.position_version === etfModel.version ? data.business_date : null;
 }
 function etfStageDate(data, intraday = false) {
   const day = data?.business_date;
   if (!day) return null;
   if (!intraday && data.superseded_by && !data.pending_review) return day;
   const p = intraday ? data.position_signal : data.position;
+  if (!p?.pulse5?.complete || p.pulse5.date !== day) return null;
   const valid = (row, k) => intraday
     ? row?.multiple === k && Array.isArray(row.all_hits)
     : row?.date === day && row.complete && row.version === etfModel.version &&
-      row.rule?.multiple === k && Number.isFinite(row.retained_units) && row.groups?.retained?.length;
+      row.rule?.multiple === k && Number.isFinite(row.retained_units) && Number.isFinite(row.augmented_units) && row.groups?.retained?.length;
   if (intraday && (data.freshness !== 'fresh' || data.out_of_session ||
       p?.position_version !== etfModel.version || !p.complete || p.date !== day)) return null;
   if (!intraday && !data.official?.complete) return null;
+  if (!intraday && ![p,p.comparisons?.['1.5'],p.comparisons?.['2.0']].every(row=>{
+    const entry = row?.valuation ?? row?.ledger?.at(-1);
+    return entry?.date === day && Number.isFinite(entry.daily?.pnl) && Number.isFinite(entry.augmented?.pnl);
+  })) return null;
   return valid(p, etfModel.multiple) && etfModel.comparisons.every(k =>
     valid(p.comparisons?.[k.toFixed(1)], k)) ? day : null;
 }
