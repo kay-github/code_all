@@ -3,10 +3,10 @@
   "id": "semi_equip",
   "name": "半导体设备",
   "enabled": true,
-  "as_of": "2026-12-15",
-  "generated_at": "2026-12-16 11:42",
+  "as_of": "2026-12-16",
+  "generated_at": "2026-12-16 17:33",
   "data_start": "2020-12-01",
-  "data_end": "2026-12-15",
+  "data_end": "2026-12-16",
   "n_constituents": 26,
   "effective_n": 25,
   "coverage": 0.962,
@@ -17,37 +17,37 @@
    "688012"
   ],
   "sources": {
-   "tencent": 28
+   "tencent": 26
   },
   "site": "https://1.688680.xyz/taoding"
  },
  "latest": {
-  "date": "2026-12-15",
-  "idx": 5.6734,
-  "R": 43.2,
+  "date": "2026-12-16",
+  "idx": 5.6618,
+  "R": 41.6,
   "tier": 0,
   "tier_name": "正常",
   "action": "正常持有",
   "E": 2,
   "C": 0,
-  "ret250": 0.6999,
-  "ret60": -0.1442,
-  "dist60": -0.0041,
-  "dd250": -0.4181,
-  "rsi14": 55.3,
+  "ret250": 0.6635,
+  "ret60": -0.1673,
+  "dist60": -0.0028,
+  "dd250": -0.4192,
+  "rsi14": 55.0,
   "amt_share": null,
-  "amt_ratio60": 1.05,
+  "amt_ratio60": 1.03,
   "crowd_label": "成交额/60日均",
-  "crowd_value": 1.05,
-  "limit_up": 1,
-  "break20_20d": 6,
+  "crowd_value": 1.03,
+  "limit_up": 0,
+  "break20_20d": 5,
   "rebreak20_20d": 1,
   "hot": true,
   "near": false,
-  "ma20_slope": 0.0458,
+  "ma20_slope": 0.0448,
   "above60_ratio": 0.36,
   "newhigh20_ratio": 0.0,
-  "leader_excess20": -0.118
+  "leader_excess20": -0.1149
  },
  "gate": {
   "ret250": false,
@@ -63,10 +63,10 @@
   "tier": 1,
   "tier_name": "观察",
   "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-  "R": 43.2,
+  "R": 41.6,
   "E": 2,
   "C": 0,
-  "vol20": 0.93,
+  "vol20": 0.9304,
   "quality_c": false,
   "red_trend": false,
   "red_accel": false,
@@ -95,27 +95,27 @@
    "state_name": "逃命确认",
    "action": "再减 1/3；不接飞刀，等重新站上 MA20",
    "color": "#7A1F1A",
-   "trigger": "已跌破 MA20 / 自高点回落 1.6%；逃命确认",
-   "as_of": "2026-12-15",
-   "index": 5.6734,
+   "trigger": "已跌破 MA20 / 自高点回落 1.8%；逃命确认",
+   "as_of": "2026-12-16",
+   "index": 5.6618,
    "crash_high": 9.749,
    "crash_low": 4.3568,
    "crash_dd": -0.5531,
    "peak_date": "2026-07-01",
    "low_date": "2026-11-26",
-   "days_since_low": 13,
+   "days_since_low": 14,
    "rebound_high": 5.7642,
-   "rebound_gain": 0.3022,
-   "retracement": 0.2442,
-   "high_drawdown": -0.0157,
+   "rebound_gain": 0.2995,
+   "retracement": 0.242,
+   "high_drawdown": -0.0178,
    "fib_382": 6.4166,
    "fib_500": 7.0529,
    "fib_618": 7.6892,
-   "ma20": 5.2876237338031125,
-   "ma60": 5.696777986232656,
-   "ma120": 6.570750001034563,
+   "ma20": 5.31974669191105,
+   "ma60": 5.677812461409068,
+   "ma120": 6.554540337521328,
    "nearest_res": "MA60",
-   "res_distance": 0.0041,
+   "res_distance": 0.0028,
    "maturity_count": 1,
    "watch_date": "2026-12-10",
    "warn_date": "2026-12-11",
@@ -256,18 +256,18 @@
     "rebound_gain": 0.3022,
     "retracement": 0.2442,
     "state": "confirm"
+   },
+   {
+    "d": "2026-12-16",
+    "idx": 5.6618,
+    "rebound_high": 5.7642,
+    "rebound_gain": 0.2995,
+    "retracement": 0.242,
+    "state": "confirm"
    }
   ]
  },
  "history": [
-  {
-   "d": "2025-11-20",
-   "idx": 3.3688,
-   "tier": 0,
-   "R": 38.3,
-   "v2t": 1,
-   "E": 3
-  },
   {
    "d": "2025-11-21",
    "idx": 3.2337,
@@ -2339,6 +2339,14 @@
    "R": 43.2,
    "v2t": 1,
    "E": 2
+  },
+  {
+   "d": "2026-12-16",
+   "idx": 5.6618,
+   "tier": 0,
+   "R": 41.6,
+   "v2t": 1,
+   "E": 2
   }
  ],
  "signals": [
@@ -3106,8 +3114,8 @@
   }
  ],
  "stats": {
-  "days": 1465,
+  "days": 1466,
   "start": "2020-12-01",
-  "end": "2026-12-15"
+  "end": "2026-12-16"
  }
 }
