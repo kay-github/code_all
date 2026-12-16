@@ -1,9 +1,44 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-15T21:24:06+08:00",
-  "latest": "2026-12-15",
-  "count": 19,
+  "updated_at": "2026-12-16T11:54:04+08:00",
+  "latest": "2026-12-16",
+  "count": 20,
   "dates": [
+    {
+      "date": "2026-12-16",
+      "weekday": "周三",
+      "am": {
+        "label": "午盘休市",
+        "rendered_at": "2026-12-16T11:54:04+08:00",
+        "generated_at": "2026-12-16T11:54:04+08:00",
+        "is_final": false,
+        "headline": "深V反转：ETF 在托底，大单在回补",
+        "weekday": "周三",
+        "sh": {
+          "close": 3632.17,
+          "chg": 0.13
+        },
+        "sz": {
+          "close": 10856.52,
+          "chg": 0.79
+        },
+        "cyb": {
+          "close": 2371.7,
+          "chg": 1.83
+        },
+        "k50": {
+          "close": 1361.67,
+          "chg": 1.33
+        },
+        "turnover_yi": 9092.89,
+        "zt_count": 28.0,
+        "etf_date": "2026-12-15",
+        "etf_d5": 239.47,
+        "path": "/tools/market-pulse/data/am/archive/2026-12-16.json",
+        "url": "/pulse?date=2026-12-16&session=am"
+      },
+      "pm": null
+    },
     {
       "date": "2026-12-15",
       "weekday": "周二",
