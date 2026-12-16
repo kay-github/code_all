@@ -7,6 +7,10 @@ on:
     - cron: '15 0 * * *'
     - cron: '15 8 * * *'
     - cron: '15 12 * * *'
+  push:
+    paths:
+      - 'tools/qdii-quota/**'
+      - '.github/workflows/qdii-quota-daily.yml'
   workflow_dispatch:
 
 permissions:
