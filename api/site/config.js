@@ -11,6 +11,7 @@ function isPublicEntry(item) {
 
 module.exports = async function handler(req, res) {
   try {
+    if (req.query?.study === '1') return await require('../../lib/studyPack')(req, res);
     const site = service();
     if (req.method === 'GET') {
       if (req.query?.admin === '1') {

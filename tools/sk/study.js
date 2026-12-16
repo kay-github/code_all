@@ -1,0 +1,237 @@
+'use strict';
+const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder();
+const str=s=>enc.encode(s), hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+const hash=s=>crypto.subtle.digest('SHA-256',str(s));
+const keyFor=async s=>crypto.subtle.importKey('raw',await hash(s),'AES-GCM',false,['decrypt','encrypt']);
+const decrypt=async (key,bytes)=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))));
+const b64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.slice(i,i+8192));return btoa(s)};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const now=()=>Date.now(), day=t=>Math.floor((t+28800000)/86400000), fmt=t=>new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+const store='sk:progress:v1', cache='sk:course:v1';
+let data,secret,state,raw,timer,tab='今日',list=[],at=0,choice,exam,review,busy=false,expired=false;
+const tabs=['今日','知识点','练习','模拟','错题','收藏','补充','资料'];
+const btn=(text,action,cls='')=>'<button class="'+cls+'" data-act="'+action+'">'+text+'</button>';
+const qBy=id=>data.questions.find(q=>q.id===id), topic=n=>data.topics[n-1];
+const link=k=>'<a target="_blank" rel="noopener noreferrer" href="'+data.sources[k][1]+'">'+esc(data.sources[k][0])+'</a>';
+function empty(){return {version:1,started:now(),done:{},stars:{},attempts:[],exams:[],days:{}}}
+async function save(){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const box=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,str(JSON.stringify(state))));
+ const write=()=>{
+  if(localStorage.getItem(store)!==raw)throw Error('另一个页面已保存新进度，请重新解锁后继续。');
+  const next=b64(iv)+b64(box);localStorage.setItem(store,next);raw=next;
+ };
+ if(navigator.locks)await navigator.locks.request(store,write);else write();
+}
+function download(name,contents){
+ const href=URL.createObjectURL(new Blob([contents],{type:'application/octet-stream'}));
+ const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+$('theme').onclick=()=>window.ToolSiteTheme.toggle();
+$('lock').onclick=()=>location.reload();
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+$('gate').onsubmit=async e=>{
+ e.preventDefault();
+ $('unlock').disabled=true;$('msg').textContent='正在校验…';
+ try{
+  const k=$('secret').value.trim();$('secret').value='';
+  if(!/^[a-zA-Z0-9_-]{43}$/.test(k))throw Error('请输入完整的个人密钥。');
+  let pack,notice='';
+  const file=$('offline').files[0];
+  if(file)pack=new Uint8Array(await file.arrayBuffer());
+  else{
+   try{
+    const response=await fetch('/api/site/config?study=1',{method:'POST',credentials:'omit',headers:{'X-Study-Proof':hex(await hash('access:'+k))},cache:'no-store',signal:AbortSignal.timeout(16000)});
+    if(!response.ok)throw Error('不可用');
+    pack=new Uint8Array(await response.arrayBuffer());
+   }catch{
+    if(!localStorage.getItem(cache))throw Error('无法解锁，请核对密钥和网络，或选择本地资料包。');
+    pack=bytes(localStorage.getItem(cache));notice='在线校验未完成，当前使用本机上次验证的资料。';
+   }
+  }
+  data=await decrypt(await keyFor('course:'+k),pack);
+  secret=await keyFor('progress:'+k);
+  raw=localStorage.getItem(store);
+  state=raw?await decrypt(secret,bytes(raw)):empty();
+  if(!raw)await save();
+  try{localStorage.setItem(cache,b64(pack))}catch{notice='未能缓存资料，请检查浏览器空间并及时导出进度。'}
+  $('gate').hidden=true;$('space').hidden=false;$('lock').hidden=false;$('notice').textContent=notice;
+  document.title='企业运营管理 · 个人自习室';render();
+ }catch(err){$('msg').textContent=err.name==='Error'?err.message:'密钥或文件不匹配，或浏览器禁止存储。未覆盖原记录。'}
+ finally{$('unlock').disabled=false}
+};
+function mistakes(){
+ const wrong=new Set();
+ for(const a of state.attempts)if(qBy(a.id)){if(a.ok)wrong.delete(a.id);else wrong.add(a.id)}
+ return [...wrong].map(qBy);
+}
+function due(){
+ return data.topics.filter(t=>{const d=state.done[t.id];return !t.extra&&d&&[1,3,7].some(n=>day(d.first)+n<=day(now())&&day(d.last)<day(d.first)+n)});
+}
+const countDone=()=>data.topics.filter(t=>!t.extra&&state.done[t.id]).length;
+function note(t){
+ return '<article><div class="kicker">'+t.group+'　/　'+String(t.id).padStart(2,'0')+'</div><h2>'+t.name+'</h2><p>'+t.body+'</p><p class="warning">'+t.tip+'</p><p class="dim">依据 '+t.ref+'　'+t.ref.match(/[A-Z]/g).map(link).join(' · ')+'</p>'+btn(state.done[t.id]?'已学 · 再复习一次':'标记已学','read:'+t.id)+btn('做随堂题','topic:'+t.id,'primary')+'</article>';
+}
+function topicList(items){
+ return items.map(t=>'<details><summary><span class="pill">'+(state.done[t.id]?'已学':'未学')+'</span>'+t.id+'　'+t.name+'</summary>'+note(t)+'</details>').join('');
+}
+function home(){
+ const n=countDone(), wrong=mistakes(),rev=due();
+ const d=Math.min(14,day(now())-day(state.started)+1);
+ const idx=Array.from({length:d},(_,i)=>i+1).find(i=>!state.days[i])||d;
+ const tasks=idx<=10?[topic(idx*2-1),topic(idx*2)]:[];
+ const summary='<div class="hero"><div><small>14070　/　273 次省考备考</small><h1>企业运营管理</h1><p>第 '+idx+' 天　'+data.plan[idx-1]+'</p>'+btn(idx<=10?'开始今日练习':idx===11||idx===13?'进入模拟':'回看练习',idx<=10?'daily':idx===11||idx===13?'go:模拟':'go:错题')+'</div><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#42695e" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f5ce85" stroke-width="9" pathLength="100" stroke-dasharray="'+n*5+' 100"/></svg><strong>'+n+' / 20<small>主线已学</small></strong></div></div>';
+ const actions='<div class="grid"><article><h3>先复习</h3><p>待巩固 '+wrong.length+' 题　到期 '+rev.length+' 项</p>'+(wrong.length?btn('重练错题','wrong'):'')+(rev.length?btn('间隔复习','due'):'')+(!wrong.length&&!rev.length?'<small>完成学习后，第 1、3、7 天安排回顾。</small>':'')+topicList(rev)+'</article><article><h3>今天的安排</h3><p>'+data.plan[idx-1]+'</p>'+btn(state.days[idx]?'今日已打卡':'完成后打卡','day:'+idx)+'</article></div>';
+ return summary+actions+'<p class="warning">未查到成都文理学院本次专属题库。主线按概念依赖与可核对程度安排，学校重点待确认。'+btn('查看依据','go:资料')+'</p>'+tasks.map(note).join('')+'<article><h2>14 天计划</h2><p>从首次解锁起算，漏学优先补。按实际进度打卡，无固定考试日期。</p>'+data.plan.map((v,i)=>'<div class="row item"><span>'+(state.days[i+1]?'✓ ':'')+'第 '+(i+1)+' 天　'+v+'</span>'+btn(i<10?'查看':'进入',i<10?'lesson:'+(i+1):'go:'+([10,12].includes(i)?'模拟':'错题'))+'</div>').join('')+'</article>';
+}
+function practice(){
+ return '<article><h2>随堂练习</h2><p>主线 20 题。模拟卷使用另外 40 题，补充题单独练习。</p>'+btn('随机练习 10 题','random','primary')+btn('全部主线题','all')+'</article><section class="grid">'+[...new Set(data.topics.slice(0,20).map(t=>t.group))].map((g,i)=>'<article><h3>'+g+'</h3>'+btn('按主题练习','group:'+i)+'</article>').join('')+'</section>';
+}
+function collection(kind){
+ const wrong=kind==='错题',qs=wrong?mistakes():data.questions.filter(q=>state.stars[q.id]?.value);
+ const history=state.attempts.filter(a=>!a.ok&&qBy(a.id)).slice().reverse();
+ return '<article><h2>'+kind+' · '+qs.length+'</h2><p>'+(wrong?'答对后移出待练列表，历史错误仍然保留。':'点击题目旁的收藏按钮，可在这里集中重练。')+'</p>'+(qs.length?btn('全部重练',wrong?'wrong':'stars','primary'):btn('去练习','go:练习'))+qs.map(q=>'<div class="row item"><span>'+q.stem+'</span>'+btn('重练','one:'+q.id)+'</div>').join('')+'</article>'+(wrong?'<article><details><summary>错误历史 · '+history.length+'</summary>'+history.map(a=>'<p>'+fmt(a.time)+'　'+qBy(a.id).stem+'<br>当时选择　'+(qBy(a.id).opts[a.pick]||'未答')+'</p>').join('')+'</details></article>':'');
+}
+function tests(){
+ return '<p class="warning">自主训练设置，每套 20 道单选，共 100 分，限时 30 分钟。题型、题量及分值均未获校方确认。</p><section class="grid">'+['A','B'].map(k=>'<article><div class="kicker">独立题组　/　'+k+'</div><h2>模拟训练卷 '+k+'</h2><p>每个主线知识点 1 题，交卷后查看解析。</p>'+btn('开始计时','exam:'+k,'primary')+'</article>').join('')+'</section><article><h2>历史成绩</h2>'+(state.exams.length?state.exams.slice().reverse().map((r,i)=>'<div class="row item"><span>'+fmt(r.time)+'　'+r.form+' 卷　<strong>'+r.score+' 分</strong></span>'+btn('逐题复盘','review:'+(state.exams.length-1-i))+'</div>').join(''):'还没有交卷记录。')+'</article>';
+}
+
+function archive(filter=''){
+ return data.archive.filter(a=>[a.group,a.number,a.stem,a.status,a.reason].join(' ').includes(filter)).map(a=>'<div class="item"><small>'+esc(a.group)+' / '+esc(a.number)+'　'+a.status+'</small><br>'+esc(a.stem)+'<br><small>'+esc(a.reason)+'</small></div>').join('');
+}
+function info(){
+ return '<article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>记录只在当前浏览器保存。导出的备份已加密，换设备后用同一密钥进入，再合并备份。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+link(k)+'</p>').join('')+'</article>';
+}
+function render(){
+ $('nav').innerHTML=tabs.map(t=>btn(t,'go:'+t,t===tab?'active':'')).join('');
+ let content='';
+ if(list.length)content=question();
+ else if(review)content='<article><h2>'+review.form+' 卷 · '+review.score+' 分</h2>'+btn('返回成绩','go:模拟')+'</article>'+review.results.map(a=>{const q=qBy(a.id);return q?'<article><h3>'+q.stem+'</h3>'+solution(q,a.pick)+'</article>':''}).join('');
+ else if(tab==='今日')content=home();
+ else if(tab==='知识点')content='<article><h2>主线知识点　'+countDone()+' / 20</h2><progress class="progress" max="20" value="'+countDone()+'"></progress>'+topicList(data.topics.slice(0,20))+'</article>';
+ else if(tab==='补充')content='<article><h2>补充学习</h2><p>以下内容不进入模拟卷，保留备查。</p>'+topicList(data.topics.slice(20))+'</article><article><h2>旧包索引 · 179 条</h2><p>按来源编号和题干定位，含外省节选、他校预览与旧模拟题。未认证的答案不进入计分。</p><input type="search" id="search" placeholder="输入题干、来源或状态" aria-label="搜索旧包"><div id="archive">'+archive()+'</div></article>';
+ else if(tab==='练习')content=practice();
+ else if(tab==='模拟')content=tests();
+ else if(tab==='资料')content=info();
+ else content=collection(tab);
+ $('view').innerHTML=content;
+ if($('search'))$('search').oninput=e=>$('archive').innerHTML=archive(e.target.value)||'没找到匹配条目';
+ if($('import'))$('import').onchange=importLog;
+ if(exam)tick();
+}
+function solution(q,pick){
+ const t=topic(q.topic);
+ return '<div class="answer"><b>'+(pick===q.key?'回答正确':'本题未得分')+'</b>　你的选择　'+(q.opts[pick]||'未答')+'<p>正确答案　'+'ABCD'[q.key]+'．'+q.opts[q.key]+'</p>'+q.why+'</div><details><summary>回看知识点 · '+t.name+'</summary><p>'+t.body+'</p><p>'+t.tip+'</p>'+t.ref.match(/[A-Z]/g).map(link).join(' · ')+'</details>';
+}
+function question(){
+ const q=list[at],pick=exam?exam.picks[q.id]:choice;
+ const done=!exam&&choice!=null;
+ const options=q.opts.map((v,i)=>'<button data-act="pick:'+i+'" '+(done?'disabled':'')+' class="'+(done&&q.key===i?'correct':pick===i?done?'wrong':'picked':'')+'"><b>'+'ABCD'[i]+'</b> '+v+'</button>').join('');
+ return '<article><div class="row"><div class="kicker">'+(exam?'模拟训练卷 '+exam.form:topic(q.topic).group)+'　/　'+(at+1)+' 题，共 '+list.length+' 题</div>'+(exam?'<strong id="timer"></strong>':btn(state.stars[q.id]?.value?'取消收藏':'收藏','star:'+q.id))+'</div><progress class="progress" max="'+list.length+'" value="'+(at+1)+'"></progress><h2>'+q.stem+'</h2><div class="opts">'+options+'</div>'+(done?solution(q,choice):'')+'<div class="row">'+(exam?btn('交卷','finish'):btn('结束练习','go:'+tab))+(at<list.length-1?btn('下一题','next','primary'):exam?btn('确认交卷','finish','primary'):btn('完成练习','go:'+tab,'primary'))+'</div></article>'+(exam?'<article class="nums"><h3>答题卡 · 已答 '+Object.keys(exam.picks).length+' 题</h3>'+list.map((v,i)=>btn(i+1,'jump:'+i,at===i?'active':v.id in exam.picks?'picked':'')).join('')+'</article>':'');
+}
+function begin(qs){list=qs;at=0;choice=null;review=null}
+function record(q,pick,time){
+ const a={uid:crypto.randomUUID(),id:q.id,time,pick,ok:pick===q.key};
+ state.attempts.push(a);return a;
+}
+function tick(){
+ if(!exam)return;
+ const sec=Math.max(0,Math.ceil((exam.end-now())/1000));
+ if($('timer'))$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+' : '+String(sec%60).padStart(2,'0');
+ if(!sec&&!busy)act('timeout');
+}
+function finish(){
+ const time=now(),results=list.map(q=>record(q,exam.picks[q.id]??-1,time));
+ review={uid:crypto.randomUUID(),time,form:exam.form,results,score:results.filter(a=>a.ok).length*5};
+ state.exams.push(review);exam=null;clearInterval(timer);list=[];
+}
+function go(t){tab=t;begin([]);exam=null;clearInterval(timer)}
+function practiceFor(items){return data.questions.filter(q=>q.form==='练'&&items.includes(q.topic))}
+function markRead(n){
+ const time=now();state.done[n]={first:state.done[n]?.first||time,last:time};
+}
+function shuffle(xs){
+ for(let i=xs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[xs[j],xs[i]]=[xs[i],xs[j]]}
+ return xs;
+}
+async function act(command){
+ if(busy)return;
+ busy=true;
+ const [op,arg]=command.split(':'),n=Number(arg),q=list[at];
+ const scroll=window.scrollY;
+ let write=false,keep=false;
+ const active=[...document.querySelectorAll('#view details')].map(x=>x.open);
+ try{
+  if(exam&&exam.end<=now()){finish();write=true}
+  else switch(op){
+   case 'go':if(exam&&!confirm('退出将放弃本次未交卷的作答。确定退出？'))return;go(arg);break;
+   case 'read':markRead(n);write=keep=true;break;
+   case 'day':state.days[n]=now();write=true;break;
+   case 'lesson':$('view').innerHTML=btn('回到今天','go:今日')+[n*2-1,n*2].map(i=>note(topic(i))).join('');window.scrollTo(0,0);return;
+   case 'daily':{
+    const dayNum=Math.min(14,day(now())-day(state.started)+1);
+    const i=Array.from({length:dayNum},(_,k)=>k+1).find(k=>!state.days[k])||dayNum;
+    begin(practiceFor([2*i-1,2*i]));break;
+   }
+   case 'due':begin(practiceFor(due().map(t=>t.id)));break;
+   case 'topic':begin(practiceFor([n]));break;
+   case 'group':{
+    const name=[...new Set(data.topics.map(t=>t.group))][n];
+    begin(practiceFor(data.topics.filter(t=>t.group===name).map(t=>t.id)));break;
+   }
+   case 'all':case 'random':{
+    const qs=practiceFor(data.topics.filter(t=>!t.extra).map(t=>t.id));
+    begin(op==='all'?qs:shuffle(qs).slice(0,10));break;
+   }
+   case 'one':begin([qBy(arg)]);break;
+   case 'stars':begin(data.questions.filter(x=>state.stars[x.id]?.value));break;
+   case 'wrong':begin(mistakes());break;
+   case 'star':state.stars[arg]={time:now(),value:!state.stars[arg]?.value};write=keep=true;break;
+   case 'pick':
+    if(exam)exam.picks[q.id]=n;
+    else if(choice==null){choice=n;const a=record(q,n,now());if(a.ok&&state.done[q.topic])markRead(q.topic);write=true}
+    keep=true;break;
+   case 'next':case 'jump':at=op==='next'?at+1:n;choice=null;break;
+   case 'exam':tab='模拟';begin(data.questions.filter(x=>x.form===arg));exam={form:arg,picks:{},end:now()+1800000};timer=setInterval(tick,500);break;
+   case 'finish':if(!confirm('已答 '+Object.keys(exam.picks).length+' 题，未答计零分。确认交卷？'))return;finish();write=true;break;
+   case 'review':review=state.exams[n];break;
+   case 'file':{const name=Object.keys(data.files)[n];download(name,bytes(data.files[name]));return}
+   case 'export':download('study-'+now()+'.sklog',raw);return;
+   default:return;
+  }
+  if(write)await save();
+  render();
+  if(keep)document.querySelectorAll('#view details').forEach((x,i)=>x.open=!!active[i]);
+  window.scrollTo(0,keep?scroll:0);
+ }catch(err){$('notice').textContent='未保存。'+err.message+' 请重新解锁。';window.scrollTo(0,0)}
+ finally{busy=false}
+}
+async function importLog(e){
+ if(busy||!e.target.files.length)return;
+ busy=true;
+ const before=structuredClone(state);
+ try{
+  const other=await decrypt(secret,bytes((await e.target.files[0].text()).trim()));
+  if(other.version!==1)throw Error();
+  for(const key of ['attempts','exams']){
+   state[key]=Array.from(new Map([...state[key],...other[key]].map(a=>[a.uid,a])).values()).sort((a,b)=>a.time-b.time);
+  }
+  state.started=Math.min(other.started,state.started);
+  for(const [k,d] of Object.entries(other.done)){
+   const old=state.done[k]||d;
+   state.done[k]={first:Math.min(old.first,d.first),last:Math.max(old.last,d.last)};
+  }
+  for(const [k,x] of Object.entries(other.stars))if(!state.stars[k]||state.stars[k].time<x.time)state.stars[k]=x;
+  Object.assign(state.days,other.days);
+  await save();$('notice').textContent='备份已合并。重复记录只保留一份。';
+ }catch{state=before;$('notice').textContent='合并失败，请核对备份文件、密钥及存储空间。原记录已保留。'}
+ finally{busy=false;window.scrollTo(0,0)}
+}
+$('space').onclick=e=>{const b=e.target.closest('button[data-act]');if(b)act(b.dataset.act)};
+$('nav').onkeydown=e=>{
+ const buttons=[...$('nav').querySelectorAll('button')],i=buttons.indexOf(e.target);
+ const to={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1}[e.key];
+ if(to!==undefined){e.preventDefault();buttons[to].focus()}
+};
+window.addEventListener('beforeunload',e=>{if(exam){e.preventDefault();e.returnValue=''}});
