@@ -266,6 +266,10 @@
       "dest": "/tools/optical-decline-board/index.html"
     },
     {
+      "src": "^/qdii/?$",
+      "dest": "/tools/qdii-quota/index.html"
+    },
+    {
       "src": "^/(?:jjhc|fund-dragon-recovery)/?$",
       "dest": "/tools/fund-dragon-recovery/index.html"
     },

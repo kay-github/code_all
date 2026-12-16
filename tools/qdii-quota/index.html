@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>美股QDII额度监测 · 不漂移指数QDII申购限额每日追踪</title>
+  <meta name="description" content="只盯不漂移的美股指数 QDII：每天自动检查纳指100、标普500、纳指科技、标普信息科技的申购状态与单日限额变化。">
+  <script src="/assets/site-theme.js"></script>
+  <link rel="stylesheet" href="/assets/workspace-theme.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="mast">
+      <div>
+        <a class="eyebrow" href="/">‹ 工具首页</a>
+        <h1>美股 QDII 额度监测</h1>
+        <p>只盯「不漂移」的美股指数 QDII：纳指100、标普500、纳指科技、标普信息科技、等权重。每天自动检查申购状态与单日限额，捕捉放开、收紧、暂停与恢复。</p>
+      </div>
+      <div class="mast-actions">
+        <button id="theme-toggle" type="button" aria-label="切换深浅色">深浅色</button>
+        <button id="reload-btn" type="button">刷新数据</button>
+      </div>
+    </header>
+
+    <div id="data-bar" class="data-bar" role="status" aria-live="polite">正在读取最新快照…</div>
+
+    <nav class="tabs" role="tablist" aria-label="美股 QDII 额度监测">
+      <button id="tab-board" type="button" role="tab" aria-selected="true" aria-controls="panel-board">额度看板</button>
+      <button id="tab-events" type="button" role="tab" aria-selected="false" aria-controls="panel-events" tabindex="-1">变化记录<span id="events-badge" class="badge-count" hidden></span></button>
+      <button id="tab-ann" type="button" role="tab" aria-selected="false" aria-controls="panel-ann" tabindex="-1">公告与口径</button>
+    </nav>
+
+    <!-- 额度看板 -->
+    <section id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+      <section class="panel overview" aria-labelledby="overview-title">
+        <div class="overview-head">
+          <div>
+            <h2 id="overview-title">今日概览</h2>
+            <p class="muted" id="overview-sub">加载中…</p>
+          </div>
+          <span class="pill" id="snapshot-pill">—</span>
+        </div>
+        <dl id="kpis" class="kpis"></dl>
+        <div class="dist-row">
+          <div class="dist-block">
+            <h3>全池状态分布（全部份额）</h3>
+            <div id="state-bar" class="dist-bar" aria-hidden="true"></div>
+            <div id="state-legend" class="dist-legend"></div>
+          </div>
+          <div class="dist-block">
+            <h3>在售份额·限购档位（单日累计购买上限）</h3>
+            <div id="limit-buckets" class="limit-buckets"></div>
+          </div>
+        </div>
+        <div class="trend-box" id="trend-box" hidden>
+          <h3 id="trend-title">全池状态趋势</h3>
+          <div id="trend-chart"></div>
+          <div class="dist-legend" aria-hidden="true">
+            <span><i class="seg-open"></i>开放申购</span>
+            <span><i class="seg-limited"></i>限大额</span>
+            <span><i class="seg-suspended"></i>暂停/封闭</span>
+            <span><i class="seg-unknown"></i>暂无状态</span>
+          </div>
+        </div>
+        <p class="meta-line" id="meta-line"></p>
+      </section>
+
+      <section id="major-section" class="panel" aria-labelledby="major-title" hidden>
+        <div class="section-head">
+          <h2 id="major-title">重大额度变化</h2>
+          <p>近 30 天 · 恢复申购 / 暂停申购 / 取消限购 / 新增限购 / 大幅调整</p>
+        </div>
+        <div id="major-list" class="event-cards"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="widest-title">
+        <div class="section-head">
+          <h2 id="widest-title">当前最宽可买通道</h2>
+          <p>天天基金在售份额中，单日累计购买上限最高的通道</p>
+        </div>
+        <ol id="widest" class="widest"></ol>
+        <p class="muted" id="widest-foot" hidden></p>
+      </section>
+
+      <section class="controls-panel" aria-label="筛选">
+        <div class="search-row">
+          <label class="search-box" for="search">搜索
+            <input id="search" type="search" placeholder="基金名称 / 代码 / 基金公司 / 指数" autocomplete="off">
+          </label>
+          <label class="toggle" for="only-onsale">
+            <input id="only-onsale" type="checkbox" checked> 仅看天天基金在售份额
+          </label>
+        </div>
+        <div class="chips" id="state-chips" role="group" aria-label="按状态筛选"></div>
+        <div class="chips" id="group-chips" role="group" aria-label="按范围筛选"></div>
+      </section>
+
+      <section id="family-list" class="family-list" aria-live="polite" aria-label="基金系列列表"></section>
+      <div id="empty-state" class="panel empty" hidden>没有符合条件的基金。可以清空搜索，或把筛选切回「全部」。</div>
+    </section>
+
+    <!-- 变化记录 -->
+    <section id="panel-events" role="tabpanel" aria-labelledby="tab-events" hidden>
+      <section class="panel">
+        <div class="section-head">
+          <h2>额度变化记录</h2>
+          <p id="events-sub">系统每天多次检查，与上一版快照逐项比对</p>
+        </div>
+        <div class="chips" id="event-chips" role="group" aria-label="按变化类型筛选"></div>
+        <div id="event-list" class="event-timeline"></div>
+        <div id="event-empty" class="empty" hidden></div>
+      </section>
+      <section class="panel" id="events-rule-panel">
+        <div class="section-head">
+          <h2>变化怎么判定</h2>
+          <p>口径透明，方便回溯到具体份额与数值</p>
+        </div>
+        <div class="rule-grid" id="rule-grid"></div>
+      </section>
+    </section>
+
+    <!-- 公告与口径 -->
+    <section id="panel-ann" role="tabpanel" aria-labelledby="tab-ann" hidden>
+      <section class="panel">
+        <div class="section-head">
+          <h2>额度相关公告</h2>
+          <p>各系列最近与申购限额相关的公告（已剔除节假日休市、销售机构、费率等噪声）</p>
+        </div>
+        <div id="ann-list" class="ann-list"></div>
+        <div id="ann-empty" class="empty" hidden>暂无公告数据。</div>
+      </section>
+      <section class="panel method" id="method-panel" aria-label="监测口径"></section>
+    </section>
+
+    <footer>
+      <div>数据来源：<a href="https://fund.eastmoney.com/" target="_blank" rel="noopener">天天基金</a> 基金页「交易状态」与基金销售公告；额度以基金公司公告为准。</div>
+      <div id="footer-meta"></div>
+      <div>原始数据：<a href="./data/latest.json" target="_blank" rel="noopener">latest.json</a> · <a href="./data/events.json" target="_blank" rel="noopener">events.json</a> · <a href="./data/history.json" target="_blank" rel="noopener">history.json</a></div>
+    </footer>
+  </main>
+</body>
+</html>
