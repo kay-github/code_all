@@ -19,7 +19,7 @@ function loadData() {
   const sandbox = {};
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  for (const file of ['course.js', 'papers.js', 'practice.js']) {
+  for (const file of ['course.js', 'papers.js', 'practice.js', 'recite.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, 'data', file), 'utf8'), sandbox, { filename: file });
   }
   return sandbox;
@@ -82,6 +82,8 @@ test('study data covers the official textbook chapters, public papers and chapte
   assert.ok(course.sources.length >= 10);
   assert.ok(course.formulas.length >= 6);
   assert.ok(course.plan.length >= 5);
+  assert.equal(course.flow.length, 6);
+  assert.ok(course.flow.every(f => f.title && f.desc && f.label && f.to.startsWith('#/')));
 
   assert.equal(papers.length, 4);
   const ids = new Set();
@@ -101,9 +103,11 @@ test('study data covers the official textbook chapters, public papers and chapte
       }
     }
   }
-  assert.equal(total, 108);
+  assert.equal(total, 154);
   assert.equal(papers[0].sections.reduce((a, s) => a + s.questions.length, 0), 41);
   assert.equal(papers[1].sections.reduce((a, s) => a + s.questions.length, 0), 41);
+  assert.equal(papers[2].sections.reduce((a, s) => a + s.questions.length, 0), 41);
+  assert.equal(papers[3].sections.reduce((a, s) => a + s.questions.length, 0), 31);
 
   const chIds = new Set(course.chapters.map(c => c.id));
   assert.equal(practice.singles.length, 55);
@@ -121,6 +125,17 @@ test('study data covers the official textbook chapters, public papers and chapte
   const perChapter = {};
   for (const q of [...practice.singles, ...practice.judges]) perChapter[q.chapter] = (perChapter[q.chapter] || 0) + 1;
   for (const id of chIds) assert.equal(perChapter[id], 7, 'chapter practice count ' + id);
+
+  const recite = w.SK_RECITE;
+  assert.ok(recite.meta.intro && recite.items.length >= 50);
+  const rIds = new Set();
+  for (const it of recite.items) {
+    assert.ok(!rIds.has(it.id), 'duplicate recite id ' + it.id);
+    rIds.add(it.id);
+    assert.ok(chIds.has(it.chapter) && it.type && it.q && it.a && it.tip, it.id);
+  }
+  const paperSubj = papers.reduce((a, p) => a + p.sections.reduce((b, s) => b + (s.questions[0].options ? 0 : s.questions.length), 0), 0);
+  assert.equal(paperSubj, 44);
 });
 
 test('study app renders every view and grades answers locally (no network)', () => {
@@ -153,7 +168,7 @@ test('study app renders every view and grades answers locally (no network)', () 
   sandbox.scrollTo = () => {};
   sandbox.fetch = () => { throw Error('study page must not call network'); };
   vm.createContext(sandbox);
-  for (const file of ['data/course.js', 'data/papers.js', 'data/practice.js', 'study.js']) {
+  for (const file of ['data/course.js', 'data/papers.js', 'data/practice.js', 'data/recite.js', 'study.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, { filename: file });
   }
 
@@ -167,7 +182,7 @@ test('study app renders every view and grades answers locally (no network)', () 
   assert.ok(app.innerHTML.includes('王磊'));
   assert.ok(!/type="password"/.test(app.innerHTML));
 
-  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
+  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/recite', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
     sandbox.location.hash = hash;
     winHandlers.hashchange();
     assertClean(hash);
@@ -231,4 +246,37 @@ test('study app renders every view and grades answers locally (no network)', () 
   winHandlers.hashchange();
   assertClean('mistakes');
   assert.ok(app.innerHTML.includes('错题本'));
+
+  // recite page: reveal, self-rate, filter by weak cards and filter by type/chapter
+  sandbox.location.hash = '#/recite';
+  winHandlers.hashchange();
+  assertClean('recite');
+  assert.ok(app.innerHTML.includes('背诵页'));
+  assert.ok(app.innerHTML.includes('推荐学习流程') === false);
+  const rc = sandbox.SK_RECITE.items[0];
+  assert.ok(!app.innerHTML.includes('记忆锚点：' + rc.tip.slice(0, 6)));
+  click({ 'data-act': 'recite-toggle', 'data-id': rc.id });
+  assert.ok(app.innerHTML.includes('记忆锚点'));
+  click({ 'data-act': 'recite-rate', 'data-id': rc.id, 'data-rate': 'no' });
+  assert.equal(JSON.parse(storage['sk14070:v1']).recite[rc.id], 'no');
+  click({ 'data-act': 'recite-rate', 'data-id': rc.id, 'data-rate': 'ok' });
+  assert.equal(JSON.parse(storage['sk14070:v1']).recite[rc.id], 'ok');
+  click({ 'data-act': 'recite-type', 'data-type': '真题主观' });
+  assert.ok(app.innerHTML.includes('真题 ·'));
+  assert.ok(app.innerHTML.includes('去原卷做这题'));
+  click({ 'data-act': 'recite-type', 'data-type': 'all' });
+  click({ 'data-act': 'recite-status', 'data-status': 'weak' });
+  assert.ok(app.innerHTML.includes('没有符合当前筛选条件'));
+  click({ 'data-act': 'recite-status', 'data-status': 'ok' });
+  assert.ok(app.innerHTML.includes('会了 ✓'));
+  click({ 'data-act': 'recite-toggle-all' });
+  assert.ok(app.innerHTML.includes('收起当前全部答案'));
+  click({ 'data-act': 'recite-random' });
+  assertClean('recite random');
+  // home reflects recite progress and learning flow
+  sandbox.location.hash = '#/home';
+  winHandlers.hashchange();
+  assertClean('home after recite');
+  assert.ok(app.innerHTML.includes('推荐学习流程'));
+  assert.ok(app.innerHTML.includes('背诵卡片自评进度：1 / '));
 });

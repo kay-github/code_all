@@ -298,10 +298,46 @@ ol.steps li { margin-bottom: 6px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+
+
+/* Recite & learning flow */
+.grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.flow { display: flex; flex-direction: column; gap: 10px; }
+.flow-step {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface);
+}
+.flow-no {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--primary-ink);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+}
+.flow-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.flow-body p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.recite-card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+  background: var(--surface);
+}
+.recite-card .q-head { flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 6px 8px; }
+.recite-card .q-meta { color: var(--muted); font-size: 12.5px; margin-left: auto; }
+.recite-q { font-weight: 600; }
+.recite-card .answer-body { white-space: pre-wrap; }
+.recite-card .recite-actions { margin-top: 10px; }
+.rate-ok[aria-pressed="true"] { background: var(--sk-ok-bg); border-color: var(--sk-ok-line); color: var(--sk-ok-text); }
+.rate-mid[aria-pressed="true"] { background: var(--sk-warn-bg); border-color: var(--sk-warn-line); color: var(--sk-warn-text); }
+.rate-no[aria-pressed="true"] { background: var(--sk-bad-bg); border-color: var(--sk-bad-line); color: var(--sk-bad-text); }
+.recite-tag-ok { background: var(--sk-ok-bg); color: var(--sk-ok-text); }
+.recite-tag-mid { background: var(--sk-warn-bg); color: var(--sk-warn-text); }
+.recite-tag-no { background: var(--sk-bad-bg); color: var(--sk-bad-text); }
+.formula-f {
+  font-family: "Cambria Math", Georgia, "Times New Roman", serif; font-size: 15px;
+  background: var(--inset); padding: 2px 8px; border-radius: 6px; display: inline-block;
+}
+
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
   .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .chapter-layout { grid-template-columns: 1fr; }
   .chapter-nav { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
   .chapter-btn { width: auto; flex: none; white-space: nowrap; }
@@ -314,6 +350,8 @@ ol.steps li { margin-bottom: 6px; }
   .card { padding: 14px; }
   .hero { padding: 16px; }
   .grid.two { grid-template-columns: 1fr; }
+  .grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recite-card .q-meta { margin-left: 0; width: 100%; }
   .formula { grid-template-columns: 1fr; gap: 2px; }
   .topbar-inner { padding: 8px 12px 4px; }
   .tabs { padding: 4px 12px 8px; }

@@ -4,6 +4,7 @@
   var COURSE = window.SK_COURSE;
   var PAPERS = window.SK_PAPERS;
   var PRACTICE = window.SK_PRACTICE;
+  var RECITE = window.SK_RECITE || { meta: {}, items: [] };
   var APP = document.getElementById('app');
   var TABS_EL = document.getElementById('tabs');
 
@@ -21,6 +22,7 @@
   var TABS = [
     ['home', '首页'],
     ['chapters', '章节学习'],
+    ['recite', '背诵页'],
     ['papers', '真题演练'],
     ['practice', '章节练习'],
     ['exam', '模拟考试'],
@@ -36,8 +38,8 @@
 
   function loadSaved() {
     var base = {
-      attempts: {}, wrong: {}, fav: {}, read: {}, revealed: {},
-      ui: { chapter: 'ch01', pracChapter: 'all', pracType: 'single' },
+      attempts: {}, wrong: {}, fav: {}, read: {}, revealed: {}, recite: {},
+      ui: { chapter: 'ch01', pracChapter: 'all', pracType: 'single', reciteType: 'all', reciteChapter: 'all', reciteStatus: 'all' },
       exams: [], lastResult: null, exam: null
     };
     try {
@@ -48,13 +50,16 @@
       Object.keys(base).forEach(function (k) {
         if (obj[k] === undefined) obj[k] = base[k];
       });
-      ['attempts', 'wrong', 'fav', 'read', 'revealed', 'ui'].forEach(function (k) {
+      ['attempts', 'wrong', 'fav', 'read', 'revealed', 'recite', 'ui'].forEach(function (k) {
         if (!obj[k] || typeof obj[k] !== 'object') obj[k] = base[k];
       });
       if (!Array.isArray(obj.exams)) obj.exams = [];
       if (!obj.ui.chapter) obj.ui.chapter = 'ch01';
       if (!obj.ui.pracChapter) obj.ui.pracChapter = 'all';
       if (!obj.ui.pracType) obj.ui.pracType = 'single';
+      if (!obj.ui.reciteType) obj.ui.reciteType = 'all';
+      if (!obj.ui.reciteChapter) obj.ui.reciteChapter = 'all';
+      if (!obj.ui.reciteStatus) obj.ui.reciteStatus = 'all';
       return obj;
     } catch (e) {
       return base;
@@ -62,7 +67,7 @@
   }
 
   var saved = loadSaved();
-  var state = { revealAll: false };
+  var state = { revealAll: false, reciteOpen: {}, reciteAllOpen: false };
   var timerId = null;
   var routeKey = '';
 
@@ -113,6 +118,31 @@
     };
     PRACTICE_Q.calcs.push(QINDEX[q.id]);
   });
+
+  /* ---------- 背诵卡片索引（本站整理 + 真题主观题自动汇入） ---------- */
+  var RECITE_Q = [];
+  var RECITE_TYPE_LABEL = { '名解': '名词解释', '简答': '简答', '论述': '论述', '计算': '计算', '易错': '易错判断', '真题主观': '真题主观题' };
+  (RECITE.items || []).forEach(function (it) {
+    RECITE_Q.push({
+      id: it.id, chapter: it.chapter || '', type: it.type, q: it.q, answer: it.a,
+      tip: it.tip || '', sourceLabel: '', authored: true
+    });
+  });
+  var PAPER_SUBJ_TYPE = { term: '名解', short: '简答', essay: '论述', calc: '计算' };
+  PAPERS.forEach(function (paper) {
+    paper.sections.forEach(function (sec) {
+      if (Array.isArray(sec.questions) && sec.questions.length && Array.isArray(sec.questions[0].options)) return;
+      sec.questions.forEach(function (q) {
+        RECITE_Q.push({
+          id: 'rcp-' + q.id, paperQid: q.id, paperId: paper.id, chapter: '', type: '真题主观',
+          paperType: PAPER_SUBJ_TYPE[sec.id] || '主观', q: q.q, answer: q.answer, tip: q.exp || '',
+          sourceLabel: paper.short + ' · ' + sec.title + ' 第 ' + q.no + ' 题', authored: false
+        });
+      });
+    });
+  });
+  var RECITE_INDEX = {};
+  RECITE_Q.forEach(function (c) { RECITE_INDEX[c.id] = c; });
 
   function chapterTitle(chId) {
     for (var i = 0; i < COURSE.chapters.length; i++) {
@@ -257,6 +287,9 @@
       return a + p.sections.reduce(function (b, s) { return b + s.questions.length; }, 0);
     }, 0);
     var totalPractice = PRACTICE.singles.length + PRACTICE.judges.length + PRACTICE.calcs.length;
+    var totalRecite = RECITE_Q.length;
+    var reciteRated = 0;
+    RECITE_Q.forEach(function (c) { if (saved.recite[c.id]) reciteRated++; });
     var dExam = daysLeft(EXAM_START);
     var dSignup = daysLeft(SIGNUP_END);
     var now = Date.now();
@@ -280,6 +313,7 @@
     h += '<p>专业：' + esc(meta.major) + ' · ' + esc(meta.credits) + '</p>';
     h += '<p class="muted">指定教材：王磊、王成飞 主编《企业运营管理》（清华大学出版社 2019 年 5 月第 1 版）</p>';
     h += '<div class="btn-row"><button type="button" class="btn primary" data-to="#/chapters">开始学习</button>';
+    h += '<button type="button" class="btn" data-to="#/recite">背主观题</button>';
     h += '<button type="button" class="btn" data-to="#/papers">做套真题</button>';
     h += '<button type="button" class="btn ghost" data-to="#/practice">章节练习</button></div>';
     h += '</div><div class="countdown">';
@@ -289,9 +323,10 @@
     h += '<div class="muted">准考证打印：' + esc(meta.ticket) + '</div>';
     h += '</div></div></section>';
 
-    h += '<section class="grid four">';
+    h += '<section class="grid five">';
     h += '<div class="stat"><b>' + COURSE.chapters.length + ' 章</b><span>' + totalPoints + ' 个知识要点</span></div>';
-    h += '<div class="stat"><b>' + PAPERS.length + ' 套</b><span>真题 / 节选 · ' + totalPaperQ + ' 题</span></div>';
+    h += '<div class="stat"><b>' + PAPERS.length + ' 套</b><span>全卷真题 · ' + totalPaperQ + ' 题</span></div>';
+    h += '<div class="stat"><b>' + totalRecite + ' 张</b><span>背诵卡片（含真题主观）</span></div>';
     h += '<div class="stat"><b>' + totalPractice + ' 道</b><span>章节练习与计算</span></div>';
     h += '<div class="stat"><b>' + readCount + ' / ' + COURSE.chapters.length + '</b><span>已学章节</span></div>';
     h += '</section>';
@@ -299,9 +334,17 @@
     h += '<section class="card">';
     h += '<h2>从这里开始</h2><div class="grid four">';
     h += '<button type="button" class="quick" data-to="#/chapters"><b>章节学习</b><span>按教材 11 章整理要点与页码，5–10 分钟一章</span></button>';
-    h += '<button type="button" class="quick" data-to="#/papers"><b>真题演练</b><span>2026-04、2024-10 全国卷 + 外省节选，逐题解析</span></button>';
+    h += '<button type="button" class="quick" data-to="#/recite"><b>背诵页</b><span>' + totalRecite + ' 张卡片：名解、简答、论述、计算模板与真题主观题，遮答案自测</span></button>';
     h += '<button type="button" class="quick" data-to="#/practice"><b>章节练习</b><span>单选、判断、计算按章刷题，即时判分</span></button>';
-    h += '<button type="button" class="quick" data-to="#/exam"><b>模拟考试</b><span>随机 50 题、100 分、60 分钟限时自测</span></button>';
+    h += '<button type="button" class="quick" data-to="#/papers"><b>真题演练</b><span>4 套全卷 ' + totalPaperQ + ' 题：全国卷 2 套 + 外省同代码卷 2 套</span></button>';
+    h += '</div></section>';
+
+    h += '<section class="card" id="flow"><h2>推荐学习流程（6 步）</h2>';
+    h += '<p class="muted">按“理解 → 背诵 → 练习 → 真题 → 模考 → 回炉”的顺序走，每天 1–1.5 小时即可在考前完成两轮。</p>';
+    h += '<div class="flow">';
+    (COURSE.flow || []).forEach(function (f) {
+      h += '<div class="flow-step"><div class="flow-no">' + f.no + '</div><div class="flow-body"><div class="flow-head"><b>' + esc(f.title) + '</b><button type="button" class="btn small" data-to="' + esc(f.to) + '">' + esc(f.label) + ' →</button></div><p>' + esc(f.desc) + '</p></div></div>';
+    });
     h += '</div></section>';
 
     h += '<section class="card"><h2>考试与报考时间</h2>';
@@ -328,6 +371,8 @@
     h += '</div>';
     h += '<label class="muted" for="read-progress">已学章节进度：' + readCount + ' / ' + COURSE.chapters.length + '</label>';
     h += '<progress id="read-progress" max="' + COURSE.chapters.length + '" value="' + readCount + '"></progress>';
+    h += '<label class="muted" for="recite-progress">背诵卡片自评进度：' + reciteRated + ' / ' + totalRecite + '</label>';
+    h += '<progress id="recite-progress" max="' + totalRecite + '" value="' + reciteRated + '"></progress>';
     h += '<div class="btn-row"><button type="button" class="btn small" data-to="#/mistakes">打开错题本</button>';
     h += '<button type="button" class="btn small" data-act="export">导出学习记录备份</button>';
     h += '<span class="muted">记录保存在本机浏览器，无需登录；换设备可在错题本页导出 / 导入备份。</span></div>';
@@ -398,6 +443,123 @@
     h += '</div>';
 
     h += '</div></div>';
+    return h;
+  }
+
+  /* ---------- 背诵页 ---------- */
+  var RECITE_STATUS_LABEL = { ok: '会了 ✓', mid: '有点模糊', no: '不会 ✗', todo: '未自评' };
+
+  function reciteStatusOf(id) { return saved.recite[id] || ''; }
+
+  function reciteFiltered() {
+    var ui = saved.ui;
+    return RECITE_Q.filter(function (c) {
+      if (ui.reciteType !== 'all' && c.type !== ui.reciteType) return false;
+      if (ui.reciteChapter !== 'all' && c.chapter !== ui.reciteChapter) return false;
+      if (ui.reciteStatus !== 'all') {
+        var st = reciteStatusOf(c.id);
+        if (ui.reciteStatus === 'todo') { if (st) return false; }
+        else if (ui.reciteStatus === 'weak') { if (st !== 'mid' && st !== 'no') return false; }
+        else if (st !== ui.reciteStatus) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderRecite() {
+    var ui = saved.ui;
+    var total = RECITE_Q.length;
+    var counts = { ok: 0, mid: 0, no: 0 };
+    RECITE_Q.forEach(function (c) { var st = reciteStatusOf(c.id); if (counts[st] !== undefined) counts[st]++; });
+    var rated = counts.ok + counts.mid + counts.no;
+
+    var h = '<section class="card">';
+    h += '<h1>背诵页</h1>';
+    h += '<p>' + esc((RECITE.meta && RECITE.meta.intro) || '') + '</p>';
+    h += '<div class="grid four">';
+    h += '<div class="stat"><b>' + total + ' 张</b><span>全部卡片</span></div>';
+    h += '<div class="stat"><b>' + rated + ' 张</b><span>已自评</span></div>';
+    h += '<div class="stat"><b>' + counts.ok + ' 张</b><span>会了</span></div>';
+    h += '<div class="stat"><b>' + (counts.mid + counts.no) + ' 张</b><span>模糊 + 不会（待二刷）</span></div>';
+    h += '</div>';
+    h += '<div class="scorebar"><span>自评进度 <b>' + rated + ' / ' + total + '</b></span><span>' + (total ? Math.round(rated / total * 100) : 0) + '%</span></div>';
+    h += '<div class="note"><b>怎么用：</b>先看题干，在心里或纸上列出答题要点（名解 2–3 句，简答列 4–6 点，论述“定义 + 分点 + 小结”，计算先写公式）；再点“显示答案”对照，按真实掌握程度点“会了 / 有点模糊 / 不会”。二轮复习时用“待二刷（模糊 + 不会）”或“未自评”筛选，只看没掌握的卡。</div>';
+    h += '<div class="btn-row"><button type="button" class="btn small" data-act="recite-toggle-all">' + (state.reciteAllOpen ? '收起当前全部答案' : '展开当前全部答案') + '</button>';
+    h += '<button type="button" class="btn small ghost" data-act="recite-random">随机抽一张背</button></div>';
+    h += '</section>';
+
+    /* 筛选：题型 */
+    h += '<section class="card"><h2>筛选</h2>';
+    var typeOrder = ['all', '名解', '简答', '论述', '计算', '易错', '真题主观'];
+    h += '<h3>按题型</h3><div class="chips">';
+    typeOrder.forEach(function (t) {
+      var n = t === 'all' ? total : RECITE_Q.filter(function (c) { return c.type === t; }).length;
+      var label = t === 'all' ? '全部' : (t === '真题主观' ? '真题主观题' : (RECITE_TYPE_LABEL[t] || t));
+      h += '<button type="button" class="chip' + (ui.reciteType === t ? ' on' : '') + '" data-act="recite-type" data-type="' + t + '" aria-pressed="' + (ui.reciteType === t ? 'true' : 'false') + '">' + label + ' · ' + n + '</button>';
+    });
+    h += '</div>';
+
+    h += '<h3>按章节</h3><div class="chips">';
+    h += '<button type="button" class="chip' + (ui.reciteChapter === 'all' ? ' on' : '') + '" data-act="recite-chapter" data-ch="all" aria-pressed="' + (ui.reciteChapter === 'all' ? 'true' : 'false') + '">全部章节</button>';
+    COURSE.chapters.forEach(function (ch) {
+      var n = RECITE_Q.filter(function (c) { return c.chapter === ch.id; }).length;
+      h += '<button type="button" class="chip' + (ui.reciteChapter === ch.id ? ' on' : '') + '" data-act="recite-chapter" data-ch="' + ch.id + '" aria-pressed="' + (ui.reciteChapter === ch.id ? 'true' : 'false') + '">第' + ch.no + '章 · ' + n + '</button>';
+    });
+    h += '</div>';
+
+    h += '<h3>按掌握程度</h3><div class="chips">';
+    var statuses = [
+      ['all', '全部', total],
+      ['todo', '未自评', total - rated],
+      ['weak', '待二刷（模糊 + 不会）', counts.mid + counts.no],
+      ['no', '不会', counts.no],
+      ['mid', '有点模糊', counts.mid],
+      ['ok', '会了', counts.ok]
+    ];
+    statuses.forEach(function (it) {
+      h += '<button type="button" class="chip' + (ui.reciteStatus === it[0] ? ' on' : '') + '" data-act="recite-status" data-status="' + it[0] + '" aria-pressed="' + (ui.reciteStatus === it[0] ? 'true' : 'false') + '">' + it[1] + ' · ' + it[2] + '</button>';
+    });
+    h += '</div></section>';
+
+    var list = reciteFiltered();
+    h += '<section class="card"><div class="scorebar"><span>当前筛选 <b>' + list.length + '</b> 张</span><span class="muted">点击“显示答案”对照，按真实掌握程度自评</span></div>';
+    if (!list.length) {
+      h += '<div class="note">没有符合当前筛选条件的卡片。换一个筛选条件，或点上面“全部”重置。</div>';
+    }
+    list.forEach(function (c, i) {
+      var st = reciteStatusOf(c.id);
+      var open = state.reciteAllOpen || !!state.reciteOpen[c.id];
+      var typeLabel = c.type === '真题主观' ? ('真题 · ' + (c.paperType || '主观')) : (RECITE_TYPE_LABEL[c.type] || c.type);
+      var meta = [];
+      if (c.chapter) meta.push(chapterTitle(c.chapter));
+      if (c.sourceLabel) meta.push(c.sourceLabel);
+      h += '<article class="recite-card" id="rc-' + esc(c.id) + '">';
+      h += '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><span class="badge accent">' + esc(typeLabel) + '</span>';
+      if (st) h += '<span class="badge recite-tag-' + st + '">' + RECITE_STATUS_LABEL[st] + '</span>';
+      h += '<span class="q-meta">' + esc(meta.join(' · ')) + '</span></div>';
+      h += '<div class="q-text recite-q">' + esc(c.q) + '</div>';
+      if (open) {
+        h += '<div class="answer-box ref"><b class="label">参考答案（本站按教材与公开资料整理，非官方答案）</b><div class="answer-body">' + esc(c.answer) + '</div>';
+        if (c.tip) h += '<div class="exp">记忆锚点：' + esc(c.tip) + '</div>';
+        h += '</div>';
+      }
+      h += '<div class="btn-row recite-actions">';
+      h += '<button type="button" class="btn small" data-act="recite-toggle" data-id="' + esc(c.id) + '">' + (open ? '收起答案' : '显示答案') + '</button>';
+      h += '<button type="button" class="btn small rate-ok" data-act="recite-rate" data-id="' + esc(c.id) + '" data-rate="ok" aria-pressed="' + (st === 'ok' ? 'true' : 'false') + '">会了 ✓</button>';
+      h += '<button type="button" class="btn small rate-mid" data-act="recite-rate" data-id="' + esc(c.id) + '" data-rate="mid" aria-pressed="' + (st === 'mid' ? 'true' : 'false') + '">有点模糊</button>';
+      h += '<button type="button" class="btn small rate-no" data-act="recite-rate" data-id="' + esc(c.id) + '" data-rate="no" aria-pressed="' + (st === 'no' ? 'true' : 'false') + '">不会 ✗</button>';
+      if (c.paperQid) h += '<button type="button" class="btn small ghost" data-to="#/papers/' + esc(c.paperId) + '">去原卷做这题 →</button>';
+      h += '</div></article>';
+    });
+    h += '</section>';
+
+    if (COURSE.formulas && COURSE.formulas.length) {
+      h += '<section class="card"><h2>计算题公式速记（' + COURSE.formulas.length + ' 条）</h2><p class="muted">计算题先写公式再代入数据，步骤分比结果更重要。可点开真题计算题对照完整步骤。</p>';
+      COURSE.formulas.forEach(function (f) {
+        h += '<div class="formula"><b>' + esc(f.t) + '</b><div><div class="formula-f">' + esc(f.f) + '</div><small class="muted">' + esc(f.note) + '</small></div></div>';
+      });
+      h += '<div class="btn-row"><button type="button" class="btn small" data-to="#/practice">去做计算题练习</button><button type="button" class="btn small ghost" data-to="#/papers">看真题计算题</button></div></section>';
+    }
     return h;
   }
 
@@ -667,7 +829,7 @@
     h += '<p>本站点由公开资料整理而成，所有依据都列在下面，方便核对。</p>';
     h += '<h2>资料局限与说明</h2><ul class="clean">';
     h += '<li><b>考试与教材依据：</b>四川省教育考试院 2026 年 10 月（262 次）考试课表、课程简表第 440 行明确 14070 企业运营管理指定教材为王磊等《企业运营管理》（清华大学出版社 2019 年版）。本页 11 章目录、节次与页码取自清华大学出版社官方书目页（ISBN 9787512138612）。</li>';
-    h += '<li><b>省考没有公开历年卷：</b>四川应用型省考由主考学校组织机（网）考，成都文理学院继续教育学院官网未见公开的 14070 省考真题或大纲；本站收录的 4 套卷均为全国卷或外省同代码卷，部分题目所用教材版本（如李新然、刘蕾版）与四川指定教材不完全一致，仅供题型和考点练习。</li>';
+    h += '<li><b>省考没有公开历年卷：</b>四川应用型省考由主考学校组织机（网）考，成都文理学院继续教育学院官网未见公开的 14070 省考真题或大纲；本站收录的 4 套卷（共 154 题，均为全卷）为全国卷或外省同代码卷，部分题目所用教材版本与四川指定教材不完全一致，仅供题型和考点练习。</li>';
     h += '<li><b>答案非官方：</b>所有真题原卷均无官方答案，本站答案与解析为按教材知识自行整理、交叉核对后的参考版本，个别题可能有争议，发现错误欢迎反馈修正。</li>';
     h += '<li><b>章节笔记与章节练习：</b>为本站依据教材目录、章节结构及公开考点编写的学习提纲和配套练习，不是教材原文，也不保证覆盖全部考纲细节；复习请以正式出版的指定教材为准。</li>';
     h += '</ul></section>';
@@ -682,6 +844,7 @@
     h += '</section>';
 
     h += '<section class="card"><h2>更新记录</h2><ul class="clean">';
+    h += '<li><b>2026-12-16 · 第 6 版：</b>浙江 2025-10、贵州 2024-10 两套外省卷补齐为全卷（41 + 31 题），4 套真题共 154 题；新增「背诵页」：59 张按教材章节整理的名词解释、简答、论述、计算模板与易错判断卡片 + 4 套真题 44 道主观题自动汇入（共 103 张），支持遮答案自测、会 / 模糊 / 不会自评、按题型 / 章节 / 掌握程度筛选与随机抽背；首页新增 6 步推荐学习流程与背诵进度。</li>';
     h += '<li><b>2026-12-16 · 第 5 版：</b>取消密码门禁，公开访问；围绕四川指定教材王磊、王成飞《企业运营管理》（2019）重建 11 章知识要点、公式、6 阶段复习计划；收录 2026-04、2024-10 全国卷全卷及浙江 2025-10、贵州 2024-10 节选（共 108 题，含逐题解析）；新增 82 道章节练习（55 单选、22 判断、5 计算）与随机模拟考试；学习记录改为本机 localStorage，可导出备份。</li>';
     h += '<li><b>此前版本：</b>旧版曾使用与四川指定教材不对应的英文开放教材内容，核对后已全部下架，仅保留历史备份，不再展示。</li>';
     h += '</ul></section>';
@@ -703,7 +866,7 @@
   function render(keepScroll) {
     var route = parseHash();
     var page = route.page;
-    var valid = ['home', 'chapters', 'papers', 'practice', 'exam', 'mistakes', 'sources'];
+    var valid = ['home', 'chapters', 'recite', 'papers', 'practice', 'exam', 'mistakes', 'sources'];
     if (valid.indexOf(page) === -1) page = 'home';
 
     if (page !== 'exam') stopTimer();
@@ -721,6 +884,7 @@
     try {
       if (page === 'home') html = renderHome();
       else if (page === 'chapters') html = renderChapters(route.sub || saved.ui.chapter || 'ch01');
+      else if (page === 'recite') html = renderRecite();
       else if (page === 'papers') html = route.sub ? renderPaper(route.sub) : renderPapers();
       else if (page === 'practice') html = renderPractice();
       else if (page === 'exam') html = renderExam();
@@ -782,7 +946,7 @@
   }
 
   function exportBackup() {
-    var payload = { app: 'sk14070', version: 1, exportedAt: new Date().toISOString(), data: saved };
+    var payload = { app: 'sk14070', version: 2, exportedAt: new Date().toISOString(), data: saved };
     try {
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -806,14 +970,20 @@
         var obj = JSON.parse(String(reader.result));
         var data = obj && obj.data ? obj.data : obj;
         if (!data || typeof data !== 'object' || !data.attempts) throw new Error('不是有效的学习记录备份文件');
-        if (!confirm('导入将覆盖当前浏览器里的学习记录（错题、收藏、已学章节、模考成绩），确定继续吗？')) return;
+        if (!confirm('导入将覆盖当前浏览器里的学习记录（错题、收藏、背诵自评、已学章节、模考成绩），确定继续吗？')) return;
+        var iu = data.ui || {};
         saved = {
           attempts: data.attempts || {}, wrong: data.wrong || {}, fav: data.fav || {},
-          read: data.read || {}, revealed: data.revealed || {},
-          ui: data.ui || { chapter: 'ch01', pracChapter: 'all', pracType: 'single' },
+          read: data.read || {}, revealed: data.revealed || {}, recite: data.recite || {},
+          ui: {
+            chapter: iu.chapter || 'ch01', pracChapter: iu.pracChapter || 'all', pracType: iu.pracType || 'single',
+            reciteType: iu.reciteType || 'all', reciteChapter: iu.reciteChapter || 'all', reciteStatus: iu.reciteStatus || 'all'
+          },
           exams: Array.isArray(data.exams) ? data.exams : [],
           lastResult: data.lastResult || null, exam: null
         };
+        state.reciteOpen = {};
+        state.reciteAllOpen = false;
         persist();
         alert('已导入学习记录。');
         render(true);
@@ -882,6 +1052,54 @@
     } else if (act === 'toggle-reveal-all') {
       state.revealAll = !state.revealAll;
       render(true);
+    } else if (act === 'recite-toggle') {
+      var rid = el.getAttribute('data-id');
+      if (state.reciteAllOpen) {
+        state.reciteAllOpen = false;
+        reciteFiltered().forEach(function (c) { state.reciteOpen[c.id] = true; });
+      }
+      state.reciteOpen[rid] = !state.reciteOpen[rid];
+      render(true);
+    } else if (act === 'recite-rate') {
+      var rid2 = el.getAttribute('data-id');
+      var rate = el.getAttribute('data-rate');
+      if (saved.recite[rid2] === rate) delete saved.recite[rid2];
+      else saved.recite[rid2] = rate;
+      persist();
+      render(true);
+    } else if (act === 'recite-type') {
+      saved.ui.reciteType = el.getAttribute('data-type') || 'all';
+      state.reciteOpen = {};
+      state.reciteAllOpen = false;
+      persist();
+      render(true);
+    } else if (act === 'recite-chapter') {
+      saved.ui.reciteChapter = el.getAttribute('data-ch') || 'all';
+      state.reciteOpen = {};
+      state.reciteAllOpen = false;
+      persist();
+      render(true);
+    } else if (act === 'recite-status') {
+      saved.ui.reciteStatus = el.getAttribute('data-status') || 'all';
+      state.reciteOpen = {};
+      state.reciteAllOpen = false;
+      persist();
+      render(true);
+    } else if (act === 'recite-toggle-all') {
+      state.reciteAllOpen = !state.reciteAllOpen;
+      state.reciteOpen = {};
+      render(true);
+    } else if (act === 'recite-random') {
+      var rlist = reciteFiltered();
+      if (rlist.length) {
+        var pick = rlist[Math.floor(Math.random() * rlist.length)];
+        state.reciteAllOpen = false;
+        state.reciteOpen = {};
+        state.reciteOpen[pick.id] = true;
+        render(true);
+        var cardEl = document.getElementById('rc-' + pick.id);
+        if (cardEl && cardEl.scrollIntoView) cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     } else if (act === 'export') {
       exportBackup();
     } else if (act === 'import') {
