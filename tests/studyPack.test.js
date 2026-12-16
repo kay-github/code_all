@@ -164,3 +164,43 @@ test('two encrypted clients merge old logs, concurrent edits, offline retries an
  assert.equal(remote.value,'broken');
  assert.ok(original);
 });
+
+test('reader opens the mapped section, reuses ciphertext and fetches only its chapter figures',async()=>{
+ const vm=require('node:vm'),crypto=require('node:crypto').webcrypto;
+ const script=require('node:fs').readFileSync(require.resolve('../tools/sk/study.js'),'utf8');
+ const requests=[],cache=new Map();
+ const nodes=new Map();
+ const img={dataset:{figure:'0'}};
+ const get=id=>{
+  if(!nodes.has(id))nodes.set(id,{showModal(){this.open=true},close(){this.open=false},
+   querySelectorAll(){return [img]}});
+  return nodes.get(id);
+ };
+ const env={crypto,TextEncoder,TextDecoder,Uint8Array,AbortSignal,atob,btoa,Blob,Response,DecompressionStream,
+  window:{addEventListener(){}},document:{getElementById:get},
+  caches:{open:async()=>({match:key=>cache.get(key)?.clone(),put:async(key,r)=>cache.set(key,r)})},
+  async fetch(url,opts){
+   const part=new URL(url,'https://example.org').searchParams.get('read');
+   requests.push(part);
+   assert.equal(opts.headers['X-Study-Proof'],'verified');
+   const data=part==='book'?{'8.5':['Example','<h1>Example</h1>','8']}:{0:'data:image/png;base64,abcd'};
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   const body=require('node:zlib').gzipSync(JSON.stringify(data));
+   const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},env.key,body);
+   return new Response(Buffer.concat([iv,Buffer.from(bytes)]));
+  }};
+ const run=vm.createContext(env);
+ vm.runInContext(script,run);
+ env.key=await vm.runInContext("keyFor('reader:demo')",run);
+ vm.runInContext("readerKey=key;proofForSync='verified';data={topics:[],sources:{O:['book','https://example.org']}}",run);
+ const button=vm.runInContext("readingLinks({id:8,ref:'O8.5'})",run);
+ assert.match(button,/book:8.5:8/);assert.doesNotMatch(button,/href=/);
+ await vm.runInContext("showSection('8.5')",run);
+ assert.match(get('pages').innerHTML,/<h1>Example/);
+ assert.equal(img.src,'data:image/png;base64,abcd');
+ vm.runInContext('openParts.clear()',run);
+ await vm.runInContext("showSection('8.5')",run);
+ assert.deepEqual(requests,['book','8']);
+ get('backToStudy').onclick();
+ assert.equal(get('reader').open,false);
+});

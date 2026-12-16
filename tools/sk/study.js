@@ -166,6 +166,7 @@ $('lock').onclick=()=>location.reload();
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 // The envelope unwraps the original key so existing v1 records and exports
 // remain readable without a migration or re-encrypting the course.
+const courseVersion='68b00727d57086dc5be54cc7b0200c34665a3beccbee1158dbffa82a52054d73';
 async function openStudy(password,file){
  const material=await crypto.subtle.importKey('raw',str(password),'PBKDF2',false,['deriveBits']);
  const bits=new Uint8Array(await crypto.subtle.deriveBits({
@@ -175,12 +176,19 @@ async function openStudy(password,file){
  const wrap=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
  const envelopeKey='sk:password:v1';
  let response,pack,notice='';
+ if(!file)try{
+  const saved=localStorage.getItem(cache);
+  if(saved){
+   const buf=bytes(saved);
+   if(hex(await hash(buf))===courseVersion)pack=buf;
+  }
+ }catch{}
  try{
-  response=await fetch('/api/site/config?study=1'+(file?'&local=1':''),{
+  response=await fetch('/api/site/config?study=1'+(file||pack?'&local=1':''),{
    method:'POST',credentials:'omit',headers:{'X-Study-Proof':proof},
    cache:'no-store',signal:AbortSignal.timeout(30000)
   });
-  if(response.ok&&!file)pack=new Uint8Array(await response.arrayBuffer());
+  if(response.ok&&!file&&!pack)pack=new Uint8Array(await response.arrayBuffer());
  }catch{ /* A verified device can open its encrypted backup offline. */ }
  if(response?.status===401)throw Error('学习密码不正确，请重新输入。');
  const envelope=response?.headers.get('X-Study-Envelope')||localStorage.getItem(envelopeKey);
@@ -199,7 +207,7 @@ async function openStudy(password,file){
  }
  const course=await decrypt(await keyFor('course:'+k),pack);
  try{localStorage.setItem(envelopeKey,envelope)}catch{notice='未能保存离线登录信息，请检查浏览器空间。'}
- return {course,proof,progress:await keyFor('progress:'+k),pack,notice};
+ return {course,proof,reader:await keyFor('reader:'+k),progress:await keyFor('progress:'+k),pack,notice};
 }
 $('gate').onsubmit=async e=>{
  e.preventDefault();
@@ -207,8 +215,8 @@ $('gate').onsubmit=async e=>{
  try{
   const password=$('secret').value.trim();$('secret').value='';
   if(!password)throw Error('请输入学习密码。');
-  let {course,proof,progress,pack,notice}=await openStudy(password,$('offline').files[0]);
-  data=course;secret=progress;
+  let {course,proof,reader,progress,pack,notice}=await openStudy(password,$('offline').files[0]);
+  data=course;secret=progress;readerKey=reader;
   try{raw=localStorage.getItem(store)}catch{raw=null;localOK=false}
   state=raw?await decrypt(secret,bytes(raw)):empty();
   state=mergeLogs(state,state);
@@ -218,6 +226,7 @@ $('gate').onsubmit=async e=>{
   $('gate').hidden=true;$('space').hidden=false;$('lock').hidden=false;$('notice').textContent=notice;
   document.title='企业运营管理 · 个人自习室';render();
   scheduleSync();
+  readPart('book').catch(()=>{});
   setInterval(()=>{if(!document.hidden)scheduleSync()},30000);
  }catch(err){$('msg').textContent=err.name==='Error'?err.message:'资料文件不匹配，或浏览器禁止存储。未覆盖原记录。'}
  finally{$('unlock').disabled=false}
@@ -232,7 +241,7 @@ function due(){
 }
 const countDone=()=>data.topics.filter(t=>!t.extra&&state.done[t.id]).length;
 function note(t){
- return '<article><div class="kicker">'+t.group+'　/　'+String(t.id).padStart(2,'0')+'</div><h2>'+t.name+'</h2><p>'+t.body+'</p><p class="warning">'+t.tip+'</p><p class="dim">依据 '+t.ref+'　'+t.ref.match(/[A-Z]/g).map(link).join(' · ')+'</p>'+btn(state.done[t.id]?'已学 · 再复习一次':'标记已学','read:'+t.id)+btn('做随堂题','topic:'+t.id,'primary')+'</article>';
+ return '<article><div class="kicker">'+t.group+'　/　'+String(t.id).padStart(2,'0')+'</div><h2>'+t.name+'</h2><p>'+t.body+'</p><p class="warning">'+t.tip+'</p><p class="dim">依据 '+t.ref+'　'+readingLinks(t)+'</p>'+btn(state.done[t.id]?'已学 · 再复习一次':'标记已学','read:'+t.id)+btn('做随堂题','topic:'+t.id,'primary')+'</article>';
 }
 function topicList(items){
  return items.map(t=>'<details><summary><span class="pill">'+(state.done[t.id]?'已学':'未学')+'</span>'+t.id+'　'+t.name+'</summary>'+note(t)+'</details>').join('');
@@ -262,7 +271,7 @@ function archive(filter=''){
  return data.archive.filter(a=>[a.group,a.number,a.stem,a.status,a.reason].join(' ').includes(filter)).map(a=>'<div class="item"><small>'+esc(a.group)+' / '+esc(a.number)+'　'+a.status+'</small><br>'+esc(a.stem)+'<br><small>'+esc(a.reason)+'</small></div>').join('');
 }
 function info(){
- return '<article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>进度、错题、收藏和交卷成绩加密保存在个人服务器。登录、保存、联网及返回页面时自动同步，前台每 30 秒检查更新。旧设备请各登录一次，待显示已同步后再清除浏览器数据。未交卷的作答仅在当前页面有效。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+link(k)+'</p>').join('')+'</article>';
+ return '<article><div class="kicker">站内阅读 · 英文参考书</div><h2>Fundamentals of Operations Management</h2><p>全书 9 章，86 节。用于核对概念，省考指定教材仍待确认。</p>'+btn('打开教材目录','book:1.0','primary')+btn('关于本书','book:about')+btn('署名与许可','book:credits')+'</article><article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>进度、错题、收藏和交卷成绩加密保存在个人服务器。登录、保存、联网及返回页面时自动同步，前台每 30 秒检查更新。旧设备请各登录一次，待显示已同步后再清除浏览器数据。未交卷的作答仅在当前页面有效。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+(k==='O'?btn('开放教材 · 站内阅读','book:1.0')+'　原站 '+link(k):link(k))+'</p>').join('')+'</article>';
 }
 function render(){
  $('nav').innerHTML=tabs.map(t=>btn(t,'go:'+t,t===tab?'active':'')).join('');
@@ -283,7 +292,7 @@ function render(){
 }
 function solution(q,pick){
  const t=topic(q.topic);
- return '<div class="answer"><b>'+(pick===q.key?'回答正确':'本题未得分')+'</b>　你的选择　'+(q.opts[pick]||'未答')+'<p>正确答案　'+'ABCD'[q.key]+'．'+q.opts[q.key]+'</p>'+q.why+'</div><details><summary>回看知识点 · '+t.name+'</summary><p>'+t.body+'</p><p>'+t.tip+'</p>'+t.ref.match(/[A-Z]/g).map(link).join(' · ')+'</details>';
+ return '<div class="answer"><b>'+(pick===q.key?'回答正确':'本题未得分')+'</b>　你的选择　'+(q.opts[pick]||'未答')+'<p>正确答案　'+'ABCD'[q.key]+'．'+q.opts[q.key]+'</p>'+q.why+'</div><details><summary>回看知识点 · '+t.name+'</summary><p>'+t.body+'</p><p>'+t.tip+'</p>'+readingLinks(t)+'</details>';
 }
 function question(){
  const q=list[at],pick=exam?exam.picks[q.id]:choice;
@@ -378,10 +387,98 @@ async function importLog(e){
  }catch{$('notice').textContent='合并失败，请核对备份文件、密码及存储空间。原记录已保留。'}
  finally{busy=false;window.scrollTo(0,0)}
 }
-$('space').onclick=e=>{const b=e.target.closest('button[data-act]');if(b)act(b.dataset.act)};
+$('space').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;if(b.dataset.act.startsWith('book:')){const [,n,t]=b.dataset.act.split(':');showSection(n,t);return}act(b.dataset.act)};
 $('nav').onkeydown=e=>{
  const buttons=[...$('nav').querySelectorAll('button')],i=buttons.indexOf(e.target);
  const to={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1}[e.key];
  if(to!==undefined){e.preventDefault();buttons[to].focus()}
 };
 window.addEventListener('beforeunload',e=>{if(exam){e.preventDefault();e.returnValue=''}});
+// The book is distributed separately so reading never blocks a quiz or a save.
+const topicSections={1:['1.2','2.4'],2:['2.3'],5:['4.3','4.9'],6:['4.10'],7:['8.4'],8:['8.5'],9:['8.7'],12:['7.8'],13:['9.4'],14:['9.4'],18:['6.4'],19:['6.5'],20:['6.3'],21:['3.7'],22:['5.3'],23:['6.5']};
+const readerVersion='c51ed9af1e5c53f35dee793e';
+let readerKey,readingTopic;
+const openParts=new Map();
+function readingLinks(t){
+ const sections=topicSections[t.id]||[];
+ const links=t.ref.match(/[A-Z]/g).filter(k=>k!=='O').map(link);
+ const buttons=sections.map(n=>btn('站内读 §'+n,'book:'+n+':'+t.id,'readBtn')).join('');
+ return buttons+(links.length?' <small>外部来源　'+links.join(' · ')+'</small>':'');
+}
+async function fetchReading(part){
+ const id='/tools/sk/cached/'+readerVersion+'/'+part;
+ let disk;
+ async function unpack(buf){
+  const payload=new Uint8Array(buf);
+  const gzip=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12)},readerKey,payload.slice(12));
+  const plain=new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(plain).json();
+ }
+ try{
+  disk=await caches.open('sk-reader-v1');
+  const cached=await disk.match(id);
+  if(cached)return await unpack(await cached.arrayBuffer());
+ }catch{ /* Restricted browser storage or a stale entry. */ }
+ const r=await fetch('/api/site/config?study=1&read='+encodeURIComponent(part),{
+  method:'POST',headers:{'X-Study-Proof':proofForSync},credentials:'omit',redirect:'error',
+  cache:'no-store',signal:AbortSignal.timeout(25000)
+ });
+ if(!r.ok)throw Error('reader');
+ const buf=await r.arrayBuffer(),parsed=await unpack(buf);
+ if(disk)disk.put(id,new Response(buf)).catch(()=>{});
+ return parsed;
+}
+function readPart(part){
+ if(!openParts.has(part))openParts.set(part,fetchReading(part).catch(err=>{openParts.delete(part);throw err}));
+ return openParts.get(part);
+}
+function credit(){
+ return '<p class="dim">Fundamentals of Operations Management · © 2024 Azim Abbas &amp; Seyed Goosheh · Fanshawe College<br>依据 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 由 EPUB 转排，保留各节单独署名与许可。中文导读由本站编写，供个人复习。'+link('O')+'（外部原站）</p>';
+}
+let readingSeq=0;
+async function showSection(section,topicId,anchor){
+ const id=++readingSeq,dialog=$('reader'),pages=$('pages'),select=$('chapters');
+ if(!dialog.open){
+  readingTopic=topicId?topic(+topicId):null;
+  dialog.showModal();
+ }
+ const summary=readingTopic?'<div class="guide"><small>复习提示 · '+esc(readingTopic.name)+'</small><p>'+esc(readingTopic.body)+'</p>'+
+   topicSections[readingTopic.id].map(n=>btn('§'+n,'book:'+n,n===section?'active':'')).join('')+'</div>':'';
+ select.disabled=true;
+ pages.innerHTML=summary+'<p role="status">正在打开站内教材…</p>';
+ dialog.scrollTop=0;
+ try{
+  const book=await readPart('book');
+  if(id!==readingSeq||!dialog.open)return;
+  const nums=Object.keys(book);
+  if(!book[section])section='1.0';
+  const idx=nums.indexOf(section),[title,html,figures]=book[section];
+  select.innerHTML=nums.map(n=>'<option value="'+n+'">'+esc(book[n][0])+'</option>').join('');
+  select.value=section;select.disabled=false;
+  pages.innerHTML=summary+'<div class="original" lang="en">'+html+'</div><div class="row">'+
+    (idx?btn('上一节','book:'+nums[idx-1]):'')+(idx<nums.length-1?btn('下一节','book:'+nums[idx+1],'primary'):'')+'</div>'+credit();
+  dialog.scrollTop=0;
+  if(anchor)[...pages.querySelectorAll('[data-id]')].find(t=>t.dataset.id===anchor)?.scrollIntoView();
+  const imgs=pages.querySelectorAll('img[data-figure]');
+  if(imgs.length){
+   try{
+    const parts=await readPart(figures);
+    if(id===readingSeq)imgs.forEach(img=>{img.src=parts[img.dataset.figure]});
+   }catch{
+    if(id===readingSeq)pages.insertAdjacentHTML('afterbegin',btn('插图加载失败，重试','book:'+section));
+   }
+  }
+ }catch{
+  if(id===readingSeq)pages.innerHTML=summary+'<p>暂时无法打开站内教材。请检查网络，并使用支持 gzip 解压的新版浏览器。</p>'+btn('重试','book:'+section)+credit();
+ }
+}
+$('reader').onclick=e=>{
+ const jump=e.target.closest('[data-section],[data-anchor],[data-act]');
+ if(!jump)return;
+ e.preventDefault();
+ const d=jump.dataset;
+ if(d.anchor){[...$('pages').querySelectorAll('[data-id]')].find(t=>t.dataset.id===d.anchor)?.scrollIntoView();return}
+ showSection(d.section||d.act.split(':')[1]);
+};
+$('backToStudy').onclick=()=>$('reader').close();
+$('chapters').onchange=e=>showSection(e.target.value);

@@ -5,8 +5,8 @@
 <title>个人自习室</title>
 <script src="/assets/site-theme.js"></script>
 <link rel="stylesheet" href="/assets/workspace-theme.css">
-<link rel="stylesheet" href="/tools/sk/style.css">
-<script src="/tools/sk/study.js?v=2" defer></script>
+<link rel="stylesheet" href="/tools/sk/style.css?v=3">
+<script src="/tools/sk/study.js?v=3" defer></script>
 </head><body>
 <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5 Q10 3 16 8 Q22 3 29 5 V26 Q22 24 16 28 Q10 24 3 26 Z M16 8 V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> 个人自习室</div>
 <div><button id="theme">切换主题</button> <button id="lock" hidden>锁定</button></div></header>
@@ -20,4 +20,8 @@
 <details><summary>使用本地资料包</summary><p>首次使用密码需联网验证。之后可选择本地备份 course.sk 继续学习。</p><input id="offline" type="file" accept=".sk"></details></form>
 <section id="space" hidden><nav id="nav" aria-label="学习导航"></nav><div class="row"><small id="syncStatus" role="status">正在读取服务器记录…</small><button id="syncNow">立即同步</button></div><div id="notice" role="status"></div><div id="view"></div>
 <footer>进度加密同步到个人服务器。换设备前请确认已同步，亦可在「资料」中导出备份。</footer></section>
-</main></body></html>
+</main>
+<dialog id="reader" aria-label="开放教材">
+<div class="readerBar"><select id="chapters" aria-label="跳到章节"></select><button id="backToStudy">返回学习</button></div>
+<div id="pages"></div>
+</dialog></body></html>
