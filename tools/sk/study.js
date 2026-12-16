@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder();
 const str=s=>enc.encode(s), hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
-const hash=s=>crypto.subtle.digest('SHA-256',str(s));
+const hash=s=>crypto.subtle.digest('SHA-256',typeof s==='string'?str(s):s);
 const keyFor=async s=>crypto.subtle.importKey('raw',await hash(s),'AES-GCM',false,['decrypt','encrypt']);
 const decrypt=async (key,bytes)=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))));
 const b64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.slice(i,i+8192));return btoa(s)};
@@ -31,34 +31,58 @@ function download(name,contents){
 $('theme').onclick=()=>window.ToolSiteTheme.toggle();
 $('lock').onclick=()=>location.reload();
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+// The envelope unwraps the original key so existing v1 records and exports
+// remain readable without a migration or re-encrypting the course.
+async function openStudy(password,file){
+ const material=await crypto.subtle.importKey('raw',str(password),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({
+  name:'PBKDF2',hash:'SHA-256',salt:str('sk-login-v1:1.688680.xyz'),iterations:600000
+ },material,256));
+ const proof=hex(await hash(new Uint8Array([...str('access:'),...bits])));
+ const wrap=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+ const envelopeKey='sk:password:v1';
+ let response,pack,notice='';
+ try{
+  response=await fetch('/api/site/config?study=1'+(file?'&local=1':''),{
+   method:'POST',credentials:'omit',headers:{'X-Study-Proof':proof},
+   cache:'no-store',signal:AbortSignal.timeout(30000)
+  });
+  if(response.ok&&!file)pack=new Uint8Array(await response.arrayBuffer());
+ }catch{ /* A verified device can open its encrypted backup offline. */ }
+ if(response?.status===401)throw Error('学习密码不正确，请重新输入。');
+ const envelope=response?.headers.get('X-Study-Envelope')||localStorage.getItem(envelopeKey);
+ if(!envelope)throw Error('首次使用密码需联网验证，请检查网络后重试。');
+ let k;
+ try{
+  const wrapped=bytes(envelope);
+  k=dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:wrapped.slice(0,12)},wrap,wrapped.slice(12)));
+ }catch{throw Error('无法验证学习密码，请检查密码和网络后重试。')}
+ if(file)pack=new Uint8Array(await file.arrayBuffer());
+ if(!pack){
+  const saved=localStorage.getItem(cache);
+  if(!saved)throw Error('暂时无法下载资料，请稍后重试或选择本地资料包。');
+  pack=bytes(saved);
+  notice='当前使用本机上次验证的资料。';
+ }
+ const course=await decrypt(await keyFor('course:'+k),pack);
+ try{localStorage.setItem(envelopeKey,envelope)}catch{notice='未能保存离线登录信息，请检查浏览器空间。'}
+ return {course,progress:await keyFor('progress:'+k),pack,notice};
+}
 $('gate').onsubmit=async e=>{
  e.preventDefault();
  $('unlock').disabled=true;$('msg').textContent='正在校验…';
  try{
-  const k=$('secret').value.trim();$('secret').value='';
-  if(!/^[a-zA-Z0-9_-]{43}$/.test(k))throw Error('请输入完整的个人密钥。');
-  let pack,notice='';
-  const file=$('offline').files[0];
-  if(file)pack=new Uint8Array(await file.arrayBuffer());
-  else{
-   try{
-    const response=await fetch('/api/site/config?study=1',{method:'POST',credentials:'omit',headers:{'X-Study-Proof':hex(await hash('access:'+k))},cache:'no-store',signal:AbortSignal.timeout(16000)});
-    if(!response.ok)throw Error('不可用');
-    pack=new Uint8Array(await response.arrayBuffer());
-   }catch{
-    if(!localStorage.getItem(cache))throw Error('无法解锁，请核对密钥和网络，或选择本地资料包。');
-    pack=bytes(localStorage.getItem(cache));notice='在线校验未完成，当前使用本机上次验证的资料。';
-   }
-  }
-  data=await decrypt(await keyFor('course:'+k),pack);
-  secret=await keyFor('progress:'+k);
+  const password=$('secret').value.trim();$('secret').value='';
+  if(!password)throw Error('请输入学习密码。');
+  let {course,progress,pack,notice}=await openStudy(password,$('offline').files[0]);
+  data=course;secret=progress;
   raw=localStorage.getItem(store);
   state=raw?await decrypt(secret,bytes(raw)):empty();
   if(!raw)await save();
   try{localStorage.setItem(cache,b64(pack))}catch{notice='未能缓存资料，请检查浏览器空间并及时导出进度。'}
   $('gate').hidden=true;$('space').hidden=false;$('lock').hidden=false;$('notice').textContent=notice;
   document.title='企业运营管理 · 个人自习室';render();
- }catch(err){$('msg').textContent=err.name==='Error'?err.message:'密钥或文件不匹配，或浏览器禁止存储。未覆盖原记录。'}
+ }catch(err){$('msg').textContent=err.name==='Error'?err.message:'资料文件不匹配，或浏览器禁止存储。未覆盖原记录。'}
  finally{$('unlock').disabled=false}
 };
 function mistakes(){
@@ -101,7 +125,7 @@ function archive(filter=''){
  return data.archive.filter(a=>[a.group,a.number,a.stem,a.status,a.reason].join(' ').includes(filter)).map(a=>'<div class="item"><small>'+esc(a.group)+' / '+esc(a.number)+'　'+a.status+'</small><br>'+esc(a.stem)+'<br><small>'+esc(a.reason)+'</small></div>').join('');
 }
 function info(){
- return '<article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>记录只在当前浏览器保存。导出的备份已加密，换设备后用同一密钥进入，再合并备份。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+link(k)+'</p>').join('')+'</article>';
+ return '<article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>记录只在当前浏览器保存。导出的备份已加密，换设备后用同一密码进入，再合并备份。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+link(k)+'</p>').join('')+'</article>';
 }
 function render(){
  $('nav').innerHTML=tabs.map(t=>btn(t,'go:'+t,t===tab?'active':'')).join('');
@@ -225,7 +249,7 @@ async function importLog(e){
   for(const [k,x] of Object.entries(other.stars))if(!state.stars[k]||state.stars[k].time<x.time)state.stars[k]=x;
   Object.assign(state.days,other.days);
   await save();$('notice').textContent='备份已合并。重复记录只保留一份。';
- }catch{state=before;$('notice').textContent='合并失败，请核对备份文件、密钥及存储空间。原记录已保留。'}
+ }catch{state=before;$('notice').textContent='合并失败，请核对备份文件、密码及存储空间。原记录已保留。'}
  finally{busy=false;window.scrollTo(0,0)}
 }
 $('space').onclick=e=>{const b=e.target.closest('button[data-act]');if(b)act(b.dataset.act)};

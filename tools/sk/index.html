@@ -13,11 +13,11 @@
 <main>
 <form id="gate">
 <div class="motif" aria-hidden="true"><svg width="200" height="130" viewBox="0 0 200 130" fill="none"><circle cx="139" cy="46" r="39" fill="#e5ac55"/><path d="M10 115H190M44 115L111 21L169 115Z" stroke="currentColor" stroke-width="2"/><path d="M32 108L104 11L157 107M60 115L110 47L149 115" stroke="currentColor" stroke-width="2"/><rect x="90" y="79" width="34" height="28" rx="6" fill="currentColor"/><path d="M97 79V72A10 10 0 0 1 117 72V79" stroke="currentColor" stroke-width="4"/><circle cx="107" cy="92" r="3" fill="var(--surface)"/></svg></div>
-<h1>打开自习室</h1><p>仅供本人使用。密钥只在本机解密资料和学习记录。</p>
-<label>个人密钥<input id="secret" type="password" required autocomplete="off" spellcheck="false" placeholder="粘贴个人密钥"></label>
-<button id="unlock" class="primary">解锁学习</button>
+<h1>打开自习室</h1><p>仅供本人使用，输入密码继续学习。</p>
+<label>学习密码<input id="secret" type="password" required autocomplete="current-password" spellcheck="false" placeholder="请输入学习密码"></label>
+<button id="unlock" class="primary">进入学习</button>
 <p id="msg" role="alert"></p>
-<details><summary>服务器暂时离线？</summary><p>选择本地备份 course.sk，再输入密钥解锁。</p><input id="offline" type="file" accept=".sk"></details></form>
+<details><summary>使用本地资料包</summary><p>首次使用密码需联网验证。之后可选择本地备份 course.sk 继续学习。</p><input id="offline" type="file" accept=".sk"></details></form>
 <section id="space" hidden><nav id="nav" aria-label="学习导航"></nav><div id="notice" role="status"></div><div id="view"></div>
 <footer>进度加密保存在当前浏览器。换设备或清理浏览器前，请先在「资料」中导出备份。</footer></section>
 </main></body></html>
