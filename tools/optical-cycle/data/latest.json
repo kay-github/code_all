@@ -1,29 +1,29 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "market": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "members": [
       {
         "name": "中际旭创",
-        "drawdown": -68.17,
-        "dayReturn": -0.11
+        "drawdown": -66.14,
+        "dayReturn": 6.35
       },
       {
         "name": "新易盛",
-        "drawdown": -68.9,
-        "dayReturn": 2.79
+        "drawdown": -67.24,
+        "dayReturn": 5.33
       },
       {
         "name": "天孚通信",
-        "drawdown": -57.37,
-        "dayReturn": 1.86
+        "drawdown": -54.75,
+        "dayReturn": 6.16
       }
     ],
     "peakDate": "2026-06-25",
-    "drawdown": -64.77,
-    "dayReturn": 1.56,
-    "relative20": 18.91,
-    "benchmarkDay": 0.28,
+    "drawdown": -62.8,
+    "dayReturn": 5.96,
+    "relative20": 23.27,
+    "benchmarkDay": 1.29,
     "belowMA60": 3,
     "marketWeak": false,
     "persistentWeak": false,
@@ -183,6 +183,12 @@
     }
   ],
   "disclosures": [
+    {
+      "name": "天孚通信",
+      "date": "2026-12-16",
+      "title": "投资者关系活动记录表",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225730653.PDF"
+    },
     {
       "name": "新易盛",
       "date": "2026-11-18",
