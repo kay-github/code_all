@@ -207,9 +207,6 @@
       }
     } else {
       var reveal = o.forceAnswer || state.revealAll || saved.revealed[q.id];
-      if (o.forceAnswer || state.revealAll) {
-        /* 强制显示参考答案 */
-      }
       if (q.title) h += '<p class="muted">【' + esc(q.title) + '】</p>';
       if (reveal) {
         h += '<div class="answer-box ref"><b class="label">参考答案（本站自行整理，非官方答案）</b><div class="body">' + esc(q.answer) + '</div>';
@@ -311,7 +308,7 @@
     COURSE.timeline.forEach(function (t) {
       h += '<div class="formula"><b>' + esc(t.k) + '</b><div><div>' + esc(t.v) + '</div><small class="muted">' + esc(t.note) + '</small></div></div>';
     });
-    h += '<div class="note warn">今天是 ' + esc(meta.updated) + '，27.3 次省考报考缴费窗口为 ' + esc(meta.signup) + '，35 元/科，缴费成功才算报考成功。若已报考，请保留缴费凭证并在 2027-01-07 后打印准考证。</div>';
+    h += '<div class="note warn">更新于 ' + esc(meta.updated) + '：27.3 次省考报考缴费窗口为 ' + esc(meta.signup) + '，35 元/科，缴费成功才算报考成功。若已报考，请保留缴费凭证并在 2027-01-07 后打印准考证。</div>';
     h += '</section>';
 
     h += '<section class="card"><h2>指定教材与依据</h2>';
