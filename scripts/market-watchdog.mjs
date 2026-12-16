@@ -67,7 +67,7 @@ function intradayWindow(now) {
 
 function jobTiming(job, now) {
   const { day } = beijing(now);
-  const expected = job.previousSession ? previousWorkday(shiftDay(day, -1)) :
+  const expected = job.daily ? day : job.previousSession ? previousWorkday(shiftDay(day, -1)) :
     job.intraday ? day : marketExpected(now);
   const readyOn = job.previousSession || job.nextMorning ? shiftDay(expected, 1) : expected;
   return { expected, readyOn };
@@ -86,6 +86,7 @@ function topRadarDate(data) {
  *   pick   —— 从已发布 JSON 里取数据日（返回 YYYY-MM-DD 或 null）
  *   ready  —— 该数据日的可期待时刻（北京时间），早于它不判落后
  *   previousSession —— 取报告日期前的最近交易日，按下一自然日到期
+ *   daily  —— 每日任务（含周末），期望当天已有当日快照
  *   soft   —— 延迟仅供观察，不进入推送告警
  */
 // The server probe downloads this file alone. CI checks these expectations against position.json.
@@ -226,6 +227,14 @@ const JOBS = [
     pick: data => data?.asOf, ready: '22:30',
     workflow: 'market-trackers.yml', inputs: { task: 'fund' },
     failedStatus: data => data?.status === 'failed' ? data?.error : null,
+  },
+  {
+    key: 'qdii-quota', label: '美股QDII额度', path: '/qdii',
+    url: '/tools/qdii-quota/data/latest.json',
+    pick: data => data?.meta?.date, ready: '10:30', daily: true,
+    workflow: 'qdii-quota-daily.yml',
+    failedStatus: data => data?.meta?.status === 'partial'
+      ? `部分份额抓取失败 ${(data?.meta?.failed_codes || []).join('、') || '未知'}` : null,
   },
   {
     key: 'optical-cycle', label: '光通信周期', path: '/tools/optical-cycle/',
@@ -529,4 +538,4 @@ if (entry) {
   });
 }
 
-export { etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { JOBS, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

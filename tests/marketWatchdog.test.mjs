@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  JOBS, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
 
 // 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
@@ -140,4 +140,29 @@ test('国家队 ETF 巡检与真实模型、回执、三档结构一致', async 
   delete live.position_signal.comparisons['1.5'];
   assert.equal(etfStageDate(live,true),null);
   assert.equal(etfStageDate({business_date},true),null);
+});
+
+test('每日任务（美股QDII额度）按当天到期，10:30 后缺当日快照才算落后', () => {
+  // 北京 2026-12-05 08:35（周六）—— 每日任务含周末，期望当天快照
+  const morning = new Date('2026-12-05T00:35:00Z');
+  const timing = jobTiming({ daily: true }, morning);
+  assert.deepEqual(timing, { expected: '2026-12-05', readyOn: '2026-12-05' });
+  const row = { ...timing, asOf: '2026-12-04', ready: '10:30' };
+  assert.equal(classify({ ...row, now: morning }), 'pending_source');
+  // 北京 2026-12-05 10:42 仍缺当天快照 → stale，交给补跑叫醒
+  assert.equal(classify({ ...row, now: new Date('2026-12-05T02:42:00Z') }), 'stale');
+  // 当天快照已发布 → current
+  assert.equal(classify({ ...row, asOf: '2026-12-05', now: morning }), 'current');
+});
+
+test('美股QDII额度已纳入看门狗，并识别部分抓取失败', () => {
+  const job = JOBS.find(item => item.key === 'qdii-quota');
+  assert.ok(job, 'JOBS 缺少 qdii-quota');
+  assert.equal(job.label, '美股QDII额度');
+  assert.equal(job.daily, true);
+  assert.equal(job.workflow, 'qdii-quota-daily.yml');
+  assert.equal(job.url, '/tools/qdii-quota/data/latest.json');
+  assert.equal(job.pick({ meta: { date: '2026-12-16' } }), '2026-12-16');
+  assert.equal(job.failedStatus({ meta: { status: 'ok' } }), null);
+  assert.match(job.failedStatus({ meta: { status: 'partial', failed_codes: ['016452'] } }), /016452/);
 });

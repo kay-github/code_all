@@ -65,5 +65,7 @@ python tools/qdii-quota/build_pool.py   # 重建 pool.json（约 10 秒）
 
 - 停牌/节假日休市公告、销售机构暂停业务等不代表额度变化，已被公告过滤词排除；如遇新的公告模板导致噪声，补充 `update.py` 中 `ANNOUNCE_EXCLUDE`。
 - 页面与数据都在 `main` 分支，数据由 `qdii-quota-daily` 工作流提交后 Vercel 自动部署；提交时只 add `tools/qdii-quota/data/*.json`。
+- **副侧兜底**：个人服务器的 `CodeAll-Market-Watchdog`（`scripts/market-watchdog.mjs`，个人电脑上的计划任务）已纳入「美股QDII额度」巡检——北京时间每天 10:30 后若线上 `meta.date` 仍不是当天，或 `meta.status=partial`（部分份额抓取失败），服务器会打 `codeall-watchdog-refill-*` 标签唤醒 GitHub 侧巡检，再由其 `workflow_dispatch` 叫醒 `qdii-quota-daily.yml` 重跑。工作流本身另有 `push`（仅 `tools/qdii-quota/**` 变更）触发。
+- 页面通过短链 `/qdii` 访问，页面内 CSS / JS / 数据必须使用 `/tools/qdii-quota/...` 绝对路径（`app.js` 的数据目录从脚本自身 `src` 派生），否则短链下相对路径会解析到站点根导致 404；`tests/test_site_paths.py` 会拦截这类回归。
 - `history.json` 保留最近 730 天；`events.json` 为全量追加，事件 id 由日期+份额+前后状态组成，重跑幂等。
 - 第三方（天天基金）展示可能有延迟或缺口，额度以基金公司公告为准；本页不构成投资建议。

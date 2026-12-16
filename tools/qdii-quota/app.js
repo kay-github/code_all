@@ -3,6 +3,11 @@
   'use strict';
 
   const $ = (sel, root = document) => root.querySelector(sel);
+  // 页面通过短链 /qdii 重写访问时，相对路径会被解析到站点根；数据地址一律从脚本自身位置派生。
+  const DATA_BASE = (() => {
+    const src = document.currentScript && document.currentScript.src;
+    return src ? new URL('./data/', src).pathname : '/tools/qdii-quota/data/';
+  })();
   const STATE_LABEL = {
     open: '开放申购',
     limited: '限大额',
@@ -555,6 +560,7 @@
         <ul>
           <li>自动检查：${esc(d.meta.schedule)}（GitHub Actions 定时任务，可能因平台调度延迟数小时）。</li>
           <li>检查日期按北京时间记录；非交易日通常无变化，但仍记录当日快照。</li>
+          <li>兜底：个人服务器看门狗（CodeAll-Market-Watchdog）每天 10:30 后检查当日快照，缺失或部分抓取失败会叫醒本任务重跑。</li>
           <li>变化记录由「与上一版快照比对」生成，同一天多次检查会去重；历史自 ${esc(d.meta.first_date)} 起逐日积累。</li>
           <li>监测池版本 ${esc(d.meta.pool_version || '—')}，共 ${d.meta.pool_size} 个份额 / ${d.meta.family_count} 个系列；新增份额可用 <code>build_pool.py --check</code> 发现。</li>
           <li>本页仅作公开信息跟踪，不构成投资建议。</li>
@@ -666,13 +672,13 @@
     loadError = '';
     renderDataBar();
     try {
-      const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`${DATA_BASE}latest.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data || !data.summary || !Array.isArray(data.families)) throw new Error('latest.json 结构异常');
       state.data = data;
       try {
-        const hres = await fetch(`./data/history.json?t=${Date.now()}`, { cache: 'no-store' });
+        const hres = await fetch(`${DATA_BASE}history.json?t=${Date.now()}`, { cache: 'no-store' });
         state.history = hres.ok ? await hres.json() : null;
       } catch (err) {
         state.history = null;
