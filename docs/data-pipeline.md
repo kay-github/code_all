@@ -280,3 +280,12 @@ Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04
 ## 双创 ETF 策略
 
 独立页面 /dual-etf，控制台 /dual-etf/admin。按收盘和次日开盘两个事件更新。收盘日线双向核对后才准备下一交易日计划，开盘报价交叉一致后登记模拟成交。日常写入私有 Blob strategies/dual-etf/v1/state.json。GitHub Actions 独立检查和补跑，页面显示最近确认交易日、开盘数据日和刷新状态。详见 [策略维护手册](../apps/dual-etf/README.md)。
+## 美股 QDII 额度监测
+
+独立功能页 `/qdii` → `tools/qdii-quota/index.html`，数据在同一目录 `data/latest.json`、`events.json`、`history.json`，由 `tools/qdii-quota/update.py` 生成，监测池 `config/pool.json`（76 个人民币份额 / 27 个系列 / 6 个美股指数：纳指100、标普500、纳指科技、标普500信息科技、标普500等权、标普100等权）。只收被动指数与指数 FOF，剔除主动 QDII、美元份额、场内 ETF。
+
+- 数据源：天天基金各份额基金页「交易状态」（申购状态 + 单日累计购买上限 + 是否代销）+ 基金销售公告 `JJGG type=5`（过滤节假日/销售机构/费率等噪声）。
+- 调度：`.github/workflows/qdii-quota-daily.yml`，每天 UTC 00:15 / 08:15 / 12:15（北京 08:15 / 16:15 / 20:15）+ `push`（仅 `tools/qdii-quota/**` 与工作流自身）+ `workflow_dispatch`。
+- 幂等与失败：与上一版快照逐份额比对，事件按 id 去重；同一天重跑覆盖当日历史；单只失败沿用上一版并写 `status=partial`，失败超过 4 只整轮中止不写文件并让 workflow 变红。
+- 口径：变化分「重大 / 一般 / 线索」；重大 = 恢复申购、暂停申购、取消限购、新增限购、上调 ≥10 倍或 ≥5 倍且新额 ≥100 元/日、下调至 ≤10% 或 ≤20% 且原额 ≥100 元/日。
+- 新增份额：`python tools/qdii-quota/build_pool.py --check` 检查差异，`build_pool.py` 重建监测池。详见 [工具说明](../tools/qdii-quota/README.md)。该线沿用仓库 JSON 提交 + Vercel 自动部署模式（同逃顶/产业温度计）。
