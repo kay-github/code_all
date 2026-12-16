@@ -4,17 +4,17 @@
 
 ## 市场概览
 
-- 总量方向：**净申购 59.31 亿元**
-- 各ETF净申购额合计：**148.36 亿元**
+- 总量方向：**净申购 59.29 亿元**
+- 各ETF净申购额合计：**148.35 亿元**
 - 各ETF净赎回额合计：**89.05 亿元**
-- 股票型 ETF 估算净流入：**53.65 亿元**
+- 股票型 ETF 估算净流入：**53.64 亿元**
 - 净申购 / 净赎回 / 份额不变：**323 / 458 / 940 只**
 
 ## 分类汇总
 
 | 类型 | ETF数 | 净申购数 | 净赎回数 | 估算净流入（亿元） |
 |---|---:|---:|---:|---:|
-| 股票型 | 1648 | 300 | 433 | 53.65 |
+| 股票型 | 1648 | 300 | 433 | 53.64 |
 | 债券型 | 53 | 20 | 14 | 7.12 |
 | 未分类 | 3 | 0 | 0 | 0.00 |
 | 其他 | 17 | 3 | 11 | -1.47 |
@@ -54,7 +54,7 @@
 - 比较交易日：20261214 → 20261215
 - 交易所两日共同ETF：1724 只；排除货币型：3 只；纳入统计：1721 只
 - 金额可估算：1721 只；有份额变化但缺少净值与收盘价：0 只
-- 单位净值定价：1717 只；市价降级定价：1 只
+- 单位净值定价：1718 只；市价降级定价：0 只
 - 这里的申购/赎回是ETF份额净变化；金额是研究估算值，不是基金管理人披露的申购和赎回成交总额。
 
 ## 接口状态
@@ -66,6 +66,6 @@
 | sse_etf_share_20261215 | ok | 944 | AkShare.fund_etf_scale_sse / SSE |
 | szse_etf_share_20261214_20261215 | error | 0 | SZSE official XLSX / fund.szse.cn |
 | szse_etf_share_20261214_20261215 | ok | 1563 | SZSE official XLSX / www.szse.cn |
-| szse_etf_classification_latest | error | 0 | AkShare.fund_etf_scale_szse / SZSE |
+| szse_etf_classification_latest | ok | 1098 | AkShare.fund_etf_scale_szse / SZSE |
 | etf_nav_type_ths_20261215 | ok | 1823 | AkShare.fund_etf_spot_ths / THS |
-| etf_nav_price_em_20261215 | ok | 1725 | AkShare.fund_etf_fund_daily_em / Eastmoney |
+| etf_nav_price_em_20261215 | ok | 1726 | AkShare.fund_etf_fund_daily_em / Eastmoney |
