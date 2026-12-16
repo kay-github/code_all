@@ -1,43 +1,43 @@
 {
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-16",
   "market": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "members": [
       {
         "name": "中际旭创",
-        "drawdown": -69.49,
-        "dayReturn": 0.45
+        "drawdown": -68.17,
+        "dayReturn": -0.11
       },
       {
         "name": "新易盛",
-        "drawdown": -69.74,
-        "dayReturn": 2.11
+        "drawdown": -68.9,
+        "dayReturn": 2.79
       },
       {
         "name": "天孚通信",
-        "drawdown": -58.15,
-        "dayReturn": 4.69
+        "drawdown": -57.37,
+        "dayReturn": 1.86
       }
     ],
     "peakDate": "2026-06-25",
-    "drawdown": -65.28,
-    "dayReturn": 2.65,
-    "relative20": 13.74,
-    "benchmarkDay": 0.25,
+    "drawdown": -64.77,
+    "dayReturn": 1.56,
+    "relative20": 18.91,
+    "benchmarkDay": 0.28,
     "belowMA60": 3,
     "marketWeak": false,
     "persistentWeak": false,
     "source": "腾讯证券"
   },
-  "coverageOk": false,
-  "gaps": [
-    "market/session"
-  ],
+  "coverageOk": true,
+  "gaps": [],
   "freshFinance": 3,
   "freshBuyers": 4,
-  "level": null,
-  "label": "数据不足 · 暂停判断",
-  "reasons": [],
+  "level": 2,
+  "label": "橙色 · 多项压力",
+  "reasons": [
+    "库存或应收周转变慢且回款承压 · 新易盛、天孚通信"
+  ],
   "financials": [
     {
       "name": "中际旭创",
