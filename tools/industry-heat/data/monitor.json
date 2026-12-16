@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-16T12:31:24.391050+08:00",
+  "generated_at": "2026-12-16T17:39:31.921712+08:00",
   "groups": {
     "solar": {
       "phase": "deep_pullback",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "heat": 0.0,
-      "drawdown": -0.6856164170131853,
-      "profit_growth_1y": 0.33926460703042394,
-      "pb_percentile_3y": 9.920634920634921,
+      "drawdown": -0.6831054776119585,
+      "profit_growth_1y": 0.3392646061380675,
+      "pb_percentile_3y": 15.608465608465607,
       "quality_ok": true
     },
     "optical": {
       "phase": "deep_pullback",
-      "date": "2026-12-15",
-      "heat": 12.9,
-      "drawdown": -0.6261708772802581,
-      "profit_growth_1y": 1.3169376604694274,
-      "pb_percentile_3y": 59.523809523809526,
+      "date": "2026-12-16",
+      "heat": 13.5,
+      "drawdown": -0.6056645531577678,
+      "profit_growth_1y": 1.3169376605298324,
+      "pb_percentile_3y": 60.18518518518518,
       "quality_ok": true
     }
   },
