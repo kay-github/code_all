@@ -1,177 +1,234 @@
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const handler=require('../api/site/config');
-const routes=require('../vercel.json').routes;
-const host='1.688680.xyz';
-async function send(method,headers={},query={},body){
- const response={headers:{},setHeader(k,v){this.headers[k]=v},end(v){this.data=v}};
- await handler({method,body,query:{study:'1',...query},headers:{host,origin:'https://'+host,...headers}},response);
- return response;
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const handler = require('../api/site/config');
+const routes = require('../vercel.json').routes;
+const host = '1.688680.xyz';
+
+const root = path.join(__dirname, '..', 'tools', 'sk');
+
+async function send(method, headers = {}, query = {}, body) {
+  const response = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(v) { this.data = v; } };
+  await handler({ method, body, query: { study: '1', ...query }, headers: { host, origin: 'https://' + host, ...headers } }, response);
+  return response;
 }
-test('private path on main host only, not linked from defaults',()=>{
- const route=routes.find(r=>r.dest==='/tools/sk/index.html');
- assert.equal(route.has[0].value,host);
- assert.ok(new RegExp(route.src).test('/sk'));
- assert.ok(routes.indexOf(route)<routes.findIndex(r=>r.handle==='filesystem'));
- assert.ok(!require('../assets/site-defaults').items.some(i=>i.url.endsWith('/sk')));
-});
-test('never fetch pack for unsigned, cross-origin or wrong-domain requests',async()=>{
- const orig=global.fetch;let called=0;
- global.fetch=()=>{called++;throw Error('unreachable')};
- try{
- for(const [method,headers,expected] of [['GET',{},405],['POST',{},401],['POST',{'x-study-proof':'0'.repeat(64)},401],['POST',{origin:'https://other.test'},403],['POST',{host:'b.688680.xyz'},403]]){
-  const result=await send(method,headers);
-  assert.equal(result.statusCode,expected);
-  assert.match(result.headers['Cache-Control'],/no-store/);
- }
- assert.equal(called,0);
- }finally{global.fetch=orig}
-});
 
-test('password unlock preserves the data key, existing progress and offline reading',async t=>{
- const {createHash,createCipheriv,randomBytes,pbkdf2Sync,webcrypto}=require('node:crypto');
- const sha=value=>createHash('sha256').update(value).digest();
- const password=randomBytes(12).toString('hex');
- const original=randomBytes(32).toString('base64url');
- const seal=(key,value)=>{
-  const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
-  return Buffer.concat([iv,cipher.update(value),cipher.final(),cipher.getAuthTag()]);
- };
- const bits=pbkdf2Sync(password,'sk-login-v1:1.688680.xyz',600000,32,'sha256');
- const proof=sha(Buffer.concat([Buffer.from('access:'),bits])).toString('hex');
- const envelope=seal(bits,original).toString('base64');
- const previous=process.env.STUDY_PASSWORD_V1;
- t.after(()=>{if(previous===undefined)delete process.env.STUDY_PASSWORD_V1;else process.env.STUDY_PASSWORD_V1=previous});
- process.env.STUDY_PASSWORD_V1=sha(proof).toString('hex')+'.'+envelope+'\n';
- const rejected=await send('POST',{'x-study-proof':'0'.repeat(64)},{local:'1'});
- assert.equal(rejected.statusCode,401);
- assert.equal(rejected.headers['X-Study-Envelope'],undefined);
- const pack=seal(sha('course:'+original),JSON.stringify({version:'test'}));
- const record=seal(sha('progress:'+original),JSON.stringify({exams:[85],stars:['P01']}));
- const saved=new Map();
- const env={
-  crypto:webcrypto,TextEncoder,TextDecoder,Uint8Array,AbortSignal,atob,btoa,
-  document:{getElementById:()=>({})},window:{addEventListener:()=>{}},
-  localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},
-  async fetch(url,opts){
-   const result=await send('POST',{'x-study-proof':opts.headers['X-Study-Proof']},{local:'1'});
-   return {status:result.statusCode,ok:result.statusCode===200,headers:{get:k=>result.headers[k]},arrayBuffer:async()=>pack};
+function loadData() {
+  const sandbox = {};
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  for (const file of ['course.js', 'papers.js', 'practice.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, 'data', file), 'utf8'), sandbox, { filename: file });
   }
- };
- const run=require('node:vm').runInNewContext(require('node:fs').readFileSync(require.resolve('../tools/sk/study.js'),'utf8')+
-  '\n(async (pw,r)=>{const result=await openStudy(pw);return [result.course.version,JSON.stringify(await decrypt(result.progress,r))]})',env);
- assert.equal((await run(password,record))[1],'{"exams":[85],"stars":["P01"]}');
- saved.set('sk:course:scope4',pack.toString('base64'));
- await assert.rejects(run(password+'!',record),/学习密码不正确/);
- env.fetch=async()=>{throw Error('offline')};
- assert.equal((await run(password,record))[0],'test');
- await assert.rejects(run(password+'!',record),/无法验证/);
+  return sandbox;
+}
+
+test('public study route on main host only, not linked from defaults', () => {
+  const route = routes.find(r => r.dest === '/tools/sk/index.html');
+  assert.equal(route.has[0].value, host);
+  assert.ok(new RegExp(route.src).test('/sk'));
+  assert.ok(routes.indexOf(route) < routes.findIndex(r => r.handle === 'filesystem'));
+  assert.ok(!require('../assets/site-defaults').items.some(i => i.url.endsWith('/sk')));
 });
 
-test('private relay requires login, validates snapshots and isolates upstream credentials',async t=>{
- const crypto=require('node:crypto');
- const proof=crypto.randomBytes(32).toString('hex');
- const token=crypto.randomBytes(32).toString('hex');
- const orig=global.fetch,prev={...process.env};
- t.after(()=>{global.fetch=orig;for(const k of ['STUDY_PASSWORD_V1','STUDY_SYNC_SERVICE']){
-  if(prev[k]===undefined)delete process.env[k];else process.env[k]=prev[k];
- }});
- process.env.STUDY_PASSWORD_V1=crypto.createHash('sha256').update(proof).digest('hex')+'.'+'a'.repeat(95)+'=';
- process.env.STUDY_SYNC_SERVICE=token+'\n';
- const headers={'content-type':'application/json','x-study-proof':proof,'x-study-test':'1'};
- const call=(body,h=headers)=>send('POST',h,{sync:'1'},body);
- let seen;
- global.fetch=async(url,opts)=>{seen={url,opts};return {status:409,json:async()=>({rev:4})}};
- assert.equal((await call({rev:-1},{})).statusCode,401);
- assert.equal((await call({rev:-1},{...headers,origin:'https://bad.test'})).statusCode,403);
- assert.equal((await call({rev:2,value:'short'})).statusCode,400);
- assert.equal((await call({rev:2,probe:true})).statusCode,400);
- assert.equal(seen,undefined);
- const r=await call({rev:2,value:'a'.repeat(40)});
- assert.equal(r.statusCode,409);
- assert.equal(seen.opts.headers['X-Study-Service'],token);
- assert.equal(seen.opts.headers['x-study-test'],undefined);
- assert.ok(!JSON.stringify(seen).includes(proof));
- assert.ok(!JSON.stringify(r).includes(token));
- assert.match(r.headers['Cache-Control'],/no-store/);
+test('legacy encrypted study endpoint is retired with 410, no password and no upstream fetch', async () => {
+  const orig = global.fetch;
+  let called = 0;
+  global.fetch = () => { called++; throw Error('unreachable'); };
+  try {
+    for (const [method, headers] of [['GET', {}], ['POST', {}], ['POST', { 'x-study-proof': '0'.repeat(64) }], ['POST', { origin: 'https://other.test' }]]) {
+      const result = await send(method, headers, method === 'POST' ? { sync: '1' } : {});
+      assert.equal(result.statusCode, 410);
+      assert.match(result.headers['Cache-Control'], /no-store/);
+      assert.equal(result.headers['X-Study-Envelope'], undefined);
+      assert.doesNotMatch(String(result.data), /password|passwordHash|STUDY_SERVICE/i);
+    }
+    assert.equal(called, 0);
+  } finally { global.fetch = orig; }
 });
 
-test('two encrypted clients merge old logs, concurrent edits, offline retries and exam history',async()=>{
- const vm=require('node:vm'),crypto=require('node:crypto').webcrypto;
- const script=require('node:fs').readFileSync(require.resolve('../tools/sk/study.js'),'utf8');
- let remote={rev:0},conflicts=0;
- async function device(){
-  const saved=new Map(),status={};
-  const env={crypto,TextEncoder,TextDecoder,Uint8Array,AbortSignal,atob,btoa,navigator:{},
-   localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)},
-   window:{addEventListener(){}},document:{getElementById:k=>k==='syncStatus'?status:{}},
-   async fetch(url,opts){
-    if(env.offline)throw Error();
-    if(env.onRequest)env.onRequest();
-    const {rev,value}=JSON.parse(opts.body);
-    if(value&&rev!==remote.rev){conflicts++;return {status:409}}
-    if(value)remote={rev:rev+1,value};
-    const result=value||rev===remote.rev?{rev:remote.rev}:{...remote};
-    return {ok:true,status:200,json:async()=>result};
-   }
+test('study site is public, password-free and CSP-safe', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /type=["']password["']|id=["']gate|学习密码/i);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, 'no inline script');
+  assert.doesNotMatch(html, /<style[\s>]|\sstyle=["']/i, 'no inline style');
+  for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) {
+    const src = m[1].split('?')[0];
+    if (src.startsWith('/tools/sk/')) assert.ok(fs.existsSync(path.join(root, src.slice('/tools/sk/'.length))), src);
+  }
+  for (const m of html.matchAll(/<link[^>]+rel="stylesheet"[^>]*href="([^"]+)"/g)) {
+    assert.match(m[1], /^\/assets\/|\/tools\/sk\/style\.css/);
+  }
+  const js = fs.readFileSync(path.join(root, 'study.js'), 'utf8');
+  new vm.Script(js, { filename: 'study.js' });
+  assert.doesNotMatch(js, /\sstyle=["']/, 'no inline style attributes in generated HTML');
+  assert.doesNotMatch(js, /X-Study-Proof|STUDY_PASSWORD|openStudy|decrypt\(/i, 'no password gate or crypto pack code');
+  const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  assert.ok(!/url\(\s*['"]?https?:/i.test(css), 'no remote assets in css');
+});
+
+test('study data covers the official textbook chapters, public papers and chapter practice', () => {
+  const w = loadData();
+  const course = w.SK_COURSE, papers = w.SK_PAPERS, practice = w.SK_PRACTICE;
+  assert.equal(course.meta.code, '14070');
+  assert.equal(course.meta.major.includes('W530601'), true);
+  assert.equal(course.meta.textbook.authors.includes('王磊'), true);
+  assert.equal(course.meta.textbook.isbn, '9787512138612');
+  assert.equal(course.chapters.length, 11);
+  assert.deepEqual(Array.from(course.chapters.map(c => c.no)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.ok(course.chapters.every(c => c.points.length >= 7 && c.sections.length >= 2 && c.pages && c.intro && c.tips.length));
+  assert.ok(course.sources.length >= 10);
+  assert.ok(course.formulas.length >= 6);
+  assert.ok(course.plan.length >= 5);
+
+  assert.equal(papers.length, 4);
+  const ids = new Set();
+  let total = 0;
+  for (const p of papers) {
+    assert.ok(p.name && p.note && p.sourceUrl.startsWith('https://'));
+    for (const s of p.sections) {
+      for (const q of s.questions) {
+        total++;
+        assert.ok(!ids.has(q.id), 'duplicate id ' + q.id);
+        ids.add(q.id);
+        assert.ok(q.q && q.answer && q.exp, q.id);
+        if (q.options) {
+          assert.ok(q.options.length === 4 || (q.options.length === 2 && q.options[0] === '正确'));
+          assert.match(q.answer, /^[A-D]$/);
+        }
+      }
+    }
+  }
+  assert.equal(total, 108);
+  assert.equal(papers[0].sections.reduce((a, s) => a + s.questions.length, 0), 41);
+  assert.equal(papers[1].sections.reduce((a, s) => a + s.questions.length, 0), 41);
+
+  const chIds = new Set(course.chapters.map(c => c.id));
+  assert.equal(practice.singles.length, 55);
+  assert.equal(practice.judges.length, 22);
+  assert.equal(practice.calcs.length, 5);
+  for (const q of practice.singles) {
+    assert.ok(chIds.has(q.chapter) && q.options.length === 4 && /^[A-D]$/.test(q.answer) && q.exp, q.id);
+  }
+  for (const q of practice.judges) {
+    assert.ok(chIds.has(q.chapter) && /^[AB]$/.test(q.answer) && q.exp, q.id);
+  }
+  for (const q of practice.calcs) {
+    assert.ok(chIds.has(q.chapter) && q.q && q.answer && q.exp, q.id);
+  }
+  const perChapter = {};
+  for (const q of [...practice.singles, ...practice.judges]) perChapter[q.chapter] = (perChapter[q.chapter] || 0) + 1;
+  for (const id of chIds) assert.equal(perChapter[id], 7, 'chapter practice count ' + id);
+});
+
+test('study app renders every view and grades answers locally (no network)', () => {
+  const storage = {};
+  const app = { innerHTML: '', handlers: {}, addEventListener(t, f) { this.handlers[t] = f; } };
+  const tabs = { innerHTML: '', addEventListener() {} };
+  const theme = { innerHTML: '', addEventListener() {} };
+  const winHandlers = {};
+  const sandbox = {
+    console, Date, Math, JSON,
+    localStorage: { getItem: k => (Object.prototype.hasOwnProperty.call(storage, k) ? storage[k] : null), setItem: (k, v) => { storage[k] = String(v); } },
+    location: { hash: '' },
+    document: {
+      getElementById(id) { return id === 'app' ? app : id === 'tabs' ? tabs : id === 'theme' ? theme : null; },
+      addEventListener() {},
+      createElement() { return { click() {}, remove() {} }; },
+      body: { appendChild() {} }
+    },
+    setInterval() { return 1; },
+    clearInterval() {},
+    setTimeout(fn) { fn(); },
+    alert() {},
+    confirm() { return true; },
+    Blob: function () {},
+    URL: { createObjectURL() { return ''; }, revokeObjectURL() {} },
+    FileReader: function () {}
   };
-  const run=vm.createContext(env);
-  await vm.runInContext(script+`
-   ;(async()=>{secret=await keyFor('progress:test-secret');state=empty();proofForSync='test';data={questions:[{id:'X'}]}})()`,run);
-  return {env,status,saved,run:src=>vm.runInContext(src,run)};
- }
- const pc=await device(),phone=await device();
- await pc.run("state.started=100;state.done[1]={first:101,last:102};state.stars.X={time:110,value:true};state.attempts.push({uid:'old1',id:'X',pick:1,time:115,ok:false});persist()");
- await pc.run('scheduleSync()');
- assert.ok(!remote.value.includes('started'));
- await phone.run('scheduleSync()');
- assert.equal(phone.run('mistakes().length'),1);
- assert.equal(phone.run('state.stars.X.value'),true);
- phone.env.offline=true;
- await phone.run("state.days[2]=202;state.stars.X={time:200,value:false};state.attempts.push({uid:'old2',id:'X',pick:2,time:205,ok:true});save().then(()=>running)");
- assert.match(phone.status.textContent,/未同步/);
- assert.ok(phone.saved.get('sk:progress:v1'));
- await pc.run("state.exams.push({uid:'abc',form:'A',time:169,score:85,results:[state.attempts[0]]});state.done[1].last=160;save().then(()=>running)");
- phone.env.offline=false;
- await phone.run('scheduleSync()');
- await pc.run('scheduleSync()');
- assert.ok(conflicts>0);
- const rev=remote.rev;
- for(const d of [phone,pc,await device()]){
-  await d.run('scheduleSync()');
-  assert.equal(d.run('state.exams[0].score'),85);
-  assert.equal(d.run('state.attempts.length'),2);
-  assert.equal(d.run('mistakes().length'),0);
-  assert.equal(d.run('state.stars.X.value'),false);
-  assert.equal(d.run('state.done[1].last'),160);
-  assert.equal(d.run('state.days[2]'),202);
-  assert.equal(d.run('state.started'),100);
- }
- assert.equal(remote.rev,rev);
- // A save made while another upload is in flight must also reach the server.
- pc.env.onRequest=()=>{
-  pc.env.onRequest=null;
-  pc.run("state.stars.X={time:400,value:true}");
- };
- await pc.run("state.days[3]=303;save().then(()=>running)");
- await phone.run('scheduleSync()');
- assert.equal(phone.run('state.stars.X.value'),true);
- assert.equal(phone.run('state.days[3]'),303);
- const original=remote.value;
- remote={rev:rev+1,value:'broken'};
- await phone.run('scheduleSync()');
- assert.match(phone.status.textContent,/未同步/);
- assert.equal(remote.value,'broken');
- assert.ok(original);
-});
+  sandbox.window = sandbox;
+  sandbox.addEventListener = (t, f) => { winHandlers[t] = f; };
+  sandbox.scrollTo = () => {};
+  sandbox.fetch = () => { throw Error('study page must not call network'); };
+  vm.createContext(sandbox);
+  for (const file of ['data/course.js', 'data/papers.js', 'data/practice.js', 'study.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, { filename: file });
+  }
 
-test('quarantine excludes uncertified materials and retains history',()=>{
- const code=require('node:fs').readFileSync(require.resolve('../tools/sk/study.js'),'utf8');
- assert.doesNotMatch(code,/readPart|showSection|开始计时|随机练习|data\.files/);
- const vm=require('node:vm'),env=vm.createContext({TextEncoder,TextDecoder,document:{getElementById:()=>({})},window:{addEventListener(){}}});
- vm.runInContext(code,env);
- const html=vm.runInContext("state=empty();data={topics:[],questions:[],sources:{A:['公告','/']}};state.exams.push({form:'A',score:85,time:100});scopePage()+historyPage()",env);
- assert.match(html,/W530601/);
- assert.match(html,/85 分/);
- assert.doesNotMatch(html,/data-act="exam/);
+  const assertClean = label => {
+    assert.ok(app.innerHTML.length > 200, label + ' rendered');
+    assert.ok(!app.innerHTML.includes('页面出错'), label + ' error page');
+    assert.ok(!app.innerHTML.includes('数据加载失败'), label + ' data error');
+  };
+  assertClean('home');
+  assert.ok(app.innerHTML.includes('14070 企业运营管理'));
+  assert.ok(app.innerHTML.includes('王磊'));
+  assert.ok(!/type="password"/.test(app.innerHTML));
+
+  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
+    sandbox.location.hash = hash;
+    winHandlers.hashchange();
+    assertClean(hash);
+  }
+
+  const click = attrs => {
+    const el = { getAttribute: k => (attrs[k] === undefined ? null : attrs[k]) };
+    app.handlers.click({ target: { closest: () => el }, preventDefault() {} });
+  };
+
+  // answer a question correctly and another wrongly on the practice page
+  sandbox.location.hash = '#/practice';
+  winHandlers.hashchange();
+  const first = sandbox.SK_PRACTICE.singles[0];
+  click({ 'data-act': 'pick', 'data-qid': first.id, 'data-opt': first.answer });
+  let saved = JSON.parse(storage['sk14070:v1']);
+  assert.equal(saved.attempts[first.id].ok, true);
+  assert.ok(app.innerHTML.includes('回答正确'));
+
+  const second = sandbox.SK_PRACTICE.singles[1];
+  click({ 'data-act': 'pick', 'data-qid': second.id, 'data-opt': second.answer === 'A' ? 'B' : 'A' });
+  saved = JSON.parse(storage['sk14070:v1']);
+  assert.ok(saved.wrong[second.id]);
+  assert.ok(app.innerHTML.includes('回答错误'));
+
+  click({ 'data-act': 'redo', 'data-qid': second.id });
+  click({ 'data-act': 'pick', 'data-qid': second.id, 'data-opt': second.answer });
+  saved = JSON.parse(storage['sk14070:v1']);
+  assert.equal(saved.wrong[second.id], undefined);
+
+  // mark a chapter as learned
+  sandbox.location.hash = '#/chapters/ch03';
+  winHandlers.hashchange();
+  click({ 'data-act': 'markread', 'data-ch': 'ch03' });
+  assert.ok(JSON.parse(storage['sk14070:v1']).read.ch03);
+
+  // reveal a subjective reference answer
+  sandbox.location.hash = '#/papers/p202604';
+  winHandlers.hashchange();
+  const subj = sandbox.SK_PAPERS[0].sections[1].questions[0];
+  click({ 'data-act': 'reveal', 'data-qid': subj.id });
+  assert.ok(JSON.parse(storage['sk14070:v1']).revealed[subj.id]);
+
+  // start an exam, answer one item, submit and record the result
+  sandbox.location.hash = '#/exam';
+  winHandlers.hashchange();
+  click({ 'data-act': 'exam-start' });
+  let exam = JSON.parse(storage['sk14070:v1']).exam;
+  assert.equal(exam.ids.length, 50);
+  assert.equal(new Set(exam.ids).size, 50);
+  click({ 'data-act': 'exam-pick', 'data-n': '0', 'data-opt': 'A' });
+  assert.equal(JSON.parse(storage['sk14070:v1']).exam.answers['0'], 'A');
+  click({ 'data-act': 'exam-submit' });
+  saved = JSON.parse(storage['sk14070:v1']);
+  assert.equal(saved.exam, undefined);
+  assert.ok(saved.lastResult && saved.lastResult.total === 50);
+  assert.equal(saved.exams.length, 1);
+  assertClean('exam result');
+
+  sandbox.location.hash = '#/mistakes';
+  winHandlers.hashchange();
+  assertClean('mistakes');
+  assert.ok(app.innerHTML.includes('错题本'));
 });

@@ -1,24 +1,35 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>个人自习室</title>
+<title>14070 企业运营管理 · 自习室</title>
 <script src="/assets/site-theme.js"></script>
 <link rel="stylesheet" href="/assets/workspace-theme.css">
-<link rel="stylesheet" href="/tools/sk/style.css?v=4">
-<script src="/tools/sk/study.js?v=4" defer></script>
-</head><body>
-<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5 Q10 3 16 8 Q22 3 29 5 V26 Q22 24 16 28 Q10 24 3 26 Z M16 8 V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> 个人自习室</div>
-<div><button id="theme">切换主题</button> <button id="lock" hidden>锁定</button></div></header>
-<main>
-<form id="gate">
-<div class="motif" aria-hidden="true"><svg width="200" height="130" viewBox="0 0 200 130" fill="none"><circle cx="139" cy="46" r="39" fill="#e5ac55"/><path d="M10 115H190M44 115L111 21L169 115Z" stroke="currentColor" stroke-width="2"/><path d="M32 108L104 11L157 107M60 115L110 47L149 115" stroke="currentColor" stroke-width="2"/><rect x="90" y="79" width="34" height="28" rx="6" fill="currentColor"/><path d="M97 79V72A10 10 0 0 1 117 72V79" stroke="currentColor" stroke-width="4"/><circle cx="107" cy="92" r="3" fill="var(--surface)"/></svg></div>
-<h1>打开自习室</h1><p>仅供本人使用，输入密码继续学习。</p>
-<label>学习密码<input id="secret" type="password" required autocomplete="current-password" spellcheck="false" placeholder="请输入学习密码"></label>
-<button id="unlock" class="primary">进入学习</button>
-<p id="msg" role="alert"></p>
-<details><summary>使用本地资料包</summary><p>首次使用密码需联网验证。仅接受当前版本资料包。</p><input id="offline" type="file" accept=".sk"></details></form>
-<section id="space" hidden><nav id="nav" aria-label="学习导航"></nav><div class="row"><small id="syncStatus" role="status">正在读取服务器记录…</small><button id="syncNow">立即同步</button></div><div id="notice" role="status"></div><div id="view"></div>
-<footer>进度加密同步到个人服务器。换设备前请确认已同步，亦可在「资料」中导出备份。</footer></section>
+<link rel="stylesheet" href="/tools/sk/style.css?v=5">
+<script src="/tools/sk/data/course.js?v=5" defer></script>
+<script src="/tools/sk/data/papers.js?v=5" defer></script>
+<script src="/tools/sk/data/practice.js?v=5" defer></script>
+<script src="/tools/sk/study.js?v=5" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="返回自习室首页">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5 Q10 3 16 8 Q22 3 29 5 V26 Q22 24 16 28 Q10 24 3 26 Z M16 8 V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span><b>14070 企业运营管理</b><small>四川自考 · 自习室</small></span>
+    </a>
+    <button id="theme" type="button" class="btn ghost">切换主题</button>
+  </div>
+  <nav id="tabs" class="tabs" aria-label="自习室导航"></nav>
+</header>
+<main id="app" tabindex="-1">
+  <section class="card"><h1>正在加载自习室…</h1><p class="muted">如果长时间没有显示，请刷新页面。</p></section>
 </main>
-</body></html>
+<footer class="foot">
+  <p>14070 企业运营管理 · 四川自考（成都文理学院 · W530601 工商企业管理专科）自习室。公开学习页面，无需密码。</p>
+  <p class="muted">内容整理自四川省教育考试院公开文件、清华大学出版社教材目录及公开真题；答案与解析为本站自行整理，仅供复习参考，请以官方通知和指定教材为准。</p>
+</footer>
+</body>
+</html>
