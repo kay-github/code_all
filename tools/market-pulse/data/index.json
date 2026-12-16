@@ -1,6 +1,6 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-16T20:26:08+08:00",
+  "updated_at": "2026-12-17T03:02:12+08:00",
   "latest": "2026-12-16",
   "count": 20,
   "dates": [
@@ -39,8 +39,8 @@
       },
       "pm": {
         "label": "收盘后",
-        "rendered_at": "2026-12-16T20:26:08+08:00",
-        "generated_at": "2026-12-16T20:26:08+08:00",
+        "rendered_at": "2026-12-17T03:02:12+08:00",
+        "generated_at": "2026-12-17T03:02:12+08:00",
         "is_final": true,
         "headline": "指数调整：ETF 在托底，大单在回补",
         "weekday": "周三",
