@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "job": "main-wave",
- "status": "failed",
- "asOf": null,
+ "status": "current",
+ "asOf": "2026-12-16",
  "expected": "2026-12-16",
- "checkedAt": "2026-12-16T17:32:22+08:00",
- "error": "主升浪快照未跟上指数数据日：2026-12-15 < 2026-12-16"
+ "checkedAt": "2026-12-16T19:55:31+08:00",
+ "error": null
 }
