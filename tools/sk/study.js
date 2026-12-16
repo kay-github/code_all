@@ -15,15 +15,148 @@ const btn=(text,action,cls='')=>'<button class="'+cls+'" data-act="'+action+'">'
 const qBy=id=>data.questions.find(q=>q.id===id), topic=n=>data.topics[n-1];
 const link=k=>'<a target="_blank" rel="noopener noreferrer" href="'+data.sources[k][1]+'">'+esc(data.sources[k][0])+'</a>';
 function empty(){return {version:1,started:now(),done:{},stars:{},attempts:[],exams:[],days:{}}}
-async function save(){
- const iv=crypto.getRandomValues(new Uint8Array(12));
- const box=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,str(JSON.stringify(state))));
- const write=()=>{
-  if(localStorage.getItem(store)!==raw)throw Error('另一个页面已保存新进度，请重新解锁后继续。');
-  const next=b64(iv)+b64(box);localStorage.setItem(store,next);raw=next;
- };
- if(navigator.locks)await navigator.locks.request(store,write);else write();
+let proofForSync,revision=-1,baseline='',pending=false,running,localOK=true;
+function mergeLogs(a,b){
+ // Stable order prevents different devices from re-uploading equivalent records.
+ const out=empty();
+ out.started=Math.min(a.started,b.started);
+ for(const x of [a,b]){
+  if(x.version!==1||!Number.isSafeInteger(x.started)||!Array.isArray(x.attempts)||!Array.isArray(x.exams)||
+     ![x.stars,x.days,x.done].every(v=>v&&typeof v==='object'&&!Array.isArray(v)))throw Error('备份版本不兼容');
+ }
+ for(const key of ['attempts','exams']){
+  const unique=new Map();
+  for(const item of [...a[key],...b[key]]){
+   if(!item.uid||!Number.isSafeInteger(item.time))throw Error('记录不完整');
+   const prior=unique.get(item.uid);
+   if(prior&&JSON.stringify(prior)!==JSON.stringify(item))throw Error('记录编号冲突');
+   unique.set(item.uid,item);
+  }
+  out[key]=[...unique.values()].sort((u,v)=>u.time-v.time||(u.uid<v.uid?-1:1));
+ }
+ for(const key of ['done','stars','days']){
+  for(const id of [...new Set([...Object.keys(a[key]),...Object.keys(b[key])])].sort()){
+   const x=a[key][id],y=b[key][id];
+   if(!x||!y)out[key][id]=x||y;
+   else if(key==='done')out.done[id]={first:Math.min(x.first,y.first),last:Math.max(x.last,y.last)};
+   else if(key==='days')out.days[id]=Math.max(x,y);
+   else out.stars[id]=x.time===y.time?(x.value?y:x):x.time>y.time?x:y;
+  }
+ }
+ return out;
 }
+async function sealLog(text){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const box=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,str(text)));
+ return b64(iv)+b64(box);
+}
+function refreshLog(){
+ if(exam||busy||review||$('search')?.value||$('lessonView'))return;
+ const scroll=window.scrollY,opened=[...document.querySelectorAll('#view details')].map(x=>x.open);
+ render();
+ document.querySelectorAll('#view details').forEach((x,i)=>x.open=!!opened[i]);
+ window.scrollTo(0,scroll);
+}
+let localQueue=Promise.resolve();
+function persist(){
+ async function write(){
+  const disk=localStorage.getItem(store);
+  if(disk&&disk!==raw){
+   const other=await decrypt(secret,bytes(disk));
+   state=mergeLogs(state,other);
+   refreshLog();
+  }
+  const next=await sealLog(JSON.stringify(state));
+  localStorage.setItem(store,next);
+  raw=next;
+ }
+ localQueue=localQueue.then(()=>navigator.locks?navigator.locks.request(store,write):write())
+  .then(()=>{localOK=true},()=>{localOK=false});
+ return localQueue;
+}
+async function save(){
+ $('syncStatus').textContent='正在保存…';
+ await persist();
+ scheduleSync();
+}
+async function exchange(rev,value){
+ const body=JSON.stringify({rev,value});
+ if(value?.length>3000000||body.length>3000100)throw Error('limit');
+ const res=await fetch('/api/site/config?study=1&sync=1',{
+  method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000),
+  headers:{'X-Study-Proof':proofForSync,'Content-Type':'application/json'},
+  body,keepalive:body.length<60000
+ });
+ if(res.status===409&&value)return null;
+ if(res.status===413)throw Error('limit');
+ if(!res.ok)throw Error('server');
+ const result=await res.json();
+ if(!Number.isSafeInteger(result.rev)||result.rev<0)throw Error('invalid');
+ return result;
+}
+async function reconcile(){
+ for(let i=0;i<6;i++){
+  // A clean tab polls by revision. A dirty tab can try a conditional write immediately.
+  if(revision<0||JSON.stringify(state)===baseline){
+   const remote=await exchange(revision);
+   if(remote.rev!==revision){
+    let next='';
+    if(remote.rev){
+     if(!remote.value)throw Error('invalid');
+     const decoded=await decrypt(secret,bytes(remote.value));
+     next=JSON.stringify(mergeLogs(decoded,decoded));
+     const merged=mergeLogs(state,decoded);
+     if(JSON.stringify(merged)!==JSON.stringify(state)){
+      state=merged;
+      refreshLog();
+      await persist();
+     }
+    }
+    revision=remote.rev;baseline=next;
+   }
+  }
+  const text=JSON.stringify(state);
+  if(text===baseline){if(!localOK)await persist();return}
+  const result=await exchange(revision,await sealLog(text));
+  if(!result){revision=-1;continue}
+  if(result.rev!==revision+1)throw Error('invalid');
+  revision=result.rev;baseline=text;
+  if(JSON.stringify(state)===baseline)return;
+ }
+ throw Error('conflict');
+}
+function scheduleSync(){
+ if(!proofForSync)return;
+ pending=true;
+ if(running)return running;
+ const status=$('syncStatus');
+ running=(async()=>{
+  while(pending){
+   pending=false;
+   status.textContent='正在同步…';
+   try{
+    await reconcile();
+    status.textContent='已同步至个人服务器 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+
+     (localOK?'':' · 本机缓存失败，请保持联网');
+   }catch(err){
+    status.textContent=(localOK?'已保存在本机，':'仅保留在当前页面，请导出备份。')+
+     (err.message==='limit'?'记录超过同步容量，请导出备份。':'未同步，将自动重试。');
+   }
+  }
+ })().finally(()=>{running=null;if(pending)scheduleSync()});
+ return running;
+}
+$('syncNow').onclick=scheduleSync;
+window.addEventListener('online',scheduleSync);
+window.addEventListener('storage',async e=>{
+ if(e.key!==store||!proofForSync||!e.newValue)return;
+ try{
+  const other=await decrypt(secret,bytes(e.newValue));
+  const merged=mergeLogs(state,other);
+  if(JSON.stringify(merged)!==JSON.stringify(state)){state=merged;refreshLog();scheduleSync()}
+ }catch{$('notice').textContent='未能读取另一个标签页的进度，请检查备份。'}
+});
+window.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSync()});
 function download(name,contents){
  const href=URL.createObjectURL(new Blob([contents],{type:'application/octet-stream'}));
  const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),30000);
@@ -66,7 +199,7 @@ async function openStudy(password,file){
  }
  const course=await decrypt(await keyFor('course:'+k),pack);
  try{localStorage.setItem(envelopeKey,envelope)}catch{notice='未能保存离线登录信息，请检查浏览器空间。'}
- return {course,progress:await keyFor('progress:'+k),pack,notice};
+ return {course,proof,progress:await keyFor('progress:'+k),pack,notice};
 }
 $('gate').onsubmit=async e=>{
  e.preventDefault();
@@ -74,14 +207,18 @@ $('gate').onsubmit=async e=>{
  try{
   const password=$('secret').value.trim();$('secret').value='';
   if(!password)throw Error('请输入学习密码。');
-  let {course,progress,pack,notice}=await openStudy(password,$('offline').files[0]);
+  let {course,proof,progress,pack,notice}=await openStudy(password,$('offline').files[0]);
   data=course;secret=progress;
-  raw=localStorage.getItem(store);
+  try{raw=localStorage.getItem(store)}catch{raw=null;localOK=false}
   state=raw?await decrypt(secret,bytes(raw)):empty();
-  if(!raw)await save();
+  state=mergeLogs(state,state);
+  proofForSync=proof;
+  if(!raw)await persist();
   try{localStorage.setItem(cache,b64(pack))}catch{notice='未能缓存资料，请检查浏览器空间并及时导出进度。'}
   $('gate').hidden=true;$('space').hidden=false;$('lock').hidden=false;$('notice').textContent=notice;
   document.title='企业运营管理 · 个人自习室';render();
+  scheduleSync();
+  setInterval(()=>{if(!document.hidden)scheduleSync()},30000);
  }catch(err){$('msg').textContent=err.name==='Error'?err.message:'资料文件不匹配，或浏览器禁止存储。未覆盖原记录。'}
  finally{$('unlock').disabled=false}
 };
@@ -102,7 +239,7 @@ function topicList(items){
 }
 function home(){
  const n=countDone(), wrong=mistakes(),rev=due();
- const d=Math.min(14,day(now())-day(state.started)+1);
+ const d=Math.max(1,Math.min(14,day(now())-day(state.started)+1));
  const idx=Array.from({length:d},(_,i)=>i+1).find(i=>!state.days[i])||d;
  const tasks=idx<=10?[topic(idx*2-1),topic(idx*2)]:[];
  const summary='<div class="hero"><div><small>14070　/　273 次省考备考</small><h1>企业运营管理</h1><p>第 '+idx+' 天　'+data.plan[idx-1]+'</p>'+btn(idx<=10?'开始今日练习':idx===11||idx===13?'进入模拟':'回看练习',idx<=10?'daily':idx===11||idx===13?'go:模拟':'go:错题')+'</div><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#42695e" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f5ce85" stroke-width="9" pathLength="100" stroke-dasharray="'+n*5+' 100"/></svg><strong>'+n+' / 20<small>主线已学</small></strong></div></div>';
@@ -125,7 +262,7 @@ function archive(filter=''){
  return data.archive.filter(a=>[a.group,a.number,a.stem,a.status,a.reason].join(' ').includes(filter)).map(a=>'<div class="item"><small>'+esc(a.group)+' / '+esc(a.number)+'　'+a.status+'</small><br>'+esc(a.stem)+'<br><small>'+esc(a.reason)+'</small></div>').join('');
 }
 function info(){
- return '<article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>记录只在当前浏览器保存。导出的备份已加密，换设备后用同一密码进入，再合并备份。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+link(k)+'</p>').join('')+'</article>';
+ return '<article><h2>讲义、试卷与审计报告</h2><p>版本 '+data.version+'　·　2026 年 12 月 16 日核查</p>'+Object.keys(data.files).map((name,i)=>btn(name,'file:'+i,i===0?'primary':'')).join('')+'<p class="dim">下载后的文档为明文，请保存在个人设备。</p></article><article><h2>进度备份</h2><p>进度、错题、收藏和交卷成绩加密保存在个人服务器。登录、保存、联网及返回页面时自动同步，前台每 30 秒检查更新。旧设备请各登录一次，待显示已同步后再清除浏览器数据。未交卷的作答仅在当前页面有效。</p>'+btn('导出加密备份','export')+'<label>合并备份 <input id="import" type="file" accept=".sklog"></label></article><article><h2>资料可信度</h2><p>学校自考资料下载页暂无资料，公开公告未找到本次 14070 专属复习文件。未核查网课登录后的非公开内容。</p><p>四川 2025 版专业计划收录本课，2 学分。262 次课程表列王磊等《企业运营管理》清华大学出版社 2019 年版。本次教材与题型仍待确认。旧包采用的江苏大纲配套教材不同。</p><p>往届卷只作题面参考。后列资料核对概念和计算，不用于断言考试范围。</p>'+Object.keys(data.sources).map(k=>'<p><span class="pill">'+k+'</span>'+link(k)+'</p>').join('')+'</article>';
 }
 function render(){
  $('nav').innerHTML=tabs.map(t=>btn(t,'go:'+t,t===tab?'active':'')).join('');
@@ -192,9 +329,9 @@ async function act(command){
    case 'go':if(exam&&!confirm('退出将放弃本次未交卷的作答。确定退出？'))return;go(arg);break;
    case 'read':markRead(n);write=keep=true;break;
    case 'day':state.days[n]=now();write=true;break;
-   case 'lesson':$('view').innerHTML=btn('回到今天','go:今日')+[n*2-1,n*2].map(i=>note(topic(i))).join('');window.scrollTo(0,0);return;
+   case 'lesson':$('view').innerHTML='<span id="lessonView"></span>'+btn('回到今天','go:今日')+[n*2-1,n*2].map(i=>note(topic(i))).join('');window.scrollTo(0,0);return;
    case 'daily':{
-    const dayNum=Math.min(14,day(now())-day(state.started)+1);
+    const dayNum=Math.max(1,Math.min(14,day(now())-day(state.started)+1));
     const i=Array.from({length:dayNum},(_,k)=>k+1).find(k=>!state.days[k])||dayNum;
     begin(practiceFor([2*i-1,2*i]));break;
    }
@@ -211,7 +348,7 @@ async function act(command){
    case 'one':begin([qBy(arg)]);break;
    case 'stars':begin(data.questions.filter(x=>state.stars[x.id]?.value));break;
    case 'wrong':begin(mistakes());break;
-   case 'star':state.stars[arg]={time:now(),value:!state.stars[arg]?.value};write=keep=true;break;
+   case 'star':state.stars[arg]={time:Math.max(now(),(state.stars[arg]?.time||0)+1),value:!state.stars[arg]?.value};write=keep=true;break;
    case 'pick':
     if(exam)exam.picks[q.id]=n;
     else if(choice==null){choice=n;const a=record(q,n,now());if(a.ok&&state.done[q.topic])markRead(q.topic);write=true}
@@ -221,7 +358,7 @@ async function act(command){
    case 'finish':if(!confirm('已答 '+Object.keys(exam.picks).length+' 题，未答计零分。确认交卷？'))return;finish();write=true;break;
    case 'review':review=state.exams[n];break;
    case 'file':{const name=Object.keys(data.files)[n];download(name,bytes(data.files[name]));return}
-   case 'export':download('study-'+now()+'.sklog',raw);return;
+   case 'export':download('study-'+now()+'.sklog',await sealLog(JSON.stringify(state)));return;
    default:return;
   }
   if(write)await save();
@@ -234,22 +371,11 @@ async function act(command){
 async function importLog(e){
  if(busy||!e.target.files.length)return;
  busy=true;
- const before=structuredClone(state);
  try{
   const other=await decrypt(secret,bytes((await e.target.files[0].text()).trim()));
-  if(other.version!==1)throw Error();
-  for(const key of ['attempts','exams']){
-   state[key]=Array.from(new Map([...state[key],...other[key]].map(a=>[a.uid,a])).values()).sort((a,b)=>a.time-b.time);
-  }
-  state.started=Math.min(other.started,state.started);
-  for(const [k,d] of Object.entries(other.done)){
-   const old=state.done[k]||d;
-   state.done[k]={first:Math.min(old.first,d.first),last:Math.max(old.last,d.last)};
-  }
-  for(const [k,x] of Object.entries(other.stars))if(!state.stars[k]||state.stars[k].time<x.time)state.stars[k]=x;
-  Object.assign(state.days,other.days);
+  state=mergeLogs(state,other);
   await save();$('notice').textContent='备份已合并。重复记录只保留一份。';
- }catch{state=before;$('notice').textContent='合并失败，请核对备份文件、密码及存储空间。原记录已保留。'}
+ }catch{$('notice').textContent='合并失败，请核对备份文件、密码及存储空间。原记录已保留。'}
  finally{busy=false;window.scrollTo(0,0)}
 }
 $('space').onclick=e=>{const b=e.target.closest('button[data-act]');if(b)act(b.dataset.act)};

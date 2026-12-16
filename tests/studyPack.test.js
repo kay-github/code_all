@@ -3,9 +3,9 @@ const assert=require('node:assert/strict');
 const handler=require('../api/site/config');
 const routes=require('../vercel.json').routes;
 const host='1.688680.xyz';
-async function send(method,headers={},query={}){
+async function send(method,headers={},query={},body){
  const response={headers:{},setHeader(k,v){this.headers[k]=v},end(v){this.data=v}};
- await handler({method,query:{study:'1',...query},headers:{host,origin:'https://'+host,...headers}},response);
+ await handler({method,body,query:{study:'1',...query},headers:{host,origin:'https://'+host,...headers}},response);
  return response;
 }
 test('private path on main host only, not linked from defaults',()=>{
@@ -66,4 +66,101 @@ test('password unlock preserves the data key, existing progress and offline read
  env.fetch=async()=>{throw Error('offline')};
  assert.equal((await run(password,record))[0],'test');
  await assert.rejects(run(password+'!',record),/无法验证/);
+});
+
+test('private relay requires login, validates snapshots and isolates upstream credentials',async t=>{
+ const crypto=require('node:crypto');
+ const proof=crypto.randomBytes(32).toString('hex');
+ const token=crypto.randomBytes(32).toString('hex');
+ const orig=global.fetch,prev={...process.env};
+ t.after(()=>{global.fetch=orig;for(const k of ['STUDY_PASSWORD_V1','STUDY_SYNC_SERVICE']){
+  if(prev[k]===undefined)delete process.env[k];else process.env[k]=prev[k];
+ }});
+ process.env.STUDY_PASSWORD_V1=crypto.createHash('sha256').update(proof).digest('hex')+'.'+'a'.repeat(95)+'=';
+ process.env.STUDY_SYNC_SERVICE=token+'\n';
+ const headers={'content-type':'application/json','x-study-proof':proof,'x-study-test':'1'};
+ const call=(body,h=headers)=>send('POST',h,{sync:'1'},body);
+ let seen;
+ global.fetch=async(url,opts)=>{seen={url,opts};return {status:409,json:async()=>({rev:4})}};
+ assert.equal((await call({rev:-1},{})).statusCode,401);
+ assert.equal((await call({rev:-1},{...headers,origin:'https://bad.test'})).statusCode,403);
+ assert.equal((await call({rev:2,value:'short'})).statusCode,400);
+ assert.equal((await call({rev:2,probe:true})).statusCode,400);
+ assert.equal(seen,undefined);
+ const r=await call({rev:2,value:'a'.repeat(40)});
+ assert.equal(r.statusCode,409);
+ assert.equal(seen.opts.headers['X-Study-Service'],token);
+ assert.equal(seen.opts.headers['x-study-test'],undefined);
+ assert.ok(!JSON.stringify(seen).includes(proof));
+ assert.ok(!JSON.stringify(r).includes(token));
+ assert.match(r.headers['Cache-Control'],/no-store/);
+});
+
+test('two encrypted clients merge old logs, concurrent edits, offline retries and exam history',async()=>{
+ const vm=require('node:vm'),crypto=require('node:crypto').webcrypto;
+ const script=require('node:fs').readFileSync(require.resolve('../tools/sk/study.js'),'utf8');
+ let remote={rev:0},conflicts=0;
+ async function device(){
+  const saved=new Map(),status={};
+  const env={crypto,TextEncoder,TextDecoder,Uint8Array,AbortSignal,atob,btoa,navigator:{},
+   localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)},
+   window:{addEventListener(){}},document:{getElementById:k=>k==='syncStatus'?status:{}},
+   async fetch(url,opts){
+    if(env.offline)throw Error();
+    if(env.onRequest)env.onRequest();
+    const {rev,value}=JSON.parse(opts.body);
+    if(value&&rev!==remote.rev){conflicts++;return {status:409}}
+    if(value)remote={rev:rev+1,value};
+    const result=value||rev===remote.rev?{rev:remote.rev}:{...remote};
+    return {ok:true,status:200,json:async()=>result};
+   }
+  };
+  const run=vm.createContext(env);
+  await vm.runInContext(script+`
+   ;(async()=>{secret=await keyFor('progress:test-secret');state=empty();proofForSync='test';data={questions:[{id:'X'}]}})()`,run);
+  return {env,status,saved,run:src=>vm.runInContext(src,run)};
+ }
+ const pc=await device(),phone=await device();
+ await pc.run("state.started=100;state.done[1]={first:101,last:102};state.stars.X={time:110,value:true};record({id:'X',key:2},1,115);persist()");
+ await pc.run('scheduleSync()');
+ assert.ok(!remote.value.includes('started'));
+ await phone.run('scheduleSync()');
+ assert.equal(phone.run('mistakes().length'),1);
+ assert.equal(phone.run('state.stars.X.value'),true);
+ phone.env.offline=true;
+ await phone.run("state.days[2]=202;state.stars.X={time:200,value:false};record({id:'X',key:2},2,205);save().then(()=>running)");
+ assert.match(phone.status.textContent,/未同步/);
+ assert.ok(phone.saved.get('sk:progress:v1'));
+ await pc.run("state.exams.push({uid:'abc',form:'A',time:169,score:85,results:[state.attempts[0]]});state.done[1].last=160;save().then(()=>running)");
+ phone.env.offline=false;
+ await phone.run('scheduleSync()');
+ await pc.run('scheduleSync()');
+ assert.ok(conflicts>0);
+ const rev=remote.rev;
+ for(const d of [phone,pc,await device()]){
+  await d.run('scheduleSync()');
+  assert.equal(d.run('state.exams[0].score'),85);
+  assert.equal(d.run('state.attempts.length'),2);
+  assert.equal(d.run('mistakes().length'),0);
+  assert.equal(d.run('state.stars.X.value'),false);
+  assert.equal(d.run('state.done[1].last'),160);
+  assert.equal(d.run('state.days[2]'),202);
+  assert.equal(d.run('state.started'),100);
+ }
+ assert.equal(remote.rev,rev);
+ // A save made while another upload is in flight must also reach the server.
+ pc.env.onRequest=()=>{
+  pc.env.onRequest=null;
+  pc.run("state.stars.X={time:400,value:true}");
+ };
+ await pc.run("state.days[3]=303;save().then(()=>running)");
+ await phone.run('scheduleSync()');
+ assert.equal(phone.run('state.stars.X.value'),true);
+ assert.equal(phone.run('state.days[3]'),303);
+ const original=remote.value;
+ remote={rev:rev+1,value:'broken'};
+ await phone.run('scheduleSync()');
+ assert.match(phone.status.textContent,/未同步/);
+ assert.equal(remote.value,'broken');
+ assert.ok(original);
 });
