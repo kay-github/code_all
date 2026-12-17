@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-17T22:22:03+08:00",
+  "generated_at": "2026-12-17T23:10:34+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -291,14 +291,14 @@
     },
     "em_sh": {
       "date": "2026-12-17",
-      "main_yi": 149.2,
-      "super_yi": 93.44,
-      "large_yi": 55.76,
-      "medium_yi": -52.04,
-      "small_yi": -97.16,
-      "stocks": 400,
+      "main_yi": 156.07,
+      "super_yi": 95.86,
+      "large_yi": 60.21,
+      "medium_yi": -55.31,
+      "small_yi": -100.75,
+      "stocks": 800,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-17T22:15:30",
+      "fetched_at": "2026-12-17T23:04:32",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -4465,18 +4465,6 @@
       "tone": "neg"
     },
     {
-      "name": "三胎概念",
-      "chg": 0.14,
-      "net": -9.16,
-      "net5": 7.31,
-      "stocks": 212,
-      "leader": "酷特智能",
-      "prior4": 16.47,
-      "ratio": -55.62,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "智能物流",
       "chg": 0.14,
       "net": -9.76,
@@ -4485,6 +4473,18 @@
       "leader": "博实结",
       "prior4": 12.53,
       "ratio": -77.89,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "三胎概念",
+      "chg": 0.14,
+      "net": -9.16,
+      "net5": 7.31,
+      "stocks": 212,
+      "leader": "酷特智能",
+      "prior4": 16.47,
+      "ratio": -55.62,
       "label": "转出",
       "tone": "neg"
     },
@@ -4729,18 +4729,6 @@
       "tone": "neg"
     },
     {
-      "name": "IP经济(谷子经济)",
-      "chg": 0.08,
-      "net": -19.34,
-      "net5": 15.04,
-      "stocks": 198,
-      "leader": "荣信文化",
-      "prior4": 34.38,
-      "ratio": -56.25,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "电子纸",
       "chg": 0.08,
       "net": -6.96,
@@ -4749,6 +4737,18 @@
       "leader": "新相微",
       "prior4": 3.73,
       "ratio": -186.6,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "IP经济(谷子经济)",
+      "chg": 0.08,
+      "net": -19.34,
+      "net5": 15.04,
+      "stocks": 198,
+      "leader": "荣信文化",
+      "prior4": 34.38,
+      "ratio": -56.25,
       "label": "转出",
       "tone": "neg"
     },
@@ -4777,18 +4777,6 @@
       "tone": "neg"
     },
     {
-      "name": "合成生物",
-      "chg": 0.07,
-      "net": -10.8,
-      "net5": 10.54,
-      "stocks": 170,
-      "leader": "生物股份",
-      "prior4": 21.34,
-      "ratio": -50.61,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "冰雪产业",
       "chg": 0.07,
       "net": -5.1,
@@ -4797,6 +4785,18 @@
       "leader": "ST新元",
       "prior4": 9.11,
       "ratio": -55.98,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "合成生物",
+      "chg": 0.07,
+      "net": -10.8,
+      "net5": 10.54,
+      "stocks": 170,
+      "leader": "生物股份",
+      "prior4": 21.34,
+      "ratio": -50.61,
       "label": "转出",
       "tone": "neg"
     },
@@ -5977,18 +5977,6 @@
       "tone": "neg"
     },
     {
-      "name": "黑龙江自贸区",
-      "chg": -0.36,
-      "net": -4.07,
-      "net5": 3.08,
-      "stocks": 36,
-      "leader": "新光光电",
-      "prior4": 7.15,
-      "ratio": -56.92,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "生物疫苗",
       "chg": -0.36,
       "net": -5.43,
@@ -5997,6 +5985,18 @@
       "leader": "塞力医疗",
       "prior4": 5.57,
       "ratio": -97.49,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "黑龙江自贸区",
+      "chg": -0.36,
+      "net": -4.07,
+      "net5": 3.08,
+      "stocks": 36,
+      "leader": "新光光电",
+      "prior4": 7.15,
+      "ratio": -56.92,
       "label": "转出",
       "tone": "neg"
     },
@@ -6097,18 +6097,6 @@
       "tone": "neg"
     },
     {
-      "name": "乳业",
-      "chg": -0.42,
-      "net": -1.85,
-      "net5": 4.61,
-      "stocks": 37,
-      "leader": "一鸣食品",
-      "prior4": 6.46,
-      "ratio": -28.64,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "新型城镇化",
       "chg": -0.42,
       "net": -10.2,
@@ -6117,6 +6105,18 @@
       "leader": "首开股份",
       "prior4": 7.79,
       "ratio": -130.94,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "乳业",
+      "chg": -0.42,
+      "net": -1.85,
+      "net5": 4.61,
+      "stocks": 37,
+      "leader": "一鸣食品",
+      "prior4": 6.46,
+      "ratio": -28.64,
       "label": "转出",
       "tone": "neg"
     },
@@ -6169,18 +6169,6 @@
       "tone": "neg"
     },
     {
-      "name": "同花顺漂亮100",
-      "chg": -0.47,
-      "net": -43.63,
-      "net5": 9.08,
-      "stocks": 100,
-      "leader": "豪威集团",
-      "prior4": 52.71,
-      "ratio": -82.77,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "农业种植",
       "chg": -0.47,
       "net": -5.34,
@@ -6189,6 +6177,18 @@
       "leader": "飞鹿股份",
       "prior4": 9.27,
       "ratio": -57.61,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "同花顺漂亮100",
+      "chg": -0.47,
+      "net": -43.63,
+      "net5": 9.08,
+      "stocks": 100,
+      "leader": "豪威集团",
+      "prior4": 52.71,
+      "ratio": -82.77,
       "label": "转出",
       "tone": "neg"
     },
@@ -8558,5 +8558,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-17 · 周四"
   },
-  "rendered_at": "2026-12-17T22:22:03+08:00"
+  "rendered_at": "2026-12-17T23:10:34+08:00"
 }
