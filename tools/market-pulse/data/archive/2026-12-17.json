@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-17T23:10:34+08:00",
+  "generated_at": "2026-12-17T23:17:20+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -25,7 +25,7 @@
       "turnover_pct": 0.8,
       "pe_ttm": 16.43,
       "amplitude_pct": 0.59,
-      "float_mcap_yi": 569475.11,
+      "float_mcap_yi": 569475.12,
       "mcap_yi": 634623.41,
       "pb": 0.0,
       "limit_up": -1.0,
@@ -53,8 +53,8 @@
       "turnover_pct": 1.95,
       "pe_ttm": 33.61,
       "amplitude_pct": 1.2,
-      "float_mcap_yi": 308613.62,
-      "mcap_yi": 362350.31,
+      "float_mcap_yi": 308613.63,
+      "mcap_yi": 362350.32,
       "pb": 0.0,
       "limit_up": -1.0,
       "limit_down": -1.0,
@@ -291,14 +291,14 @@
     },
     "em_sh": {
       "date": "2026-12-17",
-      "main_yi": 156.07,
-      "super_yi": 95.86,
-      "large_yi": 60.21,
-      "medium_yi": -55.31,
-      "small_yi": -100.75,
-      "stocks": 800,
+      "main_yi": 156.1,
+      "super_yi": 98.24,
+      "large_yi": 57.85,
+      "medium_yi": -56.82,
+      "small_yi": -99.28,
+      "stocks": 1100,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-17T23:04:32",
+      "fetched_at": "2026-12-17T23:11:27",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3745,15 +3745,15 @@
       "tone": "neg"
     },
     {
-      "name": "中俄贸易概念",
+      "name": "2026三季报预增",
       "chg": 0.41,
-      "net": -3.47,
-      "net5": -4.46,
-      "stocks": 181,
-      "leader": "兰石重装",
-      "prior4": -0.99,
-      "ratio": -350.51,
-      "label": "继续流出",
+      "net": -7.98,
+      "net5": 6.28,
+      "stocks": 105,
+      "leader": "光库科技",
+      "prior4": 14.26,
+      "ratio": -55.96,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4501,18 +4501,6 @@
       "tone": "neg"
     },
     {
-      "name": "动物疫苗",
-      "chg": 0.13,
-      "net": -1.23,
-      "net5": 0.3,
-      "stocks": 20,
-      "leader": "生物股份",
-      "prior4": 1.53,
-      "ratio": -80.39,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "共同富裕示范区",
       "chg": 0.13,
       "net": -18.31,
@@ -4521,6 +4509,18 @@
       "leader": "祖名股份",
       "prior4": 23.77,
       "ratio": -77.03,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "动物疫苗",
+      "chg": 0.13,
+      "net": -1.23,
+      "net5": 0.3,
+      "stocks": 20,
+      "leader": "生物股份",
+      "prior4": 1.53,
+      "ratio": -80.39,
       "label": "转出",
       "tone": "neg"
     },
@@ -4921,18 +4921,6 @@
       "tone": "neg"
     },
     {
-      "name": "雅下水电概念",
-      "chg": 0.02,
-      "net": -9.73,
-      "net5": 5.62,
-      "stocks": 90,
-      "leader": "电科网安",
-      "prior4": 15.35,
-      "ratio": -63.39,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "供销社",
       "chg": 0.02,
       "net": -0.51,
@@ -4941,6 +4929,18 @@
       "leader": "永新股份",
       "prior4": 2.18,
       "ratio": -23.39,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "雅下水电概念",
+      "chg": 0.02,
+      "net": -9.73,
+      "net5": 5.62,
+      "stocks": 90,
+      "leader": "电科网安",
+      "prior4": 15.35,
+      "ratio": -63.39,
       "label": "转出",
       "tone": "neg"
     },
@@ -5725,18 +5725,6 @@
       "tone": "neg"
     },
     {
-      "name": "牙科医疗",
-      "chg": -0.28,
-      "net": -3.59,
-      "net5": 3.6,
-      "stocks": 30,
-      "leader": "中洲特材",
-      "prior4": 7.19,
-      "ratio": -49.93,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "氟化工概念",
       "chg": -0.28,
       "net": -13.73,
@@ -5745,6 +5733,18 @@
       "leader": "联创股份",
       "prior4": 12.19,
       "ratio": -112.63,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "牙科医疗",
+      "chg": -0.28,
+      "net": -3.59,
+      "net5": 3.6,
+      "stocks": 30,
+      "leader": "中洲特材",
+      "prior4": 7.19,
+      "ratio": -49.93,
       "label": "转出",
       "tone": "neg"
     },
@@ -5773,18 +5773,6 @@
       "tone": "neg"
     },
     {
-      "name": "上海国企改革",
-      "chg": -0.31,
-      "net": -8.98,
-      "net5": -2.75,
-      "stocks": 110,
-      "leader": "国缆检测",
-      "prior4": 6.23,
-      "ratio": -144.14,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "冷链物流",
       "chg": -0.31,
       "net": -11.09,
@@ -5805,6 +5793,18 @@
       "leader": "恒兴新材",
       "prior4": 5.27,
       "ratio": -53.13,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "上海国企改革",
+      "chg": -0.31,
+      "net": -8.98,
+      "net5": -2.75,
+      "stocks": 110,
+      "leader": "国缆检测",
+      "prior4": 6.23,
+      "ratio": -144.14,
       "label": "转出",
       "tone": "neg"
     },
@@ -5953,18 +5953,6 @@
       "tone": "neg"
     },
     {
-      "name": "光刻胶",
-      "chg": -0.35,
-      "net": -12.57,
-      "net5": -8.03,
-      "stocks": 82,
-      "leader": "杭华股份",
-      "prior4": 4.54,
-      "ratio": -276.87,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "水泥概念",
       "chg": -0.35,
       "net": -0.98,
@@ -5973,6 +5961,18 @@
       "leader": "红宝丽",
       "prior4": 0.88,
       "ratio": -111.36,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "光刻胶",
+      "chg": -0.35,
+      "net": -12.57,
+      "net5": -8.03,
+      "stocks": 82,
+      "leader": "杭华股份",
+      "prior4": 4.54,
+      "ratio": -276.87,
       "label": "转出",
       "tone": "neg"
     },
@@ -6049,18 +6049,6 @@
       "tone": "neg"
     },
     {
-      "name": "动力电池回收",
-      "chg": -0.39,
-      "net": -18.2,
-      "net5": 15.9,
-      "stocks": 94,
-      "leader": "粤宏远A",
-      "prior4": 34.1,
-      "ratio": -53.37,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "海南自贸区",
       "chg": -0.39,
       "net": -1.56,
@@ -6069,6 +6057,18 @@
       "leader": "海南橡胶",
       "prior4": 5.09,
       "ratio": -30.65,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "动力电池回收",
+      "chg": -0.39,
+      "net": -18.2,
+      "net5": 15.9,
+      "stocks": 94,
+      "leader": "粤宏远A",
+      "prior4": 34.1,
+      "ratio": -53.37,
       "label": "转出",
       "tone": "neg"
     },
@@ -8558,5 +8558,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-17 · 周四"
   },
-  "rendered_at": "2026-12-17T23:10:34+08:00"
+  "rendered_at": "2026-12-17T23:17:21+08:00"
 }
