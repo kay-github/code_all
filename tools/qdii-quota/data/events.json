@@ -1,5 +1,110 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T13:44:04+08:00",
- "events": []
+ "updated_at": "2026-12-17T23:08:12+08:00",
+ "events": [
+  {
+   "id": "2026-12-17-019305-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "019305",
+   "name": "摩根标普500指数(QDII)人民币C",
+   "family_id": "morgan-sp500",
+   "family": "摩根标普500指数(QDII)",
+   "share": "C",
+   "company": "摩根基金(中国)",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  },
+  {
+   "id": "2026-12-17-019173-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "019173",
+   "name": "摩根纳斯达克100指数(QDII)人民币C",
+   "family_id": "morgan-ndx100",
+   "family": "摩根纳斯达克100指数(QDII)",
+   "share": "C",
+   "company": "摩根基金(中国)",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  },
+  {
+   "id": "2026-12-17-019172-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "019172",
+   "name": "摩根纳斯达克100指数(QDII)人民币A",
+   "family_id": "morgan-ndx100",
+   "family": "摩根纳斯达克100指数(QDII)",
+   "share": "A",
+   "company": "摩根基金(中国)",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  },
+  {
+   "id": "2026-12-17-017641-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "017641",
+   "name": "摩根标普500指数(QDII)人民币A",
+   "family_id": "morgan-sp500",
+   "family": "摩根标普500指数(QDII)",
+   "share": "A",
+   "company": "摩根基金(中国)",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  }
+ ]
 }

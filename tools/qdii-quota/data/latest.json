@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T13:44:04+08:00",
+  "generated_at": "2026-12-17T23:08:12+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 2,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-17T13:44:04+08:00",
+  "announcements_updated_at": "2026-12-17T23:08:12+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -68,23 +68,23 @@
   "on_sale_classes": 56,
   "states": {
    "open": 2,
-   "limited": 30,
-   "suspended": 39,
+   "limited": 26,
+   "suspended": 43,
    "closed": 1,
    "unknown": 4
   },
   "on_sale_states": {
    "open": 0,
-   "limited": 24,
-   "suspended": 32,
+   "limited": 20,
+   "suspended": 36,
    "closed": 0,
    "unknown": 0
   },
-  "changed_today": 0,
-  "major_today": 0,
-  "events_7d": 0,
-  "events_30d": 0,
-  "major_30d": 0,
+  "changed_today": 4,
+  "major_today": 4,
+  "events_7d": 4,
+  "events_30d": 4,
+  "major_30d": 4,
   "widest": [
    {
     "code": "519981",
@@ -150,7 +150,7 @@
    "group": "核心宽基",
    "classes": 51,
    "families": 17,
-   "suspended": 24,
+   "suspended": 26,
    "open": 1
   },
   {
@@ -160,7 +160,7 @@
    "group": "核心宽基",
    "classes": 16,
    "families": 6,
-   "suspended": 11,
+   "suspended": 13,
    "open": 1
   },
   {
@@ -2202,19 +2202,19 @@
    "managers": [
     "张军"
    ],
-   "best_state": "limited",
-   "best_limit": 10.0,
+   "best_state": "suspended",
+   "best_limit": null,
    "best_code": "017641",
    "best_share": "A",
    "best_on_sale": true,
    "on_sale_classes": 2,
    "total_classes": 2,
    "class_count_open": 0,
-   "class_count_limited": 2,
-   "class_count_suspended": 0,
-   "changed_today": false,
-   "last_change": null,
-   "changes_30d": 0,
+   "class_count_limited": 0,
+   "class_count_suspended": 2,
+   "changed_today": true,
+   "last_change": "2026-12-17",
+   "changes_30d": 2,
    "announcements": [
     {
      "d": "2026-07-27",
@@ -2270,26 +2270,26 @@
      "code": "017641",
      "name": "摩根标普500指数(QDII)人民币A",
      "share": "A",
-     "state": "limited",
-     "limit": 10.0,
+     "state": "suspended",
+     "limit": null,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
+     "raw": "暂停申购 ( 单日累计购买上限0元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/017641.html"
     },
     {
      "code": "019305",
      "name": "摩根标普500指数(QDII)人民币C",
      "share": "C",
-     "state": "limited",
-     "limit": 10.0,
+     "state": "suspended",
+     "limit": null,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
+     "raw": "暂停申购 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/019305.html"
     }
    ]
@@ -2698,19 +2698,19 @@
    "managers": [
     "何智豪 、 徐寅"
    ],
-   "best_state": "limited",
-   "best_limit": 10.0,
+   "best_state": "suspended",
+   "best_limit": null,
    "best_code": "019172",
    "best_share": "A",
    "best_on_sale": true,
    "on_sale_classes": 2,
    "total_classes": 2,
    "class_count_open": 0,
-   "class_count_limited": 2,
-   "class_count_suspended": 0,
-   "changed_today": false,
-   "last_change": null,
-   "changes_30d": 0,
+   "class_count_limited": 0,
+   "class_count_suspended": 2,
+   "changed_today": true,
+   "last_change": "2026-12-17",
+   "changes_30d": 2,
    "announcements": [
     {
      "d": "2026-07-27",
@@ -2766,26 +2766,26 @@
      "code": "019172",
      "name": "摩根纳斯达克100指数(QDII)人民币A",
      "share": "A",
-     "state": "limited",
-     "limit": 10.0,
+     "state": "suspended",
+     "limit": null,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
+     "raw": "暂停申购 ( 单日累计购买上限0元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/019172.html"
     },
     {
      "code": "019173",
      "name": "摩根纳斯达克100指数(QDII)人民币C",
      "share": "C",
-     "state": "limited",
-     "limit": 10.0,
+     "state": "suspended",
+     "limit": null,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
+     "raw": "暂停申购 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/019173.html"
     }
    ]
@@ -3483,7 +3483,112 @@
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "id": "2026-12-17-019305-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "019305",
+   "name": "摩根标普500指数(QDII)人民币C",
+   "family_id": "morgan-sp500",
+   "family": "摩根标普500指数(QDII)",
+   "share": "C",
+   "company": "摩根基金(中国)",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  },
+  {
+   "id": "2026-12-17-019173-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "019173",
+   "name": "摩根纳斯达克100指数(QDII)人民币C",
+   "family_id": "morgan-ndx100",
+   "family": "摩根纳斯达克100指数(QDII)",
+   "share": "C",
+   "company": "摩根基金(中国)",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  },
+  {
+   "id": "2026-12-17-019172-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "019172",
+   "name": "摩根纳斯达克100指数(QDII)人民币A",
+   "family_id": "morgan-ndx100",
+   "family": "摩根纳斯达克100指数(QDII)",
+   "share": "A",
+   "company": "摩根基金(中国)",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  },
+  {
+   "id": "2026-12-17-017641-limited:10.0-suspended:None",
+   "date": "2026-12-17",
+   "code": "017641",
+   "name": "摩根标普500指数(QDII)人民币A",
+   "family_id": "morgan-sp500",
+   "family": "摩根标普500指数(QDII)",
+   "share": "A",
+   "company": "摩根基金(中国)",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 10元/日 → 暂停申购"
+  }
+ ],
  "announcements": [
   {
    "d": "2026-12-12",
