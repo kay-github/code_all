@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:09:35.049677+08:00",
+  "generated_at": "2026-12-17T15:45:56.827491+08:00",
   "akshare_version": "1.20.65",
   "source_policy": "Official SSE/SZSE shares; direct SZSE export, AkShare calendar, classification and NAV; money ETFs excluded",
   "methodology": "Change in exchange-reported ETF outstanding shares; estimated cash flow uses AkShare NAV, then AkShare market price as fallback",
@@ -22,8 +22,8 @@
     "included_etfs": 1723,
     "valued_etfs": 1723,
     "unvalued_changed_etfs": 0,
-    "nav_priced_etfs": 1700,
-    "market_price_priced_etfs": 20,
+    "nav_priced_etfs": 1701,
+    "market_price_priced_etfs": 19,
     "structural_change_flags": 2
   },
   "by_fund_type": [
