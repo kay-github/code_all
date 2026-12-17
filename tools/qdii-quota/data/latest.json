@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T05:07:48+08:00",
+  "generated_at": "2026-12-17T13:44:04+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 2,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-17T05:07:48+08:00",
+  "announcements_updated_at": "2026-12-17T13:44:04+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
