@@ -13,6 +13,13 @@ def assess(a,at=None):
     if o.get('issues'):problems.append('正式份额有未解决异常')
     if 'inventory' in a and not a['inventory'].get('complete'):problems.append('核心存量对照数据不完整')
     if 'inventory' in a:
+        from v2_response import VERSION, TIERS
+        z=a.get('response') or {}
+        r=z.get('latest') or {}
+        if (not z.get('complete') or z.get('version')!=VERSION or z.get('date')!=a['end']
+                or r.get('date')!=a['end'] or set(r.get('tiers',{}))!=set(TIERS)
+                or (z.get('current') or [None])[-1]!=r or len(z.get('prior',[]))!=736):
+            problems.append('承接效率未通过校验 '+z.get('reason','日期、历史或门槛缺失'))
         pos=a.get('position') or {}
         if not pos.get('complete') or pos.get('date')!=a['end']:
             problems.append('多口径持仓未通过校验 '+pos.get('reason','缺失或日期错位'))

@@ -242,9 +242,16 @@ def position_config():
     return read(app(ETF) / 'config/position.json')
 
 
+def matches_response(r, day):
+    return (r and r.get('version')=='1.0' and r.get('complete') and r.get('date')==day
+            and (r.get('latest') or {}).get('date')==day
+            and set(r['latest'].get('tiers',{}))=={'1.5','1.8','2.0'})
+
+
 def matches_release(receipt):
     config = app(ETF) / 'config/position.json'
-    return (receipt.get('position_version') == position_config()['version']
+    return (receipt.get('response_version')=='1.0' and receipt.get('response_date')==receipt.get('business_date')
+            and receipt.get('position_version') == position_config()['version']
             and receipt.get('position_date') == receipt.get('business_date')
             and receipt.get('files', {}).get(config.relative_to(REPO).as_posix()) == sha(config.read_bytes()))
 
@@ -285,6 +292,15 @@ def position_summary(snapshot, day, provisional=False):
             summary(f"{day} · 等待完整交易所份额 · {pos.get('reason')}")
             return
         raise RuntimeError(f"{prefix} · 缺少多口径持仓 · {pos.get('reason')}")
+    z=snapshot.get('response')
+    if not matches_response(z,day):
+        raise RuntimeError(f'{prefix} · 承接效率数据不完整或版本错位')
+    q=z['latest']
+    for key,info in q['tiers'].items():
+        bp='分母不足 100 亿' if info['bp'] is None else f"{info['bp']:+.1f} bp / 百亿"
+        summary(f"{day} {prefix} · {key} 倍 · {bp} · 五日净流入 {q['net5']:+.2f} 亿 · "
+                f"沪深300 {q['ret5']:+.2f}% · 剔除最强日 {q['exbest']:+.2f}% · 上涨 {q['breadth']}/5 · "
+                f"响应转强 {info['fast']} · 短期接力 {info['drain']} · 持续接力 {q['sustain']}")
     if not matches_position(pos, day):
         raise RuntimeError(f'{prefix} · 持仓模型版本、日期或对照档与当前配置不一致')
     for k in ('1.8','1.5','2.0'):
@@ -340,6 +356,7 @@ def etf_work(task, end, state, rebuild):
             complete_evening = (
                 prior.get('stage') == 'postclose_evening'
                 and bool((prior.get('official') or {}).get('complete'))
+                and matches_response(prior.get('response'),end)
                 and matches_position(prior.get('position') or {}, end)
                 and pulse_ready(prior.get('position') or {}, end)
             )
@@ -380,6 +397,7 @@ def etf_work(task, end, state, rebuild):
     if end < official['business_date'] or (end == official['business_date'] and not rebuild
             and matches_release(official)
             and official.get('pulse5_date') == end
+            and matches_response(read(web(ETF) / 'data/latest.json').get('response'),end)
             and matches_position(read(web(ETF) / 'data/latest.json').get('position') or {}, end)
             and pulse_ready(read(web(ETF) / 'data/latest.json').get('position') or {}, end)):
         summary(f'ETF 正式区已覆盖 {end}')
@@ -389,7 +407,9 @@ def etf_work(task, end, state, rebuild):
     if analysis['end'] != end:
         raise RuntimeError('ETF 正式构建业务日偏离已确认交易日')
     position_summary(analysis, end)
-    if not matches_release(release(ETF)) or read(web(ETF) / 'data/latest.json')['position'] != analysis['position']:
+    published=read(web(ETF) / 'data/latest.json')
+    if (not matches_release(release(ETF)) or published['position'] != analysis['position']
+            or published.get('response')!=analysis['response']):
         raise RuntimeError('持仓结果与正式回执或网页快照不一致，阻止发布')
     files = release_files(ETF) + [save_etf_history(state)]
     if supersede_previous(analysis):
@@ -413,7 +433,8 @@ def etf_intraday(state, today):
     output = state / 'intraday-latest.json'
     baseline = read(web(ETF) / 'data/latest.json').get('position') or {}
     receipt = release(ETF)
-    if not matches_release(receipt) or not matches_position(baseline, receipt['business_date']):
+    if (not matches_release(receipt) or not matches_position(baseline, receipt['business_date'])
+            or not matches_response(read(web(ETF) / 'data/latest.json').get('response'),receipt['business_date'])):
         raise RuntimeError('盘中基准与当前正式模型不一致，暂停使用旧门槛')
     saved = read(output) if output.exists() else {}
     prior = saved.get('position_signal') or {}

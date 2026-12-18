@@ -9,7 +9,7 @@ from v2_common import INDEX as _INDEX
 
 def render(a,folder):
     folder=Path(folder)
-    data={k:v for k,v in a.items() if k not in ('pools','families')}
+    data={k:v for k,v in a.items() if k not in ('pools','families','raw_manifest')}
     data['pools']={k:{**v,'series':v['series'][-100:]} for k,v in a['pools'].items()}
     data['families']={k:{z:y for z,y in v.items() if z!='series'} for k,v in a['families'].items()}
     data['exchange']=copy.deepcopy(a['exchange'])
@@ -94,7 +94,25 @@ FOCUS_BLOCK=r'''<section id="focus" class="focus-hero" aria-labelledby="productT
 <div id="bookChart" class="dashboard-chart" role="slider" aria-label="模拟账本，左右键切换交易日" aria-valuemin="1" tabindex="0"></div>
 <div class="trend-reader"><button id="bookPrev" aria-label="前一交易日">‹</button><output id="bookDay"></output><button id="bookNext" aria-label="后一交易日">›</button></div>
 <details><summary>模拟账本怎么算</summary><p class="note">从 7 月 15 日收盘起，按所选门槛逐日重算。指数留存增加时按当日入选 ETF 正增量分配，减少时按已有持仓比例减记，使用各自当天成交均价和移动平均成本。收盘市值按收盘价计。浮盈亏是市值减剩余成本，累计盈亏另含已实现损益。未计分红、税费及滑点。早期份额有反推值，含脉冲试算自 11 月 4 日起，之前沿用日线。仅为情景模拟，无法识别账户真实成本。</p></details>
-</section><div class="focus-grid overview-grid">
+</section>
+<section id="responseCard" class="focus-card" aria-labelledby="responseTitle">
+<div class="focus-card-head"><h2 id="responseTitle">承接效率与市场接力</h2><span class="note" id="responseScope"></span></div>
+<div class="response-grid" id="responseStats"></div>
+<p class="note" id="responseNote"></p>
+<div class="pos-switch" role="group" aria-label="对照指标"><button id="resBp">每百亿涨跌</button><button id="resRet">五日涨跌</button><button id="resNet">五日申赎</button><button id="resRest">剔除最强日</button></div>
+<div class="pos-tools"><div role="group" aria-label="每百亿涨跌的申赎范围"><button id="resWindow">放量窗口</button><button id="resFull">全部通道</button></div><div role="group" aria-label="9·24 对照范围"><button id="resEvent">9·24 前后</button><button id="resSame">建仓同期</button></div></div>
+<div class="pos-legend" id="responseLegend"></div>
+<div id="responseChart" class="dashboard-chart" role="slider" tabindex="0" aria-valuemin="1" aria-label="承接效率走势对照，左右键逐日查看"></div>
+<div class="trend-reader"><button id="resPrev" aria-label="前一交易日">‹</button><output id="resDay"></output><button id="resNext" aria-label="后一交易日">›</button></div>
+<div id="resMarkers" class="pos-tools"><small>上轮关键日</small><div><button id="resA">9·24 转强</button><button id="resB">10·22 短期</button><button id="resC">11·11 持续</button></div></div>
+<p class="note" id="resInfo"></p>
+<details><summary>怎样判断市场自主上涨</summary>
+<p class="note">每百亿涨跌 = 沪深 300 五日涨跌幅 ÷ 五日正流入金额（百亿元）。先合计当日入选 ETF 净申赎，再加总正值日。低于 100 亿时断线。交易所份额差乘当日均价，历史 12 只逐步扩充至 15 只，不叠加分时脉冲。门槛跟随上方持仓选择，范围按钮只改变每百亿曲线。</p>
+<p class="note">承压指五日放量正流入 ≥ 100 亿且沪深 300 未涨。过去 20 日内承压，当前五日沪深 300 涨 ≥ 2%，沪深 300、创业板、科创 50、中证 500、中证 1000 至少四个上涨时，每百亿涨 ≥ 1% 记为响应转强，全部通道五日净流入 ≤ 0 记为短期接力。</p>
+<p class="note">连续三日满足二十日沪深 300 涨 ≥ 3%、至少四个指数上涨、全部通道二十日净流入 ≤ 0，记为持续接力。三项独立判断。剔除最强日取其余四日复合涨幅。上轮关键日按 1.8 倍标注。上轮改用按业务日核对的交易所份额，9 月 24 日每百亿涨幅修正为 1.92%。此处信号不改写上方持仓。信号只描述同期现象，无法确认买方身份或预测收益。</p>
+</details>
+</section>
+<div class="focus-grid overview-grid">
 <section id="inventory" class="focus-card" aria-labelledby="inventoryTitle">
 <div class="focus-card-head"><h2 id="inventoryTitle">核心 15 只 ETF 存量</h2><span class="note">恒价折算 · 份</span></div>
 <div class="inventory-dual" id="inventoryDual" aria-label="标准刻度与正式修正刻度"></div>
@@ -627,6 +645,16 @@ header.product-header{gap:12px}
 .pos-legend span:before{content:"";display:inline-block;width:14px;height:3px;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:5px}
 .pos-legend span+span:before{background:var(--amber)}
 .pos-legend small{margin-left:auto}
+#responseCard{margin:0 0 16px}
+.response-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.response-grid div{background:var(--inset);border-radius:9px;padding:10px 12px;display:grid;gap:3px}
+.response-grid b{font-size:clamp(16px,2vw,20px);font-variant-numeric:tabular-nums}
+.response-grid small{color:var(--muted);font-size:12px}
+#resDay{white-space:pre-line;line-height:1.65}
+#responseCard .pos-tools>div{display:flex;flex-wrap:wrap}
+#resMarkers[hidden]{display:none}
+#responseChart .pulse-path{stroke:var(--amber);fill:none;stroke-dasharray:6 3;stroke-width:2}
+@media(max-width:740px){.response-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.response-grid div{padding:9px}.response-grid small{font-size:11px}#responseCard .pos-tools button{padding:4px 6px;font-size:12px}#resDay{font-size:12px}}
 #bookCard{margin-bottom:16px}#bookKpi b{font-size:17px}#bookChart .pulse-path,#posChart .pulse-path{stroke:var(--amber);stroke-width:2.1;stroke-dasharray:8 3;fill:none}
 #posWarning:empty{display:none}
 .pos-legend span:nth-child(3):before{background:var(--muted)}
@@ -1075,6 +1103,7 @@ function renderPulse(t){
  }).join('');
  const open=el.querySelector?.('details')?.open;
  el.innerHTML=`<div class="pulse-head"><b>含 5 分钟脉冲试算</b><strong class="mono">${ip(t.augmented_units)} 份</strong></div>
+ ${Object.entries(p.excluded_by_bound?.[D.end]||{}).map(([code,v])=>`<p class="note">${esc(code)} 分时金额未对齐，已核对 48 段成交量。单段至多 ${ip(v)} 亿，低于脉冲门槛，未计入金额基线。</p>`).join('')}
  <div class="pulse-head"><span>${D.end.slice(5)} · ${Object.keys(hits).length} 只达标</span><span>较 ${chosenTier} 倍留存 ${num(t.augmented_units-t.retained_units,2)} 份</span></div>
  <p class="note">${pulseNames(hits)}。成交无方向，买卖主体未知。</p>
  <details ${open?'open':''}><summary>${p.rule.start.slice(5)} 起 · 日线窗口外 ${count} 个 ETF 日</summary>
@@ -1148,9 +1177,68 @@ function drawBook(){
    $('bookDay').textContent=text;return text;
  });
 }
+let resMetric='resBp',resFull=false,resSame=false;
+function drawResponse(){
+ const z=D.response,el=$('responseChart');
+ if(!z?.complete||z.date!==D.end){$('responseNote').textContent='等待同日份额与指数复核';return;}
+ const now=z.latest,tier=now.tiers[chosenTier];
+ const pct=n=>Number.isFinite(n)?num(n,2)+'%':'—';
+ const efficiency=bp=>Number.isFinite(bp)?pct(bp/100):'样本不足';
+ const grade=(r,t)=>[t.fast?'响应转强':'',t.drain?'短期接力':'',r.sustain?'持续接力':''].filter(Boolean).join(' · ')||(t.stress?'承压':'未触发');
+ $('responseScope').textContent=z.date+' · '+chosenTier+' 倍';
+ $('responseStats').innerHTML=[
+  ['放量每百亿',efficiency(tier.bp),'正流入 '+ip(tier.positive)+' 亿'],
+  ['五日沪深 300',pct(now.ret5),'剔除最强日 '+pct(now.exbest)],
+  ['五日净申赎',num(now.net5)+' 亿','全通道 · '+now.breadth+'/5 指数上涨'],
+  ['市场接力',now.sustain?'持续接力':tier.drain?'短期接力':'未确认','二十日达标 '+Math.min(3,now.streak)+'/3 天']
+ ].map(([name,val,note])=>`<div><small>${name}</small><b>${val}</b><small>${note}</small></div>`).join('');
+ $('responseNote').textContent=(tier.bp===null?'放量正流入不足 100 亿，暂停计算。':tier.fast?'放量响应转强。':tier.stress?'放量承压。':'放量响应未转强。')+
+    '全部通道每百亿 '+efficiency(now.all_bp)+'。近 20 日净申赎 '+num(now.net20)+' 亿，沪深 300 '+pct(now.ret20)+'，'+now.breadth20+'/5 指数上涨。';
+ const options={resBp:['每百亿涨跌','%',r=>(resFull?r.all_bp:r.tiers[chosenTier].bp)===null?null:(resFull?r.all_bp:r.tiers[chosenTier].bp)/100],
+  resRet:['五日涨跌','%',r=>r.ret5],resNet:['全通道五日申赎','亿',r=>r.net5],resRest:['剔除最强日','%',r=>r.exbest]};
+ function button(id,on,fn){const b=$(id);b.setAttribute('aria-pressed',String(on));b.onclick=()=>{fn();drawResponse()};}
+ for(const k of Object.keys(options))button(k,k===resMetric,()=>{resMetric=k});
+ for(const [id,v] of [['resWindow',false],['resFull',true]])button(id,resMetric==='resBp'&&resFull===v,()=>{resFull=v;resMetric='resBp'});
+ for(const [id,v] of [['resEvent',false],['resSame',true]])button(id,resSame===v,()=>{resSame=v;el.selectedDate=null});
+ const n=Math.min(z.current.length,resSame?z.prior.length:61),stop=z.prior.findIndex(r=>r.date==='2024-11-11')+1;
+ const old=resSame?z.prior.slice(0,n):z.prior.slice(stop-n,stop);
+ const cur=resSame?z.current.slice(0,n):z.current.slice(-n);
+ const [label,unit,get]=options[resMetric],dates=cur.map(r=>r.date),format=n=>n===null?'—':num(n,unit==='亿'?1:2)+unit;
+ $('resMarkers').hidden=resSame;
+ const period=a=>a[0].date+' 至 '+a.at(-1).date;
+ $('responseLegend').innerHTML=`<span>本轮 ${period(cur)}</span><span>上轮 ${period(old)}</span><small>${label} · ${unit}</small>`;
+ const values=[0,...cur.map(get),...old.map(get)].filter(Number.isFinite);
+ const low=Math.min(...values),high=Math.max(...values),size=Math.max(.01,(high-low)/5),base=10**Math.floor(Math.log10(size));
+ const step=base*([1,2,2.5,5,10].find(v=>v*base>=size)||10);
+ const frame=chartFrame(el,dates,Math.floor(low/step)*step,Math.ceil(high/step)*step||(!low?step:0),step);
+ const {x,y,top,bottom}=frame;
+ function path(rows,style){
+  let line='',dots='',pen=false;
+  rows.forEach((r,i)=>{const v=get(r);if(!Number.isFinite(v)){pen=false;return;}
+   line+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true;
+   if(!Number.isFinite(get(rows[i-1]||r))||!Number.isFinite(get(rows[i+1]||r))||i===0||i===n-1)
+    dots+=`<circle cx="${x(i)}" cy="${y(v)}" r="1.9" fill="var(--${style==='pulse-path'?'amber':'accent'})"/>`;
+  });
+  return `<path class="${style}" d="${line}"/>`+dots;
+ }
+ let paths=path(old,'pulse-path')+path(cur,'trend-line');
+ for(const [id,date] of [['resA','2024-09-24'],['resB','2024-10-22'],['resC','2024-11-11']]){
+  const j=old.findIndex(r=>r.date===date);
+  $(id).disabled=j<0;$(id).onclick=()=>{el.selectedDate=dates[j];drawResponse()};
+  if(!resSame&&j>=0)paths+=`<line x1="${x(j)}" x2="${x(j)}" y1="${top}" y2="${bottom}" stroke="var(--amber)" stroke-dasharray="2 5" opacity=".55"/>`;
+ }
+ dayPicker(el,dates,$('resPrev'),$('resNext'),p=>(p-x(0))/(x(1)-x(0)),i=>{
+  const dot=(r,col)=>Number.isFinite(get(r))?`<circle cx="${x(i)}" cy="${y(get(r))}" r="4" fill="var(--${col})"/>`:'';
+  frame.draw(label,paths+`<line x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${bottom}" class="trend-reference"/>`+dot(old[i],'amber')+dot(cur[i],'accent'));
+  const read=r=>r.date+'　'+format(get(r))+' · '+grade(r,r.tiers[chosenTier]);
+  const text='本轮 '+read(cur[i])+'\n上轮 '+read(old[i]);
+  $('resDay').textContent=text;return text;
+ });
+ $('resInfo').textContent=(resSame?'从两轮建仓首日起按交易日序号对齐。':'本轮最近 '+n+' 日对照上轮截至 11 月 11 日的等长区间，竖线标出上轮关键日。')+'横轴显示本轮日期，同列不代表同一市场阶段。'+(resMetric==='resBp'?'断线表示正流入不足 100 亿。':'');
+}
 function drawPosition(){
  if(!posOK)return;
- drawBook();
+ drawBook();drawResponse();
  const el=$('posChart');
  const rows=pulseChart?P.series.filter(r=>Number.isFinite(r.augmented_units)):compareTiers?P.series.filter(r=>Number.isFinite(r.retained_units)):P.series;
  const dates=rows.map(r=>r.date);
@@ -1417,6 +1505,10 @@ window.StageCards=(function(){
       $('pulseLive').hidden=true;
       const banner=$('positionPreview');
       if(banner){banner.hidden=false;banner.textContent=`${x.business_date} 盘后试算　${trial}，待次晨复核。下方沿用正式数据。`;}
+      if(ready&&x.response?.complete&&x.response.date===x.business_date&&x.response.version===D.response?.version&&x.response.latest?.date===x.business_date){
+        const r=x.response.latest,t=r.tiers['1.8'];
+        rows.push(['承接效率 · 盘后试算',(t.bp===null?'放量正流入不足 100 亿':'每百亿 '+num(t.bp/100,2)+'%')+' · '+(r.sustain?'持续接力':t.drain?'短期接力':t.fast?'响应转强':'接力未确认')]);
+      }
       const valuation=position.valuation;
       if(ready&&valuation?.date===x.business_date)rows.push(['日线模拟 · 1.8 倍',`剩余成本 ${ip(valuation.daily.cost)} 亿 · 浮盈亏 ${num(valuation.daily.floating,2)} 亿 · 累计盈亏 ${num(valuation.daily.pnl,2)} 亿`]);
       const pulse=position.pulse5;

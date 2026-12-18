@@ -15,7 +15,7 @@ REPO=Path(os.environ.get('GJD_SITE_REPO',ROOT.parents[1] if (ROOT.parents[1]/'.g
 DEST=REPO/'tools/national-team-etf'
 SOURCE=REPO/'apps/national-team-etf'
 MODULES=['cfg.py','v2_common.py','v2_sources.py','v2_engine.py','v2_exchange.py','v2_tracking.py','v2_inventory.py','v2_position.py',
-    'v2_intraday_baseline.py','v2_pulse5.py',
+    'v2_intraday_baseline.py','v2_pulse5.py','v2_response.py',
     'v2_stages.py','v2_release.py','v2_report.py','collect_data.py','pipeline.py','validate_v2.py','publish.py',
     'update.py','serve_preview.py','compat_v2.py','monitor.py','intraday.py',
     'postclose.py','morning_review.py','weekly_report.py','scheduler.py']
@@ -52,9 +52,11 @@ def stage():
         raise RuntimeError('存量基准已修改，请重新构建并验收')
     if digest(read_json(ROOT/'config/position.json'))!=digest(read_json(path/'configuration.json').get('position')):
         raise RuntimeError('历史持有人口径已修改，请重新构建并验收')
-    from v2_pulse5 import HISTORY, ARCHIVE
+    from v2_pulse5 import HISTORY, load_batch
+    if digest(read_json(ROOT/'config/response-history.json'))!=digest(read_json(path/'configuration.json').get('response_history')):
+        raise ValueError('承接效率历史在构建后变动')
     pulse=a['position']['pulse5']
-    if digest(read_json(ARCHIVE/(a['raw_run']+'.json.gz'),{}))!=pulse['source_hash']:
+    if digest(load_batch(a['raw_run']))!=pulse['source_hash']:
         raise RuntimeError('五分钟输入摘要不符')
     files=[]
     for src,dst in [('report.html','index.html'),('cycle.html','cycle.html'),('segments.html','segments.html')]:
@@ -70,7 +72,7 @@ def stage():
     public=dict(version=a['version'],build_id=a['build_id'],business_date=a['end'],built_at=a['built_at'],
         data_stage=a['exchange']['stage'],core_members=a['pools']['core15']['members'],
         latest=a['exchange']['latest'],w5=a['exchange']['w5'],unit='亿元；份额为原生份额',
-        valuation=a['exchange']['valuation'],identity='当日买卖主体未确认',inventory=inventory,position=a['position'],
+        valuation=a['exchange']['valuation'],identity='当日买卖主体未确认',inventory=inventory,position=a['position'],response=a['response'],
         source_urls={c:x['url'] for c,x in a['exchange']['instruments'].items()})
     write_json(DEST/'data/latest.json',public);files.append('tools/national-team-etf/data/latest.json')
     # 盘中采集器快照：低频随正式发布同步。实时行情由页面 JSONP 直连供应商，
@@ -136,6 +138,7 @@ def stage():
     files.append(copy(ROOT/'tests/site_release.test.cjs',REPO/'tests/nationalTeamEtf.test.cjs'))
     receipt=dict(build_id=a['build_id'],business_date=a['end'],version=a['version'],checked_at=now(),
         pulse5_date=a['end'] if a['position']['pulse5']['complete'] else None,
+        response_date=a['response']['date'],response_version=a['response']['version'],
         position_date=a['position']['date'],position_version=a['position']['version'],
         official_net_yi=a['exchange']['latest']['net_estimate'],official_net5_yi=a['exchange']['w5']['net_estimate'],
         checks=len(acceptance['checks']),hash_format='sha256; UTF-8 text CRLF normalized to LF; gzip raw bytes',

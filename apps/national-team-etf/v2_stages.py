@@ -208,6 +208,8 @@ def build(a, series, at=None):
             note=inventory_note,
         ),
         position=provisional_position(a, official_complete),
+        response={k:v for k,v in (a.get('response') or {}).items()
+                  if k in ('date','version','complete','reason','latest')} if official_complete else None,
         flattened=dict(count=len(flat), members=flat,
                        near_count=len(near),
                        ratio_median=None if median is None else round(median, 6),

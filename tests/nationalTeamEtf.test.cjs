@@ -512,6 +512,16 @@ for(const width of [320,390,1440])test('position modes and disclosure dates at '
   const star=t.groups.retained.find(g=>g.name==='科创50');
   if(star.ratio!==null)assert.ok(nodes.posBreakdown.innerHTML.includes((star.ratio*100).toFixed(2)+'%'));
   assert.match(nodes.bookChart.innerHTML,/<svg/);
+  assert.ok(nodes.responseScope.textContent.includes(key+' 倍'));
+  for(const metric of ['resRet','resNet','resRest','resFull','resSame','resEvent','resWindow','resBp']){
+    nodes[metric].onclick();
+    assert.match(nodes.responseChart.innerHTML,/<svg/);
+    assert.doesNotMatch(nodes.responseChart.innerHTML,/NaN|Infinity|undefined/);
+  }
+  nodes.resA.onclick();
+  assert.match(nodes.resDay.textContent,/2024-09-24/);
+  nodes.resC.onclick();
+  assert.match(nodes.resDay.textContent,/2024-11-11/);
   assert.ok(nodes.bookKpi.innerHTML.includes(t.ledger.at(-1).daily.cost.toFixed(2))||nodes.bookKpi.innerHTML.includes(t.ledger.at(-1).daily.cost.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})));
   nodes.bookPnl.onclick();
   assert.match(nodes.bookDay.textContent,/累计盈亏/);

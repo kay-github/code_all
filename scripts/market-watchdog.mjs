@@ -93,6 +93,7 @@ function topRadarDate(data) {
 const etfModel = { version: '1.3', multiple: 1.8, comparisons: [1.5, 2.0] };
 function verifiedEtfDate(data) {
   return data?.business_date && data.position_date === data.business_date &&
+    data.response_version === '1.0' && data.response_date === data.business_date &&
     data.pulse5_date === data.business_date && data.position_version === etfModel.version ? data.business_date : null;
 }
 function etfStageDate(data, intraday = false) {
@@ -107,7 +108,9 @@ function etfStageDate(data, intraday = false) {
       row.rule?.multiple === k && Number.isFinite(row.retained_units) && Number.isFinite(row.augmented_units) && row.groups?.retained?.length;
   if (intraday && (data.freshness !== 'fresh' || data.out_of_session ||
       p?.position_version !== etfModel.version || !p.complete || p.date !== day)) return null;
-  if (!intraday && !data.official?.complete) return null;
+  if (!intraday && (!data.official?.complete || data.response?.version!=='1.0' || !data.response.complete ||
+      data.response.date!==day || data.response.latest?.date!==day ||
+      !['1.8','1.5','2.0'].every(k=>data.response.latest.tiers?.[k]))) return null;
   if (!intraday && ![p,p.comparisons?.['1.5'],p.comparisons?.['2.0']].every(row=>{
     const entry = row?.valuation ?? row?.ledger?.at(-1);
     return entry?.date === day && Number.isFinite(entry.daily?.pnl) && Number.isFinite(entry.augmented?.pnl);

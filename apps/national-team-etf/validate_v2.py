@@ -121,6 +121,13 @@ def validate():
             rows=list(csv.DictReader(f))
         check('主档和对照放量门槛',pos['rule']['multiple']==1.8 and
               set(pos['comparisons'])=={'1.5','2.0'},pos['rule'])
+        from v2_response import VERSION as response_version, TIERS
+        z=a['response']
+        check('承接效率同日同档',z['version']==response_version and z['complete']
+              and z['date']==a['end']==z['latest']['date'] and z['current'][-1]==z['latest']
+              and [r['date'] for r in z['current']]==[r['date'] for r in rows]
+              and all(set(r['tiers'])==set(TIERS) for r in z['current']+z['prior']),z['date'])
+        check('五日全通道与交易所一致',abs(z['latest']['net5']-a['exchange']['w5']['net_estimate'])<.001,z['latest']['net5'])
         p5=pos['pulse5']
         check('分时覆盖与交易日一致',p5['date']==a['end'] and
               set(p5['days']).isdisjoint(p5['gaps']) and

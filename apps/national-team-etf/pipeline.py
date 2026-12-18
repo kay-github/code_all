@@ -242,7 +242,8 @@ def build(manifest_path=None):
     from v2_inventory import summarize as summarize_inventory
     inventory=summarize_inventory(series,calendar,end,actions,inventory_config,CORE)
     position_config=read_json(CONFIG/'position.json')
-    config_hash=digest([registry,rules,actions,evidence,official,inventory_config,position_config])
+    history=read_json(CONFIG/'response-history.json')
+    config_hash=digest([registry,rules,actions,evidence,official,inventory_config,position_config,history])
     from v2_exchange import summarize as summarize_exchange
     exchange=summarize_exchange(raw['exchange'],series,calendar,end,actions,instrument,raw['exchange_history'])
     from v2_tracking import attach as attach_official_tracking
@@ -250,10 +251,12 @@ def build(manifest_path=None):
     from v2_inventory import official_correction as summarize_official_correction
     inventory['official_correction']=summarize_official_correction(inventory,exchange,inventory_config,actions)
     from v2_position import summarize as summarize_position
-    from v2_pulse5 import ARCHIVE,scan
-    batch=read_json(ARCHIVE/(manifest['run_id']+'.json.gz'),{})
+    from v2_pulse5 import load_batch,scan
+    batch=load_batch(manifest['run_id'])
     pulses=scan(batch,series,calendar,end,position_config['pulse5'])
     position=summarize_position(series,calendar,end,actions,inventory_config,exchange,position_config,pulses)
+    from v2_response import build as price_response
+    response=price_response(history,position,exchange,index_series,calendar,end)
     code_hash=digest({p.name:__import__('hashlib').sha256(p.read_bytes()).hexdigest() for p in code_files()})
     build_id=now().replace(':','').replace('-','').replace('+','_')+'_'+digest([manifest,config_hash,code_hash])[:10]
     folder=DATA/'builds'/build_id
@@ -264,7 +267,7 @@ def build(manifest_path=None):
     analysis=dict(version=VERSION,rule_version=rules['version'],build_id=build_id,end=end,requested_end=manifest['end'],
         built_at=now(),raw_run=manifest['run_id'],method=ledger['method'],rules=rules,
         raw_manifest=str(manifest_path),
-        calendar=calendar,pools=pools,families=families,instruments=instruments,exchange=exchange,inventory=inventory,position=position,
+        calendar=calendar,pools=pools,families=families,instruments=instruments,exchange=exchange,inventory=inventory,position=position,response=response,
         discovery=dict(catalogue_complete=manifest['catalogue_complete'],catalogue_count=manifest['catalogue_count'],
             scanned=len(discovery_queue),requested=len(raw['discovery']),valid_current=sum(r['current'] for r in discovery_queue),
             queue=discovery_queue,scope='境内股票ETF候选，按当前目录识别；非历史时点全市场',
@@ -279,7 +282,7 @@ def build(manifest_path=None):
             '份额变化不能识别全部二级市场交易；身份未知不意味着没有行动',
             '净申赎金额为证券敞口估算；不输出国家队实际成本或已实现收益'])
     write_json(folder/'ledger.json.gz',ledger);write_json(folder/'analysis.json.gz',analysis)
-    configuration=dict(registry=registry,rules=rules,actions=actions,evidence=evidence,official_shares=dict(items=official),inventory=inventory_config,position=position_config)
+    configuration=dict(registry=registry,rules=rules,actions=actions,evidence=evidence,official_shares=dict(items=official),inventory=inventory_config,position=position_config,response_history=history)
     write_json(folder/'configuration.json',configuration)
     write_json(folder/'raw_manifest.json',manifest)
     write_json(folder/'manifest.json',dict(version=VERSION,build_id=build_id,raw_run=manifest['run_id'],

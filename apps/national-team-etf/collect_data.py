@@ -54,8 +54,10 @@ def collect(end, discover=True, workers=6):
     exchange=collect_exchange(CORE,end,folder/'exchange')
     from v2_exchange import archive_history
     exchange_history=archive_history(parent,{c:read_json(folder/ref['file']) for c,ref in exchange.items()},end,folder)
-    from v2_pulse5 import archive, fetch, HISTORY
-    archive(run_id,fetch(end),read_json(HISTORY,{}))
+    from v2_pulse5 import archive, fetch, HISTORY, archive_volumes
+    bars=fetch(end)
+    archive(run_id,bars,read_json(HISTORY,{}))
+    archive_volumes(run_id,end,bars,history)
     manifest=dict(version=VERSION,run_id=run_id,end=end,requested_end=requested_end,created_at=now(),
         registry_hash=digest(registry),indices={s:dict(file=f'indices/{s}.json',hash=digest(v)) for s,v in indices.items()},
         history={s:dict(file=f'history/{s}.json',hash=digest(v)) for s,v in history.items()},

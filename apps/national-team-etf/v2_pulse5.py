@@ -44,6 +44,51 @@ def archive(run_id, bars, prior):
     write_json(path,dict(bars=bars,prior=prior,source='Sina scale=5'))
 
 
+def archive_volumes(run_id, day, bars, history):
+    """Independent check only for complete Sina days that fail amount reconciliation."""
+    import json
+    from v2_sources import get, rows_of, symbol
+    path=ARCHIVE/(run_id+'.volume.json.gz')
+    if path.exists():
+        raise ValueError('分时成交量复核批次不可覆盖')
+    checks={}
+    for c,row in bars.get(day,{}).items():
+        sym=symbol(c)
+        price=next((r for r in rows_of(history.get(sym,{}),sym) if r[0]==day),None)
+        if not price or len(row)!=48 or valid(row,float(price[8])/10000):
+            continue
+        url='https://ifzq.gtimg.cn/appstock/app/kline/mkline?param='+sym+',m5,,240'
+        try:
+            data=json.loads(get(url,timeout=6))['data'][sym]['m5']
+            checks[c]=dict(url=url,slots=[[r[0],float(r[5])] for r in data if r[0][:8]==day.replace('-','')])
+        except (ValueError,TypeError,KeyError,IndexError,OSError):
+            print('独立分时量复核不可用',c,flush=True)
+    if checks:
+        write_json(path,{day:checks})
+
+
+def load_batch(run_id):
+    batch=read_json(ARCHIVE/(run_id+'.json.gz'),{})
+    check=read_json(ARCHIVE/(run_id+'.volume.json.gz'))
+    if check:
+        batch['volumes']=check
+    return batch
+
+
+def no_hit_bound(slots, daily, day, minimum):
+    # A five-minute amount cannot exceed its volume (hands) times the day's high.
+    if [t for t,_ in slots]!=[day.replace('-','')+t.replace(':','') for t in SLOTS]:
+        return None
+    units=[v for _,v in slots]
+    if not all(math.isfinite(v) and v>=0 for v in units):
+        return None
+    high=daily.get('high')
+    if not high or high<=0 or not daily.get('vol_hand') or abs(sum(units)-daily['vol_hand'])>1:
+        return None
+    ceiling=(max(units)+1)*100*high/1e8
+    return ceiling if ceiling<minimum else None
+
+
 def valid(row, amount):
     if (not row or len(row)!=48 or not amount or amount<=0 or
             not all(isinstance(x,(float,int)) and math.isfinite(x) and x>=0 for x in row)):
@@ -64,11 +109,11 @@ def baseline(series, dates, rule):
     return result
 
 
-def detect(rows, base, rule, slots=SLOTS):
-    if not slots or not base or set(rows)!=CORE or set(base)!=CORE:
+def detect(rows, base, rule, slots=SLOTS, excluded=frozenset()):
+    if not slots or not base or set(rows)!=CORE-set(excluded) or set(base)!=CORE:
         return None
     hits={}
-    for c in sorted(CORE):
+    for c in sorted(rows):
         if len(rows[c])!=len(slots) or len(base[c])!=48:
             return None
         events=[]
@@ -91,17 +136,31 @@ def scan(batch, series, calendar, end, rule):
     amounts={c:{r['date']:r.get('amount') for r in series[c]} for c in CORE}
     checked={d:{c:v for c,v in rows.items() if c in CORE and valid(v,amounts[c].get(d))}
              for d,rows in batch.get('bars',{}).items() if d<=end}
+    excluded={}
     for d in expected:
         if d in days or d not in checked:
             continue
         i=dates.index(d)
         base=baseline(checked,dates[max(0,i-rule['days']):i],rule)
-        hits=detect(checked[d],base,rule)
+        # Never use bounds in the amount baseline, or as a synthetic hit.
+        limits={}
+        for c in CORE-set(checked[d]):
+            raw=batch['bars'][d].get(c,[])
+            slots=batch.get('volumes',{}).get(d,{}).get(c,{}).get('slots',[])
+            if len(raw)!=48 or not slots:
+                continue
+            daily=next((r for r in series[c] if r['date']==d),{})
+            bound=no_hit_bound(slots,daily,d,rule['excess_yi'])
+            if bound is not None:
+                limits[c]=round(bound,5)
+        hits=detect(checked[d],base,rule,excluded=limits)
+        if hits is not None and limits:
+            excluded[d]=limits
         if hits is not None:
             days[d]=hits
     gaps=[d for d in expected if d not in days]
     return dict(date=end,rule=rule,days=days,gaps=gaps,complete=bool(expected and not gaps),
-                coverage=len(checked.get(end,{})),source_hash=digest(batch),identity='I0',
+                coverage=len(checked.get(end,{})),excluded_by_bound=excluded,source_hash=digest(batch),identity='I0',
                 baseline=baseline(checked,dates[-rule['days']:],rule))
 
 
