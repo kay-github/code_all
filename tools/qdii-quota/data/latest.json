@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T01:56:40+08:00",
+  "generated_at": "2026-12-18T13:12:24+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 3,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-18T01:56:40+08:00",
+  "announcements_updated_at": "2026-12-18T13:12:24+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -69,9 +69,9 @@
   "states": {
    "open": 2,
    "limited": 26,
-   "suspended": 43,
+   "suspended": 46,
    "closed": 1,
-   "unknown": 4
+   "unknown": 1
   },
   "on_sale_states": {
    "open": 0,
@@ -150,7 +150,7 @@
    "group": "核心宽基",
    "classes": 51,
    "families": 17,
-   "suspended": 26,
+   "suspended": 27,
    "open": 1
   },
   {
@@ -160,7 +160,7 @@
    "group": "核心宽基",
    "classes": 16,
    "families": 6,
-   "suspended": 13,
+   "suspended": 14,
    "open": 1
   },
   {
@@ -170,7 +170,7 @@
    "group": "科技主题",
    "classes": 4,
    "families": 1,
-   "suspended": 3,
+   "suspended": 4,
    "open": 0
   },
   {
@@ -344,7 +344,7 @@
    "total_classes": 4,
    "class_count_open": 0,
    "class_count_limited": 0,
-   "class_count_suspended": 3,
+   "class_count_suspended": 4,
    "changed_today": false,
    "last_change": null,
    "changes_30d": 0,
@@ -442,11 +442,11 @@
      "code": "031837",
      "name": "博时标普500ETF联接T(人民币)",
      "share": "T",
-     "state": "unknown",
+     "state": "suspended",
      "limit": null,
-     "redeem": "",
+     "redeem": "开放赎回",
      "on_sale": false,
-     "raw": "",
+     "raw": "暂停申购 开放赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/031837.html"
@@ -1571,7 +1571,7 @@
    "total_classes": 4,
    "class_count_open": 0,
    "class_count_limited": 0,
-   "class_count_suspended": 3,
+   "class_count_suspended": 4,
    "changed_today": false,
    "last_change": null,
    "changes_30d": 0,
@@ -1669,11 +1669,11 @@
      "code": "030171",
      "name": "博时纳斯达克100ETF发起式联接(QDII)T人民币",
      "share": "T",
-     "state": "unknown",
+     "state": "suspended",
      "limit": null,
-     "redeem": "",
+     "redeem": "开放赎回",
      "on_sale": false,
-     "raw": "",
+     "raw": "暂停申购 开放赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030171.html"
@@ -2080,7 +2080,7 @@
    "total_classes": 4,
    "class_count_open": 0,
    "class_count_limited": 0,
-   "class_count_suspended": 3,
+   "class_count_suspended": 4,
    "changed_today": false,
    "last_change": null,
    "changes_30d": 0,
@@ -2172,11 +2172,11 @@
      "code": "030815",
      "name": "景顺长城纳斯达克科技ETF联接(QDII)T人民币",
      "share": "T",
-     "state": "unknown",
+     "state": "suspended",
      "limit": null,
-     "redeem": "",
+     "redeem": "开放赎回",
      "on_sale": false,
-     "raw": "",
+     "raw": "暂停申购 开放赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030815.html"
@@ -3484,6 +3484,84 @@
   }
  ],
  "events": [
+  {
+   "id": "2026-12-18-031837-unknown:None-suspended:None",
+   "date": "2026-12-18",
+   "code": "031837",
+   "name": "博时标普500ETF联接T(人民币)",
+   "family_id": "boshi-sp500",
+   "family": "博时标普500ETF联接",
+   "share": "T",
+   "company": "博时基金",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
+  {
+   "id": "2026-12-18-030815-unknown:None-suspended:None",
+   "date": "2026-12-18",
+   "code": "030815",
+   "name": "景顺长城纳斯达克科技ETF联接(QDII)T人民币",
+   "family_id": "jingshun-ndxtech",
+   "family": "景顺长城纳斯达克科技ETF联接(QDII)",
+   "share": "T",
+   "company": "景顺长城基金",
+   "index_id": "ndx_tech",
+   "index": "纳斯达克科技",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
+  {
+   "id": "2026-12-18-030171-unknown:None-suspended:None",
+   "date": "2026-12-18",
+   "code": "030171",
+   "name": "博时纳斯达克100ETF发起式联接(QDII)T人民币",
+   "family_id": "boshi-ndx100",
+   "family": "博时纳斯达克100ETF发起式联接(QDII)",
+   "share": "T",
+   "company": "博时基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
   {
    "id": "2026-12-17-019305-limited:10.0-suspended:None",
    "date": "2026-12-17",

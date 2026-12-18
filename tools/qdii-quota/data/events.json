@@ -1,7 +1,85 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T01:56:40+08:00",
+ "updated_at": "2026-12-18T13:12:24+08:00",
  "events": [
+  {
+   "id": "2026-12-18-031837-unknown:None-suspended:None",
+   "date": "2026-12-18",
+   "code": "031837",
+   "name": "博时标普500ETF联接T(人民币)",
+   "family_id": "boshi-sp500",
+   "family": "博时标普500ETF联接",
+   "share": "T",
+   "company": "博时基金",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
+  {
+   "id": "2026-12-18-030815-unknown:None-suspended:None",
+   "date": "2026-12-18",
+   "code": "030815",
+   "name": "景顺长城纳斯达克科技ETF联接(QDII)T人民币",
+   "family_id": "jingshun-ndxtech",
+   "family": "景顺长城纳斯达克科技ETF联接(QDII)",
+   "share": "T",
+   "company": "景顺长城基金",
+   "index_id": "ndx_tech",
+   "index": "纳斯达克科技",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
+  {
+   "id": "2026-12-18-030171-unknown:None-suspended:None",
+   "date": "2026-12-18",
+   "code": "030171",
+   "name": "博时纳斯达克100ETF发起式联接(QDII)T人民币",
+   "family_id": "boshi-ndx100",
+   "family": "博时纳斯达克100ETF发起式联接(QDII)",
+   "share": "T",
+   "company": "博时基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
   {
    "id": "2026-12-17-019305-limited:10.0-suspended:None",
    "date": "2026-12-17",
