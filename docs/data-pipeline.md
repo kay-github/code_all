@@ -45,6 +45,8 @@
 > 指数波浪跟踪 `/waves` 已于 2026-12-01 下线，不再计入时效分组；`wave-tracker-daily.yml` 与 `stock-wave-daily.yml` 已删除，源码和历史快照仅保留本地研究。
 >
 > 2026-12-18 起主动暂停自动更新（改为手动，页面标记「主动暂停」，用 `assets/data-status.js` 的 `data-status-paused` 标记）：趋势买卖点、周期镜像、产业温度计、光通信周期、光模块双龙。对应 workflow 只保留 `workflow_dispatch`，watchdog 巡检清单同步剔除；恢复时把对应 schedule/补跑分支加回即可。主升浪发现器不受影响，拆到 `main-wave-daily.yml` 继续自动更新（`update.py --main-wave-only` 先刷新沪深300基准再算快照）。
+>
+> 2026-12-18 部署存储治理：Hobby 的 Deployment Storage 10GB 上限被默认 30 天保留期放大。两个主力项目（code-all、myapp-note）的部署保留期已改为 1 天；`apps/notes/vercel.json` 增加 `ignoreCommand`，只有 `apps/notes` 有改动时笔记站才构建。行情数据提交只触发 code-all 部署（约 95MB/次），不再触发笔记站约 1.1GB/次的 Next.js 部署。
 
 ### 3.2 次日 08:30（5 个）
 
