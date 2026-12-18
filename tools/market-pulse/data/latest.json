@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-18T23:06:48+08:00",
+  "generated_at": "2026-12-18T23:12:54+08:00",
   "headline": "指数收红：ETF 在托底",
   "indices": [
     {
@@ -290,14 +290,14 @@
     },
     "em_sh": {
       "date": "2026-12-18",
-      "main_yi": 112.41,
-      "super_yi": 66.55,
-      "large_yi": 45.87,
-      "medium_yi": -29.05,
-      "small_yi": -83.37,
+      "main_yi": 112.94,
+      "super_yi": 66.28,
+      "large_yi": 46.66,
+      "medium_yi": -28.68,
+      "small_yi": -84.27,
       "stocks": 700,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-18T23:01:02",
+      "fetched_at": "2026-12-18T23:08:11",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3208,18 +3208,6 @@
       "tone": "neg"
     },
     {
-      "name": "特钢概念",
-      "chg": -0.29,
-      "net": -6.74,
-      "net5": 0.2,
-      "stocks": 43,
-      "leader": "甬金股份",
-      "prior4": 6.94,
-      "ratio": -97.12,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "金属铅",
       "chg": -0.29,
       "net": -12.73,
@@ -3228,6 +3216,18 @@
       "leader": "粤宏远A",
       "prior4": 3.63,
       "ratio": -350.69,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "特钢概念",
+      "chg": -0.29,
+      "net": -6.74,
+      "net5": 0.2,
+      "stocks": 43,
+      "leader": "甬金股份",
+      "prior4": 6.94,
+      "ratio": -97.12,
       "label": "转出",
       "tone": "neg"
     },
@@ -3496,18 +3496,6 @@
       "tone": "neg"
     },
     {
-      "name": "有机硅概念",
-      "chg": -0.42,
-      "net": -4.13,
-      "net5": -1.08,
-      "stocks": 58,
-      "leader": "飞鹿股份",
-      "prior4": 3.05,
-      "ratio": -135.41,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "福建自贸区",
       "chg": -0.42,
       "net": -9.43,
@@ -3517,6 +3505,18 @@
       "prior4": -1.02,
       "ratio": -924.51,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "有机硅概念",
+      "chg": -0.42,
+      "net": -4.13,
+      "net5": -1.08,
+      "stocks": 58,
+      "leader": "飞鹿股份",
+      "prior4": 3.05,
+      "ratio": -135.41,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4372,18 +4372,6 @@
       "tone": "neg"
     },
     {
-      "name": "足球概念",
-      "chg": -0.81,
-      "net": -2.5,
-      "net5": -3.23,
-      "stocks": 40,
-      "leader": "共创草坪",
-      "prior4": -0.73,
-      "ratio": -342.47,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "智能物流",
       "chg": -0.81,
       "net": -36.49,
@@ -4393,6 +4381,18 @@
       "prior4": 32.02,
       "ratio": -113.96,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "足球概念",
+      "chg": -0.81,
+      "net": -2.5,
+      "net5": -3.23,
+      "stocks": 40,
+      "leader": "共创草坪",
+      "prior4": -0.73,
+      "ratio": -342.47,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -4504,18 +4504,6 @@
       "tone": "neg"
     },
     {
-      "name": "土地流转",
-      "chg": -0.86,
-      "net": 0.48,
-      "net5": 1.97,
-      "stocks": 44,
-      "leader": "海南机场",
-      "prior4": 1.49,
-      "ratio": 32.21,
-      "label": "流入衰减",
-      "tone": "warn"
-    },
-    {
       "name": "军民融合",
       "chg": -0.86,
       "net": -32.71,
@@ -4538,6 +4526,18 @@
       "ratio": -181.67,
       "label": "转出",
       "tone": "neg"
+    },
+    {
+      "name": "土地流转",
+      "chg": -0.86,
+      "net": 0.48,
+      "net5": 1.97,
+      "stocks": 44,
+      "leader": "海南机场",
+      "prior4": 1.49,
+      "ratio": 32.21,
+      "label": "流入衰减",
+      "tone": "warn"
     },
     {
       "name": "军工信息化",
@@ -4588,18 +4588,6 @@
       "tone": "neg"
     },
     {
-      "name": "数据要素",
-      "chg": -0.9,
-      "net": -74.78,
-      "net5": -62.6,
-      "stocks": 403,
-      "leader": "思创智联",
-      "prior4": 12.18,
-      "ratio": -613.96,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "知识产权保护",
       "chg": -0.9,
       "net": -9.96,
@@ -4620,6 +4608,18 @@
       "leader": "龙洲股份",
       "prior4": 40.88,
       "ratio": -245.35,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "数据要素",
+      "chg": -0.9,
+      "net": -74.78,
+      "net5": -62.6,
+      "stocks": 403,
+      "leader": "思创智联",
+      "prior4": 12.18,
+      "ratio": -613.96,
       "label": "转出",
       "tone": "neg"
     },
@@ -5344,18 +5344,6 @@
       "tone": "neg"
     },
     {
-      "name": "卫星导航",
-      "chg": -1.17,
-      "net": -78.84,
-      "net5": -60.78,
-      "stocks": 283,
-      "leader": "龙洲股份",
-      "prior4": 18.06,
-      "ratio": -436.54,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "车联网(车路协同)",
       "chg": -1.17,
       "net": -69.86,
@@ -5364,6 +5352,18 @@
       "leader": "龙洲股份",
       "prior4": 5.02,
       "ratio": -1391.63,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "卫星导航",
+      "chg": -1.17,
+      "net": -78.84,
+      "net5": -60.78,
+      "stocks": 283,
+      "leader": "龙洲股份",
+      "prior4": 18.06,
+      "ratio": -436.54,
       "label": "转出",
       "tone": "neg"
     },
@@ -6028,18 +6028,6 @@
       "tone": "neg"
     },
     {
-      "name": "宁德时代概念",
-      "chg": -1.52,
-      "net": -95.14,
-      "net5": 10.66,
-      "stocks": 306,
-      "leader": "龙洲股份",
-      "prior4": 105.8,
-      "ratio": -89.92,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "华为盘古",
       "chg": -1.52,
       "net": -14.79,
@@ -6048,6 +6036,18 @@
       "leader": "云鼎科技",
       "prior4": 1.43,
       "ratio": -1034.27,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "宁德时代概念",
+      "chg": -1.52,
+      "net": -95.14,
+      "net5": 10.66,
+      "stocks": 306,
+      "leader": "龙洲股份",
+      "prior4": 105.8,
+      "ratio": -89.92,
       "label": "转出",
       "tone": "neg"
     },
@@ -8567,5 +8567,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-18 · 周五"
   },
-  "rendered_at": "2026-12-18T23:06:48+08:00"
+  "rendered_at": "2026-12-18T23:12:54+08:00"
 }
