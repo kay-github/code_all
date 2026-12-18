@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-18T17:06:43+08:00",
+  "generated_at": "2026-12-18T23:06:48+08:00",
   "headline": "指数收红：ETF 在托底",
   "indices": [
     {
@@ -290,14 +290,14 @@
     },
     "em_sh": {
       "date": "2026-12-18",
-      "main_yi": 113.91,
-      "super_yi": 66.3,
-      "large_yi": 47.61,
-      "medium_yi": -28.06,
-      "small_yi": -85.85,
-      "stocks": 900,
+      "main_yi": 112.41,
+      "super_yi": 66.55,
+      "large_yi": 45.87,
+      "medium_yi": -29.05,
+      "small_yi": -83.37,
+      "stocks": 700,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-18T17:00:30",
+      "fetched_at": "2026-12-18T23:01:02",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -2584,18 +2584,6 @@
       "tone": "neg"
     },
     {
-      "name": "广东自贸区",
-      "chg": 0.03,
-      "net": -3.67,
-      "net5": -3.46,
-      "stocks": 29,
-      "leader": "粤宏远A",
-      "prior4": 0.21,
-      "ratio": -1747.62,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "天津自贸区",
       "chg": 0.03,
       "net": 0.04,
@@ -2606,6 +2594,18 @@
       "ratio": 0.69,
       "label": "弱回补",
       "tone": "warn"
+    },
+    {
+      "name": "广东自贸区",
+      "chg": 0.03,
+      "net": -3.67,
+      "net5": -3.46,
+      "stocks": 29,
+      "leader": "粤宏远A",
+      "prior4": 0.21,
+      "ratio": -1747.62,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "细胞免疫治疗",
@@ -2632,18 +2632,6 @@
       "tone": "warn"
     },
     {
-      "name": "工业大麻",
-      "chg": 0.02,
-      "net": -0.31,
-      "net5": 1.26,
-      "stocks": 31,
-      "leader": "顺灏股份",
-      "prior4": 1.57,
-      "ratio": -19.75,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "污水处理",
       "chg": 0.02,
       "net": -13.43,
@@ -2652,6 +2640,18 @@
       "leader": "中创环保",
       "prior4": 8.82,
       "ratio": -152.27,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "工业大麻",
+      "chg": 0.02,
+      "net": -0.31,
+      "net5": 1.26,
+      "stocks": 31,
+      "leader": "顺灏股份",
+      "prior4": 1.57,
+      "ratio": -19.75,
       "label": "转出",
       "tone": "neg"
     },
@@ -2848,18 +2848,6 @@
       "tone": "neg"
     },
     {
-      "name": "水泥概念",
-      "chg": -0.07,
-      "net": -1.68,
-      "net5": -0.64,
-      "stocks": 47,
-      "leader": "梅雁吉祥",
-      "prior4": 1.04,
-      "ratio": -161.54,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "磷化工",
       "chg": -0.07,
       "net": -6.12,
@@ -2869,6 +2857,18 @@
       "prior4": -3.68,
       "ratio": -166.3,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "水泥概念",
+      "chg": -0.07,
+      "net": -1.68,
+      "net5": -0.64,
+      "stocks": 47,
+      "leader": "梅雁吉祥",
+      "prior4": 1.04,
+      "ratio": -161.54,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -3748,18 +3748,6 @@
       "tone": "neg"
     },
     {
-      "name": "雅下水电概念",
-      "chg": -0.53,
-      "net": -9.85,
-      "net5": 0.55,
-      "stocks": 90,
-      "leader": "*ST正平",
-      "prior4": 10.4,
-      "ratio": -94.71,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "上海国企改革",
       "chg": -0.53,
       "net": 2.19,
@@ -3770,6 +3758,18 @@
       "ratio": 32.83,
       "label": "弱回补",
       "tone": "warn"
+    },
+    {
+      "name": "雅下水电概念",
+      "chg": -0.53,
+      "net": -9.85,
+      "net5": 0.55,
+      "stocks": 90,
+      "leader": "*ST正平",
+      "prior4": 10.4,
+      "ratio": -94.71,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "跨境电商",
@@ -4264,18 +4264,6 @@
       "tone": "neg"
     },
     {
-      "name": "生物疫苗",
-      "chg": -0.74,
-      "net": -4.04,
-      "net5": -1.15,
-      "stocks": 61,
-      "leader": "东方嘉盛",
-      "prior4": 2.89,
-      "ratio": -139.79,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "安防",
       "chg": -0.74,
       "net": -28.5,
@@ -4284,6 +4272,18 @@
       "leader": "思创智联",
       "prior4": 4.28,
       "ratio": -665.89,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "生物疫苗",
+      "chg": -0.74,
+      "net": -4.04,
+      "net5": -1.15,
+      "stocks": 61,
+      "leader": "东方嘉盛",
+      "prior4": 2.89,
+      "ratio": -139.79,
       "label": "转出",
       "tone": "neg"
     },
@@ -4660,18 +4660,6 @@
       "tone": "neg"
     },
     {
-      "name": "第三代半导体",
-      "chg": -0.92,
-      "net": -48.52,
-      "net5": -47.43,
-      "stocks": 186,
-      "leader": "露笑科技",
-      "prior4": 1.09,
-      "ratio": -4451.38,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "百度概念",
       "chg": -0.92,
       "net": -83.6,
@@ -4680,6 +4668,18 @@
       "leader": "思创智联",
       "prior4": 21.75,
       "ratio": -384.37,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "第三代半导体",
+      "chg": -0.92,
+      "net": -48.52,
+      "net5": -47.43,
+      "stocks": 186,
+      "leader": "露笑科技",
+      "prior4": 1.09,
+      "ratio": -4451.38,
       "label": "转出",
       "tone": "neg"
     },
@@ -5020,18 +5020,6 @@
       "tone": "neg"
     },
     {
-      "name": "特色小镇",
-      "chg": -1.02,
-      "net": -2.01,
-      "net5": -0.15,
-      "stocks": 39,
-      "leader": "诚邦股份",
-      "prior4": 1.86,
-      "ratio": -108.06,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "信创",
       "chg": -1.02,
       "net": -72.44,
@@ -5041,6 +5029,18 @@
       "prior4": -21.91,
       "ratio": -330.63,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "特色小镇",
+      "chg": -1.02,
+      "net": -2.01,
+      "net5": -0.15,
+      "stocks": 39,
+      "leader": "诚邦股份",
+      "prior4": 1.86,
+      "ratio": -108.06,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -5092,18 +5092,6 @@
       "tone": "neg"
     },
     {
-      "name": "石墨烯",
-      "chg": -1.05,
-      "net": -12.66,
-      "net5": -2.25,
-      "stocks": 79,
-      "leader": "ST新华锦",
-      "prior4": 10.41,
-      "ratio": -121.61,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "低空经济",
       "chg": -1.05,
       "net": -112.68,
@@ -5112,6 +5100,18 @@
       "leader": "世纪鼎利",
       "prior4": 58.8,
       "ratio": -191.63,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "石墨烯",
+      "chg": -1.05,
+      "net": -12.66,
+      "net5": -2.25,
+      "stocks": 79,
+      "leader": "ST新华锦",
+      "prior4": 10.41,
+      "ratio": -121.61,
       "label": "转出",
       "tone": "neg"
     },
@@ -5440,18 +5440,6 @@
       "tone": "neg"
     },
     {
-      "name": "ERP概念",
-      "chg": -1.22,
-      "net": -8.52,
-      "net5": -8.05,
-      "stocks": 35,
-      "leader": "*ST瑞和",
-      "prior4": 0.47,
-      "ratio": -1812.77,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "无人机",
       "chg": -1.22,
       "net": -110.55,
@@ -5460,6 +5448,18 @@
       "leader": "东信和平",
       "prior4": 59.95,
       "ratio": -184.4,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "ERP概念",
+      "chg": -1.22,
+      "net": -8.52,
+      "net5": -8.05,
+      "stocks": 35,
+      "leader": "*ST瑞和",
+      "prior4": 0.47,
+      "ratio": -1812.77,
       "label": "转出",
       "tone": "neg"
     },
@@ -5824,18 +5824,6 @@
       "tone": "neg"
     },
     {
-      "name": "TOPCON电池",
-      "chg": -1.41,
-      "net": -15.29,
-      "net5": -10.38,
-      "stocks": 82,
-      "leader": "*ST仕净",
-      "prior4": 4.91,
-      "ratio": -311.41,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "ChatGPT概念",
       "chg": -1.41,
       "net": -67.74,
@@ -5844,6 +5832,18 @@
       "leader": "荣联科技",
       "prior4": 16.01,
       "ratio": -423.11,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "TOPCON电池",
+      "chg": -1.41,
+      "net": -15.29,
+      "net5": -10.38,
+      "stocks": 82,
+      "leader": "*ST仕净",
+      "prior4": 4.91,
+      "ratio": -311.41,
       "label": "转出",
       "tone": "neg"
     },
@@ -6160,18 +6160,6 @@
       "tone": "neg"
     },
     {
-      "name": "华为海思概念股",
-      "chg": -1.6,
-      "net": -28.1,
-      "net5": -31.28,
-      "stocks": 52,
-      "leader": "世纪鼎利",
-      "prior4": -3.18,
-      "ratio": -883.65,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "玻璃基板",
       "chg": -1.6,
       "net": -30.55,
@@ -6181,6 +6169,18 @@
       "prior4": 8.91,
       "ratio": -342.87,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "华为海思概念股",
+      "chg": -1.6,
+      "net": -28.1,
+      "net5": -31.28,
+      "stocks": 52,
+      "leader": "世纪鼎利",
+      "prior4": -3.18,
+      "ratio": -883.65,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -6244,18 +6244,6 @@
       "tone": "neg"
     },
     {
-      "name": "血氧仪",
-      "chg": -1.65,
-      "net": -6.82,
-      "net5": -9.8,
-      "stocks": 24,
-      "leader": "九安医疗",
-      "prior4": -2.98,
-      "ratio": -228.86,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "注册制次新股",
       "chg": -1.65,
       "net": -13.43,
@@ -6265,6 +6253,18 @@
       "prior4": 4.54,
       "ratio": -295.81,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "血氧仪",
+      "chg": -1.65,
+      "net": -6.82,
+      "net5": -9.8,
+      "stocks": 24,
+      "leader": "九安医疗",
+      "prior4": -2.98,
+      "ratio": -228.86,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -8436,6 +8436,15 @@
     ],
     "top_sell": [
       {
+        "code": "603778",
+        "name": "ST国晟",
+        "chg": -9.73,
+        "net": -4.1,
+        "buyers": 2,
+        "sellers": 2,
+        "reason": "有价格涨跌幅限制的连续10个交易日内收盘价格跌幅偏离值累计达到-50%的证券"
+      },
+      {
         "code": "000811",
         "name": "冰轮环境",
         "chg": -9.99,
@@ -8469,16 +8478,7 @@
         "net": -0.53,
         "buyers": 3,
         "sellers": 5,
-        "reason": "日跌幅达到15%的前5只证券"
-      },
-      {
-        "code": "002368",
-        "name": "太极股份",
-        "chg": 9.98,
-        "net": -0.26,
-        "buyers": 1,
-        "sellers": 3,
-        "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+        "reason": "日换手率达到30%的前5只证券"
       }
     ],
     "note": "目标日龙虎榜机构席位统计。"
@@ -8567,5 +8567,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-18 · 周五"
   },
-  "rendered_at": "2026-12-18T17:06:43+08:00"
+  "rendered_at": "2026-12-18T23:06:48+08:00"
 }
