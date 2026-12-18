@@ -1,16 +1,9 @@
 name: Optical cycle watch
 
+# 2026-12-18 起主动暂停自动更新（页面标记「主动暂停」），改为手动：
+# 想更新时在 Actions 里手动运行本工作流（workflow_dispatch）。
 on:
-  schedule:
-    # Beijing 16:28 daily, and 19:31 on market weekdays as a retry.
-    - cron: '28 8 * * *'
-    - cron: '31 11 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/optical-cycle.yml'
-      - 'tools/optical-cycle/*.py'
 
 permissions:
   contents: write

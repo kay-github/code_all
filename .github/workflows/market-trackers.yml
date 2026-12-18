@@ -12,8 +12,8 @@ on:
     - cron: '33 11 * * 1-5' # ETF provisional 19:33
     - cron: '13 13 * * 1-5' # ETF provisional 21:13 fallback
     - cron: '47 15 * * 1-5' # ETF late SZSE disclosure 23:47, valid past midnight
-    - cron: '30 14 * * 1-5'  # Fund NAV 22:30 Beijing, same trading day
-    - cron: '15 0 * * 1-6'  # Fund NAV 08:15 next morning fallback
+    # 光模块双龙回补（fund）自 2026-12-18 起主动暂停定时更新，改为手动：
+    # Actions 里手动运行本工作流并选择 task=fund。
     - cron: '11,41 * * * *'  # Catch-up selects tasks by the runner's actual Beijing time
   # Event-driven backfill: these workflows provide a second chance when GitHub
   # drops a schedule event. Investment goal reminders is the only morning source.
@@ -22,7 +22,6 @@ on:
       - Market pulse daily
       - Investment goal reminders
       - top-radar-daily
-      - Cycle mirror daily update
     types: [completed]
     branches: [main]
   push:
@@ -30,7 +29,6 @@ on:
     paths:
       - 'tools/market-pulse/data/latest.json'
       - 'apps/top-radar/data/summary.json'
-      - 'tools/cycle-mirror/data/mirror.json'
   workflow_dispatch:
     inputs:
       task:
@@ -94,11 +92,8 @@ jobs:
             '7 2 * * 1-6'|'20 2 * * 1-6'|'20 3 * * 1-6'|'23 4 * * 1-6') tasks=(etf-final) ;;
             '17,39 6 * * 1-5') tasks=(etf-intraday) ;;
             '33 11 * * 1-5'|'13 13 * * 1-5'|'47 15 * * 1-5') tasks=(etf-close) ;;
-            '30 14 * * 1-5'|'15 0 * * 1-6') tasks=(fund) ;;
             '11,41 * * * *')
-              if (( weekday <= 6 && (hhmm >= 2210 || hhmm < 900) )); then
-                tasks+=(fund)
-              fi
+              # fund（光模块双龙回补）已改为手动，不再在这里补跑
               if (( weekday >= 2 && weekday <= 6 && hhmm < 200 )); then
                 tasks+=(etf-close)
               fi

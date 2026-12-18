@@ -127,17 +127,15 @@ const JOBS = [
     ready: '16:00',
     workflow: 'dual-etf.yml',
   },
-  {
-    key: 'trend', label: '趋势买卖点', path: '/trend',
-    url: '/tools/trend-signals/data/meta.json',
-    pick: data => data?.data_date, ready: '15:45',
-    workflow: 'trend-signals-daily.yml',
-  },
+  // 主动暂停（2026-12-18，改为手动更新，页面标记「主动暂停」）：
+  //   trend 趋势买卖点、mirror 周期镜像、industry-heat 产业温度计、
+  //   fund-dragon 光模块双龙、optical-cycle 光通信周期
+  // 已从巡检清单移除，避免每小时叫醒已停更的数据。
   {
     key: 'main-wave', label: '主升浪发现器', path: '/wave',
     url: '/tools/trend-signals/data/main-wave-status.json',
     pick: data => data?.asOf, ready: '15:45',
-    workflow: 'trend-signals-daily.yml',
+    workflow: 'main-wave-daily.yml',
   },
   {
     key: 'sector-rotation', label: 'A股板块轮动', path: '/tools/sector-rotation/',
@@ -177,22 +175,6 @@ const JOBS = [
     workflow: 'top-radar-daily.yml',
   },
   {
-    key: 'mirror', label: '周期镜像', path: '/mirror',
-    url: '/tools/cycle-mirror/data/mirror.json',
-    pick: data => data?.meta?.trade_date, ready: '17:10',
-    workflow: 'cycle-mirror-daily.yml',
-  },
-  {
-    key: 'industry-heat', label: '产业温度计', path: '/industry-heat',
-    url: '/tools/industry-heat/data/monitor.json',
-    pick: data => {
-      const dates = Object.values(data?.groups || {}).map(group => group?.date).filter(Boolean).sort();
-      return dates.length ? dates[0] : null; // 取最旧的一组，任一组落后就算落后
-    },
-    ready: '17:10',
-    workflow: 'industry-heat-daily.yml',
-  },
-  {
     key: 'national-team', label: '国家队 ETF（正式值）', path: '/gjd',
     url: '/tools/national-team-etf/data/release.json',
     pick: verifiedEtfDate, ready: '10:40', previousSession: true,
@@ -225,25 +207,12 @@ const JOBS = [
     workflow: 'margin-daily.yml', inputs: { mode: 'normal' },
   },
   {
-    key: 'fund-dragon', label: '光模块双龙', path: '/jjhc',
-    url: '/tools/fund-dragon-recovery/data/status.json',
-    pick: data => data?.asOf, ready: '22:30',
-    workflow: 'market-trackers.yml', inputs: { task: 'fund' },
-    failedStatus: data => data?.status === 'failed' ? data?.error : null,
-  },
-  {
     key: 'qdii-quota', label: '美股QDII额度', path: '/qdii',
     url: '/tools/qdii-quota/data/latest.json',
     pick: data => data?.meta?.date, ready: '10:30', daily: true,
     workflow: 'qdii-quota-daily.yml',
     failedStatus: data => data?.meta?.status === 'partial'
       ? `部分份额抓取失败 ${(data?.meta?.failed_codes || []).join('、') || '未知'}` : null,
-  },
-  {
-    key: 'optical-cycle', label: '光通信周期', path: '/tools/optical-cycle/',
-    url: '/tools/optical-cycle/data/latest.json',
-    pick: data => data?.asOf, ready: '17:00',
-    workflow: 'optical-cycle.yml', soft: true, reportOnly: true,
   },
   {
     key: 'valuation-333', label: '333 估值', path: '/333',

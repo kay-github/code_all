@@ -183,7 +183,7 @@
     if (days > 4) {
       const el = $('#stale');
       el.hidden = false;
-      el.textContent = `数据可能已过期：最新数据日 ${date}，距今 ${Math.floor(days)} 天。自动更新可能失败，请稍后刷新或查看更新日志。`;
+      el.textContent = `数据可能已过期：最新数据日 ${date}，距今 ${Math.floor(days)} 天。自动更新已暂停，需要时请手动运行更新。`;
     }
   }
 

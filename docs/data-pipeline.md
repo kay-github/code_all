@@ -43,6 +43,8 @@
 | 光通信跌幅榜 | `/tools/optical-decline-board/` | 光通信个股行情 | 收盘版 11-30；盘中另有实时阶段 |
 
 > 指数波浪跟踪 `/waves` 已于 2026-12-01 下线，不再计入时效分组；`wave-tracker-daily.yml` 与 `stock-wave-daily.yml` 已删除，源码和历史快照仅保留本地研究。
+>
+> 2026-12-18 起主动暂停自动更新（改为手动，页面标记「主动暂停」，用 `assets/data-status.js` 的 `data-status-paused` 标记）：趋势买卖点、周期镜像、产业温度计、光通信周期、光模块双龙。对应 workflow 只保留 `workflow_dispatch`，watchdog 巡检清单同步剔除；恢复时把对应 schedule/补跑分支加回即可。主升浪发现器不受影响，拆到 `main-wave-daily.yml` 继续自动更新（`update.py --main-wave-only` 先刷新沪深300基准再算快照）。
 
 ### 3.2 次日 08:30（5 个）
 

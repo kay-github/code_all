@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23c9873a'/%3E%3Cpath d='M7 29l7-9 6 5 6-11 7 7' stroke='%23fff' fill='none' stroke-width='2.8'/%3E%3Ccircle cx='33' cy='11' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/workspace-theme.css">
 <link rel="stylesheet" href="style.css">
+<script src="/assets/data-status.js" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -19,6 +20,7 @@
     </div>
     <nav class="index-tabs" id="indexTabs" aria-label="选择指数"></nav>
     <div class="top-right">
+      <span class="data-status" data-status-paused hidden></span>
       <span class="data-date">数据日 <b id="dataDate">—</b></span>
       <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>
       <a class="tool-home tool-standalone" href="/">工具站</a>
@@ -118,11 +120,11 @@
   </section>
 
   <footer class="foot">
-    <div>规则化趋势跟随 · 数据来自东方财富指数日线（不复权） · 每个交易日 15:35 更新</div>
+    <div>规则化趋势跟随 · 数据来自东方财富指数日线（不复权） · 自动更新已暂停，需要时手动更新</div>
     <div>历史回测不构成投资建议 · <a href="/">1.688680.xyz</a></div>
   </footer>
 </div>
 <script src="/assets/site-theme.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

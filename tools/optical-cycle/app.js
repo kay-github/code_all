@@ -46,8 +46,10 @@ function snapshot(data) {
   const age = (Date.now() / 86400000) - day(data.asOf);
   const status = byId('status');
   byId('as-of').textContent = `研究 ${data.asOf} · 行情 ${market?.date ?? '缺失'}`;
-  status.textContent = age > 4 ? `更新滞后 · 上次 ${data.label}` : data.label;
-  if (data.level != null && age <= 4) status.dataset.level = data.level;
+  const paused = !!document.querySelector('[data-status-paused]');
+  const stale = !paused && age > 4;
+  status.textContent = stale ? `更新滞后 · 上次 ${data.label}` : data.label;
+  if (data.level != null && !stale) status.dataset.level = data.level;
   if (market) {
     stat(byId('market-summary'), '三股近 120 日高点回撤', p(market.drawdown), `高点 ${market.peakDate}`);
     stat(byId('market-summary'), '最新一日三股组合', p(market.dayReturn), `创业板 ${p(market.benchmarkDay)}`);

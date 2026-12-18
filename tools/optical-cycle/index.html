@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/assets/workspace-theme.css">
   <link rel="stylesheet" href="/tools/optical-cycle/style.css">
   <script defer src="/assets/section-nav.js"></script>
+  <script defer src="/assets/data-status.js"></script>
   <script defer src="/tools/optical-cycle/app.js?v=5"></script>
 </head>
 <body>
@@ -16,6 +17,7 @@
     <header class="page-head">
       <a class="tool-home tool-standalone" href="/">工具站</a>
       <h1>光通信周期观察</h1>
+      <div class="page-paused"><span class="data-status" data-status-paused hidden></span></div>
       <p>用光伏历史对照这轮大跌，跟踪股价、订单与利润是否一起转弱。</p>
     </header>
     <nav class="section-nav" aria-label="报告章节" data-default-section="#watch">
@@ -104,7 +106,7 @@
         <div><b>红色 · 产业信号共振</b><p>两家供应商盈利或毛利率承压，叠加两家云厂商资本开支连续下行，或两家独立主体披露利空且至少一条属于实际砍单或同规格产品降价。另一触发路径要求上述独立利空、两家公司财报压力及至少五日持续回撤同时出现。</p></div>
       </div>
       <p class="muted">回款压力以同季同比衡量。存货周转至少拉长 20 天或应收至少拉长 15 天，同时经营现金流/归母净利低于或等于 50%，或同比下降至少 20 个百分点。备货、信用期和产品组合变化均需结合公告核查。</p>
-      <p class="muted">交易日收盘后更新，橙色或红色升级触发微信提醒。参数为研究起点，适合跟踪证据变化。数据不足时暂停升级。</p>
+      <p class="muted">自动更新已暂停（2026-12-18 起，改为手动），需要时手动运行工作流；橙色或红色升级触发微信提醒。参数为研究起点，适合跟踪证据变化。数据不足时暂停升级。</p>
     </section>
   </main>
 </body>

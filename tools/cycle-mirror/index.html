@@ -88,12 +88,14 @@ details .note{margin-top:10px}
 .warn{display:none;margin-top:10px;padding:8px 10px;border:1px solid rgba(240,178,74,.3);background:rgba(240,178,74,.08);border-radius:8px;font-size:12px;color:var(--amber)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="/assets/data-status.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div class="brand"><span class="dot"></span>周期镜像 · 5·19 ↔ 9·24<small>MIRROR</small></div>
     <div class="meta">
+      <span class="data-status" data-status-paused hidden></span>
       <span>数据日 <b id="m-date">—</b></span>
       <span>构建 <b id="m-build">—</b></span>
       <span>当前位置 <b id="m-t">—</b></span>
@@ -212,7 +214,7 @@ details .note{margin-top:10px}
         原始序列：<a href="/tools/cycle-mirror/data/sh000001.csv" download>sh000001.csv</a> ·
         <a href="/tools/cycle-mirror/data/cn985.csv" download>cn985.csv</a> ·
         页面数据：<a href="/tools/cycle-mirror/data/mirror.json" download>mirror.json</a><br>
-        更新：工作日收盘后由 GitHub Actions 跑 <code style="font-family:var(--mono);color:var(--mut)">tools/cycle-mirror/update.py</code>，白名单提交数据文件，Vercel 自动部署。
+        更新：自动更新已暂停（2026-12-18 起，改为手动），需要时手动运行 <code style="font-family:var(--mono);color:var(--mut)">tools/cycle-mirror/update.py</code> 或 GitHub Actions 工作流，白名单提交数据文件，Vercel 自动部署。
       </div>
     </details>
   </section>

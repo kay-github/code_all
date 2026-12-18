@@ -1,11 +1,9 @@
 name: Trend signals daily
 
+# 2026-12-18 起主动暂停自动更新（页面标记「主动暂停」），改为手动：
+# 想更新时在 Actions 里手动运行本工作流，全量刷新趋势买卖点（同时附带刷新主升浪）。
+# 主升浪发现器仍按原时点自动更新，见 main-wave-daily.yml（只跑 --main-wave-only，不写趋势数据）。
 on:
-  schedule:
-    # 北京时间 15:35 / 16:05 / 16:35，三次窗口兜住 GitHub schedule 延迟
-    - cron: '35 7 * * 1-5'
-    - cron: '5 8 * * 1-5'
-    - cron: '35 8 * * 1-5'
   workflow_dispatch:
 
 concurrency:

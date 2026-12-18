@@ -10,7 +10,7 @@
   python update.py --no-push  # 只更新数据
   python update.py --rebuild  # 不抓数，用现有 CSV 重建
   python update.py --check    # 只检查数据新鲜度，不写文件
-  python update.py --main-wave-only --no-push  # 用本地沪深300交易日历更新 ETF 快照
+  python update.py --main-wave-only --no-push  # 只刷新沪深300基准并更新主升浪 ETF 快照
 """
 import os, sys, csv, json, math, argparse, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -361,6 +361,35 @@ def push_plus(title, content):
     return False
 
 
+def refresh_benchmark(now, today):
+    """只刷新沪深300基准日线（供 --main-wave-only 使用，不触碰其它指数与趋势数据）。"""
+    code, secid, _name = next(x for x in INDICES if x[0] == "sh000300")
+    path = os.path.join(HIST, code + ".csv")
+    base = read_csv(path)
+    beg = (datetime.strptime(base[-1]["date"], "%Y-%m-%d") - timedelta(days=12)).strftime("%Y%m%d") if base else "0"
+    try:
+        inc = fetch_em(secid, beg)
+    except Exception as e:
+        log(code, "东财失败:", e, "→ 尝试腾讯")
+        try:
+            inc = fetch_tx(code)
+        except Exception as e2:
+            log(code, "腾讯也失败:", e2)
+            inc = []
+    # 盘中保护：15:05 前剔除当日未收盘 bar
+    if now.hour * 60 + now.minute < 15 * 60 + 5:
+        inc = [r for r in inc if r["date"] < today]
+        base = [r for r in base if r["date"] < today]
+    rows = merge(base, inc)
+    validate(rows, code)
+    if rows != base:
+        write_csv(path, rows)
+        log(code, "基准日线已更新，bars", len(rows), "last", rows[-1]["date"])
+    else:
+        log(code, "基准日线无变化，bars", len(rows), "last", rows[-1]["date"])
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-push", action="store_true")
@@ -377,7 +406,8 @@ def main():
             ap.error("--main-wave-only 需要读取行情，不能与 --rebuild 或 --check 同用")
         if main_wave_v2 is None and main_wave is None:
             ap.error("主升浪模块未部署，无法执行 --main-wave-only")
-        update_main_wave(now, a.no_push)
+        bench = refresh_benchmark(now, today)
+        update_main_wave(now, a.no_push, expected=bench[-1]["date"])
         return
 
     prev_push = {}
