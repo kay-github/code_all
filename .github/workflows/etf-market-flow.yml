@@ -2,11 +2,8 @@ name: ETF market flow premarket
 
 on:
   schedule:
-    # 北京时间 09:10 / 09:40 / 10:10 / 11:10（UTC 1-3 点）；多窗口抵御 GitHub schedule 延迟。
-    - cron: '10 1 * * 1-6'
-    - cron: '40 1 * * 1-6'
+    # 北京时间 10:10（UTC 02:10）单窗口；延迟或漏跑由 watchdog 发现落后后补跑，不再 4 个窗口重复提交。
     - cron: '10 2 * * 1-6'
-    - cron: '10 3 * * 1-6'
   workflow_dispatch:
 
 permissions:

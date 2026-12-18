@@ -47,6 +47,8 @@
 > 2026-12-18 起主动暂停自动更新（改为手动，页面标记「主动暂停」，用 `assets/data-status.js` 的 `data-status-paused` 标记）：趋势买卖点、周期镜像、产业温度计、光通信周期、光模块双龙。对应 workflow 只保留 `workflow_dispatch`，watchdog 巡检清单同步剔除；恢复时把对应 schedule/补跑分支加回即可。主升浪发现器不受影响，拆到 `main-wave-daily.yml` 继续自动更新（`update.py --main-wave-only` 先刷新沪深300基准再算快照）。
 >
 > 2026-12-18 部署存储治理：Hobby 的 Deployment Storage 10GB 上限被默认 30 天保留期放大。两个主力项目（code-all、myapp-note）的部署保留期已改为 1 天；`apps/notes/vercel.json` 增加 `ignoreCommand`，只有 `apps/notes` 有改动时笔记站才构建。行情数据提交只触发 code-all 部署（约 95MB/次），不再触发笔记站约 1.1GB/次的 Next.js 部署。
+>
+> 2026-12-18 第二轮存储优化（不改数据源/结果）：`tools/optical-decline-board/archive` 加入 `.vercelignore`（旧归档不再随线上发布，git 仍保留）；`main-wave-daily` 只留 15:35 / 16:35 两窗，`investment-valuation` 只留 22:05，`top-radar-daily` 只留 16:10，`etf-market-flow` 只留 10:10，延迟或漏跑由 watchdog 发现落后后补跑；`market-trackers` 的 `etf-close` 只走 19:33 / 21:13 / 23:47 三个固定晚间窗口 + 凌晨 00:00–02:00 补跑，不再由其他 catch-up / 事件顺带触发；`scripts/market-cloud-update.py` 在盘后初值相对已发布快照仅有 `build_id` / `built_at` / `generated_at` / `fetched_at` 变化时跳过写文件和提交。
 
 ### 3.2 次日 08:30（5 个）
 

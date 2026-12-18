@@ -9,9 +9,10 @@ on:
     - cron: '20 3 * * 1-6'  # ETF final 11:20 dedicated retry
     - cron: '23 4 * * 1-6'  # ETF final 12:23 fallback
     - cron: '17,39 6 * * 1-5'  # ETF intraday snapshots 14:17 and 14:39
-    - cron: '33 11 * * 1-5' # ETF provisional 19:33
-    - cron: '13 13 * * 1-5' # ETF provisional 21:13 fallback
+    - cron: '33 11 * * 1-5' # ETF provisional 19:33（晚间固定 3 窗之一）
+    - cron: '13 13 * * 1-5' # ETF provisional 21:13
     - cron: '47 15 * * 1-5' # ETF late SZSE disclosure 23:47, valid past midnight
+    # 盘后初值只走上面 3 个固定晚间窗口 + 凌晨 00:00-02:00 补跑；其他 catch-up / 事件触发不再顺带跑 etf-close（2026-12-18 起）。
     # 光模块双龙回补（fund）自 2026-12-18 起主动暂停定时更新，改为手动：
     # Actions 里手动运行本工作流并选择 task=fund。
     - cron: '11,41 * * * *'  # Catch-up selects tasks by the runner's actual Beijing time
@@ -85,9 +86,6 @@ jobs:
               if (( weekday <= 6 && hhmm >= 1020 )); then
                 tasks+=(etf-final)
               fi
-              if (( weekday <= 5 && hhmm >= 1515 )); then
-                tasks+=(etf-close)
-              fi
               ;;
             '7 2 * * 1-6'|'20 2 * * 1-6'|'20 3 * * 1-6'|'23 4 * * 1-6') tasks=(etf-final) ;;
             '17,39 6 * * 1-5') tasks=(etf-intraday) ;;
@@ -112,14 +110,6 @@ jobs:
               ;;
             *) exit 1 ;;
           esac
-          # A delayed scheduled event is still an opportunity to publish today's close.
-          if [[ -n "$SCHEDULE" ]] && (( weekday <= 5 && hhmm >= 1900 )); then
-            case " ${tasks[*]} " in
-              *" etf-close "*) ;;
-              *" etf-intraday "*) tasks=(etf-close) ;;
-              *) tasks+=(etf-close) ;;
-            esac
-          fi
           # After the morning window, every scheduled runner also checks the latest
           # formal day. This backfills when GitHub delays or drops the 10:07/12:23 runs.
           if [[ -n "$SCHEDULE" ]] && (( weekday <= 6 && hhmm >= 1020 )); then

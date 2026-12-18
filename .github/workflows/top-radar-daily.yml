@@ -1,10 +1,9 @@
 name: top-radar-daily
 
-# 北京时间周一至周五 15:10（UTC 07:10），16:10（UTC 08:10）兜底。
+# 北京时间周一至周五 16:10（UTC 08:10）单窗口；延迟或漏跑由 watchdog 发现落后后补跑。
 # 页面在 Vercel，跑数与推送在 GitHub Actions；结果 commit 后由 Vercel 自动部署。
 on:
   schedule:
-    - cron: '10 7 * * 1-5'
     - cron: '10 8 * * 1-5'
   workflow_dispatch:
 

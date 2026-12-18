@@ -2,10 +2,7 @@ name: 333 index valuation
 
 on:
   schedule:
-    # 北京时间 16:25，后续窗口补抓延迟发布的收盘估值。
-    - cron: '25 8 * * 1-5'
-    - cron: '35 9 * * 1-5'
-    - cron: '15 11 * * 1-5'
+    # 北京时间 22:05 单窗口（收盘估值的最终一版；延迟/漏跑由 watchdog 发现落后后补跑，不再多窗口重复提交）
     - cron: '5 14 * * 1-5'
   push:
     branches: [main]

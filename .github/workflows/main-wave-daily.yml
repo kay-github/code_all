@@ -5,9 +5,9 @@ name: Main-wave daily
 # 这里只跑 --main-wave-only：刷新沪深300基准后更新行业 ETF 快照，不写 signals.json / meta.json。
 on:
   schedule:
-    # 北京时间 15:35 / 16:05 / 16:35，三次窗口兜住 GitHub schedule 延迟
+    # 北京时间 15:35 / 16:35 两次：第一窗出数，第二窗校正；16:05 中间窗已省掉。
+    # 延迟或漏跑由 market-watchdog 发现落后后补跑。
     - cron: '35 7 * * 1-5'
-    - cron: '5 8 * * 1-5'
     - cron: '35 8 * * 1-5'
   workflow_dispatch:
 

@@ -142,6 +142,64 @@ def sha(body):
     return hashlib.sha256(body.replace(b'\r\n', b'\n')).hexdigest()
 
 
+POSTCLOSE_VOLATILE_KEYS = frozenset({'build_id', 'built_at', 'generated_at'})
+
+
+def strip_postclose_volatile(value):
+    """Drop rebuild-only fields so identical provisional data cannot force a commit."""
+    if isinstance(value, dict):
+        return {k: strip_postclose_volatile(v) for k, v in value.items() if k not in POSTCLOSE_VOLATILE_KEYS}
+    if isinstance(value, list):
+        return [strip_postclose_volatile(v) for v in value]
+    return value
+
+
+def same_postclose(prior, result):
+    return strip_postclose_volatile(prior) == strip_postclose_volatile(result)
+
+
+def proposed_exchange_history(state):
+    """Same payload save_etf_history writes, built in memory for a dry comparison."""
+    from v2_common import DATA, digest
+    manifest = Path(read(DATA / 'raw_latest.json')['manifest'])
+    source = read(manifest)
+    ref = source['exchange_history']
+    archive = read(manifest.parent / ref['file'])
+    if digest(archive) != ref['hash']:
+        raise ValueError('交易所原始留档哈希不一致')
+    return {'source_manifest_hash': digest(source), 'exchange_history_hash': ref['hash'], 'exchange_history': archive}
+
+
+def normalize_exchange_history(payload):
+    if not isinstance(payload, dict):
+        return payload
+    out = {k: v for k, v in payload.items() if k not in {'source_manifest_hash', 'exchange_history_hash'}}
+    history = out.get('exchange_history')
+    if isinstance(history, dict):
+        history = dict(history)
+        history.pop('parent_manifest_hash', None)
+        items = history.get('items')
+        if isinstance(items, dict):
+            history['items'] = {
+                code: {**item, 'observations': {
+                    day: {k: v for k, v in obs.items() if k != 'fetched_at'}
+                    for day, obs in (item.get('observations') or {}).items()}}
+                for code, item in items.items()
+            }
+        out['exchange_history'] = history
+    return out
+
+
+def same_exchange_history(state):
+    path = state / 'exchange-history.json'
+    if not path.exists():
+        return False
+    try:
+        return normalize_exchange_history(read(path)) == normalize_exchange_history(proposed_exchange_history(state))
+    except Exception:
+        return False
+
+
 def fetch(path):
     req = urllib.request.Request(
         SITE + path + '?verify=' + str(time.time_ns()),
@@ -373,6 +431,15 @@ def etf_work(task, end, state, rebuild):
         result = publish_provisional(analysis, path, False)
         result['position_version'] = position_config()['version']
         position_summary(result, end, provisional=True)
+        if same_postclose(prior, result) and same_exchange_history(state):
+            # 披露/份额没变，只是 build_id、built_at、generated_at、fetched_at 变了：不写文件、不提交、不触发部署。
+            summary(f'盘后初值无实质变化，跳过重复提交 · {end} · {result.get("stage")}')
+            if not result.get('official', {}).get('complete'):
+                summary(f"::warning::交易所披露未齐 · {end} 仅 {result['official']['coverage']}/15 · 仍为已发布的部分披露，等待下一窗口")
+            if not result['position'].get('pulse5', {}).get('complete'):
+                raise RuntimeError('盘后分时缺档，已保留日线，等待重试')
+            verify(ETF, provisional=True)
+            return
         write_json(public_postclose, result)
         files = [public_postclose, save_etf_history(state)]
         try:
