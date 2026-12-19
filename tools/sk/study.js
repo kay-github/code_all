@@ -312,6 +312,7 @@
     h += '<h1>14070 企业运营管理 · 自习室</h1>';
     h += '<p>专业：' + esc(meta.major) + ' · ' + esc(meta.credits) + '</p>';
     h += '<p class="muted">指定教材：王磊、王成飞 主编《企业运营管理》（清华大学出版社 2019 年 5 月第 1 版）</p>';
+    h += '<p><span class="badge ok">已核验匹配 · 12 章 38 节</span> <button type="button" class="btn small ghost" data-to="#/sources">查看核验依据</button></p>';
     h += '<div class="btn-row"><button type="button" class="btn primary" data-to="#/chapters">开始学习</button>';
     h += '<button type="button" class="btn" data-to="#/recite">背主观题</button>';
     h += '<button type="button" class="btn" data-to="#/papers">做套真题</button>';
@@ -333,7 +334,7 @@
 
     h += '<section class="card">';
     h += '<h2>从这里开始</h2><div class="grid four">';
-    h += '<button type="button" class="quick" data-to="#/chapters"><b>章节学习</b><span>按教材 11 章整理要点与页码，5–10 分钟一章</span></button>';
+    h += '<button type="button" class="quick" data-to="#/chapters"><b>章节学习</b><span>按教材 ' + COURSE.chapters.length + ' 章整理要点与页码，5–10 分钟一章</span></button>';
     h += '<button type="button" class="quick" data-to="#/recite"><b>背诵页</b><span>' + totalRecite + ' 张卡片：名解、简答、论述、计算模板与真题主观题，遮答案自测</span></button>';
     h += '<button type="button" class="quick" data-to="#/practice"><b>章节练习</b><span>单选、判断、计算按章刷题，即时判分</span></button>';
     h += '<button type="button" class="quick" data-to="#/papers"><b>真题演练</b><span>4 套全卷 ' + totalPaperQ + ' 题：全国卷 2 套 + 外省同代码卷 2 套</span></button>';
@@ -354,7 +355,7 @@
     h += '<div class="note warn">更新于 ' + esc(meta.updated) + '：27.3 次省考报考缴费窗口为 ' + esc(meta.signup) + '，35 元/科，缴费成功才算报考成功。若已报考，请保留缴费凭证并在 2027-01-07 后打印准考证。</div>';
     h += '</section>';
 
-    h += '<section class="card"><h2>指定教材与依据</h2>';
+    h += '<section class="card"><h2>课程简表所列教材与核验依据</h2>';
     h += '<div class="formula"><b>教材</b><div>' + esc(meta.textbook.title) + '（' + esc(meta.textbook.authors) + '）</div></div>';
     h += '<div class="formula"><b>出版信息</b><div>' + esc(meta.textbook.publisher) + ' · ' + esc(meta.textbook.edition) + ' · ISBN ' + esc(meta.textbook.isbn) + ' · ' + esc(meta.textbook.pages) + '</div></div>';
     h += '<div class="formula"><b>官方依据</b><div>' + esc(meta.textbook.basis) + '</div></div>';
@@ -657,7 +658,7 @@
 
   function renderPractice() {
     var h = '<section class="card"><h1>章节练习</h1>';
-    h += '<p>按教材 11 章编写的配套练习：' + PRACTICE_Q.singles.length + ' 道单选、' + PRACTICE_Q.judges.length + ' 道判断、' + PRACTICE_Q.calcs.length + ' 道计算。单选题点击选项立即判分并显示解析；判断题选项为“正确 / 错误”；计算题请先动笔再对照参考答案。</p>';
+    h += '<p>按教材 ' + COURSE.chapters.length + ' 章编写的配套练习：' + PRACTICE_Q.singles.length + ' 道单选、' + PRACTICE_Q.judges.length + ' 道判断、' + PRACTICE_Q.calcs.length + ' 道计算。单选题点击选项立即判分并显示解析；判断题选项为“正确 / 错误”；计算题请先动笔再对照参考答案。</p>';
     h += '<p class="muted">章节练习为本站依据教材目录与知识要点自行编写，用于巩固基础，不是考试原题。</p>';
     h += '<h3>选择题型</h3><div class="chips">';
     [['single', '单选 ' + PRACTICE_Q.singles.length], ['judge', '判断 ' + PRACTICE_Q.judges.length], ['calc', '计算 ' + PRACTICE_Q.calcs.length], ['all', '全部']].forEach(function (t) {
@@ -825,10 +826,20 @@
 
   /* ---------- 资料与来源 ---------- */
   function renderSources() {
+    var chCount = COURSE.chapters.length;
+    var secCount = COURSE.chapters.reduce(function (a, c) { return a + c.sections.length; }, 0);
     var h = '<section class="card"><h1>资料与来源</h1>';
     h += '<p>本站点由公开资料整理而成，所有依据都列在下面，方便核对。</p>';
+    if (COURSE.meta.verification) {
+      var vr = COURSE.meta.verification;
+      h += '<div class="note ok"><b>匹配核验 ' + esc(vr.date) + ' · ' + (vr.status === 'pass' ? '通过' : '待确认') + '</b><p>' + esc(vr.summary) + '</p></div>';
+      h += '<ul class="clean">';
+      vr.checks.forEach(function (c) { h += '<li><b>' + esc(c.k) + '：</b>' + esc(c.v) + ' — ' + esc(c.r) + '</li>'; });
+      h += '</ul>';
+    }
     h += '<h2>资料局限与说明</h2><ul class="clean">';
-    h += '<li><b>考试与教材依据：</b>四川省教育考试院 2026 年 10 月（262 次）考试课表、课程简表第 440 行明确 14070 企业运营管理指定教材为王磊等《企业运营管理》（清华大学出版社 2019 年版）。本页 11 章目录、节次与页码取自清华大学出版社官方书目页（ISBN 9787512138612）。</li>';
+    h += '<li><b>考试与教材依据：</b>四川省教育考试院 2025 年 10 月（252 次）与 2026 年 10 月（262 次）两次课程简表均列 14070 企业运营管理教材为王磊等《企业运营管理》（清华大学出版社 2019 年版）；2025 版 W530601 专业计划第 15 项列 14070（2 学分）。本页 ' + chCount + ' 章 ' + secCount + ' 节目录、页码已与清华大学出版社官方完整目录（ISBN 9787512138612）逐项核对一致。</li>';
+    h += '<li><b>27.3 次校考边界：</b>四川省应用型省考由主考学校组织机（网）考；27.3 次独立校考大纲 / 教材清单目前未公开。本站依据同省同代码连续两次官方课程简表与 2025 版专业计划核对教材，属当前可公开核验的最高置信依据；考前请以成都文理学院继续教育学院 / 助学点最新通知复核。</li>';
     h += '<li><b>省考没有公开历年卷：</b>四川应用型省考由主考学校组织机（网）考，成都文理学院继续教育学院官网未见公开的 14070 省考真题或大纲；本站收录的 4 套卷（共 154 题，均为全卷）为全国卷或外省同代码卷，部分题目所用教材版本与四川指定教材不完全一致，仅供题型和考点练习。</li>';
     h += '<li><b>答案非官方：</b>所有真题原卷均无官方答案，本站答案与解析为按教材知识自行整理、交叉核对后的参考版本，个别题可能有争议，发现错误欢迎反馈修正。</li>';
     h += '<li><b>章节笔记与章节练习：</b>为本站依据教材目录、章节结构及公开考点编写的学习提纲和配套练习，不是教材原文，也不保证覆盖全部考纲细节；复习请以正式出版的指定教材为准。</li>';
@@ -844,8 +855,9 @@
     h += '</section>';
 
     h += '<section class="card"><h2>更新记录</h2><ul class="clean">';
+    h += '<li><b>2026-12-19 · 第 7 版：</b>重新核验科目与教材：对照清华大学出版社完整目录发现旧版漏掉第 12 章“制造业发展与智能制造”和第 11 章第四、五节；已补齐 12 章 38 节（知识要点扩至 90 个、章节背诵卡 68 张、章节练习 91 道），并在首页与来源页展示核验结果与依据。</li>';
     h += '<li><b>2026-12-16 · 第 6 版：</b>浙江 2025-10、贵州 2024-10 两套外省卷补齐为全卷（41 + 31 题），4 套真题共 154 题；新增「背诵页」：59 张按教材章节整理的名词解释、简答、论述、计算模板与易错判断卡片 + 4 套真题 44 道主观题自动汇入（共 103 张），支持遮答案自测、会 / 模糊 / 不会自评、按题型 / 章节 / 掌握程度筛选与随机抽背；首页新增 6 步推荐学习流程与背诵进度。</li>';
-    h += '<li><b>2026-12-16 · 第 5 版：</b>取消密码门禁，公开访问；围绕四川指定教材王磊、王成飞《企业运营管理》（2019）重建 11 章知识要点、公式、6 阶段复习计划；收录 2026-04、2024-10 全国卷全卷及浙江 2025-10、贵州 2024-10 节选（共 108 题，含逐题解析）；新增 82 道章节练习（55 单选、22 判断、5 计算）与随机模拟考试；学习记录改为本机 localStorage，可导出备份。</li>';
+    h += '<li><b>2026-12-16 · 第 5 版：</b>取消密码门禁，公开访问；围绕四川指定教材王磊、王成飞《企业运营管理》（2019）重建教材知识要点、公式、6 阶段复习计划；收录 2026-04、2024-10 全国卷全卷及浙江 2025-10、贵州 2024-10 节选（共 108 题，含逐题解析）；新增 82 道章节练习（55 单选、22 判断、5 计算）与随机模拟考试；学习记录改为本机 localStorage，可导出备份。</li>';
     h += '<li><b>此前版本：</b>旧版曾使用与四川指定教材不对应的英文开放教材内容，核对后已全部下架，仅保留历史备份，不再展示。</li>';
     h += '</ul></section>';
     return h;

@@ -76,10 +76,12 @@ test('study data covers the official textbook chapters, public papers and chapte
   assert.equal(course.meta.major.includes('W530601'), true);
   assert.equal(course.meta.textbook.authors.includes('王磊'), true);
   assert.equal(course.meta.textbook.isbn, '9787512138612');
-  assert.equal(course.chapters.length, 11);
-  assert.deepEqual(Array.from(course.chapters.map(c => c.no)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.equal(course.chapters.length, 12);
+  assert.deepEqual(Array.from(course.chapters.map(c => c.no)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal(course.chapters.reduce((a, c) => a + c.sections.length, 0), 38);
+  assert.equal(course.meta.verification.status, 'pass');
   assert.ok(course.chapters.every(c => c.points.length >= 7 && c.sections.length >= 2 && c.pages && c.intro && c.tips.length));
-  assert.ok(course.sources.length >= 10);
+  assert.ok(course.sources.length >= 18);
   assert.ok(course.formulas.length >= 6);
   assert.ok(course.plan.length >= 5);
   assert.equal(course.flow.length, 6);
@@ -110,8 +112,8 @@ test('study data covers the official textbook chapters, public papers and chapte
   assert.equal(papers[3].sections.reduce((a, s) => a + s.questions.length, 0), 31);
 
   const chIds = new Set(course.chapters.map(c => c.id));
-  assert.equal(practice.singles.length, 55);
-  assert.equal(practice.judges.length, 22);
+  assert.equal(practice.singles.length, 62);
+  assert.equal(practice.judges.length, 24);
   assert.equal(practice.calcs.length, 5);
   for (const q of practice.singles) {
     assert.ok(chIds.has(q.chapter) && q.options.length === 4 && /^[A-D]$/.test(q.answer) && q.exp, q.id);
@@ -124,7 +126,7 @@ test('study data covers the official textbook chapters, public papers and chapte
   }
   const perChapter = {};
   for (const q of [...practice.singles, ...practice.judges]) perChapter[q.chapter] = (perChapter[q.chapter] || 0) + 1;
-  for (const id of chIds) assert.equal(perChapter[id], 7, 'chapter practice count ' + id);
+  for (const id of chIds) assert.equal(perChapter[id], id === 'ch11' ? 9 : 7, 'chapter practice count ' + id);
 
   const recite = w.SK_RECITE;
   assert.ok(recite.meta.intro && recite.items.length >= 50);
@@ -180,13 +182,27 @@ test('study app renders every view and grades answers locally (no network)', () 
   assertClean('home');
   assert.ok(app.innerHTML.includes('14070 企业运营管理'));
   assert.ok(app.innerHTML.includes('王磊'));
+  assert.ok(app.innerHTML.includes('已核验匹配'));
+  assert.ok(app.innerHTML.includes('12 章'));
   assert.ok(!/type="password"/.test(app.innerHTML));
 
-  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/recite', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
+  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/chapters/ch12', '#/recite', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
     sandbox.location.hash = hash;
     winHandlers.hashchange();
     assertClean(hash);
   }
+
+  sandbox.location.hash = '#/sources';
+  winHandlers.hashchange();
+  assertClean('sources verification');
+  assert.ok(app.innerHTML.includes('匹配核验 2026-12-19'));
+  assert.ok(app.innerHTML.includes('12 章 38 节'));
+  assert.ok(app.innerHTML.includes('27.3 次校考边界'));
+  sandbox.location.hash = '#/chapters/ch12';
+  winHandlers.hashchange();
+  assertClean('ch12');
+  assert.ok(app.innerHTML.includes('制造业发展与智能制造'));
+  assert.ok(app.innerHTML.includes('智能制造'));
 
   const click = attrs => {
     const el = { getAttribute: k => (attrs[k] === undefined ? null : attrs[k]) };
