@@ -143,7 +143,7 @@ test('study data covers the official textbook chapters, public papers and chapte
 test('study app renders every view and grades answers locally (no network)', () => {
   const storage = {};
   const app = { innerHTML: '', handlers: {}, addEventListener(t, f) { this.handlers[t] = f; } };
-  const tabs = { innerHTML: '', addEventListener() {} };
+  const tabs = { innerHTML: '', handlers: {}, addEventListener(t, f) { this.handlers[t] = f; } };
   const theme = { innerHTML: '', addEventListener() {} };
   const winHandlers = {};
   const sandbox = {
@@ -185,6 +185,20 @@ test('study app renders every view and grades answers locally (no network)', () 
   assert.ok(app.innerHTML.includes('已核验匹配'));
   assert.ok(app.innerHTML.includes('12 章'));
   assert.ok(!/type="password"/.test(app.innerHTML));
+
+  // top navigation tabs live outside #app, so they must have their own delegated click handler
+  assert.ok(tabs.innerHTML.includes('data-to="#/recite"'), 'top tabs rendered');
+  assert.equal(typeof tabs.handlers.click, 'function', 'top tabs click handler attached');
+  let tabPrevented = false;
+  tabs.handlers.click({
+    target: { closest: () => ({ getAttribute: k => (k === 'data-to' ? '#/recite' : null) }) },
+    preventDefault() { tabPrevented = true; }
+  });
+  assert.equal(tabPrevented, true);
+  assert.equal(sandbox.location.hash, '#/recite', 'clicking top tab navigates');
+  winHandlers.hashchange();
+  assertClean('recite via top tab');
+  assert.ok(tabs.innerHTML.includes('aria-current="page">背诵页'), 'active top tab updated');
 
   for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/chapters/ch12', '#/recite', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
     sandbox.location.hash = hash;

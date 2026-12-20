@@ -22,7 +22,7 @@
 | `tools/sk/data/papers.js` | `window.SK_PAPERS`：4 套全卷真题共 154 题（2026-04、2024-10 全国卷 41+41；浙江 2025-10 41、贵州 2024-10 31），每题含答案与解析 |
 | `tools/sk/data/practice.js` | `window.SK_PRACTICE`：62 单选、24 判断、5 计算（共 91 题，按章配套） |
 | `tools/sk/data/recite.js` | `window.SK_RECITE`：68 张按 12 章整理的名词解释 / 简答 / 论述 / 计算模板 / 易错判断卡片；页面自动汇入 4 套真题全部 44 道主观题，共 112 张背诵卡 |
-| `tests/studyPack.test.js` | 路由、公开无密码、CSP、数据完整性、页面渲染与判分的回归测试 |
+| `tests/studyPack.test.js` | 路由、公开无密码、CSP、数据完整性、页面渲染、**顶部标签栏点击导航（含移动端回归）**与判分的回归测试 |
 | `tests/skVerification.test.js` + `tests/fixtures/14070-tup-toc.json` | 与清华出版社完整目录逐章逐节逐页码比对、串科词扫描、真题溯源与免责声明核验 |
 
 所有数据都挂在 `window.SK_*` 全局变量上，新增资料只需改 `tools/sk/data/*.js`，不必改 `study.js`。
