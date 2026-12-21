@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-21T21:21:22+08:00",
+  "generated_at": "2026-12-22T02:00:04+08:00",
   "headline": "指数收红：ETF 在托底，大单在回补，杠杆仍在出清",
   "indices": [
     {
@@ -291,15 +291,14 @@
     },
     "em_sh": {
       "date": "2026-12-21",
-      "main_yi": 211.67,
-      "super_yi": 131.05,
-      "large_yi": 80.62,
-      "medium_yi": -100.06,
-      "small_yi": -111.61,
-      "stocks": 900,
-      "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-21T21:17:38",
-      "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
+      "main_yi": 0.0,
+      "super_yi": 0.0,
+      "large_yi": 0.0,
+      "medium_yi": 0.0,
+      "small_yi": 0.0,
+      "close": 3624.26,
+      "chg": 0.12,
+      "note": "今日未取到东财 push2 沪市资金流快照（收盘后接口限流）；该口径留空，不用 0 值替代真实数据。"
     },
     "prior4": {
       "ths": -1369.4,
@@ -2721,18 +2720,6 @@
       "tone": "warn"
     },
     {
-      "name": "人工智能",
-      "chg": 3.5,
-      "net": 274.59,
-      "net5": -118.85,
-      "stocks": 1088,
-      "leader": "国子软件",
-      "prior4": -393.44,
-      "ratio": 69.79,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "数字经济",
       "chg": 3.5,
       "net": 128.31,
@@ -2753,6 +2740,18 @@
       "leader": "华是科技",
       "prior4": -53.49,
       "ratio": 53.88,
+      "label": "强回补",
+      "tone": "warn"
+    },
+    {
+      "name": "人工智能",
+      "chg": 3.5,
+      "net": 274.59,
+      "net5": -118.85,
+      "stocks": 1088,
+      "leader": "国子软件",
+      "prior4": -393.44,
+      "ratio": 69.79,
       "label": "强回补",
       "tone": "warn"
     },
@@ -3969,18 +3968,6 @@
       "tone": "warn"
     },
     {
-      "name": "PM2.5",
-      "chg": 2.34,
-      "net": 1.49,
-      "net5": 0.04,
-      "stocks": 35,
-      "leader": "汉王科技",
-      "prior4": -1.45,
-      "ratio": 102.76,
-      "label": "新钱",
-      "tone": "pos"
-    },
-    {
       "name": "人民币贬值受益",
       "chg": 2.34,
       "net": 33.76,
@@ -3991,6 +3978,18 @@
       "ratio": 56.63,
       "label": "强回补",
       "tone": "warn"
+    },
+    {
+      "name": "PM2.5",
+      "chg": 2.34,
+      "net": 1.49,
+      "net5": 0.04,
+      "stocks": 35,
+      "leader": "汉王科技",
+      "prior4": -1.45,
+      "ratio": 102.76,
+      "label": "新钱",
+      "tone": "pos"
     },
     {
       "name": "MCU芯片",
@@ -4305,18 +4304,6 @@
       "tone": "warn"
     },
     {
-      "name": "消费电子概念",
-      "chg": 2.16,
-      "net": 61.21,
-      "net5": -78.06,
-      "stocks": 522,
-      "leader": "和顺科技",
-      "prior4": -139.27,
-      "ratio": 43.95,
-      "label": "弱回补",
-      "tone": "warn"
-    },
-    {
       "name": "虚拟电厂",
       "chg": 2.16,
       "net": 26.12,
@@ -4327,6 +4314,18 @@
       "ratio": 276.99,
       "label": "新钱",
       "tone": "pos"
+    },
+    {
+      "name": "消费电子概念",
+      "chg": 2.16,
+      "net": 61.21,
+      "net5": -78.06,
+      "stocks": 522,
+      "leader": "和顺科技",
+      "prior4": -139.27,
+      "ratio": 43.95,
+      "label": "弱回补",
+      "tone": "warn"
     },
     {
       "name": "地下管网",
@@ -5301,18 +5300,6 @@
       "tone": "warn"
     },
     {
-      "name": "PET铜箔",
-      "chg": 1.61,
-      "net": 5.22,
-      "net5": -8.32,
-      "stocks": 49,
-      "leader": "宝明科技",
-      "prior4": -13.54,
-      "ratio": 38.55,
-      "label": "弱回补",
-      "tone": "warn"
-    },
-    {
       "name": "共封装光学(CPO)",
       "chg": 1.61,
       "net": 15.86,
@@ -5321,6 +5308,18 @@
       "leader": "声迅股份",
       "prior4": -63.57,
       "ratio": 24.95,
+      "label": "弱回补",
+      "tone": "warn"
+    },
+    {
+      "name": "PET铜箔",
+      "chg": 1.61,
+      "net": 5.22,
+      "net5": -8.32,
+      "stocks": 49,
+      "leader": "宝明科技",
+      "prior4": -13.54,
+      "ratio": 38.55,
       "label": "弱回补",
       "tone": "warn"
     },
@@ -5337,18 +5336,6 @@
       "tone": "pos"
     },
     {
-      "name": "风电",
-      "chg": 1.6,
-      "net": 29.1,
-      "net5": 35.93,
-      "stocks": 447,
-      "leader": "恒锋工具",
-      "prior4": 6.83,
-      "ratio": 426.06,
-      "label": "加速流入",
-      "tone": "pos"
-    },
-    {
       "name": "光纤概念",
       "chg": 1.6,
       "net": 18.25,
@@ -5358,6 +5345,18 @@
       "prior4": -12.28,
       "ratio": 148.62,
       "label": "新钱",
+      "tone": "pos"
+    },
+    {
+      "name": "风电",
+      "chg": 1.6,
+      "net": 29.1,
+      "net5": 35.93,
+      "stocks": 447,
+      "leader": "恒锋工具",
+      "prior4": 6.83,
+      "ratio": 426.06,
+      "label": "加速流入",
       "tone": "pos"
     },
     {
@@ -8730,5 +8729,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-21 · 周一"
   },
-  "rendered_at": "2026-12-21T21:21:22+08:00"
+  "rendered_at": "2026-12-22T02:00:04+08:00"
 }
