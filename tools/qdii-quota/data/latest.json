@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-21",
-  "generated_at": "2026-12-21T01:21:51+08:00",
+  "generated_at": "2026-12-21T13:27:36+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 6,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-21T01:21:51+08:00",
+  "announcements_updated_at": "2026-12-21T13:27:36+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -69,9 +69,9 @@
   "states": {
    "open": 0,
    "limited": 28,
-   "suspended": 46,
+   "suspended": 47,
    "closed": 1,
-   "unknown": 1
+   "unknown": 0
   },
   "on_sale_states": {
    "open": 0,
@@ -150,7 +150,7 @@
    "group": "核心宽基",
    "classes": 51,
    "families": 17,
-   "suspended": 27,
+   "suspended": 28,
    "open": 0
   },
   {
@@ -1336,7 +1336,7 @@
    "total_classes": 3,
    "class_count_open": 0,
    "class_count_limited": 0,
-   "class_count_suspended": 2,
+   "class_count_suspended": 3,
    "changed_today": false,
    "last_change": null,
    "changes_30d": 0,
@@ -1421,11 +1421,11 @@
      "code": "030911",
      "name": "华安纳斯达克100ETF联接(QDII)T",
      "share": "T",
-     "state": "unknown",
+     "state": "suspended",
      "limit": null,
-     "redeem": "",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030911.html"
@@ -3484,6 +3484,32 @@
   }
  ],
  "events": [
+  {
+   "id": "2026-12-21-030911-unknown:None-suspended:None",
+   "date": "2026-12-21",
+   "code": "030911",
+   "name": "华安纳斯达克100ETF联接(QDII)T",
+   "family_id": "huaan-ndx100",
+   "family": "华安纳斯达克100ETF联接(QDII)",
+   "share": "T",
+   "company": "华安基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "first_seen",
+   "label": "首次披露状态",
+   "level": "info",
+   "direction": "neutral",
+   "ratio": null,
+   "from": {
+    "state": "unknown",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "暂无状态 → 暂停申购"
+  },
   {
    "id": "2026-12-18-031530-open:None-limited:None",
    "date": "2026-12-18",
