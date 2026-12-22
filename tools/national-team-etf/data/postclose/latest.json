@@ -4,9 +4,9 @@
   "confidence": "evening",
   "confidence_note": "晚间级：交易所 T 日清算份额（SSE 正式、SZSE T 日晚间初值），待次晨修订",
   "business_date": "2026-12-22",
-  "generated_at": "2026-12-22T23:31:03+08:00",
-  "build_id": "20261222T233035_0800_4e64a76282",
-  "built_at": "2026-12-22T23:30:35+08:00",
+  "generated_at": "2026-12-23T02:13:18+08:00",
+  "build_id": "20261223T021252_0800_9664049ca7",
+  "built_at": "2026-12-23T02:12:52+08:00",
   "pending_review": true,
   "superseded_by": null,
   "primary": "official",
@@ -33,9 +33,9 @@
     }
   },
   "vendor": {
-    "net_yi": -19.008974144784165,
-    "net_low_yi": -108.35573605242651,
-    "net_high_yi": 69.60217688034103,
+    "net_yi": 110.67153282533526,
+    "net_low_yi": 21.17417561010236,
+    "net_high_yi": 199.43349706631784,
     "valid_members": 15,
     "expected_members": 15,
     "complete": false,
@@ -46,9 +46,9 @@
     ]
   },
   "inventory": {
-    "total_units": 7.798891538165624,
-    "net_added_units": 5.322645671043288,
-    "current_ratio": 0.7798891538165624,
+    "total_units": 7.8734777488040475,
+    "net_added_units": 5.397231881681711,
+    "current_ratio": 0.7873477748804047,
     "complete": true,
     "provisional": true,
     "comparable": false,
@@ -1290,8 +1290,8 @@
   "flattened": {
     "count": 0,
     "members": [],
-    "near_count": 7,
-    "ratio_median": 1.000177,
+    "near_count": 1,
+    "ratio_median": 1.000439,
     "note": "严格抹平按 1±1e-05 判定；near_count 为 1±0.001 的宽口径，含真实小额申赎"
   },
   "revision_risk": "SSE 为交易所T日清算份额；SZSE 为T日晚间初值，次晨可能修订。10份刻度与供应商反推均待正式复核，不在晚间值中混算。",
