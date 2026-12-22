@@ -1,10 +1,47 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "through": "14:20",
   "complete": true,
   "identity": "I0",
-  "base_date": "2026-12-18",
+  "base_date": "2026-12-21",
   "version": "1.3",
   "coverage": 15,
-  "hits": {}
+  "hits": {
+    "510050": [
+      {
+        "time": "14:15",
+        "amount_yi": 8.1114,
+        "excess_yi": 7.9818,
+        "ratio": 62.59
+      }
+    ],
+    "510300": [
+      {
+        "time": "11:30",
+        "amount_yi": 12.2146,
+        "excess_yi": 11.7031,
+        "ratio": 23.88
+      },
+      {
+        "time": "14:20",
+        "amount_yi": 19.9327,
+        "excess_yi": 19.4702,
+        "ratio": 43.1
+      }
+    ],
+    "588080": [
+      {
+        "time": "13:25",
+        "amount_yi": 6.8577,
+        "excess_yi": 6.5039,
+        "ratio": 19.38
+      },
+      {
+        "time": "13:30",
+        "amount_yi": 6.3768,
+        "excess_yi": 5.9987,
+        "ratio": 16.87
+      }
+    ]
+  }
 }
