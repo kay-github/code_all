@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-22T17:49:20+08:00",
+  "generated_at": "2026-12-22T23:58:21+08:00",
   "headline": "指数调整：ETF 在托底",
   "indices": [
     {
@@ -25,8 +25,8 @@
       "turnover_pct": 0.84,
       "pe_ttm": 16.38,
       "amplitude_pct": 0.9,
-      "float_mcap_yi": 568938.41,
-      "mcap_yi": 631506.51,
+      "float_mcap_yi": 568938.42,
+      "mcap_yi": 631506.52,
       "pb": 0.0,
       "limit_up": -1.0,
       "limit_down": -1.0,
@@ -291,14 +291,14 @@
     },
     "em_sh": {
       "date": "2026-12-22",
-      "main_yi": 105.65,
-      "super_yi": 46.18,
-      "large_yi": 59.47,
-      "medium_yi": -20.83,
-      "small_yi": -84.81,
-      "stocks": 500,
+      "main_yi": 108.91,
+      "super_yi": 46.67,
+      "large_yi": 62.24,
+      "medium_yi": -20.51,
+      "small_yi": -88.4,
+      "stocks": 700,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-22T17:43:56",
+      "fetched_at": "2026-12-22T23:52:37",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3957,18 +3957,6 @@
       "tone": "neg"
     },
     {
-      "name": "深圳国企改革",
-      "chg": -1.55,
-      "net": -3.8,
-      "net5": -2.22,
-      "stocks": 58,
-      "leader": "广田集团",
-      "prior4": 1.58,
-      "ratio": -240.51,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "固态电池",
       "chg": -1.55,
       "net": -73.5,
@@ -3977,6 +3965,18 @@
       "leader": "ST南都",
       "prior4": 88.1,
       "ratio": -83.43,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "深圳国企改革",
+      "chg": -1.55,
+      "net": -3.8,
+      "net5": -2.22,
+      "stocks": 58,
+      "leader": "广田集团",
+      "prior4": 1.58,
+      "ratio": -240.51,
       "label": "转出",
       "tone": "neg"
     },
@@ -4293,18 +4293,6 @@
       "tone": "neg"
     },
     {
-      "name": "建筑节能",
-      "chg": -1.69,
-      "net": -8.44,
-      "net5": -6.24,
-      "stocks": 104,
-      "leader": "广田集团",
-      "prior4": 2.2,
-      "ratio": -383.64,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "食品安全",
       "chg": -1.69,
       "net": -4.57,
@@ -4314,6 +4302,18 @@
       "prior4": -1.04,
       "ratio": -439.42,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "建筑节能",
+      "chg": -1.69,
+      "net": -8.44,
+      "net5": -6.24,
+      "stocks": 104,
+      "leader": "广田集团",
+      "prior4": 2.2,
+      "ratio": -383.64,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4461,18 +4461,6 @@
       "tone": "neg"
     },
     {
-      "name": "PVDF概念",
-      "chg": -1.84,
-      "net": -4.13,
-      "net5": 1.74,
-      "stocks": 17,
-      "leader": "璞泰来",
-      "prior4": 5.87,
-      "ratio": -70.36,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "工业互联网",
       "chg": -1.84,
       "net": -143.8,
@@ -4481,6 +4469,18 @@
       "leader": "ST新元",
       "prior4": 132.39,
       "ratio": -108.62,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "PVDF概念",
+      "chg": -1.84,
+      "net": -4.13,
+      "net5": 1.74,
+      "stocks": 17,
+      "leader": "璞泰来",
+      "prior4": 5.87,
+      "ratio": -70.36,
       "label": "转出",
       "tone": "neg"
     },
@@ -8620,5 +8620,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-22 · 周二"
   },
-  "rendered_at": "2026-12-22T17:49:21+08:00"
+  "rendered_at": "2026-12-22T23:58:21+08:00"
 }
