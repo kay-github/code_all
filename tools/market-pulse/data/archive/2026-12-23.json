@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-23T17:34:08+08:00",
+  "generated_at": "2026-12-23T23:53:47+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -290,14 +290,14 @@
     },
     "em_sh": {
       "date": "2026-12-23",
-      "main_yi": 76.85,
-      "super_yi": 42.28,
-      "large_yi": 34.57,
-      "medium_yi": -17.59,
-      "small_yi": -59.26,
-      "stocks": 300,
+      "main_yi": 81.26,
+      "super_yi": 43.79,
+      "large_yi": 37.47,
+      "medium_yi": -17.19,
+      "small_yi": -64.07,
+      "stocks": 400,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-23T17:24:42",
+      "fetched_at": "2026-12-23T23:47:55",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -2612,18 +2612,6 @@
       "tone": "warn"
     },
     {
-      "name": "草甘膦",
-      "chg": -1.6,
-      "net": -1.76,
-      "net5": -1.53,
-      "stocks": 19,
-      "leader": "润丰股份",
-      "prior4": 0.23,
-      "ratio": -765.22,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "移动支付",
       "chg": -1.6,
       "net": -17.31,
@@ -2636,16 +2624,16 @@
       "tone": "neg"
     },
     {
-      "name": "空气能热泵",
+      "name": "草甘膦",
       "chg": -1.6,
-      "net": 3.31,
-      "net5": 12.93,
-      "stocks": 56,
-      "leader": "奇精机械",
-      "prior4": 9.62,
-      "ratio": 34.41,
-      "label": "流入衰减",
-      "tone": "warn"
+      "net": -1.76,
+      "net5": -1.53,
+      "stocks": 19,
+      "leader": "润丰股份",
+      "prior4": 0.23,
+      "ratio": -765.22,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "猪肉",
@@ -2657,6 +2645,18 @@
       "prior4": -6.02,
       "ratio": 5.32,
       "label": "弱回补",
+      "tone": "warn"
+    },
+    {
+      "name": "空气能热泵",
+      "chg": -1.6,
+      "net": 3.31,
+      "net5": 12.93,
+      "stocks": 56,
+      "leader": "奇精机械",
+      "prior4": 9.62,
+      "ratio": 34.41,
+      "label": "流入衰减",
       "tone": "warn"
     },
     {
@@ -3428,18 +3428,6 @@
       "tone": "neg"
     },
     {
-      "name": "民营医院",
-      "chg": -2.05,
-      "net": -8.94,
-      "net5": -9.75,
-      "stocks": 74,
-      "leader": "兴齐眼药",
-      "prior4": -0.81,
-      "ratio": -1103.7,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "氢能源",
       "chg": -2.05,
       "net": -37.46,
@@ -3449,6 +3437,18 @@
       "prior4": 32.11,
       "ratio": -116.66,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "民营医院",
+      "chg": -2.05,
+      "net": -8.94,
+      "net5": -9.75,
+      "stocks": 74,
+      "leader": "兴齐眼药",
+      "prior4": -0.81,
+      "ratio": -1103.7,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -3884,18 +3884,6 @@
       "tone": "neg"
     },
     {
-      "name": "石墨烯",
-      "chg": -2.2,
-      "net": -13.61,
-      "net5": -1.84,
-      "stocks": 79,
-      "leader": "东鹏控股",
-      "prior4": 11.77,
-      "ratio": -115.63,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "深股通",
       "chg": -2.2,
       "net": -315.16,
@@ -3904,6 +3892,18 @@
       "leader": "绿控传动",
       "prior4": 376.52,
       "ratio": -83.7,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "石墨烯",
+      "chg": -2.2,
+      "net": -13.61,
+      "net5": -1.84,
+      "stocks": 79,
+      "leader": "东鹏控股",
+      "prior4": 11.77,
+      "ratio": -115.63,
       "label": "转出",
       "tone": "neg"
     },
@@ -3920,18 +3920,6 @@
       "tone": "neg"
     },
     {
-      "name": "同花顺新质50",
-      "chg": -2.21,
-      "net": -41.18,
-      "net5": 63.55,
-      "stocks": 50,
-      "leader": "ST联光",
-      "prior4": 104.73,
-      "ratio": -39.32,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "智能医疗",
       "chg": -2.21,
       "net": -48.71,
@@ -3940,6 +3928,18 @@
       "leader": "兴齐眼药",
       "prior4": 42.39,
       "ratio": -114.91,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "同花顺新质50",
+      "chg": -2.21,
+      "net": -41.18,
+      "net5": 63.55,
+      "stocks": 50,
+      "leader": "ST联光",
+      "prior4": 104.73,
+      "ratio": -39.32,
       "label": "转出",
       "tone": "neg"
     },
@@ -4088,18 +4088,6 @@
       "tone": "neg"
     },
     {
-      "name": "农机",
-      "chg": -2.33,
-      "net": -3.84,
-      "net5": 4.11,
-      "stocks": 101,
-      "leader": "一彬科技",
-      "prior4": 7.95,
-      "ratio": -48.3,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "国产操作系统",
       "chg": -2.33,
       "net": -20.42,
@@ -4108,6 +4096,18 @@
       "leader": "恒宝股份",
       "prior4": 20.82,
       "ratio": -98.08,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "农机",
+      "chg": -2.33,
+      "net": -3.84,
+      "net5": 4.11,
+      "stocks": 101,
+      "leader": "一彬科技",
+      "prior4": 7.95,
+      "ratio": -48.3,
       "label": "转出",
       "tone": "neg"
     },
@@ -4184,18 +4184,6 @@
       "tone": "neg"
     },
     {
-      "name": "生态农业",
-      "chg": -2.37,
-      "net": -6.45,
-      "net5": -2.51,
-      "stocks": 66,
-      "leader": "顺灏股份",
-      "prior4": 3.94,
-      "ratio": -163.71,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "装配式建筑",
       "chg": -2.37,
       "net": -9.85,
@@ -4204,6 +4192,18 @@
       "leader": "东鹏控股",
       "prior4": 2.75,
       "ratio": -358.18,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "生态农业",
+      "chg": -2.37,
+      "net": -6.45,
+      "net5": -2.51,
+      "stocks": 66,
+      "leader": "顺灏股份",
+      "prior4": 3.94,
+      "ratio": -163.71,
       "label": "转出",
       "tone": "neg"
     },
@@ -4412,6 +4412,18 @@
       "tone": "neg"
     },
     {
+      "name": "京津冀一体化",
+      "chg": -2.45,
+      "net": -44.08,
+      "net5": 11.51,
+      "stocks": 291,
+      "leader": "九安医疗",
+      "prior4": 55.59,
+      "ratio": -79.29,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
       "name": "充电桩",
       "chg": -2.45,
       "net": -50.85,
@@ -4432,18 +4444,6 @@
       "leader": "证通电子",
       "prior4": 64.3,
       "ratio": -62.83,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
-      "name": "京津冀一体化",
-      "chg": -2.45,
-      "net": -44.08,
-      "net5": 11.51,
-      "stocks": 291,
-      "leader": "九安医疗",
-      "prior4": 55.59,
-      "ratio": -79.29,
       "label": "转出",
       "tone": "neg"
     },
@@ -5756,18 +5756,6 @@
       "tone": "neg"
     },
     {
-      "name": "MLOps概念",
-      "chg": -3.05,
-      "net": -5.29,
-      "net5": 1.35,
-      "stocks": 18,
-      "leader": "宇信科技",
-      "prior4": 6.64,
-      "ratio": -79.67,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "数据中心(AIDC)",
       "chg": -3.05,
       "net": -197.02,
@@ -5776,6 +5764,18 @@
       "leader": "证通电子",
       "prior4": 330.37,
       "ratio": -59.64,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "MLOps概念",
+      "chg": -3.05,
+      "net": -5.29,
+      "net5": 1.35,
+      "stocks": 18,
+      "leader": "宇信科技",
+      "prior4": 6.64,
+      "ratio": -79.67,
       "label": "转出",
       "tone": "neg"
     },
@@ -8367,6 +8367,15 @@
     ],
     "top_sell": [
       {
+        "code": "688130",
+        "name": "*ST晶华",
+        "chg": -20.09,
+        "net": -0.57,
+        "buyers": 2,
+        "sellers": 2,
+        "reason": "连续10个交易日内3次出现同负向异常波动的证券"
+      },
+      {
         "code": "300553",
         "name": "集智股份",
         "chg": -16.58,
@@ -8401,15 +8410,6 @@
         "buyers": 1,
         "sellers": 3,
         "reason": "日换手率达到20%的前5只证券"
-      },
-      {
-        "code": "000572",
-        "name": "海马汽车",
-        "chg": -9.86,
-        "net": -0.13,
-        "buyers": 0,
-        "sellers": 2,
-        "reason": "日跌幅偏离值达到7%的前5只证券"
       }
     ],
     "note": "目标日龙虎榜机构席位统计。"
@@ -8498,5 +8498,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-23 · 周三"
   },
-  "rendered_at": "2026-12-23T17:34:08+08:00"
+  "rendered_at": "2026-12-23T23:53:47+08:00"
 }
