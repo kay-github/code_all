@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-23T23:53:47+08:00",
+  "generated_at": "2026-12-23T23:59:15+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -281,23 +281,23 @@
       "amount": 13109.02
     },
     "sina": {
-      "super_total": 90.36,
-      "sh": 45.13,
-      "sz": 45.23,
+      "super_total": 299.26,
+      "sh": 126.01,
+      "sz": 173.25,
       "bj": 0,
-      "small_total": -97.37,
-      "stocks": 5215
+      "small_total": 8.08,
+      "stocks": 179
     },
     "em_sh": {
       "date": "2026-12-23",
-      "main_yi": 81.26,
-      "super_yi": 43.79,
-      "large_yi": 37.47,
-      "medium_yi": -17.19,
-      "small_yi": -64.07,
-      "stocks": 400,
+      "main_yi": 80.1,
+      "super_yi": 43.65,
+      "large_yi": 36.45,
+      "medium_yi": -12.25,
+      "small_yi": -67.84,
+      "stocks": 1100,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-23T23:47:55",
+      "fetched_at": "2026-12-23T23:54:38",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -2636,6 +2636,18 @@
       "tone": "neg"
     },
     {
+      "name": "空气能热泵",
+      "chg": -1.6,
+      "net": -1.76,
+      "net5": -1.53,
+      "stocks": 19,
+      "leader": "润丰股份",
+      "prior4": 0.23,
+      "ratio": -765.22,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
       "name": "猪肉",
       "chg": -1.6,
       "net": 0.32,
@@ -3704,18 +3716,6 @@
       "tone": "neg"
     },
     {
-      "name": "POE胶膜",
-      "chg": -2.15,
-      "net": -2.84,
-      "net5": -1.61,
-      "stocks": 28,
-      "leader": "绿康生化",
-      "prior4": 1.23,
-      "ratio": -230.89,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "石墨电极",
       "chg": -2.15,
       "net": -6.02,
@@ -3724,6 +3724,18 @@
       "leader": "尚太科技",
       "prior4": 3.65,
       "ratio": -164.93,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "POE胶膜",
+      "chg": -2.15,
+      "net": -2.84,
+      "net5": -1.61,
+      "stocks": 28,
+      "leader": "绿康生化",
+      "prior4": 1.23,
+      "ratio": -230.89,
       "label": "转出",
       "tone": "neg"
     },
@@ -4976,18 +4988,6 @@
       "tone": "neg"
     },
     {
-      "name": "新能源汽车",
-      "chg": -2.68,
-      "net": -185.96,
-      "net5": 54.87,
-      "stocks": 1070,
-      "leader": "绿控传动",
-      "prior4": 240.83,
-      "ratio": -77.22,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "2026三季报预增",
       "chg": -2.68,
       "net": -62.87,
@@ -4996,6 +4996,18 @@
       "leader": "广汇能源",
       "prior4": 88.08,
       "ratio": -71.38,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "新能源汽车",
+      "chg": -2.68,
+      "net": -185.96,
+      "net5": 54.87,
+      "stocks": 1070,
+      "leader": "绿控传动",
+      "prior4": 240.83,
+      "ratio": -77.22,
       "label": "转出",
       "tone": "neg"
     },
@@ -5072,18 +5084,6 @@
       "tone": "neg"
     },
     {
-      "name": "C2M概念",
-      "chg": -2.71,
-      "net": -5.02,
-      "net5": 1.48,
-      "stocks": 39,
-      "leader": "梦百合",
-      "prior4": 6.5,
-      "ratio": -77.23,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "核污染防治",
       "chg": -2.71,
       "net": -8.36,
@@ -5096,14 +5096,14 @@
       "tone": "neg"
     },
     {
-      "name": "数字乡村",
+      "name": "C2M概念",
       "chg": -2.71,
-      "net": -8.67,
-      "net5": 0.77,
-      "stocks": 100,
-      "leader": "太极股份",
-      "prior4": 9.44,
-      "ratio": -91.84,
+      "net": -5.02,
+      "net5": 1.48,
+      "stocks": 39,
+      "leader": "梦百合",
+      "prior4": 6.5,
+      "ratio": -77.23,
       "label": "转出",
       "tone": "neg"
     },
@@ -5117,6 +5117,18 @@
       "prior4": -2.42,
       "ratio": -542.15,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "数字乡村",
+      "chg": -2.71,
+      "net": -8.67,
+      "net5": 0.77,
+      "stocks": 100,
+      "leader": "太极股份",
+      "prior4": 9.44,
+      "ratio": -91.84,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -5660,18 +5672,6 @@
       "tone": "neg"
     },
     {
-      "name": "华为鲲鹏",
-      "chg": -3.01,
-      "net": -36.54,
-      "net5": 36.33,
-      "stocks": 181,
-      "leader": "太极股份",
-      "prior4": 72.87,
-      "ratio": -50.14,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "芯片概念",
       "chg": -3.01,
       "net": -264.57,
@@ -5680,6 +5680,18 @@
       "leader": "劲嘉股份",
       "prior4": 382.74,
       "ratio": -69.13,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "华为鲲鹏",
+      "chg": -3.01,
+      "net": -36.54,
+      "net5": 36.33,
+      "stocks": 181,
+      "leader": "太极股份",
+      "prior4": 72.87,
+      "ratio": -50.14,
       "label": "转出",
       "tone": "neg"
     },
@@ -6272,18 +6284,6 @@
       "tone": "neg"
     },
     {
-      "name": "EDR概念",
-      "chg": -3.48,
-      "net": -8.54,
-      "net5": 5.36,
-      "stocks": 20,
-      "leader": "天融信",
-      "prior4": 13.9,
-      "ratio": -61.44,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "华为欧拉",
       "chg": -3.48,
       "net": -13.13,
@@ -6292,6 +6292,18 @@
       "leader": "新晨科技",
       "prior4": 15.49,
       "ratio": -84.76,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "EDR概念",
+      "chg": -3.48,
+      "net": -8.54,
+      "net5": 5.36,
+      "stocks": 20,
+      "leader": "天融信",
+      "prior4": 13.9,
+      "ratio": -61.44,
       "label": "转出",
       "tone": "neg"
     },
@@ -6935,8 +6947,8 @@
         "chg": -8.77,
         "amount": 40.62,
         "net": 6.44,
-        "super": -10.17,
-        "small": -0.04,
+        "super": 0.0,
+        "small": 0.0,
         "d5": 11.7,
         "turnover": "42.28%",
         "prior4": 5.26,
@@ -7226,7 +7238,7 @@
         "chg": -6.38,
         "amount": 175.47,
         "net": -16.75,
-        "super": -14.44,
+        "super": 0.0,
         "small": 0.0,
         "d5": -25.36,
         "turnover": "4.11%",
@@ -7243,8 +7255,8 @@
         "chg": -5.99,
         "amount": 80.98,
         "net": -10.67,
-        "super": -5.26,
-        "small": -0.0,
+        "super": 0.0,
+        "small": 0.0,
         "d5": -35.27,
         "turnover": "8.44%",
         "prior4": -24.6,
@@ -7260,7 +7272,7 @@
         "chg": -6.92,
         "amount": 57.74,
         "net": -7.96,
-        "super": -3.9,
+        "super": 0.0,
         "small": 0.0,
         "d5": -23.28,
         "turnover": "4.26%",
@@ -7311,8 +7323,8 @@
         "chg": -2.54,
         "amount": 60.61,
         "net": -6.75,
-        "super": -2.43,
-        "small": -0.01,
+        "super": 0.0,
+        "small": 0.0,
         "d5": -41.83,
         "turnover": "3.60%",
         "prior4": -35.08,
@@ -7362,7 +7374,7 @@
         "chg": -6.32,
         "amount": 32.61,
         "net": -4.9,
-        "super": -2.41,
+        "super": 0.0,
         "small": 0.0,
         "d5": -5.65,
         "turnover": "7.64%",
@@ -7379,8 +7391,8 @@
         "chg": -6.74,
         "amount": 24.33,
         "net": -4.09,
-        "super": -3.71,
-        "small": -0.01,
+        "super": 0.0,
+        "small": 0.0,
         "d5": -5.75,
         "turnover": "3.98%",
         "prior4": -1.66,
@@ -7396,8 +7408,8 @@
         "chg": -2.62,
         "amount": 28.32,
         "net": -3.66,
-        "super": -1.27,
-        "small": 0.01,
+        "super": 0.0,
+        "small": 0.0,
         "d5": -9.24,
         "turnover": "0.39%",
         "prior4": -5.58,
@@ -7413,8 +7425,8 @@
         "chg": -5.59,
         "amount": 17.69,
         "net": -3.53,
-        "super": -1.02,
-        "small": -0.0,
+        "super": 0.0,
+        "small": 0.0,
         "d5": -10.89,
         "turnover": "9.13%",
         "prior4": -7.36,
@@ -7897,8 +7909,8 @@
         "chg": -8.77,
         "amount": 40.62,
         "net": 6.44,
-        "super": -10.17,
-        "small": -0.04,
+        "super": 0.0,
+        "small": 0.0,
         "d5": 11.7,
         "turnover": "42.28%",
         "prior4": 5.26,
@@ -8250,44 +8262,9 @@
         "label": "继续流出",
         "tone": "neg",
         "sector": ""
-      },
-      {
-        "code": "002261",
-        "name": "拓维信息",
-        "price": 24.37,
-        "chg": -1.85,
-        "amount": 33.35,
-        "net": -1.11,
-        "super": 1.11,
-        "small": -0.01,
-        "d5": -12.09,
-        "turnover": "11.82%",
-        "prior4": -10.98,
-        "ratio": -10.11,
-        "label": "继续流出",
-        "tone": "neg",
-        "sector": ""
       }
     ],
-    "big_sell_buy": [
-      {
-        "code": "002467",
-        "name": "二六三",
-        "price": 6.76,
-        "chg": -8.77,
-        "amount": 40.62,
-        "net": 6.44,
-        "super": -10.17,
-        "small": -0.04,
-        "d5": 11.7,
-        "turnover": "42.28%",
-        "prior4": 5.26,
-        "ratio": 122.43,
-        "label": "加速流入",
-        "tone": "pos",
-        "sector": ""
-      }
-    ]
+    "big_sell_buy": []
   },
   "lhb": {
     "date": "2026-12-23",
@@ -8498,5 +8475,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-23 · 周三"
   },
-  "rendered_at": "2026-12-23T23:53:47+08:00"
+  "rendered_at": "2026-12-23T23:59:15+08:00"
 }
