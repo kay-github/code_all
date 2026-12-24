@@ -5,6 +5,7 @@
   var PAPERS = window.SK_PAPERS;
   var PRACTICE = window.SK_PRACTICE;
   var RECITE = window.SK_RECITE || { meta: {}, items: [] };
+  var SPRINT = window.SK_SPRINT || { meta: {}, recite: [], bank: [], sprintQuiz: [], maps: [], outlines: [], chapters: [] };
   var APP = document.getElementById('app');
   var TABS_EL = document.getElementById('tabs');
 
@@ -26,6 +27,7 @@
     ['papers', '真题演练'],
     ['practice', '章节练习'],
     ['exam', '模拟考试'],
+    ['sprint', '冲刺资料'],
     ['mistakes', '错题本'],
     ['sources', '资料与来源']
   ];
@@ -39,7 +41,10 @@
   function loadSaved() {
     var base = {
       attempts: {}, wrong: {}, fav: {}, read: {}, revealed: {}, recite: {},
-      ui: { chapter: 'ch01', pracChapter: 'all', pracType: 'single', reciteType: 'all', reciteChapter: 'all', reciteStatus: 'all' },
+      ui: {
+        chapter: 'ch01', pracChapter: 'all', pracType: 'single', reciteType: 'all', reciteChapter: 'all', reciteStatus: 'all',
+        sprintBankType: 'all', sprintBankChapter: 'all', sprintChoiceType: 'all', sprintChoiceChapter: 'all'
+      },
       exams: [], lastResult: null, exam: null
     };
     try {
@@ -60,6 +65,10 @@
       if (!obj.ui.reciteType) obj.ui.reciteType = 'all';
       if (!obj.ui.reciteChapter) obj.ui.reciteChapter = 'all';
       if (!obj.ui.reciteStatus) obj.ui.reciteStatus = 'all';
+      if (!obj.ui.sprintBankType) obj.ui.sprintBankType = 'all';
+      if (!obj.ui.sprintBankChapter) obj.ui.sprintBankChapter = 'all';
+      if (!obj.ui.sprintChoiceType) obj.ui.sprintChoiceType = 'all';
+      if (!obj.ui.sprintChoiceChapter) obj.ui.sprintChoiceChapter = 'all';
       return obj;
     } catch (e) {
       return base;
@@ -67,7 +76,7 @@
   }
 
   var saved = loadSaved();
-  var state = { revealAll: false, reciteOpen: {}, reciteAllOpen: false };
+  var state = { revealAll: false, reciteOpen: {}, reciteAllOpen: false, multiPick: {}, sprintOpen: {}, sprintAllOpen: false };
   var timerId = null;
   var routeKey = '';
 
@@ -117,6 +126,14 @@
       answer: q.answer, exp: q.exp || ''
     };
     PRACTICE_Q.calcs.push(QINDEX[q.id]);
+  });
+
+  SPRINT.bank.concat(SPRINT.sprintQuiz).forEach(function (q) {
+    QINDEX[q.id] = {
+      id: q.id, no: q.no, type: q.type, source: 'sprint', sourceLabel: q.sourceLabel || '冲刺资料',
+      chapter: q.chapter, q: q.q, options: q.options || null, answer: q.answer,
+      exp: q.exp || '', note: q.note || '', refLabel: q.refLabel || ''
+    };
   });
 
   /* ---------- 背诵卡片索引（本站整理 + 真题主观题自动汇入） ---------- */
@@ -196,8 +213,11 @@
   /* ---------- 通用题目卡片 ---------- */
   function renderQuestion(q, o) {
     o = o || {};
-    var isObj = q.type === 'single' || q.type === 'judge' || q.type === 'choice';
+    var isObj = q.type === 'single' || q.type === 'judge' || q.type === 'choice' || q.type === 'multi';
+    var isMulti = q.type === 'multi';
     var attempt = o.override || saved.attempts[q.id] || null;
+    var pick = state.multiPick[q.id] || {};
+    var noteHtml = q.exp ? '解析：' + esc(q.exp) : (q.note ? esc(q.note) : '');
     var badges = [];
     if (q.source === 'paper') badges.push('<span class="badge accent">' + esc(q.paperShort) + '</span>');
     else if (q.sourceLabel) badges.push('<span class="badge accent">' + esc(q.sourceLabel) + '</span>');
@@ -214,24 +234,32 @@
       opts.forEach(function (op) {
         var cls = 'opt';
         var disabled = attempt ? ' disabled' : '';
+        var isAns = isMulti ? q.answer.indexOf(op.k) !== -1 : op.k === q.answer;
         if (attempt) {
-          if (op.k === q.answer) cls += ' correct';
-          else if (attempt.p === op.k) cls += ' wrong';
+          if (isAns) cls += ' correct';
+          else if (attempt.p && attempt.p.indexOf(op.k) !== -1) cls += ' wrong';
           else cls += ' dim';
+        } else if (isMulti && pick[op.k]) {
+          cls += ' picked';
         }
-        h += '<button type="button" class="' + cls + '" data-act="pick" data-qid="' + esc(q.id) + '" data-opt="' + op.k + '"' + disabled + '>' +
+        var act = isMulti ? 'mpick' : 'pick';
+        h += '<button type="button" class="' + cls + '" data-act="' + act + '" data-qid="' + esc(q.id) + '" data-opt="' + op.k + '"' + disabled + ' aria-pressed="' + ((isMulti && !attempt && pick[op.k]) ? 'true' : 'false') + '">' +
           '<span class="letter">' + op.k + '</span><span>' + esc(op.t) + '</span></button>';
       });
       h += '</div>';
+      if (isMulti && !attempt) {
+        var pickCount = Object.keys(pick).length;
+        h += '<div class="btn-row multi-actions"><button type="button" class="btn small primary" data-act="msubmit" data-qid="' + esc(q.id) + '"' + (pickCount ? '' : ' disabled') + '>提交答案' + (pickCount ? '（已选 ' + pickCount + ' 项）' : '') + '</button><span class="muted">多选题：选好全部选项后提交，提交前可反复修改。</span></div>';
+      }
 
       if (attempt) {
         if (attempt.ok) {
           h += '<div class="answer-box ok"><b class="label">✅ 回答正确 · 你的答案：' + esc(attempt.p) + '</b>';
-          if (q.exp) h += '<div class="exp">解析：' + esc(q.exp) + '</div>';
+          if (noteHtml) h += '<div class="exp">' + noteHtml + '</div>';
           h += '</div>';
         } else {
           h += '<div class="answer-box bad"><b class="label">❌ 回答错误 · ' + (attempt.p ? '你的答案：' + esc(attempt.p) + ' · ' : '未作答 · ') + '正确答案：' + esc(answerText(q)) + '</b>';
-          if (q.exp) h += '<div class="exp">解析：' + esc(q.exp) + '</div>';
+          if (noteHtml) h += '<div class="exp">' + noteHtml + '</div>';
           h += '</div>';
         }
       }
@@ -239,8 +267,9 @@
       var reveal = o.forceAnswer || state.revealAll || saved.revealed[q.id];
       if (q.title) h += '<p class="muted">【' + esc(q.title) + '】</p>';
       if (reveal) {
-        h += '<div class="answer-box ref"><b class="label">参考答案（本站自行整理，非官方答案）</b><div class="body">' + esc(q.answer) + '</div>';
-        if (q.exp) h += '<div class="exp">说明：' + esc(q.exp) + '</div>';
+        h += '<div class="answer-box ref"><b class="label">' + esc(q.refLabel || '参考答案（本站自行整理，非官方答案）') + '</b><div class="body">' + esc(q.answer) + '</div>';
+        var subNote = q.exp ? '说明：' + esc(q.exp) : (q.note ? esc(q.note) : '');
+        if (subNote) h += '<div class="exp">' + subNote + '</div>';
         h += '</div>';
       } else {
         h += '<div class="btn-row"><button type="button" class="btn small" data-act="reveal" data-qid="' + esc(q.id) + '">查看参考答案</button></div>';
@@ -339,6 +368,14 @@
     h += '<button type="button" class="quick" data-to="#/practice"><b>章节练习</b><span>单选、判断、计算按章刷题，即时判分</span></button>';
     h += '<button type="button" class="quick" data-to="#/papers"><b>真题演练</b><span>4 套全卷 ' + totalPaperQ + ' 题：全国卷 2 套 + 外省同代码卷 2 套</span></button>';
     h += '</div></section>';
+
+    var sprintTotal = (SPRINT.bank || []).length + (SPRINT.sprintQuiz || []).length;
+    h += '<section class="card"><div class="q-head"><div><h2>冲刺资料包</h2><p class="muted">新整理的冲刺课四份资料：速记宝典 ' + (SPRINT.recite || []).length + ' 条简答、补漏百题斩 ' + (SPRINT.bank || []).length + ' 题、冲刺演示文稿 ' + (SPRINT.sprintQuiz || []).length + ' 道选择题、全书导图 + 12 章章节框架图与考点清单。</p></div><span class="badge accent">2026-12-24 新增</span></div>';
+    h += '<div class="btn-row"><button type="button" class="btn small primary" data-to="#/sprint/recite">速记简答 · ' + (SPRINT.recite || []).length + ' 条</button>';
+    h += '<button type="button" class="btn small" data-to="#/sprint/bank">补漏百题 · ' + (SPRINT.bank || []).length + ' 题</button>';
+    h += '<button type="button" class="btn small" data-to="#/sprint/choice">冲刺选择 · ' + (SPRINT.sprintQuiz || []).length + ' 题</button>';
+    h += '<button type="button" class="btn small ghost" data-to="#/sprint/maps">框架图与考点清单</button>';
+    h += '<span class="muted">刷题记录与背诵自评和现有错题本 / 背诵页共用；共 ' + sprintTotal + ' 道新题。</span></div></section>';
 
     h += '<section class="card" id="flow"><h2>推荐学习流程（6 步）</h2>';
     h += '<p class="muted">按“理解 → 背诵 → 练习 → 真题 → 模考 → 回炉”的顺序走，每天 1–1.5 小时即可在考前完成两轮。</p>';
@@ -561,6 +598,197 @@
       });
       h += '<div class="btn-row"><button type="button" class="btn small" data-to="#/practice">去做计算题练习</button><button type="button" class="btn small ghost" data-to="#/papers">看真题计算题</button></div></section>';
     }
+    return h;
+  }
+
+  /* ---------- 冲刺资料包 ---------- */
+  var SPRINT_TABS = [['recite', '速记简答'], ['bank', '补漏百题'], ['choice', '冲刺选择'], ['maps', '框架与清单']];
+
+  function sprintSubNav(active) {
+    var h = '<nav class="sprint-nav" aria-label="冲刺资料子栏目">';
+    SPRINT_TABS.forEach(function (t) {
+      var n = t[0] === 'recite' ? (SPRINT.recite || []).length : t[0] === 'bank' ? (SPRINT.bank || []).length : t[0] === 'choice' ? (SPRINT.sprintQuiz || []).length : (SPRINT.maps || []).length + ' 图 / ' + (SPRINT.outlines || []).length + ' 章';
+      h += '<button type="button" class="sprint-tab" data-to="#/sprint/' + t[0] + '"' + (active === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + ' <span class="muted">' + n + '</span></button>';
+    });
+    return h + '</nav>';
+  }
+
+  function sprintHeader(sub) {
+    var meta = SPRINT.meta || {};
+    var h = '<section class="card sprint-head">';
+    h += '<div class="eyebrow">冲刺资料包 · 2026-12-24 清洗上线</div>';
+    h += '<h1>' + esc(meta.title || '14070 冲刺资料包') + '</h1>';
+    h += '<p>' + esc(meta.intro || '') + '</p>';
+    h += '<div class="grid four">';
+    h += '<div class="stat"><b>' + (SPRINT.recite || []).length + ' 条</b><span>速记宝典简答（第 1–9 章）</span></div>';
+    h += '<div class="stat"><b>' + (SPRINT.bank || []).length + ' 题</b><span>补漏百题斩 · 答案齐全</span></div>';
+    h += '<div class="stat"><b>' + (SPRINT.sprintQuiz || []).length + ' 题</b><span>冲刺演示选择题 · 含多选</span></div>';
+    h += '<div class="stat"><b>' + (SPRINT.maps || []).length + ' 图 / ' + (SPRINT.outlines || []).length + ' 章</b><span>知识地图 + 章节框架图 + 考点清单</span></div>';
+    h += '</div>';
+    h += sprintSubNav(sub);
+    h += '<div class="note"><b>答案说明：</b>《补漏百题斩》120 题答案齐全；《冲刺演示文稿1》92 题中 74 题与百题斩同题并沿用其答案，18 题原 PPT 未附答案，由本站按教材补答并在题目上标注“本站补答”；《主观题冲刺串讲上下》的 12 页“主观题汇总”原文件为空白页。</div>';
+    h += '<details class="sprint-detail"><summary>对齐与核验依据（点击展开）</summary>';
+    h += '<p><b>教材对齐：</b>' + esc(meta.align || '') + '</p>';
+    h += '<p><b>核验记录：</b>' + esc(meta.verifyNote || '') + '</p>';
+    if (meta.sourceFiles && meta.sourceFiles.length) {
+      h += '<p><b>原资料文件：</b></p><ul class="clean">';
+      meta.sourceFiles.forEach(function (f) { h += '<li><b>' + esc(f.name) + '</b> — ' + esc(f.used) + '</li>'; });
+      h += '</ul>';
+    }
+    h += '<p><b>主观题空白核验：</b>' + esc(meta.blankNote || '') + '</p></details>';
+    h += '</section>';
+    return h;
+  }
+
+  function renderSprintRecite() {
+    var items = SPRINT.recite || [];
+    var counts = { ok: 0, mid: 0, no: 0 };
+    items.forEach(function (it) { var st = saved.recite[it.id]; if (counts[st] !== undefined) counts[st]++; });
+    var rated = counts.ok + counts.mid + counts.no;
+    var h = '<section class="card"><h2>速记宝典 · ' + items.length + ' 条简答</h2>';
+    h += '<p class="muted">原资料按考点列出简答题干和分点答案，已去除广告水印、合并 PDF 换行并修正个别笔误（如考点 17“多周期需求”）。先看题干在纸上列要点，再点“显示答案”对照自评。</p>';
+    h += '<div class="grid four">';
+    h += '<div class="stat"><b>' + items.length + ' 条</b><span>全部速记简答</span></div>';
+    h += '<div class="stat"><b>' + rated + ' 条</b><span>已自评</span></div>';
+    h += '<div class="stat"><b>' + counts.ok + ' 条</b><span>会了</span></div>';
+    h += '<div class="stat"><b>' + (counts.mid + counts.no) + ' 条</b><span>模糊 + 不会（待二刷）</span></div>';
+    h += '</div>';
+    h += '<div class="note">速记宝典只覆盖第 1–9 章；第 10–12 章原资料没有简答背诵点，可到“框架与清单”看这三章考点，或做“补漏百题”里的简答题。</div>';
+    h += '<div class="btn-row"><button type="button" class="btn small" data-act="sprint-toggle-all">' + (state.sprintAllOpen ? '收起当前全部答案' : '展开当前全部答案') + '</button>';
+    h += '<button type="button" class="btn small ghost" data-act="sprint-random">随机抽一条背</button></div></section>';
+
+    items.forEach(function (it, i) {
+      var st = saved.recite[it.id] || '';
+      var open = state.sprintAllOpen || !!state.sprintOpen[it.id];
+      h += '<article class="recite-card" id="spc-' + esc(it.id) + '">';
+      h += '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><span class="badge accent">冲刺简答</span>';
+      if (st) h += '<span class="badge recite-tag-' + st + '">' + RECITE_STATUS_LABEL[st] + '</span>';
+      h += '<span class="q-meta">' + esc(chapterTitle(it.chapter) + ' · 速记宝典考点' + it.no) + '</span></div>';
+      h += '<div class="q-text recite-q">' + esc(it.q) + '</div>';
+      if (open) {
+        h += '<div class="answer-box ref"><b class="label">参考答案（来自《速记宝典》原资料）</b><div class="answer-body">' + esc(it.a) + '</div></div>';
+      }
+      h += '<div class="btn-row recite-actions">';
+      h += '<button type="button" class="btn small" data-act="sprint-toggle" data-id="' + esc(it.id) + '">' + (open ? '收起答案' : '显示答案') + '</button>';
+      h += '<button type="button" class="btn small rate-ok" data-act="sprint-rate" data-id="' + esc(it.id) + '" data-rate="ok" aria-pressed="' + (st === 'ok' ? 'true' : 'false') + '">会了 ✓</button>';
+      h += '<button type="button" class="btn small rate-mid" data-act="sprint-rate" data-id="' + esc(it.id) + '" data-rate="mid" aria-pressed="' + (st === 'mid' ? 'true' : 'false') + '">有点模糊</button>';
+      h += '<button type="button" class="btn small rate-no" data-act="sprint-rate" data-id="' + esc(it.id) + '" data-rate="no" aria-pressed="' + (st === 'no' ? 'true' : 'false') + '">不会 ✗</button>';
+      h += '</div></article>';
+    });
+    return h;
+  }
+
+  function sprintFiltered(arr, typeKey, chapterKey) {
+    var ty = saved.ui[typeKey] || 'all';
+    var ch = saved.ui[chapterKey] || 'all';
+    return arr.filter(function (q) {
+      if (ty !== 'all' && q.type !== ty) return false;
+      if (ch !== 'all' && q.chapter !== ch) return false;
+      return true;
+    });
+  }
+
+  function sprintTypeChips(arr, current, act, groups) {
+    var h = '<div class="chips">';
+    groups.forEach(function (g) {
+      var n = g[0] === 'all' ? arr.length : arr.filter(function (q) { return q.type === g[0]; }).length;
+      h += '<button type="button" class="chip' + (current === g[0] ? ' on' : '') + '" data-act="' + act + '" data-type="' + g[0] + '" aria-pressed="' + (current === g[0] ? 'true' : 'false') + '">' + g[1] + ' · ' + n + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function sprintChapterChips(arr, current, act) {
+    var h = '<div class="chips">';
+    h += '<button type="button" class="chip' + (current === 'all' ? ' on' : '') + '" data-act="' + act + '" data-ch="all" aria-pressed="' + (current === 'all' ? 'true' : 'false') + '">全部章节</button>';
+    COURSE.chapters.forEach(function (ch) {
+      var n = arr.filter(function (q) { return q.chapter === ch.id; }).length;
+      h += '<button type="button" class="chip' + (current === ch.id ? ' on' : '') + '" data-act="' + act + '" data-ch="' + ch.id + '" aria-pressed="' + (current === ch.id ? 'true' : 'false') + '">第 ' + ch.no + ' 章 · ' + n + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function sprintStats(list) {
+    var answered = 0, right = 0;
+    list.forEach(function (q) { var a = saved.attempts[q.id]; if (a) { answered++; if (a.ok) right++; } });
+    return { answered: answered, right: right, rate: answered ? Math.round(right / answered * 100) : 0 };
+  }
+
+  function renderSprintBank() {
+    var all = SPRINT.bank || [];
+    var ty = saved.ui.sprintBankType || 'all';
+    var ch = saved.ui.sprintBankChapter || 'all';
+    var list = sprintFiltered(all, 'sprintBankType', 'sprintBankChapter');
+    var st = sprintStats(list);
+    var h = '<section class="card"><h2>补漏百题斩 · ' + all.length + ' 题</h2>';
+    h += '<p class="muted">覆盖 12 章：61 道单选、13 道多选、46 道简答 / 论述；所有答案均来自《补漏百题斩》原资料，无缺题、无缺答案。简答题先自己列要点，再点“查看参考答案”。</p>';
+    h += '<div class="note">原 PDF 每页有 Q 群广告水印，已清洗掉；题干和答案中的换行、编号已整理，个别 OCR 明显错误（如第 109、117 题）已修正。</div>';
+    h += '<h3>按题型</h3>' + sprintTypeChips(all, ty, 'sprint-bank-type', [['all', '全部'], ['single', '单选'], ['multi', '多选'], ['short', '简答/论述']]);
+    h += '<h3>按章节</h3>' + sprintChapterChips(all, ch, 'sprint-bank-chapter');
+    h += '<div class="scorebar"><span>当前筛选 <b>' + list.length + '</b> 题</span><span>已作答 <b>' + st.answered + '</b></span><span>答对 <b>' + st.right + '</b></span><span>正确率 <b>' + st.rate + '%</b></span></div>';
+    h += '</section>';
+    if (!list.length) return h + '<section class="card"><p>这个筛选条件下没有题目，换一个筛选条件试试。</p></section>';
+    var counters = { single: 0, multi: 0, short: 0 };
+    var names = { single: '单选', multi: '多选', short: '简答/论述' };
+    list.forEach(function (q) {
+      counters[q.type]++;
+      h += renderQuestion(q, { label: names[q.type] + ' ' + counters[q.type] + ' · ' + chapterTitle(q.chapter) });
+    });
+    h += '<div class="btn-row"><button type="button" class="btn ghost" data-to="#/mistakes">查看错题本</button><button type="button" class="btn ghost" data-to="#/sprint/choice">去做冲刺选择题</button></div>';
+    return h;
+  }
+
+  function renderSprintChoice() {
+    var all = SPRINT.sprintQuiz || [];
+    var ty = saved.ui.sprintChoiceType || 'all';
+    var ch = saved.ui.sprintChoiceChapter || 'all';
+    var list = sprintFiltered(all, 'sprintChoiceType', 'sprintChoiceChapter');
+    var st = sprintStats(list);
+    var h = '<section class="card"><h2>冲刺演示文稿 · ' + all.length + ' 道选择题</h2>';
+    h += '<p class="muted">来自《冲刺演示文稿1》12 组经典练习：62 道单选 + 30 道多选，按 PPT 原顺序整理。多选题选好后点“提交答案”，答错自动进入错题本。</p>';
+    h += '<div class="note warn"><b>答案来源：</b>74 题与《补漏百题斩》为同一道原题，沿用百题斩答案；18 题原 PPT 未附答案（已检查无备注 / 隐藏页 / 动画 / 答案页），由本站按教材与公开教学资料补答。每道补答题的来源标签都写有“本站补答”，作答后也会再次说明。</div>';
+    h += '<h3>按题型</h3>' + sprintTypeChips(all, ty, 'sprint-choice-type', [['all', '全部'], ['single', '单选'], ['multi', '多选']]);
+    h += '<h3>按章节</h3>' + sprintChapterChips(all, ch, 'sprint-choice-chapter');
+    h += '<div class="scorebar"><span>当前筛选 <b>' + list.length + '</b> 题</span><span>已作答 <b>' + st.answered + '</b></span><span>答对 <b>' + st.right + '</b></span><span>正确率 <b>' + st.rate + '%</b></span></div>';
+    h += '</section>';
+    if (!list.length) return h + '<section class="card"><p>这个筛选条件下没有题目，换一个筛选条件试试。</p></section>';
+    var counters = { single: 0, multi: 0 };
+    var names = { single: '单选', multi: '多选' };
+    list.forEach(function (q) {
+      counters[q.type]++;
+      h += renderQuestion(q, { label: names[q.type] + ' ' + counters[q.type] + ' · ' + chapterTitle(q.chapter) });
+    });
+    h += '<div class="btn-row"><button type="button" class="btn ghost" data-to="#/mistakes">查看错题本</button><button type="button" class="btn ghost" data-to="#/sprint/bank">去做补漏百题</button></div>';
+    return h;
+  }
+
+  function renderSprintMaps() {
+    var h = '<section class="card"><h2>全书知识地图与章节框架图</h2>';
+    h += '<p class="muted">全书 1 张总图 + 12 章章节框架图，均来自《冲刺演示文稿1》原页面导出，点击图片可打开大图查看。</p>';
+    h += '<div class="map-grid">';
+    (SPRINT.maps || []).forEach(function (m) {
+      var cap = m.chapter === 'all' ? m.title : chapterTitle(m.chapter) + ' · 章节框架图';
+      h += '<figure class="map-card"><a href="' + esc(m.file) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(m.file) + '" alt="' + esc(cap) + '" loading="lazy"></a><figcaption>' + esc(cap) + '</figcaption></figure>';
+    });
+    h += '</div></section>';
+
+    h += '<section class="card"><h2>12 章主观题考点清单</h2>';
+    h += '<p class="muted">来自《主观题冲刺串讲上下》的“本章考点归纳”页，按章列出可展开查看。原 PPT 每章后的“主观题汇总”页均为空白，只有标题、没有题目和答案；这里只整理可核实的考点清单，不编造主观题。</p>';
+    (SPRINT.outlines || []).forEach(function (o, idx) {
+      h += '<details class="outline"' + (idx === 0 ? ' open' : '') + '><summary>' + esc(chapterTitle(o.chapter)) + ' · ' + o.points.length + ' 个考点</summary><ol class="steps">';
+      o.points.forEach(function (p) { h += '<li>' + esc(p) + '</li>'; });
+      h += '</ol></details>';
+    });
+    h += '<div class="note">速记宝典只覆盖第 1–9 章；第 10–12 章可结合这里的考点清单与“补漏百题”第 95–120 题复习。</div></section>';
+    return h;
+  }
+
+  function renderSprint(sub) {
+    var which = ['recite', 'bank', 'choice', 'maps'].indexOf(sub) === -1 ? 'recite' : sub;
+    var h = sprintHeader(which);
+    if (which === 'recite') h += renderSprintRecite();
+    else if (which === 'bank') h += renderSprintBank();
+    else if (which === 'choice') h += renderSprintChoice();
+    else h += renderSprintMaps();
     return h;
   }
 
@@ -843,6 +1071,7 @@
     h += '<li><b>省考没有公开历年卷：</b>四川应用型省考由主考学校组织机（网）考，成都文理学院继续教育学院官网未见公开的 14070 省考真题或大纲；本站收录的 4 套卷（共 154 题，均为全卷）为全国卷或外省同代码卷，部分题目所用教材版本与四川指定教材不完全一致，仅供题型和考点练习。</li>';
     h += '<li><b>答案非官方：</b>所有真题原卷均无官方答案，本站答案与解析为按教材知识自行整理、交叉核对后的参考版本，个别题可能有争议，发现错误欢迎反馈修正。</li>';
     h += '<li><b>章节笔记与章节练习：</b>为本站依据教材目录、章节结构及公开考点编写的学习提纲和配套练习，不是教材原文，也不保证覆盖全部考纲细节；复习请以正式出版的指定教材为准。</li>';
+    h += '<li><b>新增冲刺资料包（2026-12-24）：</b>清洗自四份本地课程资料（速记宝典、补漏百题斩、冲刺演示文稿1、主观题冲刺串讲上下），12 章章名与目录已按王磊、王成飞《企业运营管理》（2019）核对；资料为“海南 / 湖北 / 四川 / 陕西”共用第三方版，未印教材 ISBN / 版次页。百题斩 120 题答案齐全；冲刺演示 92 题原 PPT 无答案，74 题与百题斩同题沿用、18 题由本站补答并标注；主观题冲刺 PPT 的 12 页“主观题汇总”经检查确为空白。详见「冲刺资料」标签页。</li>';
     h += '</ul></section>';
 
     h += '<section class="card"><h2>全部来源（' + COURSE.sources.length + ' 条）</h2>';
@@ -855,6 +1084,7 @@
     h += '</section>';
 
     h += '<section class="card"><h2>更新记录</h2><ul class="clean">';
+    h += '<li><b>2026-12-24 · 第 9 版：</b>新增「冲刺资料」独立标签页：速记宝典 22 条简答、补漏百题斩 120 题（61 单选 / 13 多选 / 46 简答论述，答案齐全）、冲刺演示文稿 92 道选择题（支持多选作答与自动判分；74 题沿用百题斩答案、18 题本站补答并标注）、全书知识地图 + 12 章章节框架图与考点清单；首页增加冲刺资料入口。四份资料 12 章目录已与王磊 2019 版核对，原 PPT 缺失答案与空白主观题页的核验依据已写入冲刺页和来源页。</li>';
     h += '<li><b>2026-12-20 · 第 8 版：</b>修复顶部导航标签在手机端点按无响应的问题：标签栏独立于内容区，原先没有绑定点击事件；现已补上独立委托点击处理，并优化移动端横向滚动与触控反馈，增加自动化回归测试。</li>';
     h += '<li><b>2026-12-19 · 第 7 版：</b>重新核验科目与教材：对照清华大学出版社完整目录发现旧版漏掉第 12 章“制造业发展与智能制造”和第 11 章第四、五节；已补齐 12 章 38 节（知识要点扩至 90 个、章节背诵卡 68 张、章节练习 91 道），并在首页与来源页展示核验结果与依据。</li>';
     h += '<li><b>2026-12-16 · 第 6 版：</b>浙江 2025-10、贵州 2024-10 两套外省卷补齐为全卷（41 + 31 题），4 套真题共 154 题；新增「背诵页」：59 张按教材章节整理的名词解释、简答、论述、计算模板与易错判断卡片 + 4 套真题 44 道主观题自动汇入（共 103 张），支持遮答案自测、会 / 模糊 / 不会自评、按题型 / 章节 / 掌握程度筛选与随机抽背；首页新增 6 步推荐学习流程与背诵进度。</li>';
@@ -879,7 +1109,7 @@
   function render(keepScroll) {
     var route = parseHash();
     var page = route.page;
-    var valid = ['home', 'chapters', 'recite', 'papers', 'practice', 'exam', 'mistakes', 'sources'];
+    var valid = ['home', 'chapters', 'recite', 'papers', 'practice', 'exam', 'sprint', 'mistakes', 'sources'];
     if (valid.indexOf(page) === -1) page = 'home';
 
     if (page !== 'exam') stopTimer();
@@ -901,6 +1131,7 @@
       else if (page === 'papers') html = route.sub ? renderPaper(route.sub) : renderPapers();
       else if (page === 'practice') html = renderPractice();
       else if (page === 'exam') html = renderExam();
+      else if (page === 'sprint') html = renderSprint(route.sub || 'recite');
       else if (page === 'mistakes') html = renderMistakes();
       else html = renderSources();
     } catch (err) {
@@ -942,6 +1173,33 @@
     } else {
       saved.wrong[qid] = { t: Date.now() };
     }
+    persist();
+    render(true);
+  }
+
+  function handleMultiPick(qid, opt) {
+    var q = QINDEX[qid];
+    if (!q || q.type !== 'multi' || saved.attempts[qid]) return;
+    var pick = state.multiPick[qid] || (state.multiPick[qid] = {});
+    if (pick[opt]) delete pick[opt];
+    else pick[opt] = true;
+    render(true);
+  }
+
+  function handleMultiSubmit(qid) {
+    var q = QINDEX[qid];
+    if (!q || q.type !== 'multi' || saved.attempts[qid]) return;
+    var pick = state.multiPick[qid] || {};
+    var sel = Object.keys(pick).sort().join('');
+    if (!sel) return;
+    var ok = sel === q.answer;
+    saved.attempts[qid] = { p: sel, ok: ok, t: Date.now() };
+    if (ok) {
+      if (saved.wrong[qid]) delete saved.wrong[qid];
+    } else {
+      saved.wrong[qid] = { t: Date.now() };
+    }
+    delete state.multiPick[qid];
     persist();
     render(true);
   }
@@ -990,7 +1248,9 @@
           read: data.read || {}, revealed: data.revealed || {}, recite: data.recite || {},
           ui: {
             chapter: iu.chapter || 'ch01', pracChapter: iu.pracChapter || 'all', pracType: iu.pracType || 'single',
-            reciteType: iu.reciteType || 'all', reciteChapter: iu.reciteChapter || 'all', reciteStatus: iu.reciteStatus || 'all'
+            reciteType: iu.reciteType || 'all', reciteChapter: iu.reciteChapter || 'all', reciteStatus: iu.reciteStatus || 'all',
+            sprintBankType: iu.sprintBankType || 'all', sprintBankChapter: iu.sprintBankChapter || 'all',
+            sprintChoiceType: iu.sprintChoiceType || 'all', sprintChoiceChapter: iu.sprintChoiceChapter || 'all'
           },
           exams: Array.isArray(data.exams) ? data.exams : [],
           lastResult: data.lastResult || null, exam: null
@@ -1015,7 +1275,11 @@
     var act = el.getAttribute('data-act');
     var qid = el.getAttribute('data-qid');
 
-    if (act === 'pick') {
+    if (act === 'mpick') {
+      handleMultiPick(qid, el.getAttribute('data-opt'));
+    } else if (act === 'msubmit') {
+      handleMultiSubmit(qid);
+    } else if (act === 'pick') {
       handlePick(qid, el.getAttribute('data-opt'));
     } else if (act === 'reveal') {
       saved.revealed[qid] = Date.now();
@@ -1028,6 +1292,7 @@
       render(true);
     } else if (act === 'redo') {
       if (saved.attempts[qid]) delete saved.attempts[qid];
+      delete state.multiPick[qid];
       persist();
       render(true);
     } else if (act === 'wrongdel') {
@@ -1113,6 +1378,52 @@
         var cardEl = document.getElementById('rc-' + pick.id);
         if (cardEl && cardEl.scrollIntoView) cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    } else if (act === 'sprint-toggle') {
+      var sid = el.getAttribute('data-id');
+      if (state.sprintAllOpen) {
+        state.sprintAllOpen = false;
+        (SPRINT.recite || []).forEach(function (it) { state.sprintOpen[it.id] = true; });
+      }
+      state.sprintOpen[sid] = !state.sprintOpen[sid];
+      render(true);
+    } else if (act === 'sprint-rate') {
+      var sid2 = el.getAttribute('data-id');
+      var srate = el.getAttribute('data-rate');
+      if (saved.recite[sid2] === srate) delete saved.recite[sid2];
+      else saved.recite[sid2] = srate;
+      persist();
+      render(true);
+    } else if (act === 'sprint-toggle-all') {
+      state.sprintAllOpen = !state.sprintAllOpen;
+      state.sprintOpen = {};
+      render(true);
+    } else if (act === 'sprint-random') {
+      var slist = SPRINT.recite || [];
+      if (slist.length) {
+        var spick = slist[Math.floor(Math.random() * slist.length)];
+        state.sprintAllOpen = false;
+        state.sprintOpen = {};
+        state.sprintOpen[spick.id] = true;
+        render(true);
+        var scard = document.getElementById('spc-' + spick.id);
+        if (scard && scard.scrollIntoView) scard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else if (act === 'sprint-bank-type') {
+      saved.ui.sprintBankType = el.getAttribute('data-type') || 'all';
+      persist();
+      render(true);
+    } else if (act === 'sprint-bank-chapter') {
+      saved.ui.sprintBankChapter = el.getAttribute('data-ch') || 'all';
+      persist();
+      render(true);
+    } else if (act === 'sprint-choice-type') {
+      saved.ui.sprintChoiceType = el.getAttribute('data-type') || 'all';
+      persist();
+      render(true);
+    } else if (act === 'sprint-choice-chapter') {
+      saved.ui.sprintChoiceChapter = el.getAttribute('data-ch') || 'all';
+      persist();
+      render(true);
     } else if (act === 'export') {
       exportBackup();
     } else if (act === 'import') {

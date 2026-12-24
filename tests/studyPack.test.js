@@ -19,7 +19,7 @@ function loadData() {
   const sandbox = {};
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  for (const file of ['course.js', 'papers.js', 'practice.js', 'recite.js']) {
+  for (const file of ['course.js', 'papers.js', 'practice.js', 'recite.js', 'sprint.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, 'data', file), 'utf8'), sandbox, { filename: file });
   }
   return sandbox;
@@ -140,6 +140,86 @@ test('study data covers the official textbook chapters, public papers and chapte
   assert.equal(paperSubj, 44);
 });
 
+test('sprint pack cleans four local files, marks 18 supplemented answers and covers all 12 chapters', () => {
+  const w = loadData();
+  const s = w.SK_SPRINT;
+  assert.ok(s && s.meta && s.meta.align.includes('王磊'));
+  assert.ok(s.meta.answerNote.includes('74') && s.meta.answerNote.includes('18'));
+  assert.ok(s.meta.blankNote.includes('空白'));
+  assert.deepEqual(Array.from(s.meta.sourceFiles, f => f.name), [
+    '14070企业运营管理-速记宝典.pdf',
+    '【补漏百题斩】企业运营管理（海南）.pdf',
+    '冲刺演示文稿1.pptx',
+    '主观题冲刺串讲上下.pptx'
+  ]);
+
+  assert.equal(s.recite.length, 22);
+  const reciteIds = new Set();
+  for (const it of s.recite) {
+    assert.ok(!reciteIds.has(it.id), 'duplicate sprint recite id ' + it.id);
+    reciteIds.add(it.id);
+    assert.match(it.id, /^sp-rc-\d{2}$/);
+    assert.ok(['ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09'].includes(it.chapter));
+    assert.ok(it.q && it.a && !it.a.includes('BDR00758'), it.id);
+  }
+
+  assert.equal(s.bank.length, 120);
+  const bankIds = new Set();
+  const bankTypes = { single: 0, multi: 0, short: 0 };
+  for (let i = 0; i < s.bank.length; i++) {
+    const q = s.bank[i];
+    assert.equal(q.no, i + 1);
+    assert.ok(!bankIds.has(q.id), 'duplicate bank id ' + q.id);
+    bankIds.add(q.id);
+    assert.match(q.chapter, /^ch(0[1-9]|1[0-2])$/);
+    assert.ok(q.q && q.sourceLabel.includes('补漏百题斩') && !q.q.includes('910206772') && !q.answer.includes('910206772'), q.id);
+    bankTypes[q.type]++;
+    if (q.type === 'short') {
+      assert.ok(q.answer && q.refLabel.includes('补漏百题斩'), q.id);
+    } else {
+      assert.ok(q.options.length === 4 || q.options.length === 5, q.id);
+      assert.match(q.answer, /^[A-E]+$/);
+      assert.equal(q.answer, q.answer.split('').sort().join(''));
+      assert.ok(q.answer.split('').every(c => c.charCodeAt(0) - 65 < q.options.length), q.id);
+    }
+  }
+  assert.deepEqual(bankTypes, { single: 61, multi: 13, short: 46 });
+  assert.equal(s.bank[99].answer, '准时制生产方式的目标：\n1.消除浪费\n2.消灭库存');
+  assert.ok(s.bank[108].q.startsWith('（）被认为是第一个提出计算质量成本'));
+  assert.equal(s.bank[92].answer, 'B');
+
+  assert.equal(s.sprintQuiz.length, 92);
+  const quizIds = new Set();
+  const quizTypes = { single: 0, multi: 0 };
+  let supplemented = 0;
+  for (const q of s.sprintQuiz) {
+    assert.ok(!quizIds.has(q.id), 'duplicate sprint quiz id ' + q.id);
+    quizIds.add(q.id);
+    assert.match(q.chapter, /^ch(0[1-9]|1[0-2])$/);
+    assert.ok(q.q && q.note && q.sourceLabel.includes('冲刺演示文稿1'), q.id);
+    assert.ok(q.options.length === 4 || q.options.length === 5, q.id);
+    assert.match(q.answer, /^[A-E]+$/);
+    assert.equal(q.answer, q.answer.split('').sort().join(''));
+    assert.ok(q.answer.split('').every(c => c.charCodeAt(0) - 65 < q.options.length), q.id);
+    quizTypes[q.type]++;
+    if (q.answerFrom === '本站补答') {
+      supplemented++;
+      assert.ok(q.sourceLabel.includes('本站补答') && q.note.includes('原 PPT 未附答案'), q.id);
+    } else {
+      assert.match(q.answerFrom, /^百题斩第\d+题$/);
+    }
+  }
+  assert.deepEqual(quizTypes, { single: 62, multi: 30 });
+  assert.equal(supplemented, 18);
+  assert.equal(s.sprintQuiz.length - supplemented, 74);
+
+  assert.equal(s.maps.length, 13);
+  assert.equal(s.outlines.length, 12);
+  for (const m of s.maps) assert.ok(fs.existsSync(path.join(root, m.file.replace('/tools/sk/', ''))), m.file);
+  assert.deepEqual(Array.from(s.outlines, o => o.chapter), Array.from(s.sprintQuiz, q => q.chapter).filter((v, i, a) => a.indexOf(v) === i).sort());
+  for (const o of s.outlines) assert.ok(o.points.length >= 5, o.chapter);
+});
+
 test('study app renders every view and grades answers locally (no network)', () => {
   const storage = {};
   const app = { innerHTML: '', handlers: {}, addEventListener(t, f) { this.handlers[t] = f; } };
@@ -170,7 +250,7 @@ test('study app renders every view and grades answers locally (no network)', () 
   sandbox.scrollTo = () => {};
   sandbox.fetch = () => { throw Error('study page must not call network'); };
   vm.createContext(sandbox);
-  for (const file of ['data/course.js', 'data/papers.js', 'data/practice.js', 'data/recite.js', 'study.js']) {
+  for (const file of ['data/course.js', 'data/papers.js', 'data/practice.js', 'data/recite.js', 'data/sprint.js', 'study.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, { filename: file });
   }
 
@@ -200,7 +280,7 @@ test('study app renders every view and grades answers locally (no network)', () 
   assertClean('recite via top tab');
   assert.ok(tabs.innerHTML.includes('aria-current="page">背诵页'), 'active top tab updated');
 
-  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/chapters/ch12', '#/recite', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/mistakes', '#/sources', '#/no-such-page']) {
+  for (const hash of ['#/home', '#/chapters', '#/chapters/ch05', '#/chapters/ch11', '#/chapters/ch12', '#/recite', '#/papers', '#/papers/p202604', '#/papers/p202410', '#/papers/p202510zj', '#/papers/p202410gz', '#/practice', '#/exam', '#/sprint', '#/sprint/recite', '#/sprint/bank', '#/sprint/choice', '#/sprint/maps', '#/mistakes', '#/sources', '#/no-such-page']) {
     sandbox.location.hash = hash;
     winHandlers.hashchange();
     assertClean(hash);
@@ -309,4 +389,67 @@ test('study app renders every view and grades answers locally (no network)', () 
   assertClean('home after recite');
   assert.ok(app.innerHTML.includes('推荐学习流程'));
   assert.ok(app.innerHTML.includes('背诵卡片自评进度：1 / '));
+
+  // sprint pack: recite cards, filters, multi-choice grading and maps
+  sandbox.location.hash = '#/sprint/recite';
+  winHandlers.hashchange();
+  assertClean('sprint recite');
+  assert.ok(tabs.innerHTML.includes('data-to="#/sprint"'), 'sprint top tab rendered');
+  assert.ok(app.innerHTML.includes('速记宝典 · 22 条简答'));
+  const sprc = sandbox.SK_SPRINT.recite[0];
+  assert.ok(!app.innerHTML.includes(sprc.a.split('\n')[0]));
+  click({ 'data-act': 'sprint-toggle', 'data-id': sprc.id });
+  assert.ok(app.innerHTML.includes(sprc.a.split('\n')[0]));
+  click({ 'data-act': 'sprint-rate', 'data-id': sprc.id, 'data-rate': 'no' });
+  assert.equal(JSON.parse(storage['sk14070:v1']).recite[sprc.id], 'no');
+  click({ 'data-act': 'sprint-toggle-all' });
+  assert.ok(app.innerHTML.includes('收起当前全部答案'));
+  click({ 'data-act': 'sprint-random' });
+  assertClean('sprint random');
+
+  sandbox.location.hash = '#/sprint/bank';
+  winHandlers.hashchange();
+  assertClean('sprint bank');
+  assert.ok(app.innerHTML.includes('补漏百题斩 · 120 题'));
+  click({ 'data-act': 'sprint-bank-type', 'data-type': 'multi' });
+  assert.equal(JSON.parse(storage['sk14070:v1']).ui.sprintBankType, 'multi');
+  assert.ok(app.innerHTML.includes('多选 1 ·'));
+  click({ 'data-act': 'sprint-bank-type', 'data-type': 'all' });
+  click({ 'data-act': 'sprint-bank-chapter', 'data-ch': 'ch06' });
+  assert.ok(app.innerHTML.includes('当前筛选 <b>'));
+  click({ 'data-act': 'sprint-bank-chapter', 'data-ch': 'all' });
+
+  sandbox.location.hash = '#/sprint/choice';
+  winHandlers.hashchange();
+  assertClean('sprint choice');
+  assert.ok(app.innerHTML.includes('冲刺演示文稿 · 92 道选择题'));
+  assert.ok(app.innerHTML.includes('本站补答'));
+  const mq = sandbox.SK_SPRINT.sprintQuiz.find(q => q.type === 'multi');
+  for (const c of mq.answer) click({ 'data-act': 'mpick', 'data-qid': mq.id, 'data-opt': c });
+  click({ 'data-act': 'msubmit', 'data-qid': mq.id });
+  saved = JSON.parse(storage['sk14070:v1']);
+  assert.equal(saved.attempts[mq.id].ok, true);
+  assert.equal(saved.attempts[mq.id].p, mq.answer);
+  assert.ok(app.innerHTML.includes('回答正确'));
+  const mq2 = sandbox.SK_SPRINT.sprintQuiz.find(q => q.type === 'multi' && q.id !== mq.id && q.answer.length < q.options.length);
+  const wrongOpt = 'ABCDE'.split('').find(c => mq2.answer.indexOf(c) === -1);
+  click({ 'data-act': 'mpick', 'data-qid': mq2.id, 'data-opt': wrongOpt });
+  click({ 'data-act': 'msubmit', 'data-qid': mq2.id });
+  saved = JSON.parse(storage['sk14070:v1']);
+  assert.equal(saved.attempts[mq2.id].ok, false);
+  assert.ok(saved.wrong[mq2.id]);
+  assert.ok(app.innerHTML.includes('正确答案：' + mq2.answer));
+
+  sandbox.location.hash = '#/sprint/maps';
+  winHandlers.hashchange();
+  assertClean('sprint maps');
+  assert.ok(app.innerHTML.includes('全书知识地图与章节框架图'));
+  assert.ok(app.innerHTML.includes('/tools/sk/assets/sprint/map-overview.png'));
+  assert.ok(app.innerHTML.includes('12 章主观题考点清单'));
+
+  sandbox.location.hash = '#/sources';
+  winHandlers.hashchange();
+  assertClean('sources after sprint');
+  assert.ok(app.innerHTML.includes('第 9 版'));
+  assert.ok(app.innerHTML.includes('新增冲刺资料包（2026-12-24）'));
 });
