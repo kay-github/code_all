@@ -426,6 +426,7 @@ ol.steps li { margin-bottom: 6px; }
 }
 .sprint-tab:hover { background: var(--accent-soft); }
 .sprint-tab[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.sprint-tab[aria-current="page"] .muted { color: inherit; opacity: .82; }
 .sprint-tab .muted { font-weight: 400; font-size: 12px; }
 .sprint-detail { margin-top: 10px; }
 .sprint-detail p { margin: 6px 0; }
