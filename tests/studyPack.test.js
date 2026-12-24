@@ -140,11 +140,12 @@ test('study data covers the official textbook chapters, public papers and chapte
   assert.equal(paperSubj, 44);
 });
 
-test('sprint pack cleans four local files, marks 18 supplemented answers and covers all 12 chapters', () => {
+test('sprint pack cleans four local files, keeps 74 answered quiz and hides 18 missing-answer items', () => {
   const w = loadData();
   const s = w.SK_SPRINT;
   assert.ok(s && s.meta && s.meta.align.includes('王磊'));
-  assert.ok(s.meta.answerNote.includes('74') && s.meta.answerNote.includes('18'));
+  assert.ok(s.meta.answerNote.includes('74') && s.meta.answerNote.includes('18') && s.meta.answerNote.includes('隐藏'));
+  assert.ok(s.meta.hiddenNote.includes('18') && s.meta.hiddenNote.includes('隐藏'));
   assert.ok(s.meta.blankNote.includes('空白'));
   assert.deepEqual(Array.from(s.meta.sourceFiles, f => f.name), [
     '14070企业运营管理-速记宝典.pdf',
@@ -188,10 +189,9 @@ test('sprint pack cleans four local files, marks 18 supplemented answers and cov
   assert.ok(s.bank[108].q.startsWith('（）被认为是第一个提出计算质量成本'));
   assert.equal(s.bank[92].answer, 'B');
 
-  assert.equal(s.sprintQuiz.length, 92);
+  assert.equal(s.sprintQuiz.length, 74);
   const quizIds = new Set();
   const quizTypes = { single: 0, multi: 0 };
-  let supplemented = 0;
   for (const q of s.sprintQuiz) {
     assert.ok(!quizIds.has(q.id), 'duplicate sprint quiz id ' + q.id);
     quizIds.add(q.id);
@@ -201,22 +201,20 @@ test('sprint pack cleans four local files, marks 18 supplemented answers and cov
     assert.match(q.answer, /^[A-E]+$/);
     assert.equal(q.answer, q.answer.split('').sort().join(''));
     assert.ok(q.answer.split('').every(c => c.charCodeAt(0) - 65 < q.options.length), q.id);
+    assert.match(q.answerFrom, /^百题斩第\d+题$/);
     quizTypes[q.type]++;
-    if (q.answerFrom === '本站补答') {
-      supplemented++;
-      assert.ok(q.sourceLabel.includes('本站补答') && q.note.includes('原 PPT 未附答案'), q.id);
-    } else {
-      assert.match(q.answerFrom, /^百题斩第\d+题$/);
-    }
   }
-  assert.deepEqual(quizTypes, { single: 62, multi: 30 });
-  assert.equal(supplemented, 18);
-  assert.equal(s.sprintQuiz.length - supplemented, 74);
+  assert.deepEqual(quizTypes, { single: 61, multi: 13 });
+  assert.ok(!JSON.stringify(s).includes('本站补答'));
+  assert.ok(!JSON.stringify(s).includes('补答'));
+  assert.equal(s.sprintQuiz.filter(q => q.chapter === 'ch06').length, 0);
 
   assert.equal(s.maps.length, 13);
   assert.equal(s.outlines.length, 12);
   for (const m of s.maps) assert.ok(fs.existsSync(path.join(root, m.file.replace('/tools/sk/', ''))), m.file);
-  assert.deepEqual(Array.from(s.outlines, o => o.chapter), Array.from(s.sprintQuiz, q => q.chapter).filter((v, i, a) => a.indexOf(v) === i).sort());
+  const courseChapters = Array.from(w.SK_COURSE.chapters, c => c.id);
+  assert.deepEqual(Array.from(s.outlines, o => o.chapter), courseChapters);
+  assert.ok(s.sprintQuiz.every(q => courseChapters.includes(q.chapter)));
   for (const o of s.outlines) assert.ok(o.points.length >= 5, o.chapter);
 });
 
@@ -422,8 +420,12 @@ test('study app renders every view and grades answers locally (no network)', () 
   sandbox.location.hash = '#/sprint/choice';
   winHandlers.hashchange();
   assertClean('sprint choice');
-  assert.ok(app.innerHTML.includes('冲刺演示文稿 · 92 道选择题'));
-  assert.ok(app.innerHTML.includes('本站补答'));
+  assert.ok(app.innerHTML.includes('冲刺演示文稿 · 74 道选择题'));
+  assert.ok(app.innerHTML.includes('61 道单选 + 13 道多选'));
+  assert.ok(app.innerHTML.includes('18 题'));
+  assert.ok(app.innerHTML.includes('隐藏'));
+  assert.ok(!app.innerHTML.includes('本站补答'));
+  assert.ok(!app.innerHTML.includes('补答'));
   const mq = sandbox.SK_SPRINT.sprintQuiz.find(q => q.type === 'multi');
   for (const c of mq.answer) click({ 'data-act': 'mpick', 'data-qid': mq.id, 'data-opt': c });
   click({ 'data-act': 'msubmit', 'data-qid': mq.id });
@@ -450,6 +452,8 @@ test('study app renders every view and grades answers locally (no network)', () 
   sandbox.location.hash = '#/sources';
   winHandlers.hashchange();
   assertClean('sources after sprint');
+  assert.ok(app.innerHTML.includes('第 10 版'));
   assert.ok(app.innerHTML.includes('第 9 版'));
   assert.ok(app.innerHTML.includes('新增冲刺资料包（2026-12-24）'));
+  assert.ok(app.innerHTML.includes('74 题'));
 });
