@@ -1,8 +1,8 @@
 {
   "version": "2.2.0",
-  "build_id": "20261224T092841_0800_01ec0cb1fd",
+  "build_id": "20261224T164919_0800_ed69b522c6",
   "business_date": "2026-12-23",
-  "built_at": "2026-12-24T09:28:41+08:00",
+  "built_at": "2026-12-24T16:49:19+08:00",
   "data_stage": "次晨复核",
   "core_members": [
     "159338",
@@ -7506,7 +7506,7 @@
       "complete": false,
       "coverage": 15,
       "excluded_by_bound": {},
-      "source_hash": "c93c5f1d464cb7c9096ace08a3fcf316d386b087fd45f2a992dacb03420dd681",
+      "source_hash": "d0ee87f488fe5339638e6bff830fe6fa42d2a5413b7dd1dae50462f65d5c98d7",
       "identity": "I0",
       "baseline": {
         "159338": [
