@@ -1,6 +1,6 @@
 {
-  "source_manifest_hash": "98f6cf0169ac22b85b1cef6569d3c1169f1cdfc6d787f526a474b1b46939de9d",
-  "exchange_history_hash": "3b20f7a855420db62b7a3517e510c71fd339f93cdcbe80c3da109c0516fc1891",
+  "source_manifest_hash": "842434408738c943c6c7fbb30195a7bbb015b97593a7aa556729a6c9cd978064",
+  "exchange_history_hash": "03d7cb2e3e546108c411fcb5655cd768ef43ea1fc0a1b66ab4705d802896178f",
   "exchange_history": {
     "version": 1,
     "items": {
@@ -190,79 +190,79 @@
           },
           "2026-12-07": {
             "shares": 25016086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-08": {
             "shares": 24824086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-09": {
             "shares": 24602086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-10T10:47:44+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-10": {
             "shares": 24644086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-11T09:06:06+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-11": {
             "shares": 25640086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-12T10:37:29+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-14": {
             "shares": 25433086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T10:47:54+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-15": {
             "shares": 25430086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T23:49:33+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-16": {
             "shares": 25406086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-16T23:30:48+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-17": {
             "shares": 25367086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T09:19:43+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-18": {
             "shares": 24920086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T23:30:25+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-21": {
             "shares": 25526086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-21T23:30:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-22": {
             "shares": 25331086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-22T23:29:59+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-23": {
             "shares": 25487086600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-24T00:35:58+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159338&txtStart=2026-12-05&txtEnd=2026-12-23"
           }
@@ -454,79 +454,79 @@
           },
           "2026-12-07": {
             "shares": 2814425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-08": {
             "shares": 3093425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-09": {
             "shares": 2781425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-10T10:47:44+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-10": {
             "shares": 2712425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-11T09:06:06+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-11": {
             "shares": 2769425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-12T10:37:29+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-14": {
             "shares": 2700425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T10:47:54+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-15": {
             "shares": 2787425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T23:49:33+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-16": {
             "shares": 3174425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-16T23:30:48+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-17": {
             "shares": 3186425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T09:19:43+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-18": {
             "shares": 3054425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T23:30:24+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-21": {
             "shares": 3666425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-21T23:30:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-22": {
             "shares": 3015425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-22T23:29:59+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-23": {
             "shares": 3072425600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-24T00:35:58+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159845&txtStart=2026-12-05&txtEnd=2026-12-23"
           }
@@ -718,79 +718,79 @@
           },
           "2026-12-07": {
             "shares": 59989454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-08": {
             "shares": 59938454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-09": {
             "shares": 59937454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-10T10:47:44+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-10": {
             "shares": 59680454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-11T09:06:06+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-11": {
             "shares": 62027454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-12T10:37:29+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-14": {
             "shares": 62747454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T10:47:54+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-15": {
             "shares": 62784454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T23:49:33+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-16": {
             "shares": 62654454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-16T23:30:48+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-17": {
             "shares": 62689454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T09:19:43+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-18": {
             "shares": 63274454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T23:30:24+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-21": {
             "shares": 62980454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-21T23:30:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-22": {
             "shares": 63426454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-22T23:29:59+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-23": {
             "shares": 63699454900.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-24T00:35:58+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159915&txtStart=2026-12-05&txtEnd=2026-12-23"
           }
@@ -982,79 +982,79 @@
           },
           "2026-12-07": {
             "shares": 21330216600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-08T10:47:37+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-08": {
             "shares": 21306816600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-09T10:47:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-09": {
             "shares": 21283416600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-10T10:47:44+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-10": {
             "shares": 21302316600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-11T09:06:06+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-11": {
             "shares": 21314916600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-12T10:37:29+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-14": {
             "shares": 21291516600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T10:47:54+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-15": {
             "shares": 21292416600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-15T23:49:33+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-16": {
             "shares": 21335616600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-16T23:30:48+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-17": {
             "shares": 21338316600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T09:19:43+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-18": {
             "shares": 21312216600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-18T23:30:24+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-21": {
             "shares": 21340116600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-21T23:30:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-22": {
             "shares": 21323016600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-22T23:29:59+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-23": {
             "shares": 21285216600.0,
-            "fetched_at": "2026-12-24T16:48:53+08:00",
+            "fetched_at": "2026-12-24T16:54:57+08:00",
             "first_seen_at": "2026-12-24T00:35:58+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159919&txtStart=2026-12-05&txtEnd=2026-12-23"
           }
@@ -1246,79 +1246,79 @@
           },
           "2026-12-07": {
             "shares": 25669785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-08T10:47:43+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-08": {
             "shares": 25664785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-09T10:47:37+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-09": {
             "shares": 25787785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-10T10:47:48+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-10": {
             "shares": 25670785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-11T09:06:13+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-11": {
             "shares": 25689785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-12T10:37:31+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-14": {
             "shares": 25874785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-15T10:47:57+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-15": {
             "shares": 25960785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-15T23:49:34+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-16": {
             "shares": 25748785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-16T23:30:49+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-17": {
             "shares": 25726785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T09:19:44+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-18": {
             "shares": 25919785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T23:30:25+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-21": {
             "shares": 25917785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-21T23:30:35+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-22": {
             "shares": 26446785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-22T23:30:00+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           },
           "2026-12-23": {
             "shares": 26980785100.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-24T00:36:02+08:00",
             "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&PAGENO=1&jjlb=ETF&txtDm=159949&txtStart=2026-12-05&txtEnd=2026-12-23"
           }
@@ -1504,55 +1504,55 @@
           },
           "2026-12-11": {
             "shares": 25075566800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-11T23:01:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 25007166800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-14T22:51:00+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 25006266800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-15T22:50:19+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 25007166800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-16T22:33:49+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 24975666800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T09:19:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 25191666800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T22:50:53+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 25634466800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-21T22:51:06+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 26708166800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-22T22:52:27+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 26876466800.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-24T00:36:02+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -1738,55 +1738,55 @@
           },
           "2026-12-11": {
             "shares": 59775787700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-11T23:01:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 59810887700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-14T22:51:00+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 59932387700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-15T22:50:19+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 60036787700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-16T22:33:49+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 60721687700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T09:19:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 63490087700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T22:50:53+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 64286587700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-21T22:51:06+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 67333987700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-22T22:52:27+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 67069387700.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-24T00:36:03+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510300&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -1972,55 +1972,55 @@
           },
           "2026-12-11": {
             "shares": 33569744000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-11T23:01:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 33583244000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-14T22:51:00+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 33599444000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-15T22:50:19+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 33712844000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-16T22:33:49+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 33702044000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T09:19:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 33612944000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T22:50:53+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 33696644000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-21T22:51:06+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 33657944000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-22T22:52:27+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 37401044000.0,
-            "fetched_at": "2026-12-24T16:48:56+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-24T00:36:03+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510310&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -2206,55 +2206,55 @@
           },
           "2026-12-11": {
             "shares": 23468649800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-11T23:01:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 23478549800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-14T22:51:00+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 23470449800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-15T22:50:20+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 23455149800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-16T22:33:51+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 23444349800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T09:19:44+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 23404749800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-18T22:50:54+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 23419149800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-21T22:51:08+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 23412849800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-22T22:52:29+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 23411049800.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:01+08:00",
             "first_seen_at": "2026-12-24T00:36:03+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510330&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -2440,55 +2440,55 @@
           },
           "2026-12-11": {
             "shares": 14610968600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-11T23:01:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 14407368600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-14T22:51:01+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 14562568600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-15T22:50:21+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 14799368600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-16T22:33:51+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 14746968600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-18T09:19:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 14568968600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-18T22:50:54+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 15106968600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-21T22:51:08+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 14594968600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-22T22:52:30+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 14500568600.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:04+08:00",
             "first_seen_at": "2026-12-24T00:36:04+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=510500&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -2674,55 +2674,55 @@
           },
           "2026-12-11": {
             "shares": 17191992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-11T23:01:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 17185992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-14T22:51:02+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 17182992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-15T22:50:21+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 17272992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-16T22:33:51+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 17194992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-18T09:19:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 17134992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-18T22:50:55+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 16996992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-21T22:51:08+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 16798992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-22T22:52:30+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 16765992200.0,
-            "fetched_at": "2026-12-24T16:48:57+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-24T00:36:04+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512050&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -2908,55 +2908,55 @@
           },
           "2026-12-11": {
             "shares": 33023217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-11T23:01:47+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 32665217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-14T22:51:03+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 32695217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-15T22:50:22+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 33337217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-16T22:33:51+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 33011217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-18T09:19:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 32569217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-18T22:50:55+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 33113217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-21T22:51:09+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 32349217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-22T22:52:30+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 31761217600.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-24T00:36:04+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=512100&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -3142,55 +3142,55 @@
           },
           "2026-12-11": {
             "shares": 37744987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-11T23:01:48+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 37759987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-14T22:51:04+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 37450987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-15T22:50:23+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 37228987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-16T22:33:53+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 37171987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-18T09:19:45+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 36937987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-18T22:50:56+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 36982987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-21T22:51:09+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 36538987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-22T22:52:31+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 36373987400.0,
-            "fetched_at": "2026-12-24T16:48:58+08:00",
+            "fetched_at": "2026-12-24T16:55:05+08:00",
             "first_seen_at": "2026-12-24T00:36:05+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=563360&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -3376,55 +3376,55 @@
           },
           "2026-12-11": {
             "shares": 104336668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-11T23:01:48+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 105920668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-14T22:51:04+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 105788668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-15T22:50:23+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 105758668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-16T22:33:54+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 106031668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-18T09:19:46+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 105983668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-18T22:50:56+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 107555668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-21T22:51:09+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 108323668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-22T22:52:32+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 107873668200.0,
-            "fetched_at": "2026-12-24T16:48:59+08:00",
+            "fetched_at": "2026-12-24T16:55:08+08:00",
             "first_seen_at": "2026-12-24T00:36:06+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588000&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -3610,55 +3610,55 @@
           },
           "2026-12-11": {
             "shares": 65104628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-11T23:01:49+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-14": {
             "shares": 67840628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-14T22:51:05+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-15": {
             "shares": 69817628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-15T22:50:23+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-16": {
             "shares": 72334628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-16T22:33:54+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-17": {
             "shares": 74755628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-18T09:19:46+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-18": {
             "shares": 75883628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-18T22:50:56+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-21": {
             "shares": 76444628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-21T22:51:11+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-22": {
             "shares": 78418628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-22T22:52:33+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           },
           "2026-12-23": {
             "shares": 79210628100.0,
-            "fetched_at": "2026-12-24T16:49:00+08:00",
+            "fetched_at": "2026-12-24T16:55:09+08:00",
             "first_seen_at": "2026-12-24T00:36:06+08:00",
             "url": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_ETFJBXX_JJGM_MOREN_L&SEC_CODE=588080&isPagination=true&pageHelp.pageSize=30&pageHelp.pageNo=1"
           }
@@ -3667,6 +3667,6 @@
     },
     "revisions": [],
     "end": "2026-12-23",
-    "parent_manifest_hash": "44dac4f0c3c873a9c6394d0d93dcdee3481b350dba2d23cc4d1675ff2b0db794"
+    "parent_manifest_hash": "55ab39e914d31b765d1efd09055d0841c2abeec645aaaa0f51633de23da0d741"
   }
 }
