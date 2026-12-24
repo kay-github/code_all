@@ -3,10 +3,10 @@
   "id": "ai_edge",
   "name": "AI端侧",
   "enabled": true,
-  "as_of": "2026-12-23",
-  "generated_at": "2026-12-23 23:46",
+  "as_of": "2026-12-24",
+  "generated_at": "2026-12-24 23:41",
   "data_start": "2020-12-01",
-  "data_end": "2026-12-23",
+  "data_end": "2026-12-24",
   "n_constituents": 20,
   "effective_n": 20,
   "coverage": 1.0,
@@ -22,32 +22,32 @@
   "site": "https://1.688680.xyz/taoding"
  },
  "latest": {
-  "date": "2026-12-23",
-  "idx": 1.3337,
-  "R": 36.3,
+  "date": "2026-12-24",
+  "idx": 1.3563,
+  "R": 39.4,
   "tier": 0,
   "tier_name": "正常",
   "action": "正常持有",
-  "E": 2,
-  "C": 3,
-  "ret250": -0.0718,
-  "ret60": -0.1349,
-  "dist60": -0.0274,
-  "dd250": -0.2681,
-  "rsi14": 47.6,
+  "E": 1,
+  "C": 1,
+  "ret250": -0.0768,
+  "ret60": -0.1198,
+  "dist60": -0.0087,
+  "dd250": -0.2557,
+  "rsi14": 50.3,
   "amt_share": null,
-  "amt_ratio60": 0.64,
+  "amt_ratio60": 0.67,
   "crowd_label": "成交额/60日均",
-  "crowd_value": 0.64,
+  "crowd_value": 0.67,
   "limit_up": 0,
-  "break20_20d": 12,
+  "break20_20d": 11,
   "rebreak20_20d": 2,
   "hot": true,
   "near": false,
-  "ma20_slope": -0.0,
-  "above60_ratio": 0.35,
+  "ma20_slope": 0.0096,
+  "above60_ratio": 0.5,
   "newhigh20_ratio": 0.0,
-  "leader_excess20": 0.1359
+  "leader_excess20": 0.1487
  },
  "gate": {
   "ret250": false,
@@ -60,32 +60,32 @@
  "v2": {
   "version": "v2-shadow-2026-11",
   "mode": "shadow",
-  "tier": 1,
-  "tier_name": "观察",
-  "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-  "R": 36.3,
-  "E": 2,
-  "C": 3,
-  "vol20": 0.5375,
-  "quality_c": true,
+  "tier": 0,
+  "tier_name": "正常",
+  "action": "正常持有",
+  "R": 39.4,
+  "E": 1,
+  "C": 1,
+  "vol20": 0.5335,
+  "quality_c": false,
   "red_trend": false,
   "red_accel": false,
   "red": false,
   "deep": false,
   "orange": false,
   "recover": false,
-  "trigger": "E=2，内部开始转弱",
+  "trigger": "未触发",
   "gates": {
    "hot": true,
    "near": false,
    "vol20": true,
-   "quality_c": true
+   "quality_c": false
   },
   "components": {
-   "C1": 1,
+   "C1": 0,
    "C2": 1,
    "C3": 0,
-   "C4": 1
+   "C4": 0
   },
   "note": "只展示与留痕，不驱动 PushPlus；现行推送仍按旧规则。"
  },
@@ -96,29 +96,21 @@
    "action": "正常跟踪，不操作",
    "color": "#6D675B",
    "trigger": "近 500 日最大回撤 -32.2%，未达 38% 深跌门槛",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "crash_high": 1.8223,
    "crash_low": 1.2361,
    "crash_dd": -0.3217,
    "peak_date": "2026-06-30",
    "low_date": "2026-11-26",
-   "days_since_low": 19,
-   "index": 1.3337,
-   "rebound_gain": 0.0789,
-   "retracement": 0.1664
+   "days_since_low": 20,
+   "index": 1.3563,
+   "rebound_gain": 0.0972,
+   "retracement": 0.2051
   },
   "events": [],
   "history": []
  },
  "history": [
-  {
-   "d": "2025-11-28",
-   "idx": 1.4263,
-   "tier": 0,
-   "R": 21.7,
-   "v2t": 1,
-   "E": 3
-  },
   {
    "d": "2025-12-01",
    "idx": 1.4908,
@@ -2190,6 +2182,14 @@
    "R": 36.3,
    "v2t": 1,
    "E": 2
+  },
+  {
+   "d": "2026-12-24",
+   "idx": 1.3563,
+   "tier": 0,
+   "R": 39.4,
+   "v2t": 0,
+   "E": 1
   }
  ],
  "signals": [
@@ -2515,17 +2515,6 @@
   }
  ],
  "v2_signals": [
-  {
-   "d": "2025-05-13",
-   "tier": 0,
-   "tier_name": "正常",
-   "idx": 1.2054,
-   "R": 42.5,
-   "E": 1,
-   "vol20": 0.2676,
-   "action": "正常持有",
-   "trigger": "未触发"
-  },
   {
    "d": "2025-05-14",
    "tier": 1,
@@ -2954,11 +2943,22 @@
    "vol20": 0.5563,
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
    "trigger": "未触发"
+  },
+  {
+   "d": "2026-12-24",
+   "tier": 0,
+   "tier_name": "正常",
+   "idx": 1.3563,
+   "R": 39.4,
+   "E": 1,
+   "vol20": 0.5335,
+   "action": "正常持有",
+   "trigger": "未触发"
   }
  ],
  "stats": {
-  "days": 1471,
+  "days": 1472,
   "start": "2020-12-01",
-  "end": "2026-12-23"
+  "end": "2026-12-24"
  }
 }
