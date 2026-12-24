@@ -7,12 +7,12 @@
 <title>14070 企业运营管理 · 自习室</title>
 <script src="/assets/site-theme.js"></script>
 <link rel="stylesheet" href="/assets/workspace-theme.css">
-<link rel="stylesheet" href="/tools/sk/style.css?v=8">
+<link rel="stylesheet" href="/tools/sk/style.css?v=9">
 <script src="/tools/sk/data/course.js?v=8" defer></script>
 <script src="/tools/sk/data/papers.js?v=8" defer></script>
 <script src="/tools/sk/data/practice.js?v=8" defer></script>
 <script src="/tools/sk/data/recite.js?v=8" defer></script>
-<script src="/tools/sk/study.js?v=8" defer></script>
+<script src="/tools/sk/study.js?v=9" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -21,7 +21,31 @@
       <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5 Q10 3 16 8 Q22 3 29 5 V26 Q22 24 16 28 Q10 24 3 26 Z M16 8 V28" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
       <span><b>14070 企业运营管理</b><small>四川自考 · 自习室</small></span>
     </a>
-    <button id="theme" type="button" class="btn ghost">切换主题</button>
+    <div class="display-tools">
+      <details id="reading">
+        <summary class="btn ghost" aria-label="阅读设置">阅读<span>设置</span></summary>
+        <div class="reading-panel">
+          <fieldset>
+            <legend>正文字号</legend>
+            <div class="choices">
+              <label><input type="radio" name="size" value="small">小</label>
+              <label><input type="radio" name="size" value="normal" checked>标准</label>
+              <label><input type="radio" name="size" value="large">大</label>
+              <label><input type="radio" name="size" value="xl">特大</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>行距</legend>
+            <div class="choices">
+              <label><input type="radio" name="leading" value="tight">紧凑</label>
+              <label><input type="radio" name="leading" value="normal" checked>舒适</label>
+              <label><input type="radio" name="leading" value="loose">宽松</label>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+      <button id="theme" type="button" class="btn ghost" aria-label="切换主题"><span>切换</span>主题</button>
+    </div>
   </div>
   <nav id="tabs" class="tabs" aria-label="自习室导航"></nav>
 </header>

@@ -1174,6 +1174,41 @@
 
   window.addEventListener('hashchange', function () { render(false); });
 
+  // 阅读偏好按设备保存，调整时不重新渲染题目或改动学习记录。
+  var reading = document.getElementById('reading');
+  if (reading) {
+    var readingKey = 'sk14070.reading';
+    var preferences = {};
+    try { preferences = JSON.parse(localStorage.getItem(readingKey)) || {}; } catch (e) { /* 使用默认值 */ }
+    var options = reading.querySelectorAll('input[type="radio"]');
+    options.forEach(function (option) {
+      if (preferences[option.name] === option.value) option.checked = true;
+    });
+    function applyReading() {
+      var settings = {};
+      options.forEach(function (option) {
+        if (option.checked) settings[option.name] = option.value;
+      });
+      document.documentElement.dataset.readSize = settings.size;
+      document.documentElement.dataset.leading = settings.leading;
+      return settings;
+    }
+    applyReading();
+    reading.addEventListener('change', function () {
+      var settings = applyReading();
+      try { localStorage.setItem(readingKey, JSON.stringify(settings)); } catch (e) { /* 仅本页生效 */ }
+    });
+    document.addEventListener('click', function (event) {
+      if (reading.open && !reading.contains(event.target)) reading.open = false;
+    });
+    reading.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && reading.open) {
+        reading.open = false;
+        reading.querySelector('summary').focus();
+      }
+    });
+  }
+
   var themeBtn = document.getElementById('theme');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
