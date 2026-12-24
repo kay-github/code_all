@@ -4,21 +4,21 @@
   "confidence": "provisional",
   "confidence_note": "早值级：T 日收盘初值，供应商换手率反推，可能被事后修订，不可作定稿",
   "business_date": "2026-12-24",
-  "generated_at": "2026-12-24T15:51:04+08:00",
-  "build_id": "20261224T155038_0800_d1b1cc42c1",
-  "built_at": "2026-12-24T15:50:38+08:00",
+  "generated_at": "2026-12-25T00:30:53+08:00",
+  "build_id": "20261225T003025_0800_846e60f24c",
+  "built_at": "2026-12-25T00:30:25+08:00",
   "pending_review": true,
   "superseded_by": null,
   "primary": "vendor",
-  "primary_net_yi": 2.563231000038094,
+  "primary_net_yi": 98.4221853886262,
   "primary_label": "供应商反推净申赎（低置信）",
   "official": {
     "disclosure_stage": "初值或不完整",
-    "coverage": 0,
+    "coverage": 5,
     "expected": 15,
     "complete": false,
     "net_yi": null,
-    "valid_members": 0,
+    "valid_members": 5,
     "sse": {
       "expected": 10,
       "coverage": 0,
@@ -27,15 +27,15 @@
     },
     "szse": {
       "expected": 5,
-      "coverage": 0,
-      "complete": false,
-      "net_yi": null
+      "coverage": 5,
+      "complete": true,
+      "net_yi": 26.208110197611603
     }
   },
   "vendor": {
-    "net_yi": 2.563231000038094,
-    "net_low_yi": -65.3534136915035,
-    "net_high_yi": 70.62428775280405,
+    "net_yi": 98.4221853886262,
+    "net_low_yi": 30.024415607013758,
+    "net_high_yi": 166.97482527066342,
     "valid_members": 15,
     "expected_members": 15,
     "complete": false,
@@ -43,13 +43,13 @@
     "reliable": false,
     "reasons": [
       "供应商换手率反推，分母口径未经验证",
-      "交易所正式份额当日仅披露 0/15 只"
+      "交易所正式份额当日仅披露 5/15 只"
     ]
   },
   "inventory": {
-    "total_units": 7.94288951497795,
-    "net_added_units": 5.466643647855612,
-    "current_ratio": 0.794288951497795,
+    "total_units": 7.998551126223693,
+    "net_added_units": 5.522305259101357,
+    "current_ratio": 0.7998551126223693,
     "complete": true,
     "provisional": true,
     "comparable": true,
@@ -79,14 +79,14 @@
       "159845",
       "588080"
     ],
-    "reason": "缺少相邻交易所份额 159338 2026-12-24"
+    "reason": "缺少相邻交易所份额 510050 2026-12-24"
   },
   "response": null,
   "flattened": {
     "count": 0,
     "members": [],
-    "near_count": 4,
-    "ratio_median": 0.999765,
+    "near_count": 1,
+    "ratio_median": 1.005635,
     "note": "严格抹平按 1±1e-05 判定；near_count 为 1±0.001 的宽口径，含真实小额申赎"
   },
   "revision_risk": "T 日换手率分母可能仍是昨收份额，收盘后才换成当日登记份额；11-13 实测 94/254 只被修订，核心15由 −24.9 亿修正为 −123.7 亿。本页早值不能当定稿，也不能据此判断国家队当日买卖。",
