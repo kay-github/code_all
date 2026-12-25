@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "meta": {
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T23:45:49+08:00",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T02:45:21+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -10,9 +10,9 @@
   "pool_size": 76,
   "family_count": 27,
   "index_count": 6,
-  "days_tracked": 10,
+  "days_tracked": 11,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-25T23:45:49+08:00",
+  "announcements_updated_at": "2026-12-26T02:45:21+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -80,8 +80,8 @@
    "closed": 0,
    "unknown": 0
   },
-  "changed_today": 26,
-  "major_today": 26,
+  "changed_today": 0,
+  "major_today": 0,
   "events_7d": 46,
   "events_30d": 52,
   "major_30d": 52,
@@ -234,7 +234,7 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 4,
    "announcements": [
@@ -298,7 +298,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/000834.html"
     },
     {
@@ -311,7 +311,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/008971.html"
     }
    ]
@@ -482,7 +482,7 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 2,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 5,
    "announcements": [
@@ -546,7 +546,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/270042.html"
     },
     {
@@ -559,7 +559,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/006479.html"
     },
     {
@@ -572,7 +572,7 @@
      "on_sale": false,
      "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/021778.html"
     },
     {
@@ -619,7 +619,7 @@
    "class_count_open": 0,
    "class_count_limited": 1,
    "class_count_suspended": 3,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 2,
    "announcements": [
@@ -709,7 +709,7 @@
      "on_sale": false,
      "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/022523.html"
     },
     {
@@ -756,7 +756,7 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 4,
    "announcements": [
@@ -820,7 +820,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限50.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/096001.html"
     },
     {
@@ -833,7 +833,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限50.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/008401.html"
     }
    ]
@@ -867,7 +867,7 @@
    "class_count_open": 0,
    "class_count_limited": 3,
    "class_count_suspended": 1,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 6,
    "announcements": [
@@ -931,7 +931,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/539001.html"
     },
     {
@@ -944,7 +944,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/012752.html"
     },
     {
@@ -957,7 +957,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/023422.html"
     },
     {
@@ -1709,7 +1709,7 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 2,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 6,
    "announcements": [
@@ -1773,7 +1773,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/016452.html"
     },
     {
@@ -1786,7 +1786,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/016453.html"
     },
     {
@@ -1799,7 +1799,7 @@
      "on_sale": false,
      "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/021000.html"
     },
     {
@@ -1812,7 +1812,7 @@
      "on_sale": false,
      "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/032025.html"
     }
    ]
@@ -2317,7 +2317,7 @@
    "class_count_open": 0,
    "class_count_limited": 1,
    "class_count_suspended": 3,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 2,
    "announcements": [
@@ -2407,7 +2407,7 @@
      "on_sale": false,
      "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/022525.html"
     },
     {
@@ -2813,7 +2813,7 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 4,
    "announcements": [
@@ -2877,7 +2877,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019441.html"
     },
     {
@@ -2890,7 +2890,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019442.html"
     },
     {
@@ -2937,7 +2937,7 @@
    "class_count_open": 0,
    "class_count_limited": 3,
    "class_count_suspended": 1,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 7,
    "announcements": [
@@ -3001,7 +3001,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019524.html"
     },
     {
@@ -3014,7 +3014,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019525.html"
     },
     {
@@ -3027,7 +3027,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/022664.html"
     },
     {
@@ -3040,7 +3040,7 @@
      "on_sale": false,
      "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/032048.html"
     }
    ]
@@ -3198,7 +3198,7 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 4,
    "announcements": [
@@ -3262,7 +3262,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019736.html"
     },
     {
@@ -3275,7 +3275,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019737.html"
     }
    ]
@@ -3309,7 +3309,7 @@
    "class_count_open": 0,
    "class_count_limited": 1,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 2,
    "announcements": [
@@ -3373,7 +3373,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/160213.html"
     }
    ]
@@ -3407,7 +3407,7 @@
    "class_count_open": 0,
    "class_count_limited": 1,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-25",
    "changes_30d": 2,
    "announcements": [
@@ -3471,7 +3471,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限500.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/519981.html"
     }
    ]
