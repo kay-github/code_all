@@ -82,7 +82,7 @@ html[data-site-theme="dark"] .bs-tab .bs-badge { color: #2a1512; }
 .bs-btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .bs-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 .bs-btn.sm { min-height: 38px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; }
-:where(.bs-btn, .bs-tab, .bs-chip, .bs-opt, .bs-qnum, .bs-reveal, .bs-rate-btn, .bs-tool-btn, .bs-linkbtn, .bs-mod, .bs-bar-row, .bs-wrongbar, .bs-ov-cell):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:where(.bs-btn, .bs-tab, .bs-chip, .bs-opt, .bs-qnum, .bs-reveal, .bs-rate-btn, .bs-tool-btn, .bs-linkbtn, .bs-mod, .bs-bar-row, .bs-wrongbar, .bs-ov-cell, .bs-ov-a, .bs-ov-key-ans, .bs-ov-verdict, .bs-ov-mode, .bs-answer):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @keyframes bs-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .bs-anim { animation: bs-rise .22s ease both; }
@@ -95,7 +95,7 @@ html[data-site-theme="dark"] .bs-tab .bs-badge { color: #2a1512; }
 
 /* ---------- 首页 头图 ---------- */
 .bs-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(170px, .62fr); gap: 18px; align-items: stretch; padding: 28px 26px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(135deg, var(--surface) 0%, var(--surface) 44%, var(--accent-soft) 100%); box-shadow: var(--workspace-shadow); }
-.bs-hero::after { content: "74"; position: absolute; right: 14px; bottom: -48px; font-size: 11rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; color: var(--accent); opacity: .08; pointer-events: none; }
+.bs-hero::after { content: "72"; position: absolute; right: 14px; bottom: -48px; font-size: 11rem; font-weight: 800; line-height: 1; letter-spacing: -.06em; color: var(--accent); opacity: .08; pointer-events: none; }
 .bs-eyebrow { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
 .bs-hero h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4.6vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; font-weight: 800; }
 .bs-hero h1 em { font-style: normal; color: var(--accent); }
@@ -244,12 +244,15 @@ progress.bs-prog.thin { height: 7px; }
 .bs-typed.bad { color: var(--bs-bad); }
 .bs-reveal { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; margin-top: 16px; border-radius: 14px; border: 1.5px dashed var(--control-line); background: transparent; color: var(--accent); font-size: 15px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
 .bs-reveal:hover { background: var(--accent-soft); border-color: var(--accent); }
-.bs-answer { margin-top: 16px; padding: 14px 18px 16px; border-radius: 14px; background: var(--bs-answer-bg); border: 1px solid var(--bs-answer-line); animation: bs-rise .22s ease both; }
+.bs-answer { display: block; width: 100%; margin-top: 16px; padding: 14px 18px 16px; border-radius: 14px; background: var(--bs-answer-bg); border: 1px solid var(--bs-answer-line); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; animation: bs-rise .22s ease both; }
+.bs-answer:hover { border-color: var(--bs-warn); box-shadow: 0 0 0 2px var(--bs-warn-bg); }
+.bs-answer:active { transform: translateY(1px); }
 .bs-answer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .bs-answer-label { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--bs-warn); }
+.bs-answer-meta { display: inline-flex; align-items: center; gap: 8px; }
 .bs-answer-chars { font-size: 12px; color: var(--bs-warn); opacity: .8; font-weight: 600; }
-.bs-answer p { font-size: 1.08rem; line-height: 1.9; font-weight: 650; white-space: pre-wrap; overflow-wrap: anywhere; }
-.bs-answer.big p { font-size: 1.75rem; font-weight: 800; letter-spacing: .04em; line-height: 1.5; }
+.bs-answer-text { display: block; font-size: 1.08rem; line-height: 1.9; font-weight: 650; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bs-answer.big .bs-answer-text { font-size: 1.75rem; font-weight: 800; letter-spacing: .04em; line-height: 1.5; }
 .bs-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .bs-rate-q { font-size: 13px; color: var(--muted); margin-right: 2px; }
 .bs-rate-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
@@ -262,6 +265,11 @@ kbd { display: inline-block; min-width: 18px; padding: 1px 5px; border: 1px soli
 .bs-subtools { display: flex; justify-content: center; margin-top: 2px; }
 
 /* ---------- 一览（PDF 式通读） ---------- */
+.bs-ov-modes { flex: none; margin-left: auto; display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--inset); gap: 2px; }
+.bs-ov-mode { display: inline-flex; align-items: baseline; gap: 5px; min-height: 36px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 750; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.bs-ov-mode small { font-size: 11px; font-weight: 650; opacity: .8; font-variant-numeric: tabular-nums; }
+.bs-ov-mode:hover { color: var(--text); }
+.bs-ov-mode.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 .bs-ov-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; scroll-margin-top: 116px; }
 .bs-ov-sec { scroll-margin-top: 116px; padding-top: 18px; }
 .bs-ov-q { scroll-margin-top: 122px; }
@@ -281,7 +289,10 @@ kbd { display: inline-block; min-width: 18px; padding: 1px 5px; border: 1px soli
 .bs-ov-num { flex: none; min-width: 22px; color: var(--accent); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .bs-ov-title { flex: 1; min-width: 0; font-size: 1rem; font-weight: 650; line-height: 1.7; }
 .bs-ov-title-fill { line-height: 1.85; }
-.bs-ov-key-ans { flex: none; display: inline-grid; place-items: center; min-width: 30px; height: 28px; padding: 0 8px; border-radius: 8px; border: 1.5px solid var(--bs-ok); background: var(--bs-ok-bg); color: var(--bs-ok); font-size: 14px; font-weight: 800; line-height: 1; }
+.bs-ov-key-ans { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 30px; height: 28px; padding: 0 7px 0 8px; border-radius: 8px; border: 1.5px solid var(--bs-ok); background: var(--bs-ok-bg); color: var(--bs-ok); font: inherit; font-size: 14px; font-weight: 800; line-height: 1; cursor: pointer; transition: background .15s, color .15s, transform .1s; }
+.bs-ov-key-ans:hover { background: var(--bs-ok); color: var(--surface); }
+.bs-ov-key-ans:active { transform: translateY(1px); }
+.bs-ov-key-ans.is-copied, .bs-ov-verdict.is-copied { background: var(--bs-ok); color: var(--surface); }
 .bs-ov-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin: 8px 0 0 32px; }
 .bs-ov-opt { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 9px; border: 1px solid transparent; font-size: 14px; line-height: 1.65; }
 .bs-ov-key { flex: none; width: 21px; height: 21px; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--control-line); color: var(--muted); font-size: 11.5px; font-weight: 800; line-height: 1; }
@@ -289,11 +300,21 @@ kbd { display: inline-block; min-width: 18px; padding: 1px 5px; border: 1px soli
 .bs-ov-opt.is-ans { background: var(--bs-ok-bg); border-color: var(--bs-ok-line); font-weight: 650; }
 .bs-ov-opt.is-ans .bs-ov-key { background: var(--bs-ok); border-color: var(--bs-ok); color: var(--surface); }
 .bs-ov-opt.is-ans .bs-ov-tick { flex: none; color: var(--bs-ok); font-weight: 800; }
-.bs-ov-verdict { flex: none; display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 8px; border: 1.5px solid var(--bs-ok); background: var(--bs-ok-bg); color: var(--bs-ok); font-size: 13.5px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+.bs-ov-verdict { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 10px; border-radius: 8px; border: 1.5px solid var(--bs-ok); background: var(--bs-ok-bg); color: var(--bs-ok); font: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.4; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s, transform .1s; }
+.bs-ov-verdict:hover { background: var(--bs-ok); color: var(--surface); }
+.bs-ov-verdict:active { transform: translateY(1px); }
 .bs-ov-verdict small { font-size: 10.5px; font-weight: 700; opacity: .8; letter-spacing: .04em; }
+.bs-ov-copyic { font-size: 10.5px; font-weight: 600; opacity: .7; line-height: 1; }
 .bs-ov-chars { flex: none; color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.bs-ov-a { margin: 8px 0 2px 32px; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--bs-answer-line); background: var(--bs-answer-bg); font-size: .98rem; font-weight: 650; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bs-ov-a { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: auto; margin: 8px 0 2px 32px; padding: 9px 12px 9px 14px; border-radius: 12px; border: 1px solid var(--bs-answer-line); background: var(--bs-answer-bg); color: var(--text); font: inherit; font-size: .98rem; font-weight: 650; line-height: 1.75; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.bs-ov-a:hover { border-color: var(--bs-warn); box-shadow: 0 0 0 2px var(--bs-warn-bg); }
+.bs-ov-a:active { transform: translateY(1px); }
+.bs-ov-a.is-copied { border-color: var(--bs-ok); box-shadow: 0 0 0 2px var(--bs-ok-bg); }
+.bs-ov-atext { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bs-ov-a.big { font-size: 1.28rem; font-weight: 800; letter-spacing: .03em; line-height: 1.55; }
+.bs-copytag { flex: none; display: inline-flex; align-items: center; margin-top: 3px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; color: var(--bs-warn); font-size: 11.5px; font-weight: 750; line-height: 1.6; white-space: nowrap; opacity: .82; transition: background .15s, color .15s, opacity .15s; }
+.bs-ov-a:hover .bs-copytag, .bs-answer:hover .bs-copytag { background: var(--bs-warn); color: var(--surface); opacity: 1; }
+.bs-ov-a.is-copied .bs-copytag, .bs-answer.is-copied .bs-copytag { background: var(--bs-ok); border-color: var(--bs-ok); color: var(--surface); opacity: 1; }
 .bs-ov-quickwrap h3 { margin: 14px 0 8px; font-size: 13.5px; font-weight: 750; }
 .bs-ov-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .bs-ov-grid-judge { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -303,6 +324,11 @@ kbd { display: inline-block; min-width: 18px; padding: 1px 5px; border: 1px soli
 .bs-ov-quicknote { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
 .bs-ov-foot { display: flex; justify-content: center; margin-top: 16px; }
 .bs-ov-source { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+/* ---------- 复制提示 ---------- */
+.bs-toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: min(88vw, 420px); padding: 9px 16px; border-radius: 999px; background: var(--text); color: var(--surface); font-size: 13px; font-weight: 650; line-height: 1.5; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 24px rgba(0, 0, 0, .22); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .18s ease, transform .18s ease; }
+.bs-toast.on { opacity: .96; transform: translate(-50%, 0); }
+.bs-copy-helper { position: fixed; top: 0; left: -9999px; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; pointer-events: none; }
 
 /* ---------- 空状态 / 错题本 ---------- */
 .bs-empty { text-align: center; padding: 34px 20px 30px; }
