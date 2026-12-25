@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T02:48:51+08:00",
+  "generated_at": "2026-12-25T13:52:33+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 10,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-25T02:48:51+08:00",
+  "announcements_updated_at": "2026-12-25T13:52:33+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -68,8 +68,8 @@
   "on_sale_classes": 56,
   "states": {
    "open": 0,
-   "limited": 8,
-   "suspended": 67,
+   "limited": 2,
+   "suspended": 73,
    "closed": 1,
    "unknown": 0
   },
@@ -80,11 +80,11 @@
    "closed": 0,
    "unknown": 0
   },
-  "changed_today": 0,
-  "major_today": 0,
-  "events_7d": 20,
-  "events_30d": 26,
-  "major_30d": 26,
+  "changed_today": 6,
+  "major_today": 6,
+  "events_7d": 26,
+  "events_30d": 32,
+  "major_30d": 32,
   "widest": []
  },
  "indices": [
@@ -95,7 +95,7 @@
    "group": "核心宽基",
    "classes": 51,
    "families": 17,
-   "suspended": 45,
+   "suspended": 50,
    "open": 0
   },
   {
@@ -105,7 +105,7 @@
    "group": "核心宽基",
    "classes": 16,
    "families": 6,
-   "suspended": 14,
+   "suspended": 15,
    "open": 0
   },
   {
@@ -376,9 +376,9 @@
      "share": "E",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/018738.html"
@@ -389,9 +389,9 @@
      "share": "T",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/031837.html"
@@ -425,11 +425,11 @@
    "on_sale_classes": 2,
    "total_classes": 4,
    "class_count_open": 0,
-   "class_count_limited": 1,
-   "class_count_suspended": 3,
-   "changed_today": false,
-   "last_change": "2026-12-24",
-   "changes_30d": 2,
+   "class_count_limited": 0,
+   "class_count_suspended": 4,
+   "changed_today": true,
+   "last_change": "2026-12-25",
+   "changes_30d": 3,
    "announcements": [
     {
      "d": "2026-12-04",
@@ -511,13 +511,13 @@
      "code": "021778",
      "name": "广发纳指100ETF联接(QDII)人民币F",
      "share": "F",
-     "state": "limited",
+     "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/021778.html"
     },
     {
@@ -562,11 +562,11 @@
    "on_sale_classes": 2,
    "total_classes": 4,
    "class_count_open": 0,
-   "class_count_limited": 2,
-   "class_count_suspended": 2,
-   "changed_today": false,
-   "last_change": "2026-12-18",
-   "changes_30d": 1,
+   "class_count_limited": 1,
+   "class_count_suspended": 3,
+   "changed_today": true,
+   "last_change": "2026-12-25",
+   "changes_30d": 2,
    "announcements": [
     {
      "d": "2026-09-18",
@@ -648,13 +648,13 @@
      "code": "022523",
      "name": "天弘标普500发起(QDII-FOF)D",
      "share": "D",
-     "state": "limited",
+     "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/022523.html"
     },
     {
@@ -663,9 +663,9 @@
      "share": "T",
      "state": "limited",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "限大额 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/031530.html"
@@ -1603,9 +1603,9 @@
      "share": "I",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/024237.html"
@@ -1616,9 +1616,9 @@
      "share": "T",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030171.html"
@@ -1652,11 +1652,11 @@
    "on_sale_classes": 2,
    "total_classes": 4,
    "class_count_open": 0,
-   "class_count_limited": 2,
-   "class_count_suspended": 2,
-   "changed_today": false,
-   "last_change": "2026-12-24",
-   "changes_30d": 2,
+   "class_count_limited": 0,
+   "class_count_suspended": 4,
+   "changed_today": true,
+   "last_change": "2026-12-25",
+   "changes_30d": 4,
    "announcements": [
     {
      "d": "2026-07-08",
@@ -1738,26 +1738,26 @@
      "code": "021000",
      "name": "南方纳斯达克100指数发起(QDII)I",
      "share": "I",
-     "state": "limited",
+     "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/021000.html"
     },
     {
      "code": "032025",
      "name": "南方纳斯达克100指数发起(QDII)T",
      "share": "T",
-     "state": "limited",
+     "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/032025.html"
     }
    ]
@@ -1877,9 +1877,9 @@
      "share": "I",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/021838.html"
@@ -2113,9 +2113,9 @@
      "share": "T",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030815.html"
@@ -2260,11 +2260,11 @@
    "on_sale_classes": 2,
    "total_classes": 4,
    "class_count_open": 0,
-   "class_count_limited": 2,
-   "class_count_suspended": 2,
-   "changed_today": false,
-   "last_change": "2026-12-18",
-   "changes_30d": 1,
+   "class_count_limited": 1,
+   "class_count_suspended": 3,
+   "changed_today": true,
+   "last_change": "2026-12-25",
+   "changes_30d": 2,
    "announcements": [
     {
      "d": "2026-09-18",
@@ -2346,13 +2346,13 @@
      "code": "022525",
      "name": "天弘纳斯达克100指数发起(QDII)D",
      "share": "D",
-     "state": "limited",
+     "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/022525.html"
     },
     {
@@ -2361,9 +2361,9 @@
      "share": "T",
      "state": "limited",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "限大额 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030178.html"
@@ -2609,9 +2609,9 @@
      "share": "T",
      "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "暂停申购 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/030574.html"
@@ -2880,11 +2880,11 @@
    "on_sale_classes": 3,
    "total_classes": 4,
    "class_count_open": 0,
-   "class_count_limited": 1,
-   "class_count_suspended": 3,
-   "changed_today": false,
-   "last_change": "2026-12-24",
-   "changes_30d": 3,
+   "class_count_limited": 0,
+   "class_count_suspended": 4,
+   "changed_today": true,
+   "last_change": "2026-12-25",
+   "changes_30d": 4,
    "announcements": [
     {
      "d": "2026-09-22",
@@ -2979,13 +2979,13 @@
      "code": "032048",
      "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)T",
      "share": "T",
-     "state": "limited",
+     "state": "suspended",
      "limit": null,
-     "redeem": "开放赎回",
+     "redeem": "暂停赎回",
      "on_sale": false,
-     "raw": "限大额 开放赎回",
+     "raw": "暂停申购 暂停赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/032048.html"
     }
    ]
@@ -3423,6 +3423,162 @@
   }
  ],
  "events": [
+  {
+   "id": "2026-12-25-032048-limited:None-suspended:None",
+   "date": "2026-12-25",
+   "code": "032048",
+   "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)T",
+   "family_id": "huataibairui-ndx100",
+   "family": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)",
+   "share": "T",
+   "company": "华泰柏瑞基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-032025-limited:None-suspended:None",
+   "date": "2026-12-25",
+   "code": "032025",
+   "name": "南方纳斯达克100指数发起(QDII)T",
+   "family_id": "nanfang-ndx100",
+   "family": "南方纳斯达克100指数发起(QDII)",
+   "share": "T",
+   "company": "南方基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-022525-limited:None-suspended:None",
+   "date": "2026-12-25",
+   "code": "022525",
+   "name": "天弘纳斯达克100指数发起(QDII)D",
+   "family_id": "tianhong-ndx100",
+   "family": "天弘纳斯达克100指数发起(QDII)",
+   "share": "D",
+   "company": "天弘基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-022523-limited:None-suspended:None",
+   "date": "2026-12-25",
+   "code": "022523",
+   "name": "天弘标普500发起(QDII-FOF)D",
+   "family_id": "tianhong-sp500",
+   "family": "天弘标普500发起(QDII-FOF)",
+   "share": "D",
+   "company": "天弘基金",
+   "index_id": "sp500",
+   "index": "标普500",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-021778-limited:None-suspended:None",
+   "date": "2026-12-25",
+   "code": "021778",
+   "name": "广发纳指100ETF联接(QDII)人民币F",
+   "family_id": "guangfa-ndx100",
+   "family": "广发纳斯达克100ETF联接(QDII)",
+   "share": "F",
+   "company": "广发基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-021000-limited:None-suspended:None",
+   "date": "2026-12-25",
+   "code": "021000",
+   "name": "南方纳斯达克100指数发起(QDII)I",
+   "family_id": "nanfang-ndx100",
+   "family": "南方纳斯达克100指数发起(QDII)",
+   "share": "I",
+   "company": "南方基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": null
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额（额度未披露） → 暂停申购"
+  },
   {
    "id": "2026-12-24-539001-limited:10.0-suspended:None",
    "date": "2026-12-24",
