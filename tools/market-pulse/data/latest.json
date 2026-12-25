@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-25T23:49:08+08:00",
+  "generated_at": "2026-12-25T23:55:29+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -291,14 +291,14 @@
     },
     "em_sh": {
       "date": "2026-12-25",
-      "main_yi": 116.51,
-      "super_yi": 64.38,
-      "large_yi": 52.13,
-      "medium_yi": -46.9,
-      "small_yi": -69.61,
-      "stocks": 400,
+      "main_yi": 119.42,
+      "super_yi": 64.97,
+      "large_yi": 54.45,
+      "medium_yi": -46.33,
+      "small_yi": -73.09,
+      "stocks": 500,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-25T23:43:39",
+      "fetched_at": "2026-12-25T23:50:58",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3725,18 +3725,6 @@
       "tone": "neg"
     },
     {
-      "name": "农村电商",
-      "chg": -2.86,
-      "net": -7.79,
-      "net5": -4.26,
-      "stocks": 37,
-      "leader": "芭田股份",
-      "prior4": 3.53,
-      "ratio": -220.68,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "云计算",
       "chg": -2.86,
       "net": -46.38,
@@ -3746,6 +3734,18 @@
       "prior4": -26.58,
       "ratio": -174.49,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "农村电商",
+      "chg": -2.86,
+      "net": -7.79,
+      "net5": -4.26,
+      "stocks": 37,
+      "leader": "芭田股份",
+      "prior4": 3.53,
+      "ratio": -220.68,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -8348,5 +8348,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-25 · 周五"
   },
-  "rendered_at": "2026-12-25T23:49:08+08:00"
+  "rendered_at": "2026-12-25T23:55:29+08:00"
 }
