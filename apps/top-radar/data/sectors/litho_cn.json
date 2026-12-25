@@ -3,13 +3,13 @@
   "id": "litho_cn",
   "name": "国产光刻机",
   "enabled": true,
-  "as_of": "2026-12-24",
-  "generated_at": "2026-12-24 23:40",
+  "as_of": "2026-12-25",
+  "generated_at": "2026-12-25 23:41",
   "data_start": "2020-12-01",
-  "data_end": "2026-12-24",
+  "data_end": "2026-12-25",
   "n_constituents": 28,
-  "effective_n": 27,
-  "coverage": 0.964,
+  "effective_n": 28,
+  "coverage": 1.0,
   "n_target": 28,
   "stale": false,
   "leaders": [
@@ -17,37 +17,37 @@
    "600895"
   ],
   "sources": {
-   "tencent": 13
+   "tencent": 12
   },
   "site": "https://1.688680.xyz/taoding"
  },
  "latest": {
-  "date": "2026-12-24",
-  "idx": 3.7062,
-  "R": 29.6,
+  "date": "2026-12-25",
+  "idx": 3.5415,
+  "R": 24.2,
   "tier": 0,
   "tier_name": "正常",
   "action": "正常持有",
-  "E": 3,
+  "E": 4,
   "C": 0,
-  "ret250": 0.1647,
-  "ret60": -0.2865,
-  "dist60": -0.0231,
-  "dd250": -0.469,
-  "rsi14": 47.6,
+  "ret250": 0.1235,
+  "ret60": -0.2989,
+  "dist60": -0.0602,
+  "dd250": -0.4926,
+  "rsi14": 42.2,
   "amt_share": null,
-  "amt_ratio60": 0.97,
+  "amt_ratio60": 1.03,
   "crowd_label": "成交额/60日均",
-  "crowd_value": 0.97,
+  "crowd_value": 1.03,
   "limit_up": 0,
-  "break20_20d": 3,
+  "break20_20d": 4,
   "rebreak20_20d": 1,
   "hot": true,
   "near": false,
-  "ma20_slope": 0.0554,
-  "above60_ratio": 0.2963,
+  "ma20_slope": 0.0517,
+  "above60_ratio": 0.2143,
   "newhigh20_ratio": 0.0,
-  "leader_excess20": 0.0334
+  "leader_excess20": -0.0082
  },
  "gate": {
   "ret250": false,
@@ -63,10 +63,10 @@
   "tier": 1,
   "tier_name": "观察",
   "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-  "R": 29.6,
-  "E": 3,
+  "R": 24.2,
+  "E": 4,
   "C": 0,
-  "vol20": 0.8148,
+  "vol20": 0.5687,
   "quality_c": false,
   "red_trend": false,
   "red_accel": false,
@@ -95,28 +95,28 @@
    "state_name": "逃命确认",
    "action": "再减 1/3；不接飞刀，等重新站上 MA20",
    "color": "#7A1F1A",
-   "trigger": "已跌破 MA20 / 自高点回落 9.3%；逃命确认",
-   "as_of": "2026-12-24",
-   "index": 3.7062,
+   "trigger": "已跌破 MA20 / 自高点回落 13.3%；逃命确认",
+   "as_of": "2026-12-25",
+   "index": 3.5415,
    "crash_high": 6.9793,
    "crash_low": 3.0637,
    "crash_dd": -0.561,
    "peak_date": "2026-06-30",
    "low_date": "2026-11-26",
-   "days_since_low": 20,
+   "days_since_low": 21,
    "rebound_high": 4.0867,
-   "rebound_gain": 0.2097,
-   "retracement": 0.1641,
-   "high_drawdown": -0.0931,
+   "rebound_gain": 0.1559,
+   "retracement": 0.122,
+   "high_drawdown": -0.1334,
    "fib_382": 4.5595,
    "fib_500": 5.0215,
    "fib_618": 5.4836,
-   "ma20": 3.8472626040378395,
-   "ma60": 3.7936723676197968,
-   "ma120": 4.4141842928351105,
+   "ma20": 3.8446379744643835,
+   "ma60": 3.768508997894189,
+   "ma120": 4.389541298062085,
    "nearest_res": "MA60",
-   "res_distance": 0.0231,
-   "maturity_count": 2,
+   "res_distance": 0.0602,
+   "maturity_count": 1,
    "watch_date": "2026-12-17",
    "warn_date": "2026-12-18",
    "confirm_date": "2026-12-18"
@@ -312,18 +312,18 @@
     "rebound_gain": 0.2097,
     "retracement": 0.1641,
     "state": "confirm"
+   },
+   {
+    "d": "2026-12-25",
+    "idx": 3.5415,
+    "rebound_high": 4.0867,
+    "rebound_gain": 0.1559,
+    "retracement": 0.122,
+    "state": "confirm"
    }
   ]
  },
  "history": [
-  {
-   "d": "2025-12-01",
-   "idx": 2.9373,
-   "tier": 1,
-   "R": 59.3,
-   "v2t": 1,
-   "E": 4
-  },
   {
    "d": "2025-12-02",
    "idx": 2.8904,
@@ -2395,6 +2395,14 @@
    "R": 29.6,
    "v2t": 1,
    "E": 3
+  },
+  {
+   "d": "2026-12-25",
+   "idx": 3.5415,
+   "tier": 0,
+   "R": 24.2,
+   "v2t": 1,
+   "E": 4
   }
  ],
  "signals": [
@@ -3162,8 +3170,8 @@
   }
  ],
  "stats": {
-  "days": 1472,
+  "days": 1473,
   "start": "2020-12-01",
-  "end": "2026-12-24"
+  "end": "2026-12-25"
  }
 }
