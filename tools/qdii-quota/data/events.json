@@ -1,7 +1,137 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T13:52:33+08:00",
+ "updated_at": "2026-12-25T23:45:49+08:00",
  "events": [
+  {
+   "id": "2026-12-25-539001-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "539001",
+   "name": "建信纳斯达克100指数(QDII)A人民币",
+   "family_id": "jianxin-ndx100",
+   "family": "建信纳斯达克100指数(QDII)",
+   "share": "A",
+   "company": "建信基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-519981-suspended:None-limited:500.0",
+   "date": "2026-12-25",
+   "code": "519981",
+   "name": "长信标普100等权重指数人民币",
+   "family_id": "changxin-sp100ew",
+   "family": "长信标普100等权重指数",
+   "share": "主",
+   "company": "长信基金",
+   "index_id": "sp100_ew",
+   "index": "标普100等权重",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 500.0
+   },
+   "text": "暂停申购 → 限大额 500元/日"
+  },
+  {
+   "id": "2026-12-25-270042-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "270042",
+   "name": "广发纳斯达克100ETF联接人民币(QDII)A",
+   "family_id": "guangfa-ndx100",
+   "family": "广发纳斯达克100ETF联接(QDII)",
+   "share": "A",
+   "company": "广发基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-160213-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "160213",
+   "name": "国泰纳斯达克100指数",
+   "family_id": "guotai-ndx100",
+   "family": "国泰纳斯达克100指数",
+   "share": "主",
+   "company": "国泰基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-096001-suspended:None-limited:50.0",
+   "date": "2026-12-25",
+   "code": "096001",
+   "name": "大成标普500等权重指数(QDII)A人民币",
+   "family_id": "dacheng-sp500ew",
+   "family": "大成标普500等权重指数(QDII)",
+   "share": "A",
+   "company": "大成基金",
+   "index_id": "sp500_ew",
+   "index": "标普500等权重",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 50.0
+   },
+   "text": "暂停申购 → 限大额 50元/日"
+  },
   {
    "id": "2026-12-25-032048-limited:None-suspended:None",
    "date": "2026-12-25",
@@ -53,6 +183,58 @@
     "limit": null
    },
    "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-023422-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "023422",
+   "name": "建信纳斯达克100指数(QDII)D人民币",
+   "family_id": "jianxin-ndx100",
+   "family": "建信纳斯达克100指数(QDII)",
+   "share": "D",
+   "company": "建信基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-022664-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "022664",
+   "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)I",
+   "family_id": "huataibairui-ndx100",
+   "family": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)",
+   "share": "I",
+   "company": "华泰柏瑞基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
   },
   {
    "id": "2026-12-25-022525-limited:None-suspended:None",
@@ -157,6 +339,344 @@
     "limit": null
    },
    "text": "限大额（额度未披露） → 暂停申购"
+  },
+  {
+   "id": "2026-12-25-019737-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "019737",
+   "name": "宝盈纳斯达克100指数发起(QDII)C人民币",
+   "family_id": "baoying-ndx100",
+   "family": "宝盈纳斯达克100指数发起(QDII)",
+   "share": "C",
+   "company": "宝盈基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-019736-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "019736",
+   "name": "宝盈纳斯达克100指数发起(QDII)A人民币",
+   "family_id": "baoying-ndx100",
+   "family": "宝盈纳斯达克100指数发起(QDII)",
+   "share": "A",
+   "company": "宝盈基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-019525-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "019525",
+   "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)C",
+   "family_id": "huataibairui-ndx100",
+   "family": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)",
+   "share": "C",
+   "company": "华泰柏瑞基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-019524-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "019524",
+   "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)A",
+   "family_id": "huataibairui-ndx100",
+   "family": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)",
+   "share": "A",
+   "company": "华泰柏瑞基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-019442-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "019442",
+   "name": "万家纳斯达克100指数发起式(QDII)C",
+   "family_id": "wanjia-ndx100",
+   "family": "万家纳斯达克100指数发起式(QDII)",
+   "share": "C",
+   "company": "万家基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-019441-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "019441",
+   "name": "万家纳斯达克100指数发起式(QDII)A",
+   "family_id": "wanjia-ndx100",
+   "family": "万家纳斯达克100指数发起式(QDII)",
+   "share": "A",
+   "company": "万家基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-016453-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "016453",
+   "name": "南方纳斯达克100指数发起(QDII)C",
+   "family_id": "nanfang-ndx100",
+   "family": "南方纳斯达克100指数发起(QDII)",
+   "share": "C",
+   "company": "南方基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-016452-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "016452",
+   "name": "南方纳斯达克100指数发起(QDII)A",
+   "family_id": "nanfang-ndx100",
+   "family": "南方纳斯达克100指数发起(QDII)",
+   "share": "A",
+   "company": "南方基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-012752-suspended:None-limited:10.0",
+   "date": "2026-12-25",
+   "code": "012752",
+   "name": "建信纳斯达克100指数(QDII)C人民币",
+   "family_id": "jianxin-ndx100",
+   "family": "建信纳斯达克100指数(QDII)",
+   "share": "C",
+   "company": "建信基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "暂停申购 → 限大额 10元/日"
+  },
+  {
+   "id": "2026-12-25-008971-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "008971",
+   "name": "大成纳斯达克100ETF联接(QDII)C",
+   "family_id": "dacheng-ndx100",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "share": "C",
+   "company": "大成基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-008401-suspended:None-limited:50.0",
+   "date": "2026-12-25",
+   "code": "008401",
+   "name": "大成标普500等权重指数(QDII)C人民币",
+   "family_id": "dacheng-sp500ew",
+   "family": "大成标普500等权重指数(QDII)",
+   "share": "C",
+   "company": "大成基金",
+   "index_id": "sp500_ew",
+   "index": "标普500等权重",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 50.0
+   },
+   "text": "暂停申购 → 限大额 50元/日"
+  },
+  {
+   "id": "2026-12-25-006479-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "006479",
+   "name": "广发纳斯达克100ETF联接人民币(QDII)C",
+   "family_id": "guangfa-ndx100",
+   "family": "广发纳斯达克100ETF联接(QDII)",
+   "share": "C",
+   "company": "广发基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
+  },
+  {
+   "id": "2026-12-25-000834-suspended:None-limited:5.0",
+   "date": "2026-12-25",
+   "code": "000834",
+   "name": "大成纳斯达克100ETF联接(QDII)A",
+   "family_id": "dacheng-ndx100",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "share": "A",
+   "company": "大成基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "suspended",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "text": "暂停申购 → 限大额 5元/日"
   },
   {
    "id": "2026-12-24-539001-limited:10.0-suspended:None",
