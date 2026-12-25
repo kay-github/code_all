@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-25T17:48:06+08:00",
+  "generated_at": "2026-12-25T23:49:08+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -282,23 +282,23 @@
       "amount": 12253.39
     },
     "sina": {
-      "super_total": 340.44,
-      "sh": 166.25,
-      "sz": 174.19,
+      "super_total": -46.43,
+      "sh": 33.39,
+      "sz": -79.82,
       "bj": 0,
-      "small_total": -44.35,
-      "stocks": 3526
+      "small_total": -88.49,
+      "stocks": 5217
     },
     "em_sh": {
       "date": "2026-12-25",
-      "main_yi": 120.66,
-      "super_yi": 66.61,
-      "large_yi": 54.04,
-      "medium_yi": -45.6,
-      "small_yi": -75.05,
-      "stocks": 700,
+      "main_yi": 116.51,
+      "super_yi": 64.38,
+      "large_yi": 52.13,
+      "medium_yi": -46.9,
+      "small_yi": -69.61,
+      "stocks": 400,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-25T17:42:45",
+      "fetched_at": "2026-12-25T23:43:39",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -2321,18 +2321,6 @@
       "tone": "neg"
     },
     {
-      "name": "参股券商",
-      "chg": -1.54,
-      "net": 1.63,
-      "net5": -10.27,
-      "stocks": 226,
-      "leader": "浙江东方",
-      "prior4": -11.9,
-      "ratio": 13.7,
-      "label": "弱回补",
-      "tone": "warn"
-    },
-    {
       "name": "禽流感",
       "chg": -1.54,
       "net": 0.42,
@@ -2341,6 +2329,18 @@
       "leader": "生物股份",
       "prior4": -1.68,
       "ratio": 25.0,
+      "label": "弱回补",
+      "tone": "warn"
+    },
+    {
+      "name": "参股券商",
+      "chg": -1.54,
+      "net": 1.63,
+      "net5": -10.27,
+      "stocks": 226,
+      "leader": "浙江东方",
+      "prior4": -11.9,
+      "ratio": 13.7,
       "label": "弱回补",
       "tone": "warn"
     },
@@ -2453,18 +2453,6 @@
       "tone": "neg"
     },
     {
-      "name": "上海国企改革",
-      "chg": -1.87,
-      "net": -2.86,
-      "net5": 2.19,
-      "stocks": 110,
-      "leader": "海立股份",
-      "prior4": 5.05,
-      "ratio": -56.63,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "固态电池",
       "chg": -1.87,
       "net": -24.48,
@@ -2474,6 +2462,18 @@
       "prior4": -58.94,
       "ratio": -41.53,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "上海国企改革",
+      "chg": -1.87,
+      "net": -2.86,
+      "net5": 2.19,
+      "stocks": 110,
+      "leader": "海立股份",
+      "prior4": 5.05,
+      "ratio": -56.63,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -3161,18 +3161,6 @@
       "tone": "neg"
     },
     {
-      "name": "维生素",
-      "chg": -2.49,
-      "net": -8.93,
-      "net5": -0.11,
-      "stocks": 77,
-      "leader": "ST海王",
-      "prior4": 8.82,
-      "ratio": -101.25,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "减肥药",
       "chg": -2.49,
       "net": -11.64,
@@ -3181,6 +3169,18 @@
       "leader": "智飞生物",
       "prior4": 7.37,
       "ratio": -157.94,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "维生素",
+      "chg": -2.49,
+      "net": -8.93,
+      "net5": -0.11,
+      "stocks": 77,
+      "leader": "ST海王",
+      "prior4": 8.82,
+      "ratio": -101.25,
       "label": "转出",
       "tone": "neg"
     },
@@ -3413,18 +3413,6 @@
       "tone": "neg"
     },
     {
-      "name": "土地流转",
-      "chg": -2.65,
-      "net": -4.32,
-      "net5": 0.48,
-      "stocks": 44,
-      "leader": "ST棕榈",
-      "prior4": 4.8,
-      "ratio": -90.0,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "锂电池概念",
       "chg": -2.65,
       "net": -68.55,
@@ -3434,6 +3422,18 @@
       "prior4": -57.05,
       "ratio": -120.16,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "土地流转",
+      "chg": -2.65,
+      "net": -4.32,
+      "net5": 0.48,
+      "stocks": 44,
+      "leader": "ST棕榈",
+      "prior4": 4.8,
+      "ratio": -90.0,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4397,18 +4397,6 @@
       "tone": "neg"
     },
     {
-      "name": "创投",
-      "chg": -3.19,
-      "net": -106.09,
-      "net5": -97.95,
-      "stocks": 460,
-      "leader": "广东鸿图",
-      "prior4": 8.14,
-      "ratio": -1303.32,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "水利",
       "chg": -3.19,
       "net": -37.6,
@@ -4417,6 +4405,18 @@
       "leader": "梅雁吉祥",
       "prior4": 18.43,
       "ratio": -204.02,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "创投",
+      "chg": -3.19,
+      "net": -106.09,
+      "net5": -97.95,
+      "stocks": 460,
+      "leader": "广东鸿图",
+      "prior4": 8.14,
+      "ratio": -1303.32,
       "label": "转出",
       "tone": "neg"
     },
@@ -5321,18 +5321,6 @@
       "tone": "neg"
     },
     {
-      "name": "多模态AI",
-      "chg": -3.67,
-      "net": -59.73,
-      "net5": -51.89,
-      "stocks": 160,
-      "leader": "天融信",
-      "prior4": 7.84,
-      "ratio": -761.86,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "旅游概念",
       "chg": -3.67,
       "net": -27.65,
@@ -5341,6 +5329,18 @@
       "leader": "峨眉山A",
       "prior4": 13.77,
       "ratio": -200.8,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "多模态AI",
+      "chg": -3.67,
+      "net": -59.73,
+      "net5": -51.89,
+      "stocks": 160,
+      "leader": "天融信",
+      "prior4": 7.84,
+      "ratio": -761.86,
       "label": "转出",
       "tone": "neg"
     },
@@ -5429,18 +5429,6 @@
       "tone": "neg"
     },
     {
-      "name": "NFT概念",
-      "chg": -3.72,
-      "net": -36.0,
-      "net5": -30.55,
-      "stocks": 70,
-      "leader": "安妮股份",
-      "prior4": 5.45,
-      "ratio": -660.55,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "HJT电池",
       "chg": -3.72,
       "net": -9.66,
@@ -5450,6 +5438,18 @@
       "prior4": -3.46,
       "ratio": -279.19,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "NFT概念",
+      "chg": -3.72,
+      "net": -36.0,
+      "net5": -30.55,
+      "stocks": 70,
+      "leader": "安妮股份",
+      "prior4": 5.45,
+      "ratio": -660.55,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -6922,8 +6922,8 @@
         "chg": 197.07,
         "amount": 55.01,
         "net": 4.68,
-        "super": 0.0,
-        "small": 0.0,
+        "super": 0.84,
+        "small": -0.01,
         "d5": 4.68,
         "turnover": "75.69%",
         "prior4": 0.0,
@@ -7162,8 +7162,8 @@
         "chg": -6.55,
         "amount": 27.82,
         "net": -7.63,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -5.78,
+        "small": 0.02,
         "d5": 4.94,
         "turnover": "6.70%",
         "prior4": 12.57,
@@ -7179,8 +7179,8 @@
         "chg": -2.59,
         "amount": 22.23,
         "net": -7.15,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -1.43,
+        "small": 0.03,
         "d5": -9.7,
         "turnover": "1.52%",
         "prior4": -2.55,
@@ -7196,8 +7196,8 @@
         "chg": -10.0,
         "amount": 54.36,
         "net": -7.1,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -12.2,
+        "small": -0.01,
         "d5": -11.71,
         "turnover": "5.90%",
         "prior4": -4.61,
@@ -7213,8 +7213,8 @@
         "chg": -9.17,
         "amount": 21.91,
         "net": -6.61,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -4.06,
+        "small": 0.02,
         "d5": -0.78,
         "turnover": "8.95%",
         "prior4": 5.83,
@@ -7264,8 +7264,8 @@
         "chg": -4.9,
         "amount": 55.06,
         "net": -5.06,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -4.38,
+        "small": -0.0,
         "d5": -36.89,
         "turnover": "6.09%",
         "prior4": -31.83,
@@ -7315,8 +7315,8 @@
         "chg": -3.52,
         "amount": 27.02,
         "net": -4.64,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -3.13,
+        "small": 0.02,
         "d5": -11.12,
         "turnover": "0.38%",
         "prior4": -6.48,
@@ -7332,8 +7332,8 @@
         "chg": -4.88,
         "amount": 22.07,
         "net": -4.54,
-        "super": 0.0,
-        "small": 0.0,
+        "super": -2.54,
+        "small": -0.0,
         "d5": -1.23,
         "turnover": "10.41%",
         "prior4": 3.31,
@@ -8102,7 +8102,42 @@
         "sector": ""
       }
     ],
-    "big_sell_buy": []
+    "big_sell_buy": [
+      {
+        "code": "002017",
+        "name": "东信和平",
+        "price": 21.0,
+        "chg": 0.57,
+        "amount": 32.02,
+        "net": 1.39,
+        "super": -3.13,
+        "small": 0.01,
+        "d5": -3.37,
+        "turnover": "25.22%",
+        "prior4": -4.76,
+        "ratio": 29.2,
+        "label": "弱回补",
+        "tone": "warn",
+        "sector": ""
+      },
+      {
+        "code": "300674",
+        "name": "宇信科技",
+        "price": 21.85,
+        "chg": -3.74,
+        "amount": 30.49,
+        "net": 1.71,
+        "super": -2.3,
+        "small": 0.02,
+        "d5": 6.05,
+        "turnover": "19.21%",
+        "prior4": 4.34,
+        "ratio": 39.4,
+        "label": "流入衰减",
+        "tone": "warn",
+        "sector": ""
+      }
+    ]
   },
   "lhb": {
     "date": "2026-12-25",
@@ -8313,5 +8348,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-25 · 周五"
   },
-  "rendered_at": "2026-12-25T17:48:06+08:00"
+  "rendered_at": "2026-12-25T23:49:08+08:00"
 }
