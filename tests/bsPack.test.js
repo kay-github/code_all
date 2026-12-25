@@ -137,5 +137,26 @@ test('bs.js wires the interactive pieces (tabs, quiz, self-rating, wrongbook, st
     assert.ok(js.includes(needle), 'missing hook: ' + needle);
   }
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(html.includes('/tools/bs/data.js?v=1') && html.includes('/tools/bs/bs.js?v=1') && html.includes('/tools/bs/bs.css?v=1'));
+  assert.match(html, /\/tools\/bs\/data\.js\?v=\d+/);
+  assert.match(html, /\/tools\/bs\/bs\.js\?v=\d+/);
+  assert.match(html, /\/tools\/bs\/bs\.css\?v=\d+/);
+});
+
+test('overview tab: PDF-style full read with jump TOC + quick answer table', () => {
+  const js = fs.readFileSync(path.join(root, 'bs.js'), 'utf8');
+  assert.match(js, /var ROUTES = \[[^\]]*'overview'/, 'overview route missing');
+  for (const needle of ['function viewOverview', 'function ovChoiceList', 'function ovJudgeList', 'function ovSubList', 'function ovQuickTable', 'function ovJump', 'function ovTop', 'data-act="ov-jump"', 'data-act="ov-top"', 'id="ov-toc"', 'bs-ov-key-ans', 'bs-ov-verdict', 'bs-ov-a', '答案速查表', '↑ 回目录']) {
+    assert.ok(js.includes(needle), 'missing overview hook: ' + needle);
+  }
+  for (const id of ['ov-choice', 'ov-judge', 'ov-fill', 'ov-term', 'ov-short', 'ov-quick']) {
+    assert.ok(js.includes("'" + id + "'"), 'missing overview section ' + id);
+  }
+  assert.ok(js.includes('id="ov-\' + q.id'), 'overview question anchors missing');
+  assert.ok(js.includes('data-target="ov-\' + q.id'), 'quick-table jump targets missing');
+  assert.ok(js.includes('href="#/overview"'), 'home entry to overview missing');
+  // 6 tabs: 首页 / 单选 / 判断 / 主观 / 一览 / 错题
+  assert.match(js, /\{ r: 'overview', label: '一览' \}/);
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /\/tools\/bs\/bs\.js\?v=2/);
+  assert.match(html, /\/tools\/bs\/bs\.css\?v=2/);
 });

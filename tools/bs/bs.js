@@ -7,7 +7,7 @@
 
   var KEY = 'bs14070:v1';
   var LETTERS = ['A', 'B', 'C', 'D'];
-  var ROUTES = ['home', 'choice', 'judge', 'subjective', 'mix', 'wrong'];
+  var ROUTES = ['home', 'choice', 'judge', 'subjective', 'overview', 'mix', 'wrong'];
 
   var ICON = {
     choice: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.3 1.3L7 5"/><path d="M3.5 12l1.3 1.3L7 11"/><path d="M3.5 18l1.3 1.3L7 17"/></svg>',
@@ -61,6 +61,7 @@
     });
   }
   function fmtTitle(t) { return esc(t).replace(/（　　）/g, '<span class="bs-blank">（　　）</span>'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function shuffled(arr) {
     var a = arr.slice(), i, j, t;
     for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -256,6 +257,7 @@
       { r: 'choice', label: '单选', n: D.choice.length },
       { r: 'judge', label: '判断', n: D.judge.length },
       { r: 'subjective', label: '主观', n: D.subjective.length },
+      { r: 'overview', label: '一览' },
       { r: 'wrong', label: '错题', n: st.wrong, badge: true }
     ];
     var html = items.map(function (t) {
@@ -315,7 +317,7 @@
           '<p class="bs-eyebrow">四川自考 · 273 次省考 · 成都文理学院</p>' +
           '<h1>14070 省考<em>速记包</em></h1>' +
           '<p class="bs-lead">从网考平台模拟练习题库里挑出的 <b>74 道</b>：<br>42 单选 + 11 判断 + 21 道答案最短、最好背的主观题。</p>' +
-          '<div class="bs-hero-cta"><a class="bs-btn primary" href="#/choice">开始刷题</a><a class="bs-btn" href="#/subjective">直接背主观题</a></div>' +
+          '<div class="bs-hero-cta"><a class="bs-btn primary" href="#/choice">开始刷题</a><a class="bs-btn" href="#/subjective">直接背主观题</a><a class="bs-btn" href="#/overview">一览 74 题</a></div>' +
         '</div>' +
         '<div class="bs-countdown">' + countdown + '</div>' +
       '</section>' +
@@ -335,6 +337,7 @@
         '<ol class="bs-steps">' +
           '<li><b>先过客观题</b>：单选 42 + 判断 11，点选项立刻出结果；答错的自动进「错题本」。</li>' +
           '<li><b>再背主观题</b>：21 道全是短答案——填空 11 题（答案 3–7 字）、名词解释 8 题（≤ 62 字）、简答 2 题（≤ 35 字）。先心里默背，再点「显示参考答案」自评。</li>' +
+          '<li><b>考前速览</b>：点顶部「一览」，74 题按 单选 → 判断 → 填空 → 名解 → 简答 → 答案速查 连续排开，答案直接标出，像翻 PDF 一样一次看完；速查表点题号可跳回原题。</li>' +
           '<li><b>回炉</b>：错题本里的题重做或重背，答对 / 标「记住了」就自动移出；学习记录存在本机浏览器里。</li>' +
         '</ol>' +
         '<details class="bs-details"><summary>收录口径与说明</summary>' +
@@ -512,6 +515,123 @@
     return head + card + nav + hide + kbdHint;
   }
 
+  // ---------- 一览（PDF 式通读） ----------
+  function ovTop() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function ovJump(id) {
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (el.classList.contains('bs-ov-q')) {
+      el.classList.remove('is-flash');
+      void el.offsetWidth;
+      el.classList.add('is-flash');
+      if (el._bsFlashT) window.clearTimeout(el._bsFlashT);
+      el._bsFlashT = window.setTimeout(function () { el.classList.remove('is-flash'); }, 1700);
+    }
+  }
+  function ovChoiceList() {
+    return D.choice.map(function (q, i) {
+      var opts = q.options.map(function (o, oi) {
+        var isAns = oi === q.ans;
+        return '<div class="bs-ov-opt' + (isAns ? ' is-ans' : '') + '">' +
+          '<span class="bs-ov-key">' + LETTERS[oi] + '</span>' +
+          '<span class="bs-ov-otext">' + esc(o) + '</span>' +
+          (isAns ? '<span class="bs-ov-tick" aria-hidden="true">✓</span>' : '') +
+          '</div>';
+      }).join('');
+      return '<li class="bs-ov-q" id="ov-' + q.id + '">' +
+        '<div class="bs-ov-qtop">' +
+          '<span class="bs-ov-num">' + pad2(i + 1) + '</span>' +
+          '<p class="bs-ov-title">' + fmtTitle(q.title) + '</p>' +
+          '<span class="bs-ov-key-ans" aria-label="答案 ' + LETTERS[q.ans] + '">' + LETTERS[q.ans] + '</span>' +
+        '</div>' +
+        '<div class="bs-ov-opts">' + opts + '</div>' +
+        '</li>';
+    }).join('');
+  }
+  function ovJudgeList() {
+    return D.judge.map(function (q, i) {
+      return '<li class="bs-ov-q" id="ov-' + q.id + '">' +
+        '<div class="bs-ov-qtop">' +
+          '<span class="bs-ov-num">' + pad2(i + 1) + '</span>' +
+          '<p class="bs-ov-title">' + fmtTitle(q.title) + '</p>' +
+          '<span class="bs-ov-verdict"><small>答案</small>' + (q.ans ? '正确' : '错误') + '</span>' +
+        '</div>' +
+        '</li>';
+    }).join('');
+  }
+  function ovSubList(kind) {
+    return D.subjective.filter(function (q) { return q.kind === kind; }).map(function (q, i) {
+      var isFill = kind === 'fill';
+      return '<li class="bs-ov-q" id="ov-' + q.id + '">' +
+        '<div class="bs-ov-qtop">' +
+          '<span class="bs-ov-num">' + pad2(i + 1) + '</span>' +
+          '<p class="bs-ov-title' + (isFill ? ' bs-ov-title-fill' : '') + '">' + fmtTitle(q.title) + '</p>' +
+          '<span class="bs-ov-chars">' + q.chars + ' 字</span>' +
+        '</div>' +
+        '<p class="bs-ov-a' + (isFill ? ' big' : '') + '">' + esc(q.answer) + '</p>' +
+        '</li>';
+    }).join('');
+  }
+  function ovQuickTable() {
+    var cells = D.choice.map(function (q, i) {
+      return '<button type="button" class="bs-ov-cell" data-act="ov-jump" data-target="ov-' + q.id + '" aria-label="单选第 ' + (i + 1) + ' 题，答案 ' + LETTERS[q.ans] + '">' +
+        '<span>' + pad2(i + 1) + '</span><b>' + LETTERS[q.ans] + '</b></button>';
+    }).join('');
+    var jcells = D.judge.map(function (q, i) {
+      var ans = q.ans ? '正确' : '错误';
+      return '<button type="button" class="bs-ov-cell bs-ov-cell-judge" data-act="ov-jump" data-target="ov-' + q.id + '" aria-label="判断第 ' + (i + 1) + ' 题，答案 ' + ans + '">' +
+        '<span>' + pad2(i + 1) + '</span><b>' + ans + '</b></button>';
+    }).join('');
+    return '<h3>单项选择题 01–' + pad2(D.choice.length) + '</h3>' +
+      '<div class="bs-ov-grid">' + cells + '</div>' +
+      '<h3>判断题 01–' + pad2(D.judge.length) + '</h3>' +
+      '<div class="bs-ov-grid bs-ov-grid-judge">' + jcells + '</div>' +
+      '<p class="bs-ov-quicknote">点题号可跳回对应题目并高亮；填空题、名词解释、简答题的参考答案见上文对应小节。</p>';
+  }
+  function viewOverview() {
+    var nFill = countBy(D.subjective, function (q) { return q.kind === 'fill'; });
+    var nTerm = countBy(D.subjective, function (q) { return q.kind === 'term'; });
+    var nShort = countBy(D.subjective, function (q) { return q.kind === 'short'; });
+    var total = D.choice.length + D.judge.length + D.subjective.length;
+    var tocList = [
+      ['ov-choice', '单选', D.choice.length],
+      ['ov-judge', '判断', D.judge.length],
+      ['ov-fill', '填空', nFill],
+      ['ov-term', '名解', nTerm],
+      ['ov-short', '简答', nShort],
+      ['ov-quick', '答案速查', 0]
+    ];
+    var toc = tocList.map(function (t) {
+      return '<button type="button" class="bs-chip" data-act="ov-jump" data-target="' + t[0] + '">' + t[1] + (t[2] ? '<small>' + t[2] + '</small>' : '') + '</button>';
+    }).join('');
+    var back = '<button type="button" class="bs-linkbtn" data-act="ov-top">↑ 回目录</button>';
+    function section(id, title, meta, listHtml) {
+      return '<section class="bs-card bs-ov-sec" id="' + id + '" aria-labelledby="' + id + '-h">' +
+        '<div class="bs-ov-head"><h2 id="' + id + '-h">' + title + '<small>' + meta + '</small></h2>' + back + '</div>' +
+        listHtml +
+        '</section>';
+    }
+    return '<section class="bs-view-head"><div><h1>一览速记</h1>' +
+        '<p class="bs-sub">' + total + ' 题全展开 · 答案直接标出 · 像 PDF 一样从上看到下，不用逐题点</p></div></section>' +
+      '<nav class="bs-ov-nav" id="ov-toc" aria-label="一览目录">' + toc + '</nav>' +
+      section('ov-choice', '一、单项选择题', D.choice.length + ' 题 · 每题 2 分', '<ol class="bs-ov-list">' + ovChoiceList() + '</ol>') +
+      section('ov-judge', '二、判断题', D.judge.length + ' 题 · 每题 2 分', '<ol class="bs-ov-list">' + ovJudgeList() + '</ol>') +
+      section('ov-fill', '三、填空题', nFill + ' 题 · 答案在黄框里', '<ol class="bs-ov-list">' + ovSubList('fill') + '</ol>') +
+      section('ov-term', '四、名词解释', nTerm + ' 题 · 答案在黄框里', '<ol class="bs-ov-list">' + ovSubList('term') + '</ol>') +
+      section('ov-short', '五、简答题', nShort + ' 题 · 答案在黄框里', '<ol class="bs-ov-list">' + ovSubList('short') + '</ol>') +
+      '<section class="bs-card bs-ov-sec bs-ov-quickwrap" id="ov-quick" aria-labelledby="ov-quick-h">' +
+        '<div class="bs-ov-head"><h2 id="ov-quick-h">六、答案速查表<small>点题号跳回题目</small></h2>' + back + '</div>' +
+        ovQuickTable() +
+        '<div class="bs-ov-foot"><button type="button" class="bs-btn" data-act="ov-top">↑ 回到顶部</button></div>' +
+        '<p class="bs-ov-source">题目与参考答案来自网考平台模拟练习题库（平台口径），不等于官方阅卷标准；仅供个人复习参考。</p>' +
+      '</section>';
+  }
+
   // ---------- 视图：错题本 ----------
   function viewWrong() {
     var objW = OBJECTIVE.filter(function (q) { var r = store.obj[q.id]; return !!r && r.r === 0; });
@@ -561,6 +681,7 @@
     if (S.route === 'home') html = viewHome();
     else if (S.route === 'choice' || S.route === 'judge' || S.route === 'mix') html = viewQuiz(S.route);
     else if (S.route === 'subjective') html = viewSubjective();
+    else if (S.route === 'overview') html = viewOverview();
     else html = viewWrong();
     app.innerHTML = html;
     updateThemeBtn();
@@ -587,6 +708,8 @@
     if (act === 'check-typein') { checkTypein(); return; }
     if (act === 'rate') { rateSub(el.getAttribute('data-id'), parseInt(el.getAttribute('data-ok'), 10)); return; }
     if (act === 'goto-item') { gotoItem(el.getAttribute('data-id')); return; }
+    if (act === 'ov-jump') { ovJump(el.getAttribute('data-target')); return; }
+    if (act === 'ov-top') { ovTop(); return; }
     if (act === 'reset') { resetProgress(); return; }
   }
 
