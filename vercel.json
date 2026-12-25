@@ -55,6 +55,22 @@
       "dest": "/tools/sk/index.html"
     },
     {
+      "src": "^/(?:bs(?:/.*)?|tools/bs/.*)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "private, no-store",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/bs(?:/index\\.html)?/?$",
+      "has": [{ "type": "host", "value": "1.688680.xyz" }],
+      "dest": "/tools/bs/index.html"
+    },
+    {
       "src": "^/(?:admin(?:/.*)?|index\\.html)?$",
       "has": [
         {
