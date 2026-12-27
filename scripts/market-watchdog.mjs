@@ -82,7 +82,7 @@ function topRadarDate(data, shadow = false) {
   const sectors = data?.sectors;
   if (!Array.isArray(refs) || !Array.isArray(sectors)) return null;
   if (!['399006', '000688'].every(id => refs.some(r => r?.id === id))) return null;
-  if (!['optical', 'semi_equip', 'litho_cn', 'storage', 'ai_edge'].every(id => sectors.some(s => s?.id === id))) return null;
+  if (!['optical', 'semi_equip', 'litho_cn', 'storage', 'ai_edge', 'food_beverage', 'robotics', 'cybersecurity'].every(id => sectors.some(s => s?.id === id))) return null;
   if (refs.some(r => !r?.state) ||
       sectors.some(s => shadow ? !s?.state : s?.status !== 'ok' || !s.escape_state || !Number.isInteger(s.tier))) return null;
   const dates = [...refs, ...sectors].map(row => row.as_of);

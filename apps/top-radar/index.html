@@ -46,7 +46,7 @@ button{font-family:inherit}
 .mini{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #333A3C;padding-top:10px;margin-top:14px;font-size:12px;color:#A9A294}
 .mini b{font-family:var(--mono);color:#EDE6D6;font-weight:500}
 .tabs-wrap{max-width:1240px;margin:0 auto;padding:0 24px;background:var(--paper2);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
 .tab{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 13px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .tab:hover{border-color:#A9A294}
 .tab.on{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
@@ -272,7 +272,7 @@ tr:last-child td{border-bottom:0}
     <div class="sec-head"><h2>推送与运行</h2><div class="note" id="updated">—</div></div>
     <div class="push-grid">
       <div class="push-card"><h3>推送规则</h3><p>红色 / 深红：档位变化当天即时推。<br>橙色：进入时推一次，之后每周最多一次“仍在橙色”。<br>风险解除：回到正常 / 观察时推一次。<br><b>V2 影子只上仪表盘和日志，不进微信。</b></p><p class="mono" style="margin-top:8px">PushPlus 单推 · 旧规则继续生效</p></div>
-      <div class="push-card"><h3>数据与运行</h3><p>工作日 15:10 跑数，16:10 兜底。<br>数据源：腾讯日线 qfq，异常时新浪备用。<br>指数 = 池内全部成分等权；某日缺数据不计入。<br>业务日 = 最近有效成分 ≥85% 的交易日；半盘数据自动回退。</p><p class="mono" style="margin-top:8px" id="dataRange">—</p></div>
+      <div class="push-card"><h3>数据与运行</h3><p>工作日 16:10 计划更新，17:10 起巡检补跑。<br>数据源：腾讯前复权日线，东财、新浪备用。<br>指数 = 池内全部成分等权；某日缺数据不计入。<br>业务日 = 最近有效成分 ≥85% 的交易日；半盘数据自动回退。</p><p class="mono" style="margin-top:8px" id="dataRange">—</p></div>
       <div class="push-card"><h3>它不是什么</h3><p>不是基本面估值工具，不预测目标价，不替代止损纪律。<br>它只回答：<b>现在像不像顶、该不该减</b>。允许误触发，所以用分批减仓，而不是一次清仓。</p><p class="mono" style="margin-top:8px"><a href="/taoding/method" style="border-bottom:1px solid #BDB5A2">读完整方法与 2026-06 复盘 →</a></p></div>
     </div>
   </section>
@@ -331,11 +331,13 @@ async function select(id){
   try{
     const r = await fetch(`${DATA_BASE}/sectors/${id}.json`,{cache:'no-store'});
     if(!r.ok) throw new Error('sector HTTP '+r.status);
-    state.sector = await r.json();
+    const detail = await r.json();
+    if (state.active !== id) return;
+    state.sector = detail;
     clearErr();
     renderAll();
   }catch(e){
-    showErr(`读取 ${id} 失败：`+e.message);
+    if (state.active === id) showErr(`读取 ${id} 失败：`+e.message);
   }
 }
 

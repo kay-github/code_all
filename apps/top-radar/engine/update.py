@@ -652,7 +652,7 @@ def write_escape_shadow(summary_sectors, built, reference=None, references=None)
         "mode": "live",
         "push_policy": "state_change",
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "note": "创业板指为主监测，科创50为固定参考；光模块、存储、半导体设备、国产光刻机、AI端侧独立跟踪。AI端侧为自建等权池（无官方专属指数），影子期不进微信。逃命顶不替换旧档位，也不改变 V2 影子。",
+        "note": "创业板指为主监测，科创50为固定参考。各板块使用等权股票池独立计算，逃命顶与主雷达单独记录和推送。",
         "primary": primary,
         "references": ref_entries,
         "reference": reference_summary,

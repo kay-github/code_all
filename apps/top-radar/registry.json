@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-21",
+ "updated_at": "2026-12-28",
  "sectors": [
   {
    "id": "optical",
@@ -56,6 +56,45 @@
    "enabled": true,
    "pool": "pools/ai_edge.json",
    "order": 5,
+   "push": {
+    "enabled": true,
+    "min_tier": 3,
+    "orange": "stage",
+    "escape": true
+   }
+  },
+  {
+   "id": "food_beverage",
+   "name": "食品饮料",
+   "enabled": true,
+   "pool": "pools/food_beverage.json",
+   "order": 6,
+   "push": {
+    "enabled": true,
+    "min_tier": 3,
+    "orange": "stage",
+    "escape": true
+   }
+  },
+  {
+   "id": "robotics",
+   "name": "机器人",
+   "enabled": true,
+   "pool": "pools/robotics.json",
+   "order": 7,
+   "push": {
+    "enabled": true,
+    "min_tier": 3,
+    "orange": "stage",
+    "escape": true
+   }
+  },
+  {
+   "id": "cybersecurity",
+   "name": "网络安全",
+   "enabled": true,
+   "pool": "pools/cybersecurity.json",
+   "order": 8,
    "push": {
     "enabled": true,
     "min_tier": 3,

@@ -28,3 +28,26 @@ test('发布和推送前核对雷达、逃命顶与每个板块详情的交易�
     assert.equal(detail.escape.latest.state, row.escape_state, row.id);
   }
 });
+
+test('新增板块各用 20 只独立样本，主雷达与逃命顶均纳入监测', () => {
+  const registry = load('../registry.json');
+  const summary = load('summary.json');
+  const shadow = load('escape_shadow.json');
+  for (const [id, name] of Object.entries({
+    food_beverage: '食品饮料', robotics: '机器人', cybersecurity: '网络安全',
+  })) {
+    const config = registry.sectors.find(s => s.id === id);
+    assert.equal(config?.name, name);
+    assert.ok(config.enabled && config.push.enabled && config.push.escape, id);
+    const pool = load('../' + config.pool);
+    assert.equal(pool.id, id);
+    const codes = [...pool.core, ...pool.ext].map(s => s.code);
+    assert.equal(codes.length, 20);
+    assert.equal(new Set(codes).size, codes.length);
+    assert.ok(codes.every(code => /^\d{6}$/.test(code)));
+    assert.ok(pool.leaders.length && pool.leaders.every(code => codes.includes(code)));
+    const row = summary.sectors.find(s => s.id === id);
+    assert.ok(row?.coverage >= 0.85 && !row.stale, id);
+    assert.equal(shadow.sectors.find(s => s.id === id)?.escape_push, row.escape_push, id);
+  }
+});

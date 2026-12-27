@@ -120,13 +120,15 @@ test('逃顶和逃命顶分别核对全部指数、板块、信号与日期，�
     const row = id => ({id, as_of:'2026-12-04', state:'idle', tier:0, status:'ok', escape_state:'idle'});
     const data = {
       [refKey]: ['399006','000688'].map(row),
-      sectors: ['optical','semi_equip','litho_cn','storage','ai_edge'].map(row),
+      sectors: ['optical','semi_equip','litho_cn','storage','ai_edge','food_beverage','robotics','cybersecurity'].map(row),
     };
     assert.equal(job.pick(data), '2026-12-04');
     data.sectors[0].as_of = '2026-12-03';
     assert.equal(job.pick(data), '2026-12-03');
     assert.equal(job.pick({...data, [refKey]:[row('399006')]}), null);
-    assert.equal(job.pick({...data, sectors:data.sectors.slice(1)}), null);
+    for (const {id} of data.sectors) {
+      assert.equal(job.pick({...data, sectors:data.sectors.filter(s => s.id !== id)}), null, id);
+    }
     data.sectors[0][job === radar ? 'escape_state' : 'state'] = null;
     assert.equal(job.pick(data), null);
   }

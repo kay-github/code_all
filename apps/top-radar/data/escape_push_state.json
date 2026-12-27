@@ -29,5 +29,17 @@
  "ai_edge": {
   "last_state": "idle",
   "last_event_key": "ai_edge|2026-12-25|idle"
+ },
+ "food_beverage": {
+  "last_state": "idle",
+  "last_event_key": "food_beverage|2026-12-25|idle"
+ },
+ "robotics": {
+  "last_state": "idle",
+  "last_event_key": "robotics|2026-12-25|idle"
+ },
+ "cybersecurity": {
+  "last_state": "confirm",
+  "last_event_key": "cybersecurity|2026-12-25|confirm"
  }
 }

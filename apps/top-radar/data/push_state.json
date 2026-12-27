@@ -7,5 +7,15 @@
  },
  "ai_edge": {
   "last_tier": 0
+ },
+ "food_beverage": {
+  "last_tier": 2,
+  "last_orange_at": "2026-12-25"
+ },
+ "robotics": {
+  "last_tier": 1
+ },
+ "cybersecurity": {
+  "last_tier": 1
  }
 }
