@@ -17,6 +17,7 @@ const stamp = value => new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia
 const difference = value => value > 0 ? 'positive' : value < 0 ? 'negative' : '';
 const quoteProvider = quote => quote.source === '东方财富' ? '东方财富（备用）' : quote.source;
 const uuid = () => crypto.randomUUID();
+const remindersPaused = Boolean($('goal-reminders-paused'));
 const researchLists = [...document.querySelectorAll('[data-research-kind]')];
 const snapshotButtons = [...document.querySelectorAll('.refresh-snapshot')];
 
@@ -424,6 +425,7 @@ function renderGoals() {
   goalPushFields();
 }
 async function refreshGoalReminders(force = false) {
+  if (remindersPaused) return;
   const context = cloud;
   if (!context) return;
   if (context.remindersLoading) {
@@ -1350,7 +1352,7 @@ function goalFields() {
 function goalPushFields() {
   const choice = $('goal-push-choice');
   const hint = $('goal-form-hint');
-  choice.hidden = selectedGoalType === 'plan';
+  choice.hidden = remindersPaused || selectedGoalType === 'plan';
   field($('goal-form'), 'remind').disabled = choice.hidden || !cloud?.canEnable;
   hint.hidden = choice.hidden;
   hint.textContent = cloud?.canEnable

@@ -10,7 +10,9 @@
 
 1. **GitHub Actions + Python**：抓数、计算、提交 JSON 到 `main`，Vercel 自动部署。
 2. **GitHub Actions 当闹钟 + Vercel Function**：workflow 只 POST 刷新接口，计算和存储都在 Vercel，例如板块轮动。
-3. **Vercel Cron + Vercel Function**：估值、拥挤度、目标提醒。
+3. **Vercel Cron + Vercel Function**：估值、拥挤度。
+
+> 2026-12-27 暂停 333 目标自动提醒。移除 Vercel 和 GitHub 定时触发，个人服务器停用 CodeAll-333-GoalChecks。原有目标、账本和提醒设置保留。目标页仍可手动检查行情，GitHub 手动运行仅做 dryRun（需 Blob 可用），不再触发 ETF 补采。接口对其他已授权的提醒请求在读库前返回 reminders-paused。恢复 Blob 不会自动启用提醒。今后如需恢复，先评估读取预算，再同步调整接口、页面暂停提示和调度。
 
 三套并存带来三个问题：
 

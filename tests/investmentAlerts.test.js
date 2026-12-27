@@ -159,7 +159,7 @@ test('delayed schedules can check same-day closing quotes but cannot use an olde
   }
 });
 
-test('scheduled checks report partial coverage as retryable while the backup drill stays read-only', async t => {
+test('paused reminders skip all storage and quotes while manual checks stay read-only', async t => {
   const previous = { MONITOR_SECRET: process.env.MONITOR_SECRET, PUSHPLUS_TOKEN: process.env.PUSHPLUS_TOKEN,
     CRON_SECRET: process.env.CRON_SECRET };
   process.env.MONITOR_SECRET = 'fixture-monitor';
@@ -193,15 +193,18 @@ test('scheduled checks report partial coverage as retryable while the backup dri
       query: { view: 'goal-alerts', ...query } }, res);
     return { status: res.statusCode, body };
   };
-  const scheduled = await invoke({});
-  assert.equal(scheduled.status, 503);
-  assert.equal(scheduled.body.unchecked, 1);
-  assert.equal(scheduled.body.sent, 0);
+  const cron = 'Bearer fixture-vercel-cron';
+  assert.equal((await invoke({}, 'invalid')).status, 401);
+  for (const result of [await invoke({}), await invoke({ scheduled: '1' }), await invoke({ scheduled: '1' }, cron)]) {
+    assert.deepEqual(result, { status: 200, body: { skipped: 'reminders-paused', monitored: 0, sent: 0 } });
+  }
+  assert.equal(storage.read.mock.callCount(), 0);
+  assert.equal(storage.write.mock.callCount(), 0);
+  assert.equal(global.fetch.mock.callCount(), 0);
   const dryRun = await invoke({ dryRun: '1', mode: 'fallback' });
   assert.equal(dryRun.status, 200);
   assert.deepEqual(dryRun.body.sources, { 东方财富: 1 });
   assert.equal(dryRun.body.sent, 0);
-  const cron = 'Bearer fixture-vercel-cron';
   assert.equal((await invoke({ dryRun: '1' }, cron)).status, 401);
   assert.equal((await invoke({ view: 'quote-health', scheduled: '1' }, cron)).status, 401);
   assert.equal((await invoke({ dryRun: '1', scheduled: '1' }, cron)).status, 200);

@@ -238,17 +238,21 @@ module.exports = async function handler(req, res) {
       if (!cron && !matchesSecret(authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET)) {
         return sendJson(res, 401, { error: '未授权' });
       }
+      // Also stop legacy personal-server calls that omit scheduled=1.
+      const dryRun = req.query.dryRun === '1';
+      if (!dryRun) {
+        return sendJson(res, 200, { skipped: 'reminders-paused', monitored: 0, sent: 0 });
+      }
       const config = (await store.read(CONFIG))?.value;
       if (!config) return sendJson(res, 503, { error: '目标提醒尚未配置' });
       if (!process.env.PUSHPLUS_TOKEN) return sendJson(res, 503, { error: '推加尚未配置' });
-      const dryRun = req.query.dryRun === '1';
       const scheduled = req.query.scheduled === '1';
       const snapshot = config.ownerId && (await store.read(investmentStatePath(config.ownerId)))?.value?.payload;
       const stats = await runGoalAlerts({
         store, config, snapshot, quotes: dryRun && req.query.mode === 'fallback' ? diagnosticQuotes('fallback') : quotes,
         send: sendPushplus, dryRun, scheduled,
       });
-      return sendJson(res, !dryRun && !scheduled && stats.unchecked ? 503 : 200, stats);
+      return sendJson(res, 200, stats);
     }
     if (['goal-template', 'ledger-import'].includes(req.query?.view) && req.method === 'GET') {
       const isLedger = req.query.view === 'ledger-import';

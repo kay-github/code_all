@@ -18,12 +18,6 @@
     { "path": "/api/index-turn/cron", "schedule": "10 8 * * *" }
   ],
   "schedules": {
-    "investment-goals": {
-      "schedule": "*/15 * * * *",
-      "timezone": "Asia/Shanghai",
-      "path": "/api/investment-scheduled/goal-alerts",
-      "requestMethod": "POST"
-    },
     "investment-crowding": {
       "schedule": "20,50 16-18 * * 1-5",
       "timezone": "Asia/Shanghai",
