@@ -148,7 +148,7 @@ def normalize_szse(frame: pd.DataFrame, trade_date: str) -> pd.DataFrame:
     result = result[result["trade_date"] == trade_date].copy()
     if result.empty:
         raise RuntimeError(f"SZSE ETF response has no rows for {trade_date}")
-    result["ts_code"] = result["基金代码"].astype(str).str.zfill(6) + ".SZ"
+    result["ts_code"] = result["基金代码"].astype(str).str.strip().str.zfill(6) + ".SZ"
     result["exchange_name"] = result["基金简称"].astype(str)
     result["share_wan"] = numeric(result["基金份额"]) / 10000
     result["exchange"] = "SZSE"
@@ -237,7 +237,7 @@ def numeric(series: pd.Series) -> pd.Series:
 
 
 def add_etf_exchange_suffix(series: pd.Series) -> pd.Series:
-    codes = series.astype(str).str.zfill(6)
+    codes = series.astype(str).str.strip().str.zfill(6)
     return codes + codes.map(lambda code: ".SH" if code.startswith("5") else ".SZ")
 
 

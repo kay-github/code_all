@@ -260,3 +260,15 @@ test('微信只在指定检查点有异常时推送，干跑、正常、仅强�
   assert.equal(shouldNotify([{}], true, true), false);
   assert.equal(shouldNotify([{}], true, false), true);
 });
+
+test('周五两融到周一午前再催，国家队正式份额仍按周六检查', () => {
+  const weekend = new Date('2026-12-27T04:00:00Z');
+  const monday = new Date('2026-12-28T03:30:00Z');
+  const margin = JOBS.find(j => j.key === 'margin-daily');
+  const meta = jobTiming(margin, weekend);
+  assert.deepEqual(meta, {expected:'2026-12-25',readyOn:'2026-12-28'});
+  const row = {...meta,asOf:'2026-12-24',ready:margin.ready};
+  assert.equal(classify({...row,now:weekend}), 'pending_source');
+  assert.equal(classify({...row,now:monday}), 'stale');
+  assert.equal(jobTiming(JOBS.find(j => j.key === 'national-team'),weekend).readyOn,'2026-12-26');
+});

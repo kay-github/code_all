@@ -5,10 +5,18 @@ from unittest.mock import patch
 import pandas as pd
 import requests
 
-from etf_flow_premarket import SZSE_EXPORT_HOSTS, fetch_szse_shares
+from etf_flow_premarket import SZSE_EXPORT_HOSTS, fetch_szse_shares, normalize_szse
 
 
 class ShareExportTests(unittest.TestCase):
+    def test_padded_exchange_codes_and_duplicate_guard(self):
+        raw = pd.DataFrame({"日期": ["2026-12-25"], "基金代码": ["158000  "],
+                            "基金简称": ["ETF"], "基金份额": ["20,925,835.00"]})
+        self.assertEqual(normalize_szse(raw, "20261225").ts_code.tolist(), ["158000.SZ"])
+        both = pd.concat([raw, raw.assign(基金代码="158000")], ignore_index=True)
+        with self.assertRaisesRegex(RuntimeError, "duplicate"):
+            normalize_szse(both, "20261225")
+
     def workbook(self, dates, column="基金规模(份)"):
         with BytesIO() as target:
             pd.DataFrame({

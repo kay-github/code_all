@@ -178,45 +178,15 @@ module.exports = async function handler(req, res) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       return res.end(body);
     }
-    if (req.query?.view === 'sector-rotation') {
-      const rotation = require('../lib/sectorRotation');
-      const seed = require('../tools/sector-rotation/snapshot.json');
-      if (req.method === 'POST') {
-        if (!matchesSecret(authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET)) {
-          return sendJson(res, 401, { error: '未授权' });
-        }
-        try {
-          return sendJson(res, 200, await rotation.refreshStoredSnapshot({ store, seed }));
-        } catch (error) {
-          console.warn('Sector rotation refresh:', error.message, error.cause?.message ?? '');
-          return sendJson(res, 503, { error: '板块轮动自动更新暂不可用' });
-        }
+    if (req.query?.view === 'sector-rotation' || req.query?.view === 'sector-rotation-trial') {
+      if (req.method !== 'GET') return sendJson(res, 405, { error: '快照由 GitHub 定时更新，仅支持 GET' });
+      if (req.query.view === 'sector-rotation') {
+        return sendRotationSnapshot(req, res, require('../tools/sector-rotation/snapshot.json'));
       }
-      if (req.method !== 'GET') return sendJson(res, 405, { error: '只支持 GET' });
-      const saved = await store.read(rotation.PATH).catch(() => null);
-      const snapshot = saved?.value?.schema === seed.schema && saved.value.asOf >= seed.asOf ? saved.value : null;
-      return snapshot
-        ? sendRotationSnapshot(req, res, snapshot)
-        : sendJson(res, 200, { ...seed, fallback: true });
-    }
-    if (req.query?.view === 'sector-rotation-trial') {
       const trial = require('../lib/sectorRotationTrial');
-      const seed = require('../tools/sector-rotation/trial-opening.json');
-      if (req.method === 'POST') {
-        if (!matchesSecret(authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET)) {
-          return sendJson(res, 401, { error: '未授权' });
-        }
-        try {
-          return sendJson(res, 200, await trial.refresh({ store, seed }));
-        } catch (error) {
-          console.warn('Sector rotation forward trial refresh:', error.message, error.cause?.message ?? '');
-          return sendJson(res, 503, { error: '前瞻对照行情更新暂不可用' });
-        }
-      }
-      if (req.method !== 'GET') return sendJson(res, 405, { error: '只支持 GET' });
-      const saved = await store.read(trial.PATH);
-      const snapshot = trial.published(saved?.value, seed);
-      return saved ? sendRotationSnapshot(req, res, snapshot) : sendJson(res, 200, snapshot);
+      return sendRotationSnapshot(req, res, trial.published(
+        require('../tools/sector-rotation/trial-state.json'), require('../tools/sector-rotation/trial-opening.json')
+      ));
     }
     if (req.query?.view === 'crowding') {
       if (req.method === 'POST') {

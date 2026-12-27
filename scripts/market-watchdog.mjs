@@ -69,7 +69,10 @@ function jobTiming(job, now) {
   const { day } = beijing(now);
   const expected = job.daily ? day : job.previousSession ? previousWorkday(shiftDay(day, -1)) :
     job.intraday ? day : marketExpected(now);
-  const readyOn = job.previousSession || job.nextMorning ? shiftDay(expected, 1) : expected;
+  let readyOn = job.previousSession || job.nextMorning ? shiftDay(expected, 1) : expected;
+  if (job.nextWeekday) {
+    while (!isWorkday(readyOn)) readyOn = shiftDay(readyOn, 1);
+  }
   return { expected, readyOn };
 }
 
@@ -151,13 +154,13 @@ const JOBS = [
   },
   {
     key: 'sector-rotation', label: 'A股板块轮动', path: '/tools/sector-rotation/',
-    url: '/api/investment-market?view=sector-rotation',
+    url: '/tools/sector-rotation/snapshot.json',
     pick: data => data?.asOf, ready: '16:50',
     workflow: 'sector-rotation.yml',
   },
   {
     key: 'sector-trial', label: '板块轮动前瞻对照', path: '/tools/sector-rotation/',
-    url: '/api/investment-market?view=sector-rotation-trial',
+    url: '/tools/sector-rotation/trial-state.json',
     pick: data => data?.asOf, ready: '17:15',
     workflow: 'sector-rotation.yml',
   },
@@ -221,7 +224,7 @@ const JOBS = [
   {
     key: 'margin-daily', label: '沪深两融余额', path: '/pulse',
     url: '/tools/margin-daily/data/latest.json',
-    pick: data => data?.date, ready: '11:20', previousSession: true,
+    pick: data => data?.date, ready: '11:20', previousSession: true, nextWeekday: true,
     workflow: 'margin-daily.yml', inputs: { mode: 'normal' },
   },
   {
@@ -364,7 +367,7 @@ async function main() {
     return json.get(url);
   };
 
-  // Rotation and its trial share a single refill. Skip their storage reads outside recovery hours.
+  // Rotation and its trial share a single file publication and refill.
   const activeJobs = JOBS.filter(job =>
     (job.workflow !== 'sector-rotation.yml' || checkpoint || FORCE || inRecoveryWindow(minutes)) &&
     (!job.intraday || intradayWindow(now)) &&

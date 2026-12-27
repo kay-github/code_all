@@ -106,6 +106,15 @@ def main() -> int:
             raise RuntimeError(
                 "skill report has changed ETFs without valuation; refusing to overwrite latest"
             )
+        latest = out / "latest.json"
+        if latest.exists():
+            saved = json.loads(latest.read_text(encoding="utf-8"))
+            if str(saved.get("trade_date", "")) > trade_date:
+                raise RuntimeError("Refusing to replace a newer all-market report")
+            if (saved.get("status") == "ok" and saved.get("trade_date") == trade_date
+                    and not args.trade_date):
+                print("Already published", trade_date)
+                return 0
         report["status"] = "ok"
         report["integration"] = {
             "role": "all-market-background",
@@ -118,7 +127,6 @@ def main() -> int:
             source = tmp / f"{stem}{suffix}"
             if source.exists():
                 shutil.copyfile(source, reports / f"{stem}{suffix}")
-        latest = out / "latest.json"
         latest.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         latest_md = out / "latest.md"
         if (reports / f"{stem}.md").exists():

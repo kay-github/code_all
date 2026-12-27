@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sector-rotation
@@ -17,18 +17,28 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
-      - name: Refresh the complete market snapshot
-        env:
-          MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build matching snapshot and trial from the locked opening plan
         run: |
-          test -n "$MONITOR_SECRET"
-          curl --silent --show-error --fail-with-body --max-time 50 -X POST \
-            --header "Authorization: Bearer $MONITOR_SECRET" \
-            'https://1.688680.xyz/api/investment-market?view=sector-rotation'
-
-  forward-trial:
-    uses: ./.github/workflows/sector-rotation-trial.yml
-    secrets:
-      MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+          node --test tests/sectorRotation.test.js tests/sectorRotationTrial.test.js tests/rotationFiles.test.cjs
+          node scripts/update-rotation.cjs
+      - name: Publish both files together
+        run: |
+          git add -- tools/sector-rotation/snapshot.json tools/sector-rotation/trial-state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update sector rotation and forward trial"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

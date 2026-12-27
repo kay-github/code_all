@@ -1,108 +1,148 @@
 {
   "schema": 1,
-  "asOf": "2026-11-27",
-  "generatedAt": "2026-11-28T12:48:02.468Z",
+  "asOf": "2026-12-25",
+  "generatedAt": "2026-12-27T18:29:12.385Z",
   "source": "东方财富日线",
   "current": [
     {
-      "code": "512760",
-      "name": "芯片",
-      "return10": -0.030445,
-      "score": 0.173585,
+      "code": "512690",
+      "name": "酒类",
+      "return10": -0.022822,
+      "score": 0.186148,
       "rank": 1,
-      "signal": "watch"
+      "signal": "enter"
     },
     {
       "code": "512800",
       "name": "银行",
-      "return10": 0.017837,
-      "score": 0.108011,
+      "return10": 0.014412,
+      "score": 0.093559,
       "rank": 2,
       "signal": "hold"
     },
     {
+      "code": "515220",
+      "name": "煤炭",
+      "return10": 0.013571,
+      "score": 0.073324,
+      "rank": 3,
+      "signal": "enter"
+    },
+    {
       "code": "512400",
       "name": "有色金属",
-      "return10": -0.047273,
-      "score": 0.092383,
-      "rank": 3,
-      "signal": "watch"
-    },
-    {
-      "code": "515790",
-      "name": "光伏",
-      "return10": -0.053009,
-      "score": 0.079602,
+      "return10": -0.017477,
+      "score": 0.043343,
       "rank": 4,
-      "signal": "watch"
-    },
-    {
-      "code": "515030",
-      "name": "新能源车",
-      "return10": -0.047913,
-      "score": 0.073729,
-      "rank": 5,
-      "signal": "hold"
-    },
-    {
-      "code": "512690",
-      "name": "酒类",
-      "return10": -0.006818,
-      "score": 0.072553,
-      "rank": 6,
       "signal": "hold"
     },
     {
       "code": "512170",
       "name": "医疗",
-      "return10": -0.014749,
-      "score": 0.064233,
-      "rank": 7,
-      "signal": "enter"
+      "return10": -0.0059,
+      "score": 0.033894,
+      "rank": 5,
+      "signal": "watch"
     },
     {
-      "code": "515220",
-      "name": "煤炭",
-      "return10": -0.017842,
-      "score": 0.045,
-      "rank": 8,
-      "signal": "exit"
+      "code": "515030",
+      "name": "新能源车",
+      "return10": 0.013212,
+      "score": 0.019022,
+      "rank": 6,
+      "signal": "hold"
     },
     {
       "code": "512710",
       "name": "军工龙头",
-      "return10": -0.078333,
-      "score": 0.034205,
-      "rank": 9,
-      "signal": "hold"
+      "return10": 0,
+      "score": 0.010816,
+      "rank": 7,
+      "signal": "watch"
+    },
+    {
+      "code": "515790",
+      "name": "光伏",
+      "return10": -0.048137,
+      "score": -0.00622,
+      "rank": 8,
+      "signal": "exit"
     },
     {
       "code": "516960",
       "name": "机械设备",
-      "return10": -0.014006,
-      "score": -0.084925,
-      "rank": 10,
+      "return10": -0.007215,
+      "score": -0.035466,
+      "rank": 9,
       "signal": "watch"
+    },
+    {
+      "code": "512760",
+      "name": "芯片",
+      "return10": -0.096886,
+      "score": -0.100815,
+      "rank": 10,
+      "signal": "exit"
     }
   ],
   "latest": {
-    "signalDate": "2026-11-16",
-    "referenceDate": "2026-11-17",
+    "signalDate": "2026-12-14",
+    "referenceDate": "2026-12-15",
     "selected": [
       "512690",
-      "512170",
+      "512400",
+      "515220",
       "512800",
-      "515030",
-      "512710"
+      "515030"
     ],
     "entered": [
-      "512170"
+      "512690",
+      "515220"
     ],
     "exited": [
-      "515220"
+      "512760",
+      "515790"
     ]
   },
   "history": [
+    {
+      "signalDate": "2026-11-30",
+      "referenceDate": "2026-12-01",
+      "selected": [
+        "512760",
+        "512800",
+        "512400",
+        "515030",
+        "515790"
+      ],
+      "entered": [
+        "512760",
+        "512400",
+        "515790"
+      ],
+      "exited": [
+        "512690",
+        "512170",
+        "512710"
+      ]
+    },
+    {
+      "signalDate": "2026-11-16",
+      "referenceDate": "2026-11-17",
+      "selected": [
+        "512690",
+        "512170",
+        "512800",
+        "515030",
+        "512710"
+      ],
+      "entered": [
+        "512170"
+      ],
+      "exited": [
+        "515220"
+      ]
+    },
     {
       "signalDate": "2026-11-02",
       "referenceDate": "2026-11-03",
@@ -206,56 +246,22 @@
       "exited": [
         "512710"
       ]
-    },
-    {
-      "signalDate": "2026-08-10",
-      "referenceDate": "2026-08-11",
-      "selected": [
-        "515220",
-        "512690",
-        "512170",
-        "515790",
-        "512710"
-      ],
-      "entered": [
-        "515790"
-      ],
-      "exited": [
-        "512800"
-      ]
-    },
-    {
-      "signalDate": "2026-07-27",
-      "referenceDate": "2026-07-28",
-      "selected": [
-        "515220",
-        "512170",
-        "512690",
-        "512800",
-        "512710"
-      ],
-      "entered": [
-        "515220"
-      ],
-      "exited": [
-        "512760"
-      ]
     }
   ],
   "backtest": {
-    "start": "2024-07-16",
-    "end": "2026-11-27",
+    "start": "2024-08-13",
+    "end": "2026-12-25",
     "legCost": 0.001,
     "strategy": {
-      "total": 0.141415,
+      "total": 0.205132,
       "drawdown": -0.247663
     },
     "benchmark": {
-      "total": 0.243186,
+      "total": 0.281665,
       "drawdown": -0.256448
     },
     "momentum": {
-      "total": 0.093633,
+      "total": 0.163525,
       "drawdown": -0.253658
     }
   }
