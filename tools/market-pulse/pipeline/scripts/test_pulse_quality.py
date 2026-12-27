@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from pulse_quality import check_morning_quotes, unique_sina
+from pulse_quality import check_morning_quotes, stock_breadth, unique_sina
 
 
 class MorningQualityTest(unittest.TestCase):
@@ -26,3 +26,14 @@ class MorningQualityTest(unittest.TestCase):
         for stamp in ("", "20261224113000", "20261225150000", "20261225101500"):
             with self.assertRaises(ValueError):
                 validate(stamp)
+
+    def test_sample_fallback_never_fabricates_market_totals(self):
+        frame = pd.DataFrame({"涨跌幅": ["-2%", "1%", "0%", "1.5%", "--"] * 1300})
+        pools = {"date": "20261225", "zt_count": 24, "dt_count": 66}
+        b = stock_breadth(frame, pools, "2026-12-25")
+        self.assertEqual((b["up"], b["down"], b["flat"]), (2600, 1300, 1300))
+        self.assertIsNone(b["suspended"])
+        with self.assertRaises(ValueError):
+            stock_breadth(frame, pools, "2026-12-24")
+        with self.assertRaises(ValueError):
+            stock_breadth(frame.head(100), pools, "2026-12-25")

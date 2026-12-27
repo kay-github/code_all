@@ -10,7 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-from pulse_quality import unique_sina
+from pulse_quality import stock_breadth, unique_sina
 
 from narrative import build_narrative
 
@@ -130,21 +130,6 @@ turnover_total = r2(sh["amount_yi"] + sz["amount_yi"] + bj["amount_yi"])
 turnover_hs = r2(sh["amount_yi"] + sz["amount_yi"])
 
 # ---------------- breadth ----------------
-breadth_raw = pd.read_csv(RAW / "breadth_legu.csv")
-bmap = {str(k).strip(): v for k, v in zip(breadth_raw["item"], breadth_raw["value"])}
-iv = lambda k: int(float(bmap[k])) if k in bmap else 0
-breadth = {
-    "up": iv("上涨"),
-    "down": iv("下跌"),
-    "flat": iv("平盘"),
-    "suspended": iv("停牌"),
-    "limit_up": iv("涨停"),
-    "real_limit_up": iv("真实涨停"),
-    "limit_down": iv("跌停"),
-    "real_limit_down": iv("真实跌停"),
-    "active": float(str(bmap["活跃度"]).replace("%", "")),
-}
-
 zt = json.loads((RAW / "limit_up_sentiment.json").read_text(encoding="utf-8"))
 ladder = {str(k): int(v) for k, v in zt["ladder"].items()}
 
@@ -153,6 +138,27 @@ ths_path = RAW / "stock_flow_ths_v2.csv"
 if not ths_path.exists():
     ths_path = RAW / "stock_flow_ths.csv"
 ths = pd.read_csv(ths_path, dtype=str).drop_duplicates("股票代码")
+try:
+    breadth_raw = pd.read_csv(RAW / "breadth_legu.csv")
+    bmap = {str(k).strip(): v for k, v in zip(breadth_raw["item"], breadth_raw["value"])}
+    iv = lambda k: int(float(bmap[k])) if k in bmap else None
+    breadth = {
+        "up": iv("上涨"),
+        "down": iv("下跌"),
+        "flat": iv("平盘"),
+        "suspended": iv("停牌"),
+        "limit_up": iv("涨停"),
+        "real_limit_up": iv("真实涨停"),
+        "limit_down": iv("跌停"),
+        "real_limit_down": iv("真实跌停"),
+        "active": float(str(bmap["活跃度"]).replace("%", "")),
+    }
+    if any(breadth[key] is None for key in ("up", "down", "limit_up", "limit_down")):
+        raise ValueError("乐咕字段缺失")
+except (OSError, ValueError, KeyError, TypeError, pd.errors.ParserError):
+    breadth = stock_breadth(ths, zt, DATE)
+    print("[breadth] using THS stock sample and Eastmoney limit pools", breadth["coverage"])
+
 ths["net_yi"] = ths["净额"].map(to_yi_stock)
 ths["amt_yi"] = ths["成交额"].map(to_yi_stock)
 ths["chg"] = ths["涨跌幅"].map(to_num)

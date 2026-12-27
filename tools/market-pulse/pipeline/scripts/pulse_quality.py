@@ -29,3 +29,18 @@ def check_morning_quotes(quotes, day):
         if not (len(stamp) == 14 and stamp.isdigit() and stamp[:8] == day.replace("-", "")
                 and "1129" <= stamp[8:12] < "1300"):
             raise ValueError(f"{symbol} 缺少当日午间行情，拒绝发布 {stamp}")
+
+
+def stock_breadth(stocks, limits, day):
+    # THS excludes some non-trading symbols. Do not infer suspension counts
+    # or Legu-specific fields from missing quotes.
+    changes = pd.to_numeric(stocks["涨跌幅"].astype(str).str.rstrip("%"), errors="coerce")
+    if changes.count() < 4900 or limits.get("date") != day.replace("-", ""):
+        raise ValueError("备用涨跌统计的覆盖或日期未通过校验")
+    return {
+        "source": "ths_em", "coverage": int(changes.count()),
+        "up": int((changes > 0).sum()), "down": int((changes < 0).sum()),
+        "flat": int((changes == 0).sum()), "suspended": None,
+        "limit_up": int(limits["zt_count"]), "limit_down": int(limits["dt_count"]),
+        "real_limit_up": None, "real_limit_down": None, "active": None,
+    }
