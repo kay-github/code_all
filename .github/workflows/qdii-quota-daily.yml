@@ -8,6 +8,8 @@ on:
     - cron: '15 8 * * *'
     - cron: '15 12 * * *'
   push:
+    # Keep all branch pushes, but do not run a data commit on watchdog tags.
+    branches: ['**']
     paths:
       - 'tools/qdii-quota/**'
       - '.github/workflows/qdii-quota-daily.yml'

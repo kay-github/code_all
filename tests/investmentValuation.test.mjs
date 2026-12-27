@@ -292,6 +292,7 @@ test('the public endpoint supports conditional GET and keeps refresh authenticat
   const first = await request('GET');
   assert.equal(first.statusCode, 200);
   assert.equal(JSON.parse(first.body).indices.length, indices.length);
+  assert.equal(JSON.parse(first.body).source, 'closing-file');
   const cached = await request('GET', { 'if-none-match': 'W/' + first.headers.ETag });
   assert.equal(cached.statusCode, 304);
   assert.equal(cached.body, undefined);
@@ -304,6 +305,18 @@ test('the public endpoint supports conditional GET and keeps refresh authenticat
   assert.equal(cachedPacked.statusCode, 304);
   assert.equal(cachedPacked.body, undefined);
   assert.equal((await request('POST')).statusCode, 401);
+  const previous = process.env.CRON_SECRET;
+  process.env.CRON_SECRET = 'test-scheduled-valuation';
+  t.after(() => {
+    if (previous === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = previous;
+  });
+  const paused = await request('POST', { authorization: 'Bearer test-scheduled-valuation' });
+  assert.equal(paused.statusCode, 200);
+  assert.equal(JSON.parse(paused.body).skipped, 'valuation-refresh-paused');
+  assert.equal(store.read.mock.callCount(), 0);
+  await request('GET', {}, { source: 'cloud' });
+  assert.equal(store.read.mock.callCount(), 1);
 });
 
 test('packed valuation history retains missing fields and falls back exactly for legacy or higher precision rows', () => {

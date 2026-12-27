@@ -2,8 +2,19 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  JOBS, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  JOBS, dispatchHold, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
+
+test('重复补跑只对近期失败退避，强制补跑可越过冷却，运行中不重复触发', () => {
+  const last = { status: 'completed', conclusion: 'failure', updated_at: '2026-12-25T08:00:00Z' };
+  const now = Date.parse('2026-12-25T09:00:00Z');
+  assert.equal(dispatchHold(last, now), 'recent-failure');
+  assert.equal(dispatchHold(last, now, true), null);
+  assert.equal(dispatchHold(last, now + 3600000), null);
+  assert.equal(dispatchHold({...last, status: 'in_progress'}, now, true), 'already-running');
+  assert.equal(dispatchHold({...last, conclusion: 'success'}, now), null);
+  assert.equal(dispatchHold(null, now), null);
+});
 
 // 所有时间点都写 UTC，注释标出对应北京时间，避免测试跟着机器时区漂移。
 
@@ -122,19 +133,46 @@ test('国家队 ETF 巡检与真实模型、回执、三档结构一致', async 
   const { version, multiple, comparisons } = await read('apps/national-team-etf/config/position.json');
   assert.deepEqual(etfModel,{version,multiple,comparisons});
   const receipt=await read('tools/national-team-etf/data/release.json');
-  const {business_date,position,response}=await read('tools/national-team-etf/data/latest.json');
-  assert.equal(verifiedEtfDate(receipt),business_date);
-  const close={business_date,official:{complete:true},position,response};
-  assert.equal(verifiedEtfDate({...receipt,response_date:'2000-01-01'}),null);
+  const {business_date,position,response,official}=await read('tools/national-team-etf/data/latest.json');
+  assert.equal(receipt.business_date, business_date);
+  const complete = position.pulse5?.complete && position.pulse5.date === business_date;
+  assert.equal(receipt.pulse5_date, complete ? business_date : null);
+  assert.equal(verifiedEtfDate(receipt), complete ? business_date : null);
+  assert.equal(etfStageDate({business_date,official,position,response}), complete ? business_date : null);
+
+  // An incomplete session has daily P&L but no augmented ledger. Verify the
+  // published daily fields separately; exercise full intraday checks on a fixture.
+  const dailyRows = [position, ...comparisons.map(k => position.comparisons[k.toFixed(1)])];
+  dailyRows.forEach((row, i) => {
+    assert.equal(row.rule.multiple, [multiple, ...comparisons][i]);
+    assert.equal(row.date, business_date);
+    assert.ok(Number.isFinite(row.retained_units));
+    assert.ok(row.groups.retained.length);
+    assert.ok(Number.isFinite((row.valuation ?? row.ledger.at(-1)).daily.pnl));
+  });
+  const tier = k => ({
+    version, complete:true, date:business_date, rule:{multiple:k},
+    retained_units:1, augmented_units:2, groups:{retained:['sample']},
+    ledger:[{date:business_date, daily:{pnl:1}, augmented:{pnl:2}}],
+  });
+  const close = {business_date, official:{complete:true}, response, position:{
+    ...tier(multiple), pulse5:{date:business_date,complete:true},
+    comparisons:Object.fromEntries(comparisons.map(k => [k.toFixed(1),tier(k)])),
+  }};
+  const validReceipt = {...receipt, pulse5_date:business_date};
+  assert.equal(verifiedEtfDate(validReceipt),business_date);
+  assert.equal(verifiedEtfDate({...validReceipt,pulse5_date:null}),null);
+  assert.equal(etfStageDate({...close,position:{...close.position,pulse5:null}}),null);
+  assert.equal(verifiedEtfDate({...validReceipt,response_date:'2000-01-01'}),null);
   assert.equal(etfStageDate({...close,response:null}),null);
   assert.equal(etfStageDate(close),business_date);
   const noBook=structuredClone(close);
   delete noBook.position.comparisons['1.5'].ledger;
   assert.equal(etfStageDate(noBook),null);
-  position.pulse5.date='2000-01-01';
+  close.position.pulse5.date='2000-01-01';
   assert.equal(etfStageDate(close),null);
-  position.pulse5.date=business_date;
-  position.comparisons['2.0'].date='2000-01-01';
+  close.position.pulse5.date=business_date;
+  close.position.comparisons['2.0'].date='2000-01-01';
   assert.equal(etfStageDate(close),null);
   const live={business_date,freshness:'fresh',position_signal:{position_version:version,date:business_date,pulse5:{date:business_date,complete:true},
     multiple,complete:true,all_hits:[],comparisons:{'1.5':{multiple:1.5,all_hits:[]},'2.0':{multiple:2,all_hits:[]}}}};

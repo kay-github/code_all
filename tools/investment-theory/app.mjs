@@ -4,7 +4,7 @@ import {
   marketTargets, macroTargets, goalType, periodDate, assignReserve,
 } from './model.mjs';
 import { drawShare } from './share.mjs';
-import { syncDecision } from './cloud-sync.mjs';
+import { syncDecision, syncRetryDelay } from './cloud-sync.mjs';
 import { unpackValuations, valuationEncoding } from './valuation-codec.mjs';
 
 const $ = id => document.getElementById(id);
@@ -86,10 +86,15 @@ function saveLocal(next, revision, unsynced) {
 function persist(next) {
   saveLocal(validateState(next), remoteRev, Boolean(cloud));
   if (cloud?.phase === 'synced') syncStatus(cloud, 'pending', '已存本机，等待同步…');
+  if (cloud?.phase === 'error' && cloud.retryDelay !== null) {
+    syncStatus(cloud, 'error', '改动已保存在本机，云端暂不可用。稍后自动重试，也可先导出 JSON。');
+    return;
+  }
   scheduleSync(cloud);
 }
 function syncStatus(context, phase, message) {
   context.phase = phase;
+  $('sync-now').disabled = ['working', 'auth', 'conflict'].includes(phase);
   $('sync-status').dataset.phase = phase;
   $('sync-text').textContent = message;
   $('sync-retry').hidden = phase !== 'error';
@@ -100,7 +105,10 @@ function syncStatus(context, phase, message) {
 function scheduleSync(context, delay = 650) {
   if (!context || context !== cloud || context.task || ['conflict', 'auth'].includes(context.phase)) return;
   clearTimeout(context.timer);
-  context.timer = setTimeout(() => syncCloud(context), delay);
+  context.timer = setTimeout(() => {
+    if (context.phase === 'error' && !visible()) return;
+    void syncCloud(context);
+  }, delay);
 }
 function syncCloud(context, choice) {
   if (!context || context !== cloud || context.phase === 'auth') return;
@@ -120,16 +128,23 @@ async function runCloudSync(context, choice) {
   const chosenState = state;
   const headers = { 'X-Investment-Account': context.id };
   context.retryDelay = null;
+  const directUpload = !choice && pending && context.canPush;
+  context.canPush = false;
   syncStatus(context, 'working', pending ? '正在同步云账本…' : '正在检查云账本…');
   try {
-    const remote = await api(path, 'GET', undefined, headers);
-    if (context !== cloud) return;
-    if (remote.kind === 'ok' && Number.isSafeInteger(remote.rev) && remote.rev > 0) remote.data = validateState(remote.data);
-    else if (remote.kind !== 'empty') throw Error('云账本数据无法读取。');
-    const revision = remote.kind === 'ok' ? remote.rev : null;
-    const decision = choice
-      ? (revision === context.conflictRev && state === chosenState ? choice : 'conflict')
-      : syncDecision({ state, pending, remoteRev }, remote);
+    // After a verified sync, the PUT itself checks both baseRev and the Blob ETag.
+    // On conflicts or uncertain writes, always read the server before another upload.
+    let remote, revision = remoteRev, decision = 'upload';
+    if (!directUpload) {
+      remote = await api(path, 'GET', undefined, headers);
+      if (context !== cloud) return;
+      if (remote.kind === 'ok' && Number.isSafeInteger(remote.rev) && remote.rev > 0) remote.data = validateState(remote.data);
+      else if (remote.kind !== 'empty') throw Error('云账本数据无法读取。');
+      revision = remote.kind === 'ok' ? remote.rev : null;
+      decision = choice
+        ? (revision === context.conflictRev && state === chosenState ? choice : 'conflict')
+        : syncDecision({ state, pending, remoteRev }, remote);
+    }
     if (decision === 'conflict') {
       context.conflictRev = revision;
       syncStatus(context, 'conflict', '本机和云端的账本版本不同，请选择保留哪一份。');
@@ -145,6 +160,7 @@ async function runCloudSync(context, choice) {
       renderLedger();
       void refreshQuotes();
     } else if (decision === 'upload') {
+      if (localStorage.getItem(storageKey) !== savedLocal) throw Error('另一页面已修改账本，请刷新后重试。');
       const uploaded = state;
       const result = await api(path, 'PUT', { baseRev: revision, data: uploaded }, headers);
       if (context !== cloud) return;
@@ -153,6 +169,8 @@ async function runCloudSync(context, choice) {
     } else if (pending || remoteRev !== revision) {
       saveLocal(state, revision, false);
     }
+    context.canPush = true;
+    context.failures = 0;
     syncStatus(context, pending ? 'pending' : 'synced', pending ? '已存本机，等待同步…' : '数据已同步');
     if (!$('goal').hidden && !pending && ['upload', 'download'].includes(decision)) void refreshGoalReminders(true);
   } catch (error) {
@@ -164,9 +182,9 @@ async function runCloudSync(context, choice) {
       syncStatus(context, 'pending', '云端版本已变化，正在重新检查…');
     } else {
       if (error instanceof TypeError || ['TimeoutError', 'AbortError'].includes(error.name) || error.status === 429 || error.status >= 500) {
-        context.retryDelay = 10_000;
+        context.retryDelay = syncRetryDelay(context.failures++);
       }
-      const reason = context.retryDelay === null ? error.message : '连接云账本失败，稍后自动重试。';
+      const reason = context.retryDelay === null ? error.message : '云端暂不可用，稍后自动重试。可在「账本与备份」导出 JSON。';
       syncStatus(context, 'error', pending ? `改动已保存在本机。${reason}` : reason);
     }
   }
@@ -174,7 +192,7 @@ async function runCloudSync(context, choice) {
 function account(nextUser) {
   const key = 'investment-theory:v1:' + (nextUser?.id ?? 'guest');
   if (cloud) clearTimeout(cloud.timer);
-  cloud = nextUser ? { id: nextUser.id, task: null, timer: null, retryDelay: null } : null;
+  cloud = nextUser ? { id: nextUser.id, task: null, timer: null, retryDelay: null, failures: 0 } : null;
   user = nextUser;
   $('account-status').textContent = user ? `当前账号 · ${user.username}` : '本机账本';
   $('login-form').hidden = Boolean(user);
@@ -221,6 +239,7 @@ function accountAction(callback) {
     finally {
       accountBusy = false;
       buttons.forEach(button => { button.disabled = false; });
+      $('sync-now').disabled = ['working', 'auth', 'conflict'].includes(cloud?.phase);
     }
   };
 }
@@ -890,7 +909,7 @@ async function refreshValuations(force = false) {
   retry.hidden = true;
   try {
     const payload = await fetchValuations();
-    const { indices, closeDates = {}, fallback } = payload;
+    const { indices, closeDates = {}, fallback, source } = payload;
     if (!indices?.length) throw Error('缺少指数估值数据');
     if (payload !== valuationPayload) {
       valuationPayload = payload;
@@ -902,8 +921,9 @@ async function refreshValuations(force = false) {
     $('valuation-range').disabled = false;
     $('valuation-sources').hidden = false;
     const waiting = indices.filter(row => closeDates[row.code] > row.date).length;
-    const message = fallback ? '云端估值暂不可用，当前显示最近一版数据。' :
-      waiting ? waiting + ' 只指数的最新收盘估值尚未取得，系统会自动补查。' : '';
+    const message = source === 'closing-file' ? '云端自动更新已暂停，当前显示收盘文件。各指数日期见下方。' :
+      fallback ? '估值接口暂不可用，当前显示收盘文件。' :
+      waiting ? waiting + ' 只指数的最新收盘估值尚未取得。' : '';
     if (status.textContent !== message) status.textContent = message;
     status.hidden = !message;
     retry.hidden = !fallback;
@@ -1610,7 +1630,8 @@ $('logout').addEventListener('click', accountAction(async () => {
   account(null);
   notice('已切回未登录的本机账本。');
 }));
-$('sync-retry').addEventListener('click', () => syncCloud(cloud));
+$('sync-now').addEventListener('click', () => syncCloud(cloud));
+$('sync-retry').addEventListener('click', () => cloud ? syncCloud(cloud) : restoreAccount());
 $('sync-login').addEventListener('click', () => {
   showDataPanel(true);
   field($('login-form'), 'username').focus();
@@ -1727,14 +1748,27 @@ if (pageParams.get('tab') !== 'goal') void refreshValuations();
 tradeFields();
 goalFields();
 let sessionUnknown = false;
+let checkingSession = false;
 async function restoreAccount() {
+  if (checkingSession || accountBusy || cloud) return;
+  checkingSession = true;
   try {
     const result = await api('/api/grid/auth');
+    if (accountBusy || cloud) return;
     sessionUnknown = false;
-    if (!accountBusy) await account(result.user);
+    await account(result.user);
   } catch (error) {
+    if (accountBusy || cloud) return;
     sessionUnknown = error.status !== 401;
     if (!storageKey) account(null);
+    $('sync-status').hidden = !sessionUnknown;
+    if (sessionUnknown) {
+      $('sync-status').dataset.phase = 'error';
+      $('sync-text').textContent = '暂时无法确认登录状态，当前使用本机访客账本。访客改动不会自动合并到账号，建议先导出 JSON。';
+      $('sync-retry').hidden = false;
+    }
+  } finally {
+    checkingSession = false;
   }
 }
 await restoreAccount();
@@ -1751,16 +1785,16 @@ window.addEventListener('online', () => {
   if (!$('goal').hidden) void refreshGoalReminders();
 });
 window.addEventListener('focus', () => {
-  if (cloud && Date.now() - cloud.checkedAt > 10_000) void syncCloud(cloud);
+  if (cloud && visible() && Date.now() - cloud.checkedAt >= (cloud.retryDelay ?? 300_000)) void syncCloud(cloud);
   if (!$('goal').hidden) void refreshGoalReminders();
-  if (!$('direction').hidden && !$('fundamentals').hidden) void refreshValuations();
   if (!$('direction').hidden && !$('technical').hidden && !$('technical-flow').hidden) void refreshEtfFlow();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && pending) void syncCloud(cloud);
+  if (document.hidden && pending && cloud?.phase === 'pending') void syncCloud(cloud);
+  if (visible() && cloud?.phase === 'error' && cloud.retryDelay !== null &&
+      Date.now() - cloud.checkedAt >= cloud.retryDelay) void syncCloud(cloud);
 });
 setInterval(() => {
-  if (visible() && !$('direction').hidden && !$('fundamentals').hidden) void refreshValuations();
   if (visible() && (tradingWindow() || (!$('goal').hidden && selectedGoalType === 'point' &&
     state.goals.some(row => Object.hasOwn(macroTargets, row.symbol))))) void refreshQuotes();
 }, 60_000);

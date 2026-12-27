@@ -141,6 +141,7 @@ module.exports = async function handler(req, res) {
       if (req.method === 'POST') {
         const monitor = matchesSecret(authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET);
         if (!cron && !monitor) return sendJson(res, 401, { error: '未授权' });
+        if (req.query.scheduled === '1') return sendJson(res, 200, { skipped: 'valuation-refresh-paused' });
         const { refreshStoredValuations } = await import('../lib/investmentValuation.mjs');
         try {
           const key = process.env.INDEX_HUB_API_KEY?.trim();
@@ -157,9 +158,11 @@ module.exports = async function handler(req, res) {
       if (req.method !== 'GET') return sendJson(res, 405, { error: '只支持 GET' });
       const { valuationPath, publishedValuationSnapshot } = await import('../lib/investmentValuation.mjs');
       const { valuationEncoding, packValuations } = await import('../tools/investment-theory/valuation-codec.mjs');
-      const saved = await store.read(valuationPath).catch(() => null);
+      // The closing file is updated independently. Only an explicit cloud read needs Blob.
+      const saved = req.query.source === 'cloud' ? await store.read(valuationPath).catch(() => null) : null;
       const payload = {
         ...publishedValuationSnapshot(require('../tools/investment-theory/valuations.json'), saved?.value),
+        source: saved ? 'cloud' : 'closing-file',
         fallback: !saved,
       };
       const body = JSON.stringify(req.query.format === valuationEncoding ? packValuations(payload) : payload);

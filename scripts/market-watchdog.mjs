@@ -262,6 +262,17 @@ async function readHeadDate(url, pattern) {
   }
 }
 
+// Only throttle extra watchdog dispatches for single-purpose jobs. The ETF
+// workflow has several independent tasks and its own recovery windows.
+function dispatchHold(latest, now = Date.now(), force = false) {
+  if (!latest) return null;
+  if (latest.status !== 'completed') return 'already-running';
+  if (!force && latest.conclusion === 'failure' && now - Date.parse(latest.updated_at) < 2 * 60 * 60_000) {
+    return 'recent-failure';
+  }
+  return null;
+}
+
 async function dispatch(job) {
   const body = { ref: 'main', inputs: job.inputs || {} };
   const url = `https://api.github.com/repos/${REPO}/actions/workflows/${job.workflow}`;
@@ -277,7 +288,8 @@ async function dispatch(job) {
     });
     if (runs.ok) {
       const latest = (await runs.json()).workflow_runs?.[0];
-      if (latest && latest.status !== 'completed') return false;
+      const hold = dispatchHold(latest, Date.now(), FORCE);
+      if (hold) return hold;
     }
   }
   const response = await fetch(url + '/dispatches', {
@@ -288,7 +300,7 @@ async function dispatch(job) {
   if (!response.ok) {
     throw new Error('dispatch HTTP ' + response.status + ' ' + (await response.text()).slice(0, 200));
   }
-  return true;
+  return 'dispatched';
 }
 
 async function awaitingDeployment(job, expected) {
@@ -367,7 +379,10 @@ async function main() {
       if (row.state !== 'failed') {
         const state = classify({ ...row, ready: job.ready, now, force: FORCE });
         row.state = state;
-        if (state === 'missing') row.note = '数据日字段缺失';
+        if (state === 'missing') {
+          row.note = job.key === 'national-team' && data?.business_date && !data.pulse5_date
+            ? data.business_date + ' 五分钟分时缺档，等待补采' : '数据日字段缺失';
+        }
         if (state === 'pending_source') row.note = `落后但未到可期待时间 ${job.ready}`;
         if (state === 'stale') row.note = `落后 ${row.expected}`;
       }
@@ -403,9 +418,9 @@ async function main() {
         row.note += '（main 已有新快照，等待生产部署）';
       } else {
         try {
-          const started = await dispatch(job);
+          row.action = await dispatch(job);
           dispatched.add(key);
-          row.action = started ? 'dispatched' : 'already-running';
+          if (row.action === 'recent-failure') row.note += '（两小时内已有失败记录，暂缓重复补跑）';
         } catch (error) {
           row.action = 'dispatch-failed';
           row.note += ' · ' + error.message;
@@ -510,4 +525,4 @@ if (entry) {
   });
 }
 
-export { JOBS, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { JOBS, dispatchHold, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

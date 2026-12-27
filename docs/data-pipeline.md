@@ -10,7 +10,13 @@
 
 1. **GitHub Actions + Python**：抓数、计算、提交 JSON 到 `main`，Vercel 自动部署。
 2. **GitHub Actions 当闹钟 + Vercel Function**：workflow 只 POST 刷新接口，计算和存储都在 Vercel，例如板块轮动。
-3. **Vercel Cron + Vercel Function**：估值、拥挤度。
+3. **Vercel Cron + Vercel Function**：宽基变盘、拥挤度。
+
+> 2026-12-27 暂停 333 估值云端定时更新，保留 GitHub 收盘文件任务。默认估值接口与巡检从收盘文件取数，不访问 Blob。旧的已授权 scheduled=1 刷新请求返回 valuation-refresh-paused。需要核对已有云快照时可在估值 GET 请求中指定 source=cloud，返回值的 source 字段标明实际来源。
+>
+> 333 账本首次同步、版本冲突和写入结果不明时先拉取核对。已核对版本的后续编辑直接按原版本条件上传，服务端仍校验账号、版本和 ETag。连接失败后按 30 秒、2 分钟、10 分钟、30 分钟退避，后台页面延后到可见时再试。可从「账本与备份」手动同步或导出 JSON。
+>
+> 减少重复告警时保留数据验收与原定时计划。QDII 数据提交不接收标签触发。国家队 ETF 分时缺档时，巡检仍报告缺档并按原窗口补跑。巡检对无输入参数的工作流检查最近一次主分支运行，失败后 2 小时内暂缓额外补跑，强制补跑可越过。国家队 ETF 分项任务不应用此冷却。
 
 > 2026-12-27 暂停 333 目标自动提醒。移除 Vercel 和 GitHub 定时触发，个人服务器停用 CodeAll-333-GoalChecks。原有目标、账本和提醒设置保留。目标页仍可手动检查行情，GitHub 手动运行仅做 dryRun（需 Blob 可用），不再触发 ETF 补采。接口对其他已授权的提醒请求在读库前返回 reminders-paused。恢复 Blob 不会自动启用提醒。今后如需恢复，先评估读取预算，再同步调整接口、页面暂停提示和调度。
 

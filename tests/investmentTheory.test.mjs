@@ -2,9 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SELF, initialState, instrument, validateState, mergeImport, replay, evaluateGoals, portfolio,
   assignReserve, goalType, periodDate } from '../tools/investment-theory/model.mjs';
-import { syncDecision } from '../tools/investment-theory/cloud-sync.mjs';
+import { syncDecision, syncRetryDelay } from '../tools/investment-theory/cloud-sync.mjs';
 
 const symbol = '300502.SZ';
+
+test('cloud outages back off up to 30 minutes', () => {
+  assert.deepEqual([0, 1, 2, 3, 20].map(syncRetryDelay), [30_000, 120_000, 600_000, 1_800_000, 1_800_000]);
+});
 const row = (id, type, extras) => ({ id, type, date: '2026-11-05', bucket: 'core', symbol, ...extras });
 
 test('goals keep horizons while validating date, relative periods and macro point targets', () => {
