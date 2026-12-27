@@ -1,0 +1,37 @@
+name: Missing morning pulse
+on:
+  push:
+    tags: ['codeall-pulse-am-*']
+  schedule:
+    - cron: '45 4 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: pulse-am-alert
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Notify once for a missing trading day
+        env:
+          TZ: Asia/Shanghai
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          day=$(date +%F)
+          clock=$(date +%H%M)
+          [[ $(date +%u) -le 5 && $clock > 1244 && $clock < 1500 ]] || exit 0
+          [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF_NAME" == "codeall-pulse-am-$day" ]] || exit 0
+          [[ $(jq -r .date tools/market-pulse/data/am/latest.json) < "$day" ]] || exit 0
+          stamp=$(curl -fsS --retry 2 --max-time 15 'https://qt.gtimg.cn/q=sh000001' | cut -d '~' -f31)
+          [[ "$stamp" == "$(date +%Y%m%d)"* ]] || exit 0
+          tag="refs/tags/pulse-am-notified-$day"
+          if git ls-remote --exit-code origin "$tag" >/dev/null; then exit 0; fi
+          test -n "$PUSHPLUS_TOKEN"
+          jq -n --arg token "$PUSHPLUS_TOKEN" --arg day "$day" '{token:$token,title:"资金面午盘未更新",content:($day+" 12:45 后仍未生成午盘快照，保留上次数据。")}' |
+            curl -fsS --max-time 20 -H 'Content-Type: application/json' -d @- https://www.pushplus.plus/send | jq -e '.code == 200'
+          git push origin "HEAD:$tag"

@@ -65,6 +65,10 @@ except Exception as exc:
     meta["errors"].append({"name": "indices", "error": f"{type(exc).__name__}: {exc}"})
     print("[ERR] indices", exc)
 
+if os.environ.get("MP_SESSION") == "am" and os.environ.get("MP_ONLINE") == "1":
+    from pulse_quality import check_morning_quotes
+    check_morning_quotes(locals().get("quotes", {}), DATE)
+
 # 2) breadth
 breadth = run("breadth_legu", lambda: ak.stock_market_activity_legu())
 if breadth is not None:

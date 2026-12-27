@@ -112,7 +112,7 @@ jobs:
           }
 
           # Morning: 11:35-13:00. A same-day snapshot before 11:30 is useless.
-          if (( hhmm >= 1135 && hhmm <= 1300 )); then
+          if (( hhmm >= 1155 && hhmm < 1245 )); then
             if [[ "$am_date" != "$today" || "$am_hhmm" -lt 1130 ]]; then
               if active market-pulse-morning.yml; then
                 echo "morning workflow already active, skip"

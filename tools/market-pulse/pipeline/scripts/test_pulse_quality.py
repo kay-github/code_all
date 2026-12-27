@@ -1,0 +1,28 @@
+import unittest
+import pandas as pd
+from pulse_quality import check_morning_quotes, unique_sina
+
+
+class MorningQualityTest(unittest.TestCase):
+    def test_duplicate_page_boundary_does_not_inflate_total(self):
+        rows = pd.DataFrame([
+            ["sz000001", 1, 2, 3], ["sh600001", 3, 4, 5],
+            ["sz000001", 2, 3, 4], ["sz000001", 2, None, 4],
+            ["sh511880", 8, 9, 10],
+        ], columns=["symbol", "amount", "r0_net", "r3_net"])
+        stocks = unique_sina(rows).set_index("code6")
+        self.assertTrue(stocks.index.is_unique)
+        self.assertEqual(float(stocks.loc["000001"]["r0_net"]), 3)
+        self.assertEqual(stocks.r0_net.sum(), 7)
+        rows["r0_net"] = None
+        with self.assertRaises(ValueError):
+            unique_sina(rows)
+
+    def test_morning_only(self):
+        def validate(stamp):
+            check_morning_quotes({key: {"quote_time": stamp} for key in
+                                  ("sh000001", "sz399001")}, "2026-12-25")
+        validate("20261225113000")
+        for stamp in ("", "20261224113000", "20261225150000", "20261225101500"):
+            with self.assertRaises(ValueError):
+                validate(stamp)

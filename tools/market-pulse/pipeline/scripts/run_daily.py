@@ -40,6 +40,10 @@ if len(sys.argv) == 1 and not os.environ.get("MP_DATE"):
         skipped = "preclose"
     elif SESSION == "am" and (t < dtime(11, 35) or t >= dtime(13, 0)):
         skipped = "outside_morning_window"
+    elif SESSION == "am" and os.environ.get("MP_OUT_DIR"):
+        latest = Path(os.environ["MP_OUT_DIR"]) / "data/am/latest.json"
+        if latest.exists() and json.loads(latest.read_text(encoding="utf-8")).get("date", "") >= DATE:
+            skipped = "already_published"
     if skipped:
         # A stale trigger has nothing to publish. Keep the last real run status
         # so the workflow does not commit timestamps and deploy an unchanged site.
@@ -73,6 +77,10 @@ STEPS = [
 ]
 
 for label, script, critical in STEPS:
+    if SESSION == "am" and os.environ.get("MP_ONLINE") == "1":
+        clock = datetime.now(ZoneInfo("Asia/Shanghai"))
+        if clock.date().isoformat() != DATE or not dtime(11, 35) <= clock.time() < dtime(13, 0):
+            raise SystemExit("午间采集窗口已结束，保留上一份快照")
     path = ROOT / "scripts" / script
     print(f"\n=== {label} ===")
     STATUS["current"] = label

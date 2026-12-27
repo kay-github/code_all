@@ -10,6 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+from pulse_quality import unique_sina
 
 from narrative import build_narrative
 
@@ -178,8 +179,7 @@ prior4_total = r2(ths5_total - ths_total_net)
 
 # ---------------- Sina super-large ----------------
 sina = pd.read_csv(RAW / "sina_moneyflow_all.csv", dtype={"symbol": str})
-sina = sina[sina["symbol"].str.match(r"^(sh6|sz(00|30)|bj(4|8|9))")].copy()
-sina["code6"] = sina["symbol"].str[2:]
+sina = unique_sina(sina)
 sina = sina[sina["code6"].isin(set(ths["code6"]))].copy()
 sina["super_yi"] = pd.to_numeric(sina["r0_net"], errors="coerce") / 1e8
 sina["small_yi"] = pd.to_numeric(sina["r3_net"], errors="coerce") / 1e8
@@ -420,6 +420,8 @@ for _, row in con.iterrows():
 
 # ---------------- stocks ----------------
 sina_idx = sina.set_index("code6")
+if not sina_idx.index.is_unique:
+    raise ValueError("资金流存在重复股票")
 stock_rows = []
 for _, row in ths.iterrows():
     code = row["code6"]

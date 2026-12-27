@@ -1,2 +1,3 @@
 scripts/server-market-watchdog.sh text eol=lf
 scripts/server-etf-intraday.sh text eol=lf
+scripts/*pulse-am.sh text eol=lf
