@@ -273,7 +273,7 @@ def seed_etf():
         write_json(DATA.parent / 'intraday' / filename, chosen)
     from v2_pulse5 import HISTORY
     pulse = read(web(ETF) / 'data/latest.json')['position'].get('pulse5', {})
-    write_json(HISTORY, {k:pulse[k] for k in ('days','rule') if k in pulse})
+    write_json(HISTORY, {k:pulse[k] for k in ('days','rule','tencent5') if k in pulse})
     postclose = read(web(ETF) / 'data/postclose/latest.json')
     write_json(DATA.parent / 'postclose/latest.json', postclose)
     return state
@@ -337,6 +337,11 @@ def position_summary(snapshot, day, provisional=False):
     pos = snapshot.get('position') or {}
     prefix = '盘后试算' if provisional else '次晨复核'
     pulse = pos.get('pulse5') or {}
+    for date, codes in sorted(pulse.get('tencent5', {}).items()):
+        if date == day:
+            summary(f'{date} · 腾讯分时补档 · ' + '、'.join(sorted(codes)))
+    if pulse.get('gaps'):
+        summary('五分钟分时仍缺交易日 · ' + '、'.join(pulse['gaps']))
     hits = pulse.get('hits', pulse.get('days',{}).get(day))
     if pulse.get('date') == day and hits is not None:
         summary('五分钟脉冲 · 方向未知 · '+('、'.join(

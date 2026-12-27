@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  JOBS, dispatchHold, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
 
 test('重复补跑只对近期失败退避，强制补跑可越过冷却，运行中不重复触发', () => {
@@ -133,7 +133,11 @@ test('国家队 ETF 巡检与真实模型、回执、三档结构一致', async 
   const { version, multiple, comparisons } = await read('apps/national-team-etf/config/position.json');
   assert.deepEqual(etfModel,{version,multiple,comparisons});
   const receipt=await read('tools/national-team-etf/data/release.json');
-  const {business_date,position,response,official}=await read('tools/national-team-etf/data/latest.json');
+  // The final snapshot names its exchange totals latest. The provisional one uses official.
+  const {business_date,position,response,latest:official}=await read('tools/national-team-etf/data/latest.json');
+  assert.equal(official.date, business_date);
+  assert.equal(official.complete, true);
+  assert.deepEqual(receipt.pulse5_gaps, position.pulse5.gaps);
   assert.equal(receipt.business_date, business_date);
   const complete = position.pulse5?.complete && position.pulse5.date === business_date;
   assert.equal(receipt.pulse5_date, complete ? business_date : null);
@@ -205,4 +209,10 @@ test('美股QDII额度已纳入看门狗，并识别部分抓取失败', () => {
   assert.equal(job.pick({ meta: { date: '2026-12-16' } }), '2026-12-16');
   assert.equal(job.failedStatus({ meta: { status: 'ok' } }), null);
   assert.match(job.failedStatus({ meta: { status: 'partial', failed_codes: ['016452'] } }), /016452/);
+});
+
+test('ETF 缺档提示列出历史缺日，不能把正式版日期当作缺日', () => {
+  const receipt = {business_date:'2026-12-25'};
+  assert.doesNotMatch(etfGapNote(receipt), /12-25/);
+  assert.match(etfGapNote({...receipt,pulse5_gaps:['2026-12-22','2026-12-24']}), /12-22、2026-12-24/);
 });

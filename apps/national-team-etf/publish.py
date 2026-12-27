@@ -137,7 +137,7 @@ def stage():
     files.append('apps/national-team-etf/.gitignore')
     files.append(copy(ROOT/'tests/site_release.test.cjs',REPO/'tests/nationalTeamEtf.test.cjs'))
     receipt=dict(build_id=a['build_id'],business_date=a['end'],version=a['version'],checked_at=now(),
-        pulse5_date=a['end'] if a['position']['pulse5']['complete'] else None,
+        pulse5_date=a['end'] if pulse['complete'] else None,pulse5_gaps=pulse['gaps'],
         response_date=a['response']['date'],response_version=a['response']['version'],
         position_date=a['position']['date'],position_version=a['position']['version'],
         official_net_yi=a['exchange']['latest']['net_estimate'],official_net5_yi=a['exchange']['w5']['net_estimate'],
@@ -145,7 +145,7 @@ def stage():
         files={f:content_hash(REPO/f) for f in sorted(set(files))})
     write_json(DEST/'data/release.json',receipt);files.append('tools/national-team-etf/data/release.json')
     print('已准备本地发布文件',a['build_id'],'白名单',len(files),'个文件',flush=True)
-    write_json(HISTORY,dict(rule=pulse['rule'],days=pulse['days']))
+    write_json(HISTORY,dict(rule=pulse['rule'],days=pulse['days'],tencent5=pulse.get('tencent5',{})))
     return a,sorted(set(files))
 
 

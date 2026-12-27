@@ -91,6 +91,11 @@ function topRadarDate(data) {
  */
 // The server probe downloads this file alone. CI checks these expectations against position.json.
 const etfModel = { version: '1.3', multiple: 1.8, comparisons: [1.5, 2.0] };
+function etfGapNote(data) {
+  const gaps = data.pulse5_gaps;
+  const dates = Array.isArray(gaps) && gaps.length ? gaps.join('、') : '日期待核实';
+  return '五分钟分时缺档（' + dates + '），等待补采';
+}
 function verifiedEtfDate(data) {
   return data?.business_date && data.position_date === data.business_date &&
     data.response_version === '1.0' && data.response_date === data.business_date &&
@@ -381,7 +386,7 @@ async function main() {
         row.state = state;
         if (state === 'missing') {
           row.note = job.key === 'national-team' && data?.business_date && !data.pulse5_date
-            ? data.business_date + ' 五分钟分时缺档，等待补采' : '数据日字段缺失';
+            ? etfGapNote(data) : '数据日字段缺失';
         }
         if (state === 'pending_source') row.note = `落后但未到可期待时间 ${job.ready}`;
         if (state === 'stale') row.note = `落后 ${row.expected}`;
@@ -525,4 +530,4 @@ if (entry) {
   });
 }
 
-export { JOBS, dispatchHold, etfModel, etfStageDate, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

@@ -44,10 +44,66 @@ def archive(run_id, bars, prior):
     write_json(path,dict(bars=bars,prior=prior,source='Sina scale=5'))
 
 
+def minute_amounts(records, day, daily):
+    """Rebuild a whole session from Tencent cumulative turnover through 15:00."""
+    try:
+        matches=[r for r in records if r['date']==day.replace('-','')]
+        if len(matches)!=1:
+            return None
+        endpoints={t.replace(':','') for t in SLOTS}
+        row=[]
+        last_volume=last_amount=0
+        for line in matches[0]['data']:
+            fields=line.split()
+            if fields[0] not in endpoints:
+                continue
+            _,_,v,a=fields
+            volume,amount=float(v),float(a)
+            if (len(row)>=48 or fields[0]!=SLOTS[len(row)].replace(':','') or
+                    not math.isfinite(volume) or not math.isfinite(amount) or
+                    amount<last_amount or volume<last_volume):
+                return None
+            row.append((amount-last_amount)/1e8)
+            last_volume,last_amount=volume,amount
+        if valid(row,daily.get('amount')) and abs(last_volume-daily['vol_hand'])<=1:
+            return row
+    except (KeyError,IndexError,TypeError,ValueError,AttributeError):
+        pass
+    return None
+
+
+def archive_minutes(run_id, day, bars, history):
+    """One request per affected code covers the latest five sessions, including old gaps."""
+    import json
+    from v2_sources import get, rows_of, symbol
+    path=ARCHIVE/(run_id+'.minute.json.gz')
+    if path.exists():
+        raise ValueError('分时补档批次不可覆盖')
+    def one(c):
+        sym=symbol(c)
+        prices=[r for r in rows_of(history.get(sym,{}),sym) if r[0]<=day and len(r)>8][-5:]
+        if all(valid(bars.get(r[0],{}).get(c),float(r[8])/10000) for r in prices):
+            return c,None
+        url='https://web.ifzq.gtimg.cn/appstock/app/day/query?code='+sym
+        try:
+            data=json.loads(get(url,timeout=6))['data'][sym]['data']
+            if isinstance(data,list):
+                return c,dict(url=url,records=data)
+        except (ValueError,TypeError,KeyError,IndexError,OSError):
+            pass
+        print('五分钟成交额补档不可用',c,flush=True)
+        return c,None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        checks={c:data for c,data in pool.map(one,sorted(CORE)) if data}
+    if checks:
+        write_json(path,checks)
+
+
 def archive_volumes(run_id, day, bars, history):
     """Independent check only for complete Sina days that fail amount reconciliation."""
     import json
     from v2_sources import get, rows_of, symbol
+    archive_minutes(run_id,day,bars,history)
     path=ARCHIVE/(run_id+'.volume.json.gz')
     if path.exists():
         raise ValueError('分时成交量复核批次不可覆盖')
@@ -72,6 +128,9 @@ def load_batch(run_id):
     check=read_json(ARCHIVE/(run_id+'.volume.json.gz'))
     if check:
         batch['volumes']=check
+    minutes=read_json(ARCHIVE/(run_id+'.minute.json.gz'))
+    if minutes:
+        batch['minutes']=minutes
     return batch
 
 
@@ -136,6 +195,19 @@ def scan(batch, series, calendar, end, rule):
     amounts={c:{r['date']:r.get('amount') for r in series[c]} for c in CORE}
     checked={d:{c:v for c,v in rows.items() if c in CORE and valid(v,amounts[c].get(d))}
              for d,rows in batch.get('bars',{}).items() if d<=end}
+    # Revalidate cached replacements against this build. Never patch individual slots.
+    saved=prior.get('tencent5',{}) if prior.get('rule')==rule else {}
+    recovered={}
+    for d in dates[-2*rule['days']:]:
+        for c in CORE-set(checked.get(d,{})):
+            rec=batch.get('minutes',{}).get(c,{}).get('records',[])
+            daily=next((r for r in series[c] if r['date']==d),{})
+            row=minute_amounts(rec,d,daily) if rec else None
+            if row is None:
+                row=saved.get(d,{}).get(c)
+            if valid(row,daily.get('amount')):
+                checked.setdefault(d,{})[c]=row
+                recovered.setdefault(d,{})[c]=row
     excluded={}
     for d in expected:
         if d in days or d not in checked:
@@ -145,7 +217,7 @@ def scan(batch, series, calendar, end, rule):
         # Never use bounds in the amount baseline, or as a synthetic hit.
         limits={}
         for c in CORE-set(checked[d]):
-            raw=batch['bars'][d].get(c,[])
+            raw=batch.get('bars',{}).get(d,{}).get(c,[])
             slots=batch.get('volumes',{}).get(d,{}).get(c,{}).get('slots',[])
             if len(raw)!=48 or not slots:
                 continue
@@ -160,7 +232,7 @@ def scan(batch, series, calendar, end, rule):
             days[d]=hits
     gaps=[d for d in expected if d not in days]
     return dict(date=end,rule=rule,days=days,gaps=gaps,complete=bool(expected and not gaps),
-                coverage=len(checked.get(end,{})),excluded_by_bound=excluded,source_hash=digest(batch),identity='I0',
+                coverage=len(checked.get(end,{})),tencent5=recovered,excluded_by_bound=excluded,source_hash=digest(batch),identity='I0',
                 baseline=baseline(checked,dates[-rule['days']:],rule))
 
 
