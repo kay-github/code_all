@@ -495,12 +495,31 @@ def etf_work(task, end, state, rebuild):
         raise RuntimeError('正式日线已核验，分时缺档，等待补采')
 
 
+def intraday_target(at):
+    return '14:35' if at.strftime('%H:%M') >= '14:36' else '14:15'
+
+
+def intraday_ready(record, baseline, today, target):
+    signal = record.get('position_signal') or {}
+    pulse = signal.get('pulse5') or {}
+    return (record.get('business_date') == today and record.get('freshness') == 'fresh'
+            and not record.get('out_of_session') and record.get('coverage', {}).get('core_received') == 15
+            and signal.get('complete') and signal.get('date') == today
+            and pulse.get('complete') and pulse.get('coverage') == 15 and pulse.get('date') == today
+            and (pulse.get('through') or '') >= target and pulse.get('base_date') == baseline['date']
+            and signal.get('position_version') == baseline['version'] and signal.get('base_date') == baseline['date']
+            and signal.get('all_hits') is not None and signal.get('multiple') == baseline['rule']['multiple']
+            and all((signal.get('comparisons') or {}).get(k, {}).get('multiple') == float(k)
+                    and signal['comparisons'][k].get('all_hits') is not None for k in baseline['comparisons']))
+
+
 def etf_intraday(state, today):
     from intraday import LATEST_FILE, session_state
     from v2_common import write_json
 
-    if session_state() != 'open':
-        summary('实际运行时间已离开连续竞价，跳过盘中留档')
+    current = datetime.now(CHINA)
+    if session_state(current) != 'open' or current.strftime('%H:%M') < '14:16':
+        summary('实际运行时间不在盘中留档窗口，跳过采集')
         return
     output = state / 'intraday-latest.json'
     baseline = read(web(ETF) / 'data/latest.json').get('position') or {}
@@ -509,19 +528,9 @@ def etf_intraday(state, today):
             or not matches_response(read(web(ETF) / 'data/latest.json').get('response'),receipt['business_date'])):
         raise RuntimeError('盘中基准与当前正式模型不一致，暂停使用旧门槛')
     saved = read(output) if output.exists() else {}
-    prior = saved.get('position_signal') or {}
-    # One archive per scheduled slot; a successful early poll must not skip the later one.
-    pulse = prior.get('pulse5') or {}
-    target = '14:35' if datetime.now(CHINA).strftime('%H:%M') >= '14:36' else '14:15'
-    if (saved.get('business_date') == today and prior.get('complete')
-            and pulse.get('complete') and pulse.get('date') == today and pulse.get('through','') >= target
-            and prior.get('position_version') == baseline['version']
-            and prior.get('base_date') == baseline['date']
-            and prior.get('date') == today and prior.get('all_hits') is not None
-            and prior.get('multiple') == baseline['rule']['multiple']
-            and all((prior.get('comparisons') or {}).get(k, {}).get('multiple') == float(k)
-                    and prior['comparisons'][k].get('all_hits') is not None for k in baseline['comparisons'])):
-        summary(f'已有 {today} 的盘中留档')
+    target = intraday_target(current)
+    if intraday_ready(saved, baseline, today, target):
+        summary(f'已有 {today} 截至 {target} 的完整盘中留档')
         return
     # Do not hydrate the older public snapshot for this one-shot collector.
     LATEST_FILE.unlink(missing_ok=True)
@@ -545,13 +554,20 @@ def etf_intraday(state, today):
         '、'.join(pulse['hits']) or '未达标' if pulse['complete'] else '数据待补'))
     record['position_signal'] = signal
     summary('盘中观察 · '+signal['note'])
+    if not intraday_ready(record, baseline, today, target):
+        raise RuntimeError(f'{today} {target} 行情或五分钟数据未齐，保留上次完整快照，等待补采')
     write_json(output, record)
     summary(f'盘中留档 {today} · {record["level"]} · 核心覆盖 {record["coverage"]["core_received"]}/15')
     live_path = web(ETF) / 'data/intraday/pulse5.json'
     write_json(live_path,pulse)
-    publish([output,live_path], ETF, f'Archive low-frequency ETF snapshot for {today}')
-    if not pulse['complete']:
-        raise RuntimeError('盘中五分钟脉冲数据未齐，等待补采')
+    try:
+        publish([output,live_path], ETF, f'Archive ETF snapshot for {today} through {pulse["through"]}')
+    except RuntimeError:
+        # A competing publisher may have completed this slot during collection.
+        latest = json.loads(git('show', 'origin/main:' + output.relative_to(REPO).as_posix()))
+        if not intraday_ready(latest, baseline, today, target):
+            raise
+        summary(f'另一采集端已完成 {today} {target}，保留其快照')
 
 
 def release_files(name):

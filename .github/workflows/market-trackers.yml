@@ -8,7 +8,7 @@ on:
     - cron: '20 2 * * 1-6'  # ETF final 10:20 dedicated retry
     - cron: '20 3 * * 1-6'  # ETF final 11:20 dedicated retry
     - cron: '23 4 * * 1-6'  # ETF final 12:23 fallback
-    - cron: '17,39 6 * * 1-5'  # ETF intraday snapshots 14:17 and 14:39
+    - cron: '19,39 6 * * 1-5'  # ETF fallback 14:19 and 14:39 after server 14:16 and 14:36
     - cron: '33 11 * * 1-5' # ETF provisional 19:33（晚间固定 3 窗之一）
     - cron: '13 13 * * 1-5' # ETF provisional 21:13
     - cron: '47 15 * * 1-5' # ETF late SZSE disclosure 23:47, valid past midnight
@@ -73,7 +73,7 @@ jobs:
               fi
               ;;
             '7 2 * * 1-6'|'20 2 * * 1-6'|'20 3 * * 1-6'|'23 4 * * 1-6') tasks=(etf-final) ;;
-            '17,39 6 * * 1-5') tasks=(etf-intraday) ;;
+            '19,39 6 * * 1-5') tasks=(etf-intraday) ;;
             '33 11 * * 1-5'|'13 13 * * 1-5'|'47 15 * * 1-5') tasks=(etf-close) ;;
             '11,41 * * * *')
               # fund（光模块双龙回补）已改为手动，不再在这里补跑
@@ -156,7 +156,7 @@ jobs:
         if: always() && startsWith(matrix.task, 'etf-')
         uses: actions/upload-artifact@v4
         with:
-          name: etf-update-audit
+          name: etf-update-audit-${{ matrix.task }}
           retention-days: 14
           if-no-files-found: ignore
           path: |

@@ -216,3 +216,16 @@ test('ETF 缺档提示列出历史缺日，不能把正式版日期当作缺日'
   assert.doesNotMatch(etfGapNote(receipt), /12-25/);
   assert.match(etfGapNote({...receipt,pulse5_gaps:['2026-12-22','2026-12-24']}), /12-22、2026-12-24/);
 });
+
+test('ETF 盘中按两个窗口检查公开脉冲和仓库留档', () => {
+  const job = JOBS.find(x => x.key === 'national-team-intraday');
+  assert.match(job.url, /pulse5.json$/);
+  const first = new Date('2026-12-28T06:20:00Z');
+  const second = new Date('2026-12-28T06:37:00Z');
+  const pulse = {date:'2026-12-28',through:'14:15',coverage:15,complete:true,version:etfModel.version};
+  assert.equal(job.pick(pulse,first),pulse.date);
+  assert.equal(job.pick(pulse,second),null);
+  assert.equal(job.pick({...pulse,coverage:14},first),null);
+  assert.equal(job.pick({...pulse,through:'14:35'},second),pulse.date);
+  assert.equal(job.pick({position_signal:{pulse5:pulse}},first),null);
+});

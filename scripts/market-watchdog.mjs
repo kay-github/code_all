@@ -124,6 +124,15 @@ function etfStageDate(data, intraday = false) {
     valid(p.comparisons?.[k.toFixed(1)], k)) ? day : null;
 }
 
+// The full intraday record rolls into the public latest.json only at final review.
+function intradayPulseDate(data, now = new Date()) {
+  const pulse = data?.position_signal?.pulse5 ?? data;
+  const target = beijing(now).time >= '14:36' ? '14:35' : '14:15';
+  if (!pulse?.complete || pulse.coverage !== 15 || pulse.version !== etfModel.version ||
+      !pulse.through || pulse.through < target) return null;
+  return data.position_signal ? etfStageDate(data, true) : pulse.date;
+}
+
 const JOBS = [
   {
     key: 'dual-etf', label: '双创ETF策略', path: '/dual-etf',
@@ -193,8 +202,8 @@ const JOBS = [
   },
   {
     key: 'national-team-intraday', label: '国家队 ETF（盘中留档）', path: '/gjd',
-    url: '/tools/national-team-etf/data/intraday/latest.json',
-    pick: data => etfStageDate(data, true),
+    url: '/tools/national-team-etf/data/intraday/pulse5.json',
+    pick: intradayPulseDate,
     archive: '/apps/national-team-etf/cloud-state/intraday-latest.json',
     ready: '14:15', intraday: true,
     workflow: 'market-trackers.yml', inputs: { task: 'etf-intraday' },
@@ -373,7 +382,7 @@ async function main() {
       } else {
         data = await snapshot(job.url);
       }
-      if (data) row.asOf = job.pick(data);
+      if (data) row.asOf = job.intraday ? job.pick(data, now) : job.pick(data);
 
       const failure = job.failedStatus?.(data);
       if (failure) {
@@ -386,7 +395,7 @@ async function main() {
         row.state = state;
         if (state === 'missing') {
           row.note = job.key === 'national-team' && data?.business_date && !data.pulse5_date
-            ? etfGapNote(data) : '数据日字段缺失';
+            ? etfGapNote(data) : job.intraday ? '本轮 ETF 盘中留档未齐' : '数据日字段缺失';
         }
         if (state === 'pending_source') row.note = `落后但未到可期待时间 ${job.ready}`;
         if (state === 'stale') row.note = `落后 ${row.expected}`;
