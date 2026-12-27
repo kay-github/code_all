@@ -17,6 +17,8 @@ test('archived and combined cards stay hidden with stale custom entries', async 
   const window = {ToolSiteDefaults:defaults, ToolSiteCards:{render(_, cards){views.push(cards);}}, addEventListener(){}};
   const items = [
     ...defaults.items.filter(x => x.id !== 'marketPulseHistory').map(x => ({...x, visible:true})),
+    {id:'indexTurn', url:'/bianpan'},
+    {id:'oldAlert', url:'/tools/index-turn/alert.html'},
     {id:'custom',url:'https://1.688680.xyz/dual-etf/'},
     {id:'unrelated',url:'/other-tool/'},
     {id:'trial',url:'/tools/sector-rotation/#forward-trial'},
@@ -28,24 +30,27 @@ test('archived and combined cards stay hidden with stale custom entries', async 
   for (const cards of views) {
     const ids = new Set(cards.map(x => x.id));
     for (const id of ['gjd','marketPulse','notes','grid','investment','opticalCycle','sectorRotation','taoding']) assert.ok(ids.has(id),id);
-    for (const id of ['industryHeat','aiPullback','indexTurn','custom','trial','cycleMirror','marketOpinions']) assert.ok(!ids.has(id),id);
+    for (const id of ['industryHeat','aiPullback','indexTurn','oldAlert','custom','trial','cycleMirror','marketOpinions']) assert.ok(!ids.has(id),id);
   }
   assert.ok(views[1].some(x=>x.id==='unrelated'));
 });
 
-test('radar loads wide index only when opened and stops polling on close', () => {
+test('retired index turn cannot refresh or send, while escape stays linked', async () => {
   const html = read('apps/top-radar/index.html');
-  const script = html.match(/<script>\s*(const wideIndex[\s\S]*?)<\/script>/)[1];
-  const frame = {dataset:{src:'/bianpan'},removeAttribute(k){delete this[k];}};
-  const details = {querySelector:()=>frame, addEventListener(k,handler){this[k]=handler;}};
-  vm.runInNewContext(script,{document:{getElementById:()=>details},location:{hash:''}});
-  assert.equal(frame.src,undefined);
-  details.open=true;
-  details.toggle();
-  assert.equal(frame.src,'/bianpan');
-  details.open=false;
-  details.toggle();
-  assert.equal(frame.src,undefined);
+  assert.doesNotMatch(html,/wide-index|bianpan|宽基变盘/);
+  assert.ok(html.includes('href="/taoding/escape"'));
+  assert.ok(!defaults.items.some(x => x.id === 'indexTurn'));
+  const {routes, crons} = JSON.parse(read('vercel.json'));
+  assert.ok(!crons.some(c => c.path.includes('index-turn')));
+  for (const path of ['/bianpan','/bianpan/alert','/tools/index-turn/index.html','/api/index-turn','/api/index-turn/cron','/api/index-turn/receipt']) {
+    assert.equal(routes.find(r => r.src && new RegExp(r.src).test(path))?.status,410,path);
+  }
+  const handler = require('../api/investment-market.js');
+  for (const method of ['GET','POST']) {
+    const res = {setHeader(){},end(){}};
+    await handler({method,query:{view:'index-turn',scheduled:'1'}}, res);
+    assert.equal(res.statusCode,410);
+  }
 });
 
 test('333 defaults to the chart and keeps the ETF panel without loading retired sections', () => {

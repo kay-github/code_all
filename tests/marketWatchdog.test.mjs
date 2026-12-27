@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  JOBS, shouldNotify, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  JOBS, shouldNotify, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
 } from '../scripts/market-watchdog.mjs';
 
 test('重复补跑只对近期失败退避，强制补跑可越过冷却，运行中不重复触发', () => {
@@ -111,10 +111,25 @@ test('估值等待下一自然日发布，仍核对最近一个完整收盘日',
   assert.equal(classify({ ...timing, asOf: '2026-12-03', ready: '08:20', now }), 'pending_source');
 });
 
-test('固定指数已更新时仍检查逃顶雷达的每个行业板块', () => {
-  const refs = [{ as_of: '2026-12-04' }, { as_of: '2026-12-04' }];
-  assert.equal(topRadarDate({ escape_references: refs, sectors: [{ as_of: '2026-12-03' }] }), '2026-12-03');
-  assert.equal(topRadarDate({ escape_references: refs, sectors: [{ status: 'pending' }] }), null);
+test('逃顶和逃命顶分别核对全部指数、板块、信号与日期，共用补跑任务', () => {
+  const radar = JOBS.find(j => j.key === 'top-radar');
+  const escape = JOBS.find(j => j.key === 'top-radar-escape');
+  assert.equal(escape.workflow, radar.workflow);
+  for (const job of [radar, escape]) {
+    const refKey = job === radar ? 'escape_references' : 'references';
+    const row = id => ({id, as_of:'2026-12-04', state:'idle', tier:0, status:'ok', escape_state:'idle'});
+    const data = {
+      [refKey]: ['399006','000688'].map(row),
+      sectors: ['optical','semi_equip','litho_cn','storage','ai_edge'].map(row),
+    };
+    assert.equal(job.pick(data), '2026-12-04');
+    data.sectors[0].as_of = '2026-12-03';
+    assert.equal(job.pick(data), '2026-12-03');
+    assert.equal(job.pick({...data, [refKey]:[row('399006')]}), null);
+    assert.equal(job.pick({...data, sectors:data.sectors.slice(1)}), null);
+    data.sectors[0][job === radar ? 'escape_state' : 'state'] = null;
+    assert.equal(job.pick(data), null);
+  }
 });
 
 test('ETF 回执的模型日与份额日必须一致', () => {

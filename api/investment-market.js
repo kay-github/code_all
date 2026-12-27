@@ -128,7 +128,7 @@ module.exports = async function handler(req, res) {
     const cron = req.query?.scheduled === '1' &&
       matchesSecret(authorization, process.env.CRON_SECRET && 'Bearer ' + process.env.CRON_SECRET);
     if (req.query?.view === 'index-turn') {
-      return require('../lib/indexTurnApi')(req, res, { store, cron, sendJson });
+      return sendJson(res, 410, { error: '宽基变盘提醒已下线' });
     }
     if (req.query?.view === 'quote-health' && req.method === 'POST') {
       if (!matchesSecret(req.headers?.authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET)) {

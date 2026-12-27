@@ -73,12 +73,17 @@ function jobTiming(job, now) {
   return { expected, readyOn };
 }
 
-function topRadarDate(data) {
-  const refs = data?.escape_references;
+// 逃命顶还覆盖主雷达未启用的板块。服务器只下载这一个脚本，不能依赖本地配置。
+function topRadarDate(data, shadow = false) {
+  const refs = shadow ? data?.references : data?.escape_references;
   const sectors = data?.sectors;
-  if (!refs?.length || !sectors?.length) return null;
-  const dates = [...refs, ...sectors].map(row => row?.as_of);
-  return dates.every(Boolean) ? dates.sort()[0] : null;
+  if (!Array.isArray(refs) || !Array.isArray(sectors)) return null;
+  if (!['399006', '000688'].every(id => refs.some(r => r?.id === id))) return null;
+  if (!['optical', 'semi_equip', 'litho_cn', 'storage', 'ai_edge'].every(id => sectors.some(s => s?.id === id))) return null;
+  if (refs.some(r => !r?.state) ||
+      sectors.some(s => shadow ? !s?.state : s?.status !== 'ok' || !s.escape_state || !Number.isInteger(s.tier))) return null;
+  const dates = [...refs, ...sectors].map(row => row.as_of);
+  return dates.every(day => /^\d{4}-\d{2}-\d{2}$/.test(day)) ? dates.sort()[0] : null;
 }
 
 /**
@@ -182,6 +187,12 @@ const JOBS = [
     workflow: 'top-radar-daily.yml',
   },
   {
+    key: 'top-radar-escape', label: '逃命顶', path: '/taoding/escape',
+    url: '/apps/top-radar/data/escape_shadow.json',
+    pick: data => topRadarDate(data, true), ready: '17:10',
+    workflow: 'top-radar-daily.yml',
+  },
+  {
     key: 'national-team', label: '国家队 ETF（正式值）', path: '/gjd',
     url: '/tools/national-team-etf/data/release.json',
     pick: verifiedEtfDate, ready: '10:40', previousSession: true,
@@ -231,7 +242,7 @@ async function readJson(url, attempts = 3) {
         headers: { 'Cache-Control': 'no-cache' },
         signal: AbortSignal.timeout(35_000),
       });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (!response.ok) throw Object.assign(new Error('HTTP ' + response.status), { status: response.status });
       return await response.json();
     } catch (error) {
       last = error;
@@ -392,7 +403,9 @@ async function main() {
       }
 
     } catch (error) {
-      row.state = 'unavailable';
+      // 丢失的静态快照可以重建，网络故障不应重复触发计算。
+      row.state = job.workflow === 'top-radar-daily.yml' && (error.status === 404 || error instanceof SyntaxError)
+        ? 'missing' : 'unavailable';
       row.note = error.message;
       errors.push(row);
     }

@@ -61,7 +61,7 @@ def send(title, content, sector, tier, dry_run=False):
         return True
     secret = os.environ.get("MONITOR_SECRET", "")
     if not secret:
-        print("[push] skip: MONITOR_SECRET not set")
+        print("::warning::雷达提醒未发送，缺少 MONITOR_SECRET")
         return False
     try:
         r = requests.post(
@@ -70,10 +70,12 @@ def send(title, content, sector, tier, dry_run=False):
             json={"title": title, "content": content, "sector": sector, "tier": tier},
             timeout=20,
         )
-        print(f"[push] {r.status_code} {r.text[:200]}")
-        return r.ok
-    except Exception as exc:
-        print(f"[push] failed: {exc}")
+        if r.status_code == 200 and r.json().get("ok") is True:
+            return True
+        print(f"::warning::雷达提醒未确认 {sector} HTTP {r.status_code}")
+        return False
+    except (requests.RequestException, ValueError, AttributeError) as exc:
+        print(f"::warning::雷达提醒未确认 {sector} {type(exc).__name__}")
         return False
 
 
@@ -150,12 +152,12 @@ def push_escape(dry_run=False):
         print("[escape push] no escape_shadow.json; skip")
         return False
     try:
-        shadow = json.load(open(path, encoding="utf-8"))
+        shadow = json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:
         print(f"[escape push] read failed: {exc}")
         return False
     state_path = DATA / "escape_push_state.json"
-    state = json.load(open(state_path, encoding="utf-8")) if state_path.exists() else {}
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     refs = [x for x in (shadow.get("references") or []) if x.get("id")]
     primary = next((x for x in refs if x.get("role") == "primary"), shadow.get("primary"))
     secondary = next((x for x in refs if x.get("role") == "reference"), None)
@@ -223,16 +225,16 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    new = json.load(open(DATA / "summary.json", encoding="utf-8"))
+    new = json.loads((DATA / "summary.json").read_text(encoding="utf-8"))
     prev_path = DATA / "_prev_summary.json"
     if not prev_path.exists():
         print("[push] no previous summary; first run, no push")
         return
-    prev = json.load(open(prev_path, encoding="utf-8"))
+    prev = json.loads(prev_path.read_text(encoding="utf-8"))
     old_by_id = {s["id"]: s for s in prev.get("sectors", [])}
 
     try:
-        registry = json.load(open(REGISTRY, encoding="utf-8"))
+        registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     except Exception:
         registry = {"sectors": []}
     push_cfg = {}
@@ -241,7 +243,7 @@ def main():
         push_cfg = {s["id"]: {**global_cfg, **(s.get("push") or {})} for s in registry.get("sectors", [])}
 
     state_path = DATA / "push_state.json"
-    state = json.load(open(state_path, encoding="utf-8")) if state_path.exists() else {}
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     today = date.today()
 
     changed = False
@@ -263,6 +265,11 @@ def main():
             continue
 
         st = state.setdefault(s["id"], {})
+        # A retry may already see the new tier in the published summary.
+        # Retry only a still-active transition, never an obsolete alert.
+        pending = st.pop("pending", None)
+        if pending and pending["to"] == new_tier:
+            old_tier = pending["from"]
         last_orange = st.get("last_orange_at")
         orange_gap = None
         if last_orange:
@@ -297,7 +304,7 @@ def main():
         }
         # summary only carries a subset; use the sector JSON for the card.
         try:
-            detail = json.load(open(DATA / "sectors" / f"{s['id']}.json", encoding="utf-8"))["latest"]
+            detail = json.loads((DATA / "sectors" / f"{s['id']}.json").read_text(encoding="utf-8"))["latest"]
             latest.update(detail)
         except Exception:
             pass
@@ -316,7 +323,9 @@ def main():
             st["last_push_at"] = today.isoformat()
             if new_tier == 2:
                 st["last_orange_at"] = today.isoformat()
-            changed = True
+        else:
+            st["pending"] = {"from": old_tier, "to": new_tier}
+        changed = True
 
     if changed and not args.dry_run:
         state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -9,13 +9,13 @@
     try { url = new URL(item.url, location.origin); } catch { return true; }
     if (url.origin !== location.origin && url.hostname !== '1.688680.xyz') return false;
     const path = url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
-    return /^\/(?:(?:tools|apps)\/)?(?:ai-pullback|pullback|market-opinions|industry-heat|cycle-mirror|mirror|dual-etf|index-turn|bianpan|sector-rotation-trial)$/i.test(path)
+    return /^\/(?:bianpan|tools\/index-turn)(?:\/|$)/i.test(path)
+      || /^\/(?:(?:tools|apps)\/)?(?:ai-pullback|pullback|market-opinions|industry-heat|cycle-mirror|mirror|dual-etf|sector-rotation-trial)$/i.test(path)
       || (!path && archived.has(url.searchParams.get('tool')))
       || (path === '/tools/sector-rotation' && url.hash === '#forward-trial');
   }
   const toolPaths = {
     taoding: '/taoding',
-    indexTurn: '/bianpan',
     investment: '/tools/investment-theory/',
     notes: '/notes',
     grid: '/tools/grid-trading-manager/',
@@ -103,7 +103,7 @@
     const frame = document.createElement('iframe');
     frame.className = 'tool-frame';
     frame.title = item.name;
-    frame.src = toolPaths[id] + (id === 'taoding' && location.hash === '#wide-index' ? location.hash : '');
+    frame.src = toolPaths[id];
     frame.addEventListener('load', () => {
       // Existing tool links back to the homepage should return to this workspace.
       frame.contentDocument?.addEventListener('click', event => {
@@ -133,7 +133,7 @@
     let id = new URLSearchParams(location.search).get('tool');
     if (id === 'indexTurn') {
       id = 'taoding';
-      history.replaceState(history.state, '', workspaceLink(id) + '#wide-index');
+      history.replaceState(history.state, '', workspaceLink(id));
     }
     if (RETIRED_TOOL_IDS.has(id)) history.replaceState(history.state, '', workspaceLink());
     const item = tools.get(id);

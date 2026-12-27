@@ -14,9 +14,7 @@
       "includeFiles": "apps/top-radar/**/*.json"
     }
   },
-  "crons": [
-    { "path": "/api/index-turn/cron", "schedule": "10 8 * * *" }
-  ],
+  "crons": [],
   "routes": [
     {
       "src": "^/(?:sk/?|tools/sk/.*)$",
@@ -215,24 +213,9 @@
       "dest": "/api/health?tool=top-radar"
     },
     {
-      "src": "^/api/index-turn/cron/?$",
-      "dest": "/api/investment-market?view=index-turn&scheduled=1"
-    },
-    {
-      "src": "^/api/index-turn/(alert|first|receipt)/?$",
-      "dest": "/api/investment-market?view=index-turn&mode=$1"
-    },
-    {
-      "src": "^/api/index-turn/?$",
-      "dest": "/api/investment-market?view=index-turn"
-    },
-    {
-      "src": "^/bianpan/?$",
-      "dest": "/tools/index-turn/index.html"
-    },
-    {
-      "src": "^/bianpan/alert/?$",
-      "dest": "/tools/index-turn/alert.html"
+      "src": "^/(?:bianpan|tools/index-turn|api/index-turn)(?:/.*)?$",
+      "status": 410,
+      "headers": { "Cache-Control": "no-store" }
     },
     {
       "src": "^/(?:tools/ssq-tracker(?:/.*)?|api/ssq-tracker/?)$",

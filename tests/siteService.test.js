@@ -151,6 +151,9 @@ test('retired tool entries are removed from old configurations and subsequent sa
   const external = { ...active, id: 'external-stock-tool', url: 'https://example.com/tools/stock-rebound-lab/' };
   const entries = [
     active, shared, external,
+    { ...active, id: 'indexTurn', url: '/bianpan' },
+    { ...active, id: 'old-turn-page', url: '/tools/index-turn/alert.html' },
+    { ...active, id: 'old-turn-workspace', url: '/?tool=indexTurn' },
     { ...active, id: 'ssqTracker', url: '/tools/ssq-tracker/' },
     { ...active, id: 'old-lottery-page', url: 'https://1.688680.xyz/tools/ssq-tracker/index.html' },
     { ...active, id: 'old-lottery-workspace', url: '/?tool=ssqTracker' },
@@ -264,7 +267,7 @@ test('HTTP APIs enforce CSRF, origin, host, secure cookies, logout and hidden it
     assert.equal((await request(config, 'PUT', data, headers)).status, 200);
     const published = (await request(config, 'GET')).body;
     assert.deepEqual(published.items.map(item => item.id), publicIds.slice(1));
-    assert.deepEqual(published.hiddenBuiltInIds, [data.items[0].id, 'indexTurn', 'marketPulseHistory', 'aiPullback', 'industryHeat', 'marketOpinions', 'cycleMirror']);
+    assert.deepEqual(published.hiddenBuiltInIds, [data.items[0].id, 'marketPulseHistory', 'aiPullback', 'industryHeat', 'marketOpinions', 'cycleMirror']);
     assert.equal(published.items.find(item => item.id === 'gjd').pinned, false);
     assert.equal((await request(config, 'GET', null, headers, { admin: '1' })).body.items.length, defaults.items.length);
     assert.equal((await request(config, 'PUT', { ...data, version: 1 }, { ...headers, origin: 'https://b.688680.xyz' })).status, 403);

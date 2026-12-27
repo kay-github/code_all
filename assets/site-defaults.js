@@ -6,8 +6,7 @@
     // tone 是每张卡片自己的色相，kicker 是角色标签；同组内靠这两个字段拉开区别。
     categoryOrder: ['盯盘与资金', '研究与情景', '投资管理与工具'],
     items: [
-      { id: 'taoding', category: '盯盘与资金', name: '逃顶雷达', description: '顶部风险与宽基变盘微信提醒', badge: '交易日收盘后', url: '/taoding', icon: '顶', color: 'board', tone: 'ember', kicker: '顶部风险', visible: true, image: '', newTab: false },
-      { id: 'indexTurn', category: '盯盘与资金', name: '宽基变盘提醒', description: '跟踪宽基上涨反转与下跌风险', badge: '交易日收盘后', url: '/bianpan', icon: '转', color: 'board', tone: 'cyan', kicker: '变盘信号', visible: false, image: '', newTab: false },
+      { id: 'taoding', category: '盯盘与资金', name: '逃顶雷达', description: '顶部风险与逃命顶微信提醒', badge: '交易日收盘后', url: '/taoding', icon: '顶', color: 'board', tone: 'ember', kicker: '顶部风险', visible: true, image: '', newTab: false },
       { id: 'optical', category: '盯盘与资金', name: '光通信跌幅榜', description: '产业链个股跌幅排行', badge: '盘中实时', url: '/tools/optical-decline-board/', icon: '光', color: 'board', tone: 'rose', kicker: '产业链', visible: true, image: '', newTab: false },
       { id: 'volume', category: '盯盘与资金', name: '量能观察台', description: '盘中量能与历史均量对比', badge: '盘中实时', url: '/tools/volume-lab/', icon: '量', color: 'board', tone: 'teal', kicker: '量能', visible: true, image: '', newTab: false },
       { id: 'marketPulse', category: '盯盘与资金', name: '资金面盘面说明', description: '午盘与收盘资金面复盘', badge: '11:30 / 15:00', url: '/pulse', icon: '盘', color: 'board', tone: 'cyan', kicker: '资金面', visible: true, image: '', newTab: false },
