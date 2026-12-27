@@ -321,6 +321,18 @@ def compact_state(entry):
 # ---------------------------------------------------------------------------
 # 主流程
 # ---------------------------------------------------------------------------
+def publication_content(latest, events, history):
+    """Compare the complete publication except same-day generation timestamps."""
+    meta = dict(latest.get("meta", {}))
+    meta.pop("generated_at", None)
+    # Preserve the first successful announcement check on a new date.
+    if meta.get("announcements_updated_at"):
+        meta["announcements_updated_at"] = meta["announcements_updated_at"][:10]
+    return (dict(latest, meta=meta),
+            {k: v for k, v in events.items() if k != "updated_at"},
+            {k: v for k, v in history.items() if k != "updated_at"})
+
+
 def run(no_announcements=False):
     now = now_bj()
     today = now.strftime("%Y-%m-%d")
@@ -642,8 +654,13 @@ def run(no_announcements=False):
         "announcements": ann_flat[:30],
     }
 
+    events_out = {"schema": 1, "updated_at": stamp, "events": events_sorted}
+    if (publication_content(latest, events_out, history_out) ==
+            publication_content(prev_latest, events_doc, history_doc)):
+        log(f"[ok] {stamp} 同日检查完成，额度、公告和历史无变化，跳过重复发布")
+        return 0
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    EVENTS_PATH.write_text(json.dumps({"schema": 1, "updated_at": stamp, "events": events_sorted}, ensure_ascii=False, indent=1), encoding="utf-8")
+    EVENTS_PATH.write_text(json.dumps(events_out, ensure_ascii=False, indent=1), encoding="utf-8")
     HISTORY_PATH.write_text(json.dumps(history_out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     LATEST_PATH.write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"[ok] 写入 latest.json / events.json / history.json（状态 {status}，在售 {len(sold_cls)}/{len(funds)}，"

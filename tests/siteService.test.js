@@ -264,7 +264,7 @@ test('HTTP APIs enforce CSRF, origin, host, secure cookies, logout and hidden it
     assert.equal((await request(config, 'PUT', data, headers)).status, 200);
     const published = (await request(config, 'GET')).body;
     assert.deepEqual(published.items.map(item => item.id), publicIds.slice(1));
-    assert.deepEqual(published.hiddenBuiltInIds, [data.items[0].id, 'marketPulseHistory']);
+    assert.deepEqual(published.hiddenBuiltInIds, [data.items[0].id, 'indexTurn', 'marketPulseHistory', 'aiPullback', 'industryHeat', 'marketOpinions', 'cycleMirror']);
     assert.equal(published.items.find(item => item.id === 'gjd').pinned, false);
     assert.equal((await request(config, 'GET', null, headers, { admin: '1' })).body.items.length, defaults.items.length);
     assert.equal((await request(config, 'PUT', { ...data, version: 1 }, { ...headers, origin: 'https://b.688680.xyz' })).status, 403);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
+  JOBS, shouldNotify, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate,
 } from '../scripts/market-watchdog.mjs';
 
 test('重复补跑只对近期失败退避，强制补跑可越过冷却，运行中不重复触发', () => {
@@ -228,4 +228,20 @@ test('ETF 盘中按两个窗口检查公开脉冲和仓库留档', () => {
   assert.equal(job.pick({...pulse,coverage:14},first),null);
   assert.equal(job.pick({...pulse,through:'14:35'},second),pulse.date);
   assert.equal(job.pick({position_signal:{pulse5:pulse}},first),null);
+});
+
+test('停用项不补跑，板块对照复用轮动调度，国家队四项保留', () => {
+  const jobs = new Map(JOBS.map(j => [j.key, j]));
+  for (const key of ['dual-etf', 'valuation-333', 'industry-heat', 'mirror']) assert.ok(!jobs.has(key));
+  for (const key of ['national-team', 'national-team-close', 'national-team-intraday', 'etf-market-flow']) {
+    assert.ok(jobs.has(key));
+  }
+  assert.equal(jobs.get('sector-trial').workflow, jobs.get('sector-rotation').workflow);
+});
+
+test('微信只在指定检查点有异常时推送，干跑、正常、仅强制补跑均不推送', () => {
+  assert.equal(shouldNotify([], true, false), false);
+  assert.equal(shouldNotify([{}], false, false), false);
+  assert.equal(shouldNotify([{}], true, true), false);
+  assert.equal(shouldNotify([{}], true, false), true);
 });

@@ -188,6 +188,14 @@ tr:last-child td{border-bottom:0}
   th:nth-child(4){width:9%!important}
   th:nth-child(5){width:45%!important}
 }
+.wide-index{margin-bottom:24px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.wide-index summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;cursor:pointer;font-size:16px;font-weight:700;list-style:none}
+.wide-index summary::-webkit-details-marker{display:none}
+.wide-index summary small{font-size:12px;font-weight:400;color:var(--muted)}
+.wide-index summary::after{content:'＋';margin-left:auto}
+.wide-index[open] summary::after{content:'−'}
+.wide-index iframe{display:block;width:100%;height:75vh;border:0}
+@media(max-width:520px){.wide-index summary small{display:none}}
 </style>
 </head>
 <body>
@@ -226,6 +234,19 @@ tr:last-child td{border-bottom:0}
 <div class="err" id="err"></div>
 
 <main class="main">
+  <details class="wide-index" id="wide-index">
+    <summary>宽基变盘提醒 <small>上涨反转 · 下跌风险 · 微信提醒记录</small></summary>
+    <iframe class="tool-frame" title="宽基变盘提醒" data-src="/bianpan"></iframe>
+  </details>
+  <script>
+    const wideIndex = document.getElementById('wide-index');
+    wideIndex.addEventListener('toggle', () => {
+      const frame = wideIndex.querySelector('iframe');
+      if (wideIndex.open) frame.src = frame.dataset.src;
+      else frame.removeAttribute('src');
+    });
+    if (location.hash === '#wide-index') wideIndex.open = true;
+  </script>
   <section>
     <div class="sec-head"><h2>今天该做什么</h2><div class="note" id="actionNote">按当前档位执行，不预测单日涨跌</div></div>
     <div class="metrics" id="metrics"></div>

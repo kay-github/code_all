@@ -570,7 +570,7 @@
 
   function renderFooter() {
     const d = state.data;
-    $('#footer-meta').textContent = `监测池 ${d.meta.pool_size} 份额 / ${d.meta.family_count} 系列 · 数据检查 ${d.meta.date} ${fmtDateTime(d.meta.generated_at).slice(11)} · 自动检查 ${d.meta.schedule}`;
+    $('#footer-meta').textContent = `监测池 ${d.meta.pool_size} 份额 / ${d.meta.family_count} 系列 · 快照生成 ${d.meta.date} ${fmtDateTime(d.meta.generated_at).slice(11)} · 自动检查 ${d.meta.schedule}`;
   }
 
   function renderBadge() {

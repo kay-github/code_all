@@ -1,11 +1,10 @@
 name: Sector rotation forward trial
 
 on:
-  schedule:
-    # Beijing time 16:53 and 19:23 on weekdays.
-    - cron: '53 8 * * 1-5'
-    - cron: '23 11 * * 1-5'
-  workflow_dispatch:
+  workflow_call:
+    secrets:
+      MONITOR_SECRET:
+        required: true
 
 permissions:
   contents: read

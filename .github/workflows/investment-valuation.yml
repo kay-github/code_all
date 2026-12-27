@@ -1,16 +1,7 @@
 name: 333 index valuation
 
 on:
-  schedule:
-    # 北京时间 22:05 单窗口（收盘估值的最终一版；延迟/漏跑由 watchdog 发现落后后补跑，不再多窗口重复提交）
-    - cron: '5 14 * * 1-5'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/investment-valuation.yml'
-      - 'scripts/update-investment-valuation.mjs'
-      - 'lib/investmentValuation.mjs'
-      - 'tests/investmentValuation.test.mjs'
+  # 已归档，仅保留手动运行和历史数据。
   workflow_dispatch:
 
 permissions:

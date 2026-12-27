@@ -134,13 +134,6 @@ function intradayPulseDate(data, now = new Date()) {
 }
 
 const JOBS = [
-  {
-    key: 'dual-etf', label: '双创ETF策略', path: '/dual-etf',
-    url: '/api/dual-etf?op=status',
-    pick: data => data?.data?.state === 'current' ? data.data.dataDate : null,
-    ready: '16:00',
-    workflow: 'dual-etf.yml',
-  },
   // 主动暂停（2026-12-18，改为手动更新，页面标记「主动暂停」）：
   //   trend 趋势买卖点、mirror 周期镜像、industry-heat 产业温度计、
   //   fund-dragon 光模块双龙、optical-cycle 光通信周期
@@ -161,7 +154,7 @@ const JOBS = [
     key: 'sector-trial', label: '板块轮动前瞻对照', path: '/tools/sector-rotation/',
     url: '/api/investment-market?view=sector-rotation-trial',
     pick: data => data?.asOf, ready: '17:15',
-    workflow: 'sector-rotation-trial.yml',
+    workflow: 'sector-rotation.yml',
   },
   {
     key: 'pulse', label: '资金面（收盘版）', path: '/pulse',
@@ -227,16 +220,6 @@ const JOBS = [
     workflow: 'qdii-quota-daily.yml',
     failedStatus: data => data?.meta?.status === 'partial'
       ? `部分份额抓取失败 ${(data?.meta?.failed_codes || []).join('、') || '未知'}` : null,
-  },
-  {
-    key: 'valuation-333', label: '333 估值', path: '/333',
-    url: '/api/investment-market?view=valuations&format=columns-v1',
-    pick: data => {
-      const dates = (data?.indices || []).map(row => row?.date).filter(Boolean).sort();
-      return dates.length ? dates[0] : null;
-    },
-    ready: '08:20', nextMorning: true, soft: true,
-    workflow: 'investment-valuation.yml',
   },
 ];
 
@@ -351,11 +334,16 @@ function classify({ expected, asOf, ready, readyOn = expected, now, force = fals
   return due ? 'stale' : 'pending_source';
 }
 
+function shouldNotify(problems, checkpoint, dryRun) {
+  return checkpoint && !dryRun && problems.length > 0;
+}
+
 async function main() {
   const now = new Date();
-  const { day, time, hour, minutes } = beijing(now);
+  const { day, time, minutes } = beijing(now);
   const expected = marketExpected(now);
-  const checkpoint = hour === 23 || hour === 8;
+  // Use the actual scheduled event. A delayed hourly run must not send a second digest.
+  const checkpoint = NOTIFY;
   const rows = [];
   const dispatched = new Set();
   const errors = [];
@@ -365,7 +353,9 @@ async function main() {
     return json.get(url);
   };
 
+  // Rotation and its trial share a single refill. Skip their storage reads outside recovery hours.
   const activeJobs = JOBS.filter(job =>
+    (job.workflow !== 'sector-rotation.yml' || checkpoint || FORCE || inRecoveryWindow(minutes)) &&
     (!job.intraday || intradayWindow(now)) &&
     (!job.eveningOnly || (isWorkday(day) && minutes >= 20 * 60)));
   const observations = await Promise.all(activeJobs.map(async job => {
@@ -445,7 +435,7 @@ async function main() {
     rows.push(row);
   }
 
-  // 软指标（估值源、披露节奏）只观察不告警，避免第三方发布节奏变成日常噪音；
+  // 龙虎榜披露节奏只观察，不单独告警。
   // 但抓取失败仍会写进报告和运行页汇总。
   const problems = rows.filter(row =>
     ['stale', 'failed', 'missing', 'unavailable'].includes(row.state) && !row.soft);
@@ -492,12 +482,12 @@ async function main() {
     }
   }
 
-  if ((checkpoint || NOTIFY || FORCE) && problems.length && !DRY_RUN) {
+  if (shouldNotify(problems, checkpoint, DRY_RUN)) {
     if (!PUSHPLUS) {
       // 缺 token 时不能静默：至少让运行页和日志都能看到
       console.log('::warning::PUSHPLUS_TOKEN 未配置，本次检查点未能推送');
     } else {
-      const lines = problems.map(row => `${row.label}：${row.asOf || '缺失'} → 应为 ${row.expected}${row.action === 'dispatched' ? '（已叫醒补跑）' : ''}`);
+      const lines = problems.map(row => `${row.label}：${row.asOf || '缺失'} → 应为 ${row.expected}${row.key === 'national-team' && row.state === 'missing' ? ' · ' + row.note : ''}${row.action === 'dispatched' ? '（已叫醒补跑）' : ''}`);
       const content = [
         `<h3>行情数据检查点 ${day} ${time.slice(0, 5)}</h3>`,
         `<p>应更新交易日 ${expected}，${report.current}/${report.total} 个任务已是最新。</p>`,
@@ -517,6 +507,8 @@ async function main() {
           signal: AbortSignal.timeout(15_000),
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
+        const result = await response.json();
+        if (Number(result.code) !== 200) throw new Error('Pushplus code ' + result.code);
         console.log('Pushplus 已推送');
       } catch (error) {
         console.error('Pushplus 推送失败：' + error.message);
@@ -539,4 +531,4 @@ if (entry) {
   });
 }
 
-export { JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { JOBS, shouldNotify, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

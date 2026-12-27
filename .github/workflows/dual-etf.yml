@@ -1,11 +1,6 @@
 name: Dual ETF strategy
 on:
-  schedule:
-    - cron: '37 1,2,7,8,9,12 * * 1-5'
-  push:
-    branches: [main]
-    paths: ['apps/dual-etf/**', 'lib/dualEtfApi.js', '.github/workflows/dual-etf.yml']
-    tags: ['codeall-dual-etf-verify-*']
+  # 已归档，仅保留手动运行和历史数据。
   workflow_dispatch:
     inputs:
       test_alert:

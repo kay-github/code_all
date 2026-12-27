@@ -1,6 +1,18 @@
 (async function () {
   // Only embed reviewed tools. Admin-configured links to other pages keep their link behavior.
   const RETIRED_TOOL_IDS = new Set(['ssqTracker', 'stocks', 'waveTracker']);
+  // Also filter legacy custom URLs so a saved catalog cannot restore archived cards.
+  const archived = new Set(['dualEtf', 'dualETF', 'aiPullback', 'marketOpinions', 'industryHeat', 'cycleMirror', 'indexTurn', 'sectorRotationTrial']);
+  function standaloneHidden(item) {
+    if (RETIRED_TOOL_IDS.has(item.id) || archived.has(item.id)) return true;
+    let url;
+    try { url = new URL(item.url, location.origin); } catch { return true; }
+    if (url.origin !== location.origin && url.hostname !== '1.688680.xyz') return false;
+    const path = url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+    return /^\/(?:(?:tools|apps)\/)?(?:ai-pullback|pullback|market-opinions|industry-heat|cycle-mirror|mirror|dual-etf|index-turn|bianpan|sector-rotation-trial)$/i.test(path)
+      || (!path && archived.has(url.searchParams.get('tool')))
+      || (path === '/tools/sector-rotation' && url.hash === '#forward-trial');
+  }
   const toolPaths = {
     taoding: '/taoding',
     indexTurn: '/bianpan',
@@ -54,13 +66,13 @@
     const hidden = new Set(config?.hiddenBuiltInIds);
     const key = value => String(value || '').replace(/\/+$/, '');
     const byUrl = new Map(configured.filter(item => item && item.url).map(item => [key(item.url), item]));
-    const items = base.items.filter(item => !RETIRED_TOOL_IDS.has(item.id)).map(item => {
+    const items = base.items.filter(item => !standaloneHidden(item)).map(item => {
       const remote = byUrl.get(key(item.url));
       return { ...item, visible: !hidden.has(item.id) && (remote?.visible ?? item.visible), pinned: remote?.pinned ?? item.pinned };
     });
     const known = new Set(items.map(item => key(item.url)));
     for (const item of configured) {
-      if (!item || !item.url || RETIRED_TOOL_IDS.has(item.id) || known.has(key(item.url))) continue;
+      if (!item || !item.url || standaloneHidden(item) || known.has(key(item.url))) continue;
       items.push({ color: 'tool', visible: true, ...item });
     }
     return { title: base.title, subtitle: base.subtitle, items };
@@ -91,7 +103,7 @@
     const frame = document.createElement('iframe');
     frame.className = 'tool-frame';
     frame.title = item.name;
-    frame.src = toolPaths[id];
+    frame.src = toolPaths[id] + (id === 'taoding' && location.hash === '#wide-index' ? location.hash : '');
     frame.addEventListener('load', () => {
       // Existing tool links back to the homepage should return to this workspace.
       frame.contentDocument?.addEventListener('click', event => {
@@ -118,7 +130,11 @@
   }
 
   function showRoute() {
-    const id = new URLSearchParams(location.search).get('tool');
+    let id = new URLSearchParams(location.search).get('tool');
+    if (id === 'indexTurn') {
+      id = 'taoding';
+      history.replaceState(history.state, '', workspaceLink(id) + '#wide-index');
+    }
     if (RETIRED_TOOL_IDS.has(id)) history.replaceState(history.state, '', workspaceLink());
     const item = tools.get(id);
     const frame = item ? getFrame(id, item) : null;

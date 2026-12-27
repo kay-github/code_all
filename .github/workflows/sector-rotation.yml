@@ -27,3 +27,8 @@ jobs:
           curl --silent --show-error --fail-with-body --max-time 50 -X POST \
             --header "Authorization: Bearer $MONITOR_SECRET" \
             'https://1.688680.xyz/api/investment-market?view=sector-rotation'
+
+  forward-trial:
+    uses: ./.github/workflows/sector-rotation-trial.yml
+    secrets:
+      MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}

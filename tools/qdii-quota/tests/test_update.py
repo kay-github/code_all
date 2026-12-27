@@ -16,6 +16,22 @@ sys.path.insert(0, str(BASE))
 import update  # noqa: E402
 
 
+class PublicationTests(unittest.TestCase):
+    def test_skip_only_same_day_timestamp_changes(self):
+        def content(stamp, day="2026-12-25", limit=10, events=None, days=None):
+            return update.publication_content(
+                {"meta": {"date": day, "generated_at": stamp, "announcements_updated_at": stamp},
+                 "limit": limit},
+                {"updated_at": stamp, "events": events or []},
+                {"updated_at": stamp, "days": days or []})
+        first = content("2026-12-25T08:15")
+        later = "2026-12-25T16:15"
+        self.assertEqual(first, content(later))
+        for change in (dict(day="2026-12-26"), dict(limit=20), dict(events=[1]), dict(days=[1])):
+            self.assertNotEqual(first, content(later, **change))
+        self.assertNotEqual(first, content("2026-12-24T16:15"))
+
+
 class ParseStatusTests(unittest.TestCase):
     def test_limited_with_amount(self):
         r = update.parse_status_block("交易状态： 限大额 ( 单日累计购买上限10.00元 ) 开放赎回")

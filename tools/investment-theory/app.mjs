@@ -1452,7 +1452,7 @@ for (const [panelId, kinds] of Object.entries(directionGroups)) {
 }
 
 function bindTabs(list, onSelect) {
-  const tabs = [...list.children];
+  const tabs = [...list.children].filter(tab => !tab.hidden);
   const select = active => {
     for (const tab of tabs) {
       const selected = active === tab;
@@ -1561,21 +1561,16 @@ const selectGoalTab = bindTabs($('goal-tabs'), panel => {
   if (selectedGoalType === 'point') void refreshQuotes();
 });
 bindTabs($('technical-tabs'), panel => {
-  if (panel === 'technical-crowding') void refreshCrowding();
   if (panel === 'technical-flow') void refreshEtfFlow();
 });
 bindTabs($('direction-tabs'), panel => {
-  if (panel === 'fundamentals') void refreshValuations();
   if (panel === 'emotion') void refreshSnapshot();
-  if (panel === 'technical' && !$('technical-crowding').hidden) void refreshCrowding();
   if (panel === 'technical' && !$('technical-flow').hidden) void refreshEtfFlow();
 });
 const selectTab = bindTabs($('main-tabs'), panel => {
   if (panel === 'goal') void refreshGoalReminders();
-  if (panel === 'direction' && !$('fundamentals').hidden) void refreshValuations();
   if (panel === 'direction' && !$('emotion').hidden) void refreshSnapshot();
   if (panel === 'direction' && !$('technical').hidden) {
-    if (!$('technical-crowding').hidden) void refreshCrowding();
     if (!$('technical-flow').hidden) void refreshEtfFlow();
   }
 });
@@ -1729,14 +1724,6 @@ $('trade-type').addEventListener('change', tradeFields);
 for (const name of ['target', 'when']) field($('goal-form'), name).addEventListener('change', goalFields);
 document.querySelectorAll('.refresh-quotes').forEach(button => button.addEventListener('click', () => refreshQuotes(true)));
 snapshotButtons.forEach(button => button.addEventListener('click', () => refreshSnapshot(true)));
-themeHeatDetails.addEventListener('toggle', () => refreshThemeHeat());
-$('refresh-crowding').addEventListener('click', () => {
-  void refreshCrowding(true);
-  refreshThemeHeat(true);
-});
-$('valuation-retry').addEventListener('click', () => refreshValuations(true));
-$('valuation-range').addEventListener('change', updateValuationCharts);
-$('valuation-basis').addEventListener('change', updateValuationCharts);
 document.addEventListener('pointerdown', event => {
   if (hideValuationTooltip && !event.target.closest('.valuation-plot')) hideValuationTooltip();
 });
@@ -1744,7 +1731,6 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') hideValuationTooltip?.();
 });
 const pageParams = new URLSearchParams(location.search);
-if (pageParams.get('tab') !== 'goal') void refreshValuations();
 tradeFields();
 goalFields();
 let sessionUnknown = false;
