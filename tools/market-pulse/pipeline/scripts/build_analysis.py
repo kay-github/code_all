@@ -558,7 +558,7 @@ data = {
         "breadth_real_limit_up": breadth["real_limit_up"],
     },
     "flows": {
-        "ths": {"total": ths_total_net, "up": ths_up, "down": ths_down, "amount": ths_total_amt},
+        "ths": {"stocks": len(ths), "stocks_5d": len(ths5), "total": ths_total_net, "up": ths_up, "down": ths_down, "amount": ths_total_amt},
         "sina": {"super_total": sina_total, "sh": r2(sina_market.loc["sh", "super_yi"]) if "sh" in sina_market.index else 0,
                  "sz": r2(sina_market.loc["sz", "super_yi"]) if "sz" in sina_market.index else 0,
                  "bj": r2(sina_market.loc["bj", "super_yi"]) if "bj" in sina_market.index else 0,

@@ -27,3 +27,11 @@ for name, fn in CASES:
         print(df.head(8).to_string(index=False))
     except Exception as exc:
         print(f"[ERR] {name}: {type(exc).__name__}: {exc}")
+
+# Both THS rankings can repeat pages. The server and Actions run in clean worktrees.
+if os.environ.get("MP_SESSION") == "am" and os.environ.get("MP_ONLINE") == "1":
+    from pulse_quality import morning_flow
+    for five_day, name in [(False, "stock_flow_ths_v2"), (True, "stock_flow_ths_5d_v2")]:
+        merged = morning_flow(RAW, DATE, five_day, ak.stock_fund_flow_individual,
+                              lambda: datetime.now(ZoneInfo("Asia/Shanghai")))
+        merged.to_csv(RAW / (name + ".csv"), index=False, encoding="utf-8-sig")

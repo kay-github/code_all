@@ -44,3 +44,53 @@ def stock_breadth(stocks, limits, day):
         "limit_up": int(limits["zt_count"]), "limit_down": int(limits["dt_count"]),
         "real_limit_up": None, "real_limit_down": None, "active": None,
     }
+
+
+def merge_ths(samples, five_day=False):
+    """Pool pages from one lunch break, retaining the newest valid row per code."""
+    data = pd.concat(samples, ignore_index=True)
+    codes = data["股票代码"].astype(str).str.strip().str.replace(r"\.0$", "", regex=True)
+    valid = codes.str.fullmatch(r"\d{1,6}", na=False)
+    data["股票代码"] = codes.str.zfill(6)
+    if not five_day:
+        valid &= pd.to_numeric(data["涨跌幅"].astype(str).str.rstrip("%"), errors="coerce").notna()
+    fields = ["资金流入净额"] if five_day else ["净额", "成交额"]
+    for field in fields:
+        values = data[field].astype(str).str.strip().str.rstrip("万亿")
+        valid &= pd.to_numeric(values, errors="coerce").notna()
+    return data.loc[valid].drop_duplicates("股票代码", keep="last").copy()
+
+
+def morning_flow(raw, day, five_day, fetch, clock):
+    """Use only the current isolated run's raw tables. Never supplement with a prior day."""
+    base = "stock_flow_ths_5d" if five_day else "stock_flow_ths"
+    symbol = "5日排行" if five_day else "即时"
+    paths = [raw / (base + suffix + ".csv") for suffix in ("", "_v2", "_v2_partial")]
+    samples = []
+    for path in sorted((p for p in paths if p.exists()), key=lambda p: p.stat().st_mtime_ns):
+        try:
+            samples.append(pd.read_csv(path, dtype=str))
+        except pd.errors.EmptyDataError:
+            continue
+    for attempt in range(4):
+        now = clock()
+        if now.date().isoformat() != day or not "1135" <= now.strftime("%H%M") < "1300":
+            raise ValueError("非当日午休窗口，禁止补采")
+        if samples:
+            data = merge_ths(samples, five_day)
+            # Aim for almost the full paginated table, without lowering the 4900 floor.
+            target = max(4900, max(map(len, samples)) * 0.98)
+            print(f"[am] {symbol} {len(samples)} batches, {len(data)} valid unique stocks")
+            if len(data) >= target or (attempt == 3 and len(data) >= 4900):
+                return data
+        if attempt == 3:
+            break
+        try:
+            batch = fetch(symbol=symbol)
+        except Exception as exc:
+            print(f"[am] {symbol} retry {attempt + 1}: {type(exc).__name__}")
+            continue
+        if not batch.empty:
+            batch.to_csv(raw / f"{base}_extra{attempt + 1}.csv", index=False, encoding="utf-8-sig")
+            samples.append(batch)
+    raise ValueError(f"午盘{symbol}去重后有效样本不足 4900，保留上次快照")
