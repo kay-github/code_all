@@ -23,8 +23,9 @@
   "last_push_at": "2026-12-11"
  },
  "storage": {
-  "last_state": "waiting",
-  "last_event_key": "storage|2026-12-23|waiting"
+  "last_state": "confirm",
+  "last_event_key": "storage|2026-12-28|confirm",
+  "last_push_at": "2026-12-29"
  },
  "ai_edge": {
   "last_state": "idle",

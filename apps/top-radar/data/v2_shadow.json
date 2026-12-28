@@ -2,7 +2,7 @@
  "version": "v2-shadow-2026-11",
  "mode": "shadow",
  "push_policy": "legacy_only",
- "generated_at": "2026-12-28 17:35",
+ "generated_at": "2026-12-29 03:00",
  "note": "V2 只计算、展示、留痕；PushPlus 仍由旧规则触发。",
  "sectors": [
   {
@@ -84,7 +84,7 @@
    "tier": 1,
    "tier_name": "观察",
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "R": 25.8,
+   "R": 25.7,
    "E": 3,
    "vol20": 0.3779,
    "trigger": "E≥3 已出现，但近高未过",
@@ -102,16 +102,16 @@
    "tier": 1,
    "tier_name": "观察",
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "R": 78.5,
+   "R": 79.2,
    "E": 3,
-   "vol20": 0.2147,
+   "vol20": 0.2139,
    "trigger": "E≥3 已出现，但近高未过",
    "red_trend": false,
    "red_accel": false,
    "deep": false,
    "recover": false,
    "stale": false,
-   "coverage": 0.95
+   "coverage": 1.0
   },
   {
    "id": "robotics",

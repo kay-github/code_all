@@ -4,7 +4,7 @@
   "name": "机器人",
   "enabled": true,
   "as_of": "2026-12-28",
-  "generated_at": "2026-12-28 17:35",
+  "generated_at": "2026-12-29 03:00",
   "data_start": "2020-10-12",
   "data_end": "2026-12-28",
   "n_constituents": 20,
@@ -17,7 +17,8 @@
    "002747"
   ],
   "sources": {
-   "sina_adjusted": 20
+   "sina_adjusted": 20,
+   "sina_raw": 2
   },
   "site": "https://1.688680.xyz/taoding"
  },
