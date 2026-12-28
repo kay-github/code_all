@@ -173,7 +173,14 @@
       }
     },
     {
-      "src": "^/api/investment-scheduled/(goal-alerts|crowding|valuations)/?$",
+      "src": "^/(?:tools/optical-cycle(?:/.*)?|api/investment-scheduled/valuations/?)$",
+      "status": 410,
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "src": "^/api/investment-scheduled/(goal-alerts|crowding)/?$",
       "dest": "/api/investment-market?view=$1&scheduled=1"
     },
     {

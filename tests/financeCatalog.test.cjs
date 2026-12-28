@@ -17,6 +17,9 @@ test('archived and combined cards stay hidden with stale custom entries', async 
   const window = {ToolSiteDefaults:defaults, ToolSiteCards:{render(_, cards){views.push(cards);}}, addEventListener(){}};
   const items = [
     ...defaults.items.filter(x => x.id !== 'marketPulseHistory').map(x => ({...x, visible:true})),
+    {id:'opticalCycle', url:'/tools/optical-cycle/'},
+    {id:'oldCycle', url:'https://1.688680.xyz/tools/optical-cycle/index.html'},
+    {id:'oldShortcut', url:'/?tool=opticalCycle'},
     {id:'indexTurn', url:'/bianpan'},
     {id:'oldAlert', url:'/tools/index-turn/alert.html'},
     {id:'custom',url:'https://1.688680.xyz/dual-etf/'},
@@ -29,8 +32,8 @@ test('archived and combined cards stay hidden with stale custom entries', async 
   assert.equal(views.length,2);
   for (const cards of views) {
     const ids = new Set(cards.map(x => x.id));
-    for (const id of ['gjd','marketPulse','notes','grid','investment','opticalCycle','sectorRotation','taoding']) assert.ok(ids.has(id),id);
-    for (const id of ['industryHeat','aiPullback','indexTurn','oldAlert','custom','trial','cycleMirror','marketOpinions']) assert.ok(!ids.has(id),id);
+    for (const id of ['gjd','marketPulse','notes','grid','investment','optical','fundRecovery','sectorRotation','taoding']) assert.ok(ids.has(id),id);
+    for (const id of ['industryHeat','aiPullback','opticalCycle','oldCycle','oldShortcut','indexTurn','oldAlert','custom','trial','cycleMirror','marketOpinions']) assert.ok(!ids.has(id),id);
   }
   assert.ok(views[1].some(x=>x.id==='unrelated'));
 });
@@ -61,4 +64,17 @@ test('333 defaults to the chart and keeps the ETF panel without loading retired 
   const js = read('tools/investment-theory/app.mjs');
   assert.doesNotMatch(js,/void refresh(?:Crowding|Valuations)\(/);
   assert.match(js,/panel === 'technical-flow'\) void refreshEtfFlow/);
+});
+
+test('光通信周期和指数估值更新已下线，双龙手动更新和光通信跌幅榜保留', () => {
+  const {routes} = JSON.parse(read('vercel.json'));
+  for (const path of ['/tools/optical-cycle', '/tools/optical-cycle/', '/tools/optical-cycle/data/latest.json',
+                      '/api/investment-scheduled/valuations', '/api/investment-scheduled/valuations/']) {
+    assert.equal(routes.find(r => r.src && new RegExp(r.src).test(path))?.status, 410, path);
+  }
+  assert.ok(!defaults.items.some(x => x.id === 'opticalCycle'));
+  assert.equal(defaults.items.find(x => x.id === 'fundRecovery').badge, '手动更新');
+  for (const file of ['index.html', '光通信板块跌幅榜_最新.html', '光通信跌幅看板_模板.html']) {
+    assert.doesNotMatch(read('tools/optical-decline-board/' + file), /optical-cycle/);
+  }
 });

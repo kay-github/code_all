@@ -1,6 +1,6 @@
 (async function () {
   // Only embed reviewed tools. Admin-configured links to other pages keep their link behavior.
-  const RETIRED_TOOL_IDS = new Set(['ssqTracker', 'stocks', 'waveTracker']);
+  const RETIRED_TOOL_IDS = new Set(['ssqTracker', 'stocks', 'waveTracker', 'opticalCycle']);
   // Also filter legacy custom URLs so a saved catalog cannot restore archived cards.
   const archived = new Set(['dualEtf', 'dualETF', 'aiPullback', 'marketOpinions', 'industryHeat', 'cycleMirror', 'indexTurn', 'sectorRotationTrial']);
   function standaloneHidden(item) {
@@ -9,9 +9,9 @@
     try { url = new URL(item.url, location.origin); } catch { return true; }
     if (url.origin !== location.origin && url.hostname !== '1.688680.xyz') return false;
     const path = url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
-    return /^\/(?:bianpan|tools\/index-turn)(?:\/|$)/i.test(path)
+    return /^\/(?:bianpan|tools\/index-turn|tools\/optical-cycle)(?:\/|$)/i.test(path)
       || /^\/(?:(?:tools|apps)\/)?(?:ai-pullback|pullback|market-opinions|industry-heat|cycle-mirror|mirror|dual-etf|sector-rotation-trial)$/i.test(path)
-      || (!path && archived.has(url.searchParams.get('tool')))
+      || (!path && (archived.has(url.searchParams.get('tool')) || RETIRED_TOOL_IDS.has(url.searchParams.get('tool'))))
       || (path === '/tools/sector-rotation' && url.hash === '#forward-trial');
   }
   const toolPaths = {

@@ -249,7 +249,7 @@ test('ETF 盘中按两个窗口检查公开脉冲和仓库留档', () => {
 
 test('停用项不补跑，板块对照复用轮动调度，国家队四项保留', () => {
   const jobs = new Map(JOBS.map(j => [j.key, j]));
-  for (const key of ['dual-etf', 'valuation-333', 'industry-heat', 'mirror']) assert.ok(!jobs.has(key));
+  for (const key of ['dual-etf', 'valuation-333', 'optical-cycle', 'industry-heat', 'mirror']) assert.ok(!jobs.has(key));
   for (const key of ['national-team', 'national-team-close', 'national-team-intraday', 'etf-market-flow']) {
     assert.ok(jobs.has(key));
   }

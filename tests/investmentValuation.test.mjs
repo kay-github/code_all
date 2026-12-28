@@ -276,7 +276,7 @@ test('the trial requires all eight mainland indices to lead on November 30 and m
   for (const problem of [null, 'not-ahead', 'wrong-rank', 'primary-offline']) await runScenario(problem);
 });
 
-test('the public endpoint supports conditional GET and keeps refresh authenticated', async t => {
+test('valuation history supports conditional GET while scheduled and direct refresh are retired', async t => {
   const store = require('../lib/gridStore');
   const handler = require('../api/investment-market');
   t.mock.method(store, 'read', async () => null);
@@ -286,7 +286,7 @@ test('the public endpoint supports conditional GET and keeps refresh authenticat
       setHeader(key, value) { this.headers[key] = value; },
       end(body) { this.body = body; },
     };
-    await handler({ method, headers, query: { view: 'valuations', scheduled: '1', ...query } }, response);
+    await handler({ method, headers, query: { view: 'valuations', ...query } }, response);
     return response;
   };
   const first = await request('GET');
@@ -304,16 +304,11 @@ test('the public endpoint supports conditional GET and keeps refresh authenticat
   const cachedPacked = await request('GET', { 'if-none-match': 'W/' + packed.headers.ETag }, query);
   assert.equal(cachedPacked.statusCode, 304);
   assert.equal(cachedPacked.body, undefined);
-  assert.equal((await request('POST')).statusCode, 401);
-  const previous = process.env.CRON_SECRET;
-  process.env.CRON_SECRET = 'test-scheduled-valuation';
-  t.after(() => {
-    if (previous === undefined) delete process.env.CRON_SECRET;
-    else process.env.CRON_SECRET = previous;
-  });
-  const paused = await request('POST', { authorization: 'Bearer test-scheduled-valuation' });
-  assert.equal(paused.statusCode, 200);
-  assert.equal(JSON.parse(paused.body).skipped, 'valuation-refresh-paused');
+  assert.equal((await request('POST')).statusCode, 410);
+  for (const method of ['GET', 'POST']) {
+    const retired = await request(method, {}, { scheduled: '1' });
+    assert.equal(retired.statusCode, 410);
+  }
   assert.equal(store.read.mock.callCount(), 0);
   await request('GET', {}, { source: 'cloud' });
   assert.equal(store.read.mock.callCount(), 1);

@@ -144,7 +144,7 @@ function intradayPulseDate(data, now = new Date()) {
 const JOBS = [
   // 主动暂停（2026-12-18，改为手动更新，页面标记「主动暂停」）：
   //   trend 趋势买卖点、mirror 周期镜像、industry-heat 产业温度计、
-  //   fund-dragon 光模块双龙、optical-cycle 光通信周期
+  //   fund-dragon 光模块双龙。光通信周期和估值更新已下线。
   // 已从巡检清单移除，避免每小时叫醒已停更的数据。
   {
     key: 'main-wave', label: '主升浪发现器', path: '/wave',

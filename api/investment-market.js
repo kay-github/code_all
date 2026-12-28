@@ -138,27 +138,13 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 200, await check(req.query.symbols));
     }
     if (req.query?.view === 'valuations') {
-      if (req.method === 'POST') {
-        const monitor = matchesSecret(authorization, process.env.MONITOR_SECRET && 'Bearer ' + process.env.MONITOR_SECRET);
-        if (!cron && !monitor) return sendJson(res, 401, { error: '未授权' });
-        if (req.query.scheduled === '1') return sendJson(res, 200, { skipped: 'valuation-refresh-paused' });
-        const { refreshStoredValuations } = await import('../lib/investmentValuation.mjs');
-        try {
-          const key = process.env.INDEX_HUB_API_KEY?.trim();
-          const audit = key && (await import('../lib/investmentValuationAudit.mjs')).auditIndexHubValuations;
-          const result = await refreshStoredValuations(store, require('../tools/investment-theory/valuations.json'),
-            undefined, undefined, audit ? snapshot => audit(snapshot, key) : undefined);
-          if (result.backup) console.info('Index Hub valuation audit:', JSON.stringify(result.backup));
-          return sendJson(res, 200, result);
-        } catch (error) {
-          console.warn('Index valuation refresh:', error.message);
-          return sendJson(res, 503, { error: '估值自动更新暂不可用' });
-        }
+      if (req.method === 'POST' || req.query.scheduled === '1') {
+        return sendJson(res, 410, { error: '指数估值更新已下线' });
       }
       if (req.method !== 'GET') return sendJson(res, 405, { error: '只支持 GET' });
       const { valuationPath, publishedValuationSnapshot } = await import('../lib/investmentValuation.mjs');
       const { valuationEncoding, packValuations } = await import('../tools/investment-theory/valuation-codec.mjs');
-      // The closing file is updated independently. Only an explicit cloud read needs Blob.
+      // Historical snapshots are read-only. Only an explicit cloud read needs Blob.
       const saved = req.query.source === 'cloud' ? await store.read(valuationPath).catch(() => null) : null;
       const payload = {
         ...publishedValuationSnapshot(require('../tools/investment-theory/valuations.json'), saved?.value),
