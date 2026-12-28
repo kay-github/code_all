@@ -22,3 +22,4 @@ apps/dual-etf/requirements.txt
 tools/optical-decline-board/archive
 tools/optical-cycle
 docs/retired-workflows
+scripts/home-template.html

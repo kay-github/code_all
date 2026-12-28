@@ -4,6 +4,10 @@
 
 > 文档状态：本 README 的部分章节为历史存档；错别字校对已下线（`/api/proofread` 返回 `410`）。当前工具入口以 `assets/site-defaults.js` 为准，数据任务以 [数据管道与时效契约](docs/data-pipeline.md) 为准。
 
+## 首页发布
+
+修改 `scripts/home-template.html` 或首页引用的主题、样式、目录、卡片和导航源码后，执行 `npm run build:home`，一起提交生成的 `index.html` 和 `vercel.json`。用 `node --test tests/homePerformance.test.cjs` 检查产物及内容安全策略。公开首页在浏览器缓存 5 分钟。后台和行情接口独立设置缓存。
+
 ## 功能下线记录
 
 2026-12-01，站点维护者下线了「指数波浪跟踪」独立页。首页和工具列表已移除入口，旧工作区链接 `/?tool=waveTracker` 会回到工具站首页，原独立页 `/waves` 和 `/tools/wave-tracker/` 返回 `410 Gone`。原定每日更新和个股快照的两个 workflow 已移除，源码与研究数据保留在 `apps/wave-tracker/` 和 `tools/wave-tracker/data/`，仅供本地研究；见 [项目进度记录](docs/project-status.md#2026-12-01-下线指数波浪跟踪)。

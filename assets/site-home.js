@@ -267,11 +267,21 @@
     if (menu.open) menu.close();
     showRoute();
   });
-  // The route can start the tool frame before the deferred card renderer executes.
-  document.addEventListener('DOMContentLoaded', showRoute, { once: true });
   render(window.ToolSiteDefaults);
+  // Only back off failed public reads in this tab. Never cache admin responses or catalog data.
+  const retryKey = 'tool-site:config-retry';
   try {
-    const response = await fetch('/api/site/config', { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(10000) });
-    if (response.ok) render(await response.json());
-  } catch { /* Keep the built-in entries available if the network is unavailable. */ }
+    const until = Number(sessionStorage.getItem(retryKey));
+    if (until > Date.now() && until <= Date.now() + 300000) return;
+  } catch { /* Storage can be disabled. */ }
+  try {
+    const response = await fetch('/api/site/config', {
+      cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(4000),
+    });
+    if (response.ok) {
+      render(await response.json());
+      return;
+    }
+  } catch { /* Built-in cards are already interactive. */ }
+  try { sessionStorage.setItem(retryKey, String(Date.now() + 300000)); } catch {}
 })();

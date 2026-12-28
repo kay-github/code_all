@@ -2,6 +2,7 @@
   "name": "mixed-tools-site",
   "private": true,
   "scripts": {
+    "build:home": "node scripts/build-home.cjs",
     "test:site": "node --test tests/siteService.test.js tests/siteImages.test.js",
     "dev:stocks": "node scripts/serve-stock-lab.cjs",
     "test:stocks": "node --test tests/stockAnalysis.test.mjs tests/stockMarket.test.js tests/stockWaves.test.mjs tests/stockWorkspace.test.mjs",

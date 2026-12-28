@@ -49,7 +49,25 @@
       "dest": "/tools/bs/index.html"
     },
     {
-      "src": "^/(?:admin(?:/.*)?|index\\.html)?$",
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "1.688680.xyz"
+        }
+      ],
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-Qs4ZsFzMtwTgWkcfkX8hyQhhpn/7Rg9mZhSu9X0duq0=' 'sha256-WW2f4i5SOW8r//6uYC5d7tstjKaQhUAMYetBqHNMOr0='; style-src 'self' 'sha256-xWQw0Q24e3UCaR2cX930SbPf3m94j9XXo4CqSuyMsa0='; img-src 'self' https:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Cache-Control": "public, max-age=300"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/admin(?:/.*)?$",
       "has": [
         {
           "type": "host",
