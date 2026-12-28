@@ -3,13 +3,13 @@
   "id": "food_beverage",
   "name": "食品饮料",
   "enabled": true,
-  "as_of": "2026-12-25",
-  "generated_at": "2026-12-28 02:53",
+  "as_of": "2026-12-28",
+  "generated_at": "2026-12-28 17:34",
   "data_start": "2020-12-01",
-  "data_end": "2026-12-25",
+  "data_end": "2026-12-28",
   "n_constituents": 20,
-  "effective_n": 20,
-  "coverage": 1.0,
+  "effective_n": 19,
+  "coverage": 0.95,
   "n_target": 20,
   "stale": false,
   "leaders": [
@@ -17,37 +17,37 @@
    "600887"
   ],
   "sources": {
-   "tencent": 22
+   "tencent": 20
   },
   "site": "https://1.688680.xyz/taoding"
  },
  "latest": {
-  "date": "2026-12-25",
-  "idx": 0.8428,
-  "R": 83.8,
+  "date": "2026-12-28",
+  "idx": 0.8354,
+  "R": 78.5,
   "tier": 2,
   "tier_name": "橙色预警",
   "action": "停止加仓；止损上移至最近 10 日低点",
-  "E": 2,
-  "C": 0,
-  "ret250": -0.063,
-  "ret60": 0.1191,
-  "dist60": 0.0502,
-  "dd250": -0.1081,
-  "rsi14": 54.5,
+  "E": 3,
+  "C": 1,
+  "ret250": -0.0754,
+  "ret60": 0.1122,
+  "dist60": 0.0391,
+  "dd250": -0.1159,
+  "rsi14": 50.9,
   "amt_share": null,
-  "amt_ratio60": 0.64,
+  "amt_ratio60": 0.5,
   "crowd_label": "成交额/60日均",
-  "crowd_value": 0.64,
+  "crowd_value": 0.5,
   "limit_up": 0,
   "break20_20d": 2,
-  "rebreak20_20d": 0,
+  "rebreak20_20d": 1,
   "hot": true,
   "near": false,
-  "ma20_slope": 0.0279,
-  "above60_ratio": 0.8,
+  "ma20_slope": 0.0257,
+  "above60_ratio": 0.6842,
   "newhigh20_ratio": 0.0,
-  "leader_excess20": 0.0026
+  "leader_excess20": -1.0012
  },
  "gate": {
   "ret250": false,
@@ -63,26 +63,26 @@
   "tier": 1,
   "tier_name": "观察",
   "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-  "R": 83.8,
-  "E": 2,
-  "C": 0,
-  "vol20": 0.211,
-  "quality_c": false,
+  "R": 78.5,
+  "E": 3,
+  "C": 1,
+  "vol20": 0.2147,
+  "quality_c": true,
   "red_trend": false,
   "red_accel": false,
   "red": false,
   "deep": false,
   "orange": false,
   "recover": false,
-  "trigger": "E=2，内部开始转弱",
+  "trigger": "E≥3 已出现，但近高未过",
   "gates": {
    "hot": true,
    "near": false,
    "vol20": true,
-   "quality_c": false
+   "quality_c": true
   },
   "components": {
-   "C1": 0,
+   "C1": 1,
    "C2": 0,
    "C3": 0,
    "C4": 0
@@ -96,29 +96,21 @@
    "action": "正常跟踪，不操作",
    "color": "#6D675B",
    "trigger": "近 500 日最大回撤 -28.8%，未达 38% 深跌门槛",
-   "as_of": "2026-12-25",
+   "as_of": "2026-12-28",
    "crash_high": 1.0191,
    "crash_low": 0.7259,
    "crash_dd": -0.2876,
    "peak_date": "2024-12-12",
    "low_date": "2026-06-26",
-   "days_since_low": 124,
-   "index": 0.8428,
-   "rebound_gain": 0.161,
-   "retracement": 0.3987
+   "days_since_low": 125,
+   "index": 0.8354,
+   "rebound_gain": 0.1508,
+   "retracement": 0.3734
   },
   "events": [],
   "history": []
  },
  "history": [
-  {
-   "d": "2025-12-02",
-   "idx": 0.9271,
-   "tier": 0,
-   "R": 26.2,
-   "v2t": 1,
-   "E": 2
-  },
   {
    "d": "2025-12-03",
    "idx": 0.9201,
@@ -2190,6 +2182,14 @@
    "R": 83.8,
    "v2t": 1,
    "E": 2
+  },
+  {
+   "d": "2026-12-28",
+   "idx": 0.8354,
+   "tier": 2,
+   "R": 78.5,
+   "v2t": 1,
+   "E": 3
   }
  ],
  "signals": [
@@ -2957,8 +2957,8 @@
   }
  ],
  "stats": {
-  "days": 1473,
+  "days": 1474,
   "start": "2020-12-01",
-  "end": "2026-12-25"
+  "end": "2026-12-28"
  }
 }
