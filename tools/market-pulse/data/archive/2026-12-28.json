@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-28T18:43:47+08:00",
+  "generated_at": "2026-12-29T03:04:51+08:00",
   "headline": "指数调整：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -54,8 +54,8 @@
       "turnover_pct": 1.84,
       "pe_ttm": 32.06,
       "amplitude_pct": 1.14,
-      "float_mcap_yi": 295154.2,
-      "mcap_yi": 345538.71,
+      "float_mcap_yi": 295154.22,
+      "mcap_yi": 345538.73,
       "pb": 0.0,
       "limit_up": -1.0,
       "limit_down": -1.0,
@@ -235,7 +235,7 @@
       "limit_down": -1.0,
       "vol_ratio": 0.84,
       "pe_static": 0,
-      "quote_time": "20261228153341",
+      "quote_time": "20261228153332",
       "is_stale": false,
       "prev_close": 768.55,
       "reversal_from_low": 0.31,
@@ -302,14 +302,14 @@
     },
     "em_sh": {
       "date": "2026-12-28",
-      "main_yi": 111.9,
-      "super_yi": 63.44,
-      "large_yi": 48.46,
-      "medium_yi": -27.72,
-      "small_yi": -84.18,
-      "stocks": 1200,
+      "main_yi": 111.57,
+      "super_yi": 64.03,
+      "large_yi": 47.54,
+      "medium_yi": -28.52,
+      "small_yi": -83.05,
+      "stocks": 800,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-28T18:38:49",
+      "fetched_at": "2026-12-29T02:59:58",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -2192,18 +2192,6 @@
       "tone": "pos"
     },
     {
-      "name": "PET铜箔",
-      "chg": 0.51,
-      "net": 5.69,
-      "net5": 5.22,
-      "stocks": 49,
-      "leader": "纳科诺尔",
-      "prior4": -0.47,
-      "ratio": 1210.64,
-      "label": "新钱",
-      "tone": "pos"
-    },
-    {
       "name": "超超临界发电",
       "chg": 0.51,
       "net": 1.69,
@@ -2214,6 +2202,18 @@
       "ratio": 48.99,
       "label": "弱回补",
       "tone": "warn"
+    },
+    {
+      "name": "PET铜箔",
+      "chg": 0.51,
+      "net": 5.69,
+      "net5": 5.22,
+      "stocks": 49,
+      "leader": "纳科诺尔",
+      "prior4": -0.47,
+      "ratio": 1210.64,
+      "label": "新钱",
+      "tone": "pos"
     },
     {
       "name": "钒电池",
@@ -2492,18 +2492,6 @@
       "tone": "warn"
     },
     {
-      "name": "丙烯酸",
-      "chg": 0.27,
-      "net": -0.43,
-      "net5": 0.89,
-      "stocks": 20,
-      "leader": "江天化学",
-      "prior4": 1.32,
-      "ratio": -32.58,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "绿色电力",
       "chg": 0.27,
       "net": 12.12,
@@ -2514,6 +2502,18 @@
       "ratio": 488.71,
       "label": "加速流入",
       "tone": "pos"
+    },
+    {
+      "name": "丙烯酸",
+      "chg": 0.27,
+      "net": -0.43,
+      "net5": 0.89,
+      "stocks": 20,
+      "leader": "江天化学",
+      "prior4": 1.32,
+      "ratio": -32.58,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "2026三季报预增",
@@ -3068,18 +3068,6 @@
       "tone": "neg"
     },
     {
-      "name": "PVDF概念",
-      "chg": -0.08,
-      "net": 0.77,
-      "net5": 1.81,
-      "stocks": 17,
-      "leader": "浙江众成",
-      "prior4": 1.04,
-      "ratio": 74.04,
-      "label": "持续流入",
-      "tone": "pos"
-    },
-    {
       "name": "智能电网",
       "chg": -0.08,
       "net": -0.13,
@@ -3090,6 +3078,18 @@
       "ratio": -0.3,
       "label": "转出",
       "tone": "neg"
+    },
+    {
+      "name": "PVDF概念",
+      "chg": -0.08,
+      "net": 0.77,
+      "net5": 1.81,
+      "stocks": 17,
+      "leader": "浙江众成",
+      "prior4": 1.04,
+      "ratio": 74.04,
+      "label": "持续流入",
+      "tone": "pos"
     },
     {
       "name": "举牌",
@@ -3752,14 +3752,14 @@
       "tone": "warn"
     },
     {
-      "name": "石墨烯",
+      "name": "建筑节能",
       "chg": -0.31,
-      "net": 1.76,
-      "net5": 6.99,
-      "stocks": 79,
-      "leader": "宁新新材",
-      "prior4": 5.23,
-      "ratio": 33.65,
+      "net": 0.31,
+      "net5": 3.33,
+      "stocks": 104,
+      "leader": "*ST瑞和",
+      "prior4": 3.02,
+      "ratio": 10.26,
       "label": "流入衰减",
       "tone": "warn"
     },
@@ -3788,18 +3788,6 @@
       "tone": "neg"
     },
     {
-      "name": "化肥",
-      "chg": -0.34,
-      "net": -1.84,
-      "net5": 1.34,
-      "stocks": 75,
-      "leader": "万向德农",
-      "prior4": 3.18,
-      "ratio": -57.86,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "无人机",
       "chg": -0.34,
       "net": -16.43,
@@ -3808,6 +3796,18 @@
       "leader": "*ST赛为",
       "prior4": 125.04,
       "ratio": -13.14,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "化肥",
+      "chg": -0.34,
+      "net": -1.84,
+      "net5": 1.34,
+      "stocks": 75,
+      "leader": "万向德农",
+      "prior4": 3.18,
+      "ratio": -57.86,
       "label": "转出",
       "tone": "neg"
     },
@@ -4004,18 +4004,6 @@
       "tone": "neg"
     },
     {
-      "name": "碳纤维",
-      "chg": -0.4,
-      "net": -0.85,
-      "net5": 10.5,
-      "stocks": 81,
-      "leader": "信德新材",
-      "prior4": 11.35,
-      "ratio": -7.49,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "融资融券",
       "chg": -0.4,
       "net": -50.4,
@@ -4024,6 +4012,18 @@
       "leader": "远信工业",
       "prior4": 471.6,
       "ratio": -10.69,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "碳纤维",
+      "chg": -0.4,
+      "net": -0.85,
+      "net5": 10.5,
+      "stocks": 81,
+      "leader": "信德新材",
+      "prior4": 11.35,
+      "ratio": -7.49,
       "label": "转出",
       "tone": "neg"
     },
@@ -4136,18 +4136,6 @@
       "tone": "neg"
     },
     {
-      "name": "统一大市场",
-      "chg": -0.47,
-      "net": 0.71,
-      "net5": 2.92,
-      "stocks": 120,
-      "leader": "原尚股份",
-      "prior4": 2.21,
-      "ratio": 32.13,
-      "label": "流入衰减",
-      "tone": "warn"
-    },
-    {
       "name": "兵装重组概念",
       "chg": -0.47,
       "net": -0.43,
@@ -4158,6 +4146,18 @@
       "ratio": -31.16,
       "label": "转出",
       "tone": "neg"
+    },
+    {
+      "name": "统一大市场",
+      "chg": -0.47,
+      "net": 0.71,
+      "net5": 2.92,
+      "stocks": 120,
+      "leader": "原尚股份",
+      "prior4": 2.21,
+      "ratio": 32.13,
+      "label": "流入衰减",
+      "tone": "warn"
     },
     {
       "name": "低空经济",
@@ -4412,18 +4412,6 @@
       "tone": "neg"
     },
     {
-      "name": "智能物流",
-      "chg": -0.61,
-      "net": -6.89,
-      "net5": 38.54,
-      "stocks": 260,
-      "leader": "欣贺股份",
-      "prior4": 45.43,
-      "ratio": -15.17,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "基因测序",
       "chg": -0.61,
       "net": -3.72,
@@ -4444,6 +4432,18 @@
       "leader": "原尚股份",
       "prior4": 9.47,
       "ratio": -39.07,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "智能物流",
+      "chg": -0.61,
+      "net": -6.89,
+      "net5": 38.54,
+      "stocks": 260,
+      "leader": "欣贺股份",
+      "prior4": 45.43,
+      "ratio": -15.17,
       "label": "转出",
       "tone": "neg"
     },
@@ -4844,18 +4844,6 @@
       "tone": "neg"
     },
     {
-      "name": "云办公",
-      "chg": -0.79,
-      "net": -6.2,
-      "net5": 18.95,
-      "stocks": 50,
-      "leader": "麒麟信安",
-      "prior4": 25.15,
-      "ratio": -24.65,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "京津冀一体化",
       "chg": -0.79,
       "net": -10.23,
@@ -4864,6 +4852,18 @@
       "leader": "银龙股份",
       "prior4": 54.56,
       "ratio": -18.75,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "云办公",
+      "chg": -0.79,
+      "net": -6.2,
+      "net5": 18.95,
+      "stocks": 50,
+      "leader": "麒麟信安",
+      "prior4": 25.15,
+      "ratio": -24.65,
       "label": "转出",
       "tone": "neg"
     },
@@ -5312,18 +5312,6 @@
       "tone": "neg"
     },
     {
-      "name": "金属锌",
-      "chg": -0.95,
-      "net": -10.34,
-      "net5": -8.45,
-      "stocks": 43,
-      "leader": "京蓝科技",
-      "prior4": 1.89,
-      "ratio": -547.09,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "网约车",
       "chg": -0.95,
       "net": -0.19,
@@ -5332,6 +5320,18 @@
       "leader": "富临运业",
       "prior4": 0.54,
       "ratio": -35.19,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "金属锌",
+      "chg": -0.95,
+      "net": -10.34,
+      "net5": -8.45,
+      "stocks": 43,
+      "leader": "京蓝科技",
+      "prior4": 1.89,
+      "ratio": -547.09,
       "label": "转出",
       "tone": "neg"
     },
@@ -5552,18 +5552,6 @@
       "tone": "neg"
     },
     {
-      "name": "虚拟现实",
-      "chg": -1.03,
-      "net": -32.73,
-      "net5": 113.09,
-      "stocks": 286,
-      "leader": "天邑股份",
-      "prior4": 145.82,
-      "ratio": -22.45,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "旅游概念",
       "chg": -1.03,
       "net": -5.12,
@@ -5572,6 +5560,18 @@
       "leader": "*ST西旅",
       "prior4": 17.58,
       "ratio": -29.12,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "虚拟现实",
+      "chg": -1.03,
+      "net": -32.73,
+      "net5": 113.09,
+      "stocks": 286,
+      "leader": "天邑股份",
+      "prior4": 145.82,
+      "ratio": -22.45,
       "label": "转出",
       "tone": "neg"
     },
@@ -5744,18 +5744,6 @@
       "tone": "neg"
     },
     {
-      "name": "机器视觉",
-      "chg": -1.09,
-      "net": -12.91,
-      "net5": 54.51,
-      "stocks": 254,
-      "leader": "*ST赛为",
-      "prior4": 67.42,
-      "ratio": -19.15,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "数字货币",
       "chg": -1.09,
       "net": -9.51,
@@ -5764,6 +5752,18 @@
       "leader": "兆日科技",
       "prior4": 55.16,
       "ratio": -17.24,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "机器视觉",
+      "chg": -1.09,
+      "net": -12.91,
+      "net5": 54.51,
+      "stocks": 254,
+      "leader": "*ST赛为",
+      "prior4": 67.42,
+      "ratio": -19.15,
       "label": "转出",
       "tone": "neg"
     },
@@ -6056,18 +6056,6 @@
       "tone": "neg"
     },
     {
-      "name": "智谱AI",
-      "chg": -1.24,
-      "net": -12.24,
-      "net5": 47.99,
-      "stocks": 71,
-      "leader": "永信至诚",
-      "prior4": 60.23,
-      "ratio": -20.32,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "减速器",
       "chg": -1.24,
       "net": -26.76,
@@ -6076,6 +6064,18 @@
       "leader": "秦川机床",
       "prior4": 60.92,
       "ratio": -43.93,
+      "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "智谱AI",
+      "chg": -1.24,
+      "net": -12.24,
+      "net5": 47.99,
+      "stocks": 71,
+      "leader": "永信至诚",
+      "prior4": 60.23,
+      "ratio": -20.32,
       "label": "转出",
       "tone": "neg"
     },
@@ -8635,5 +8635,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-28 · 周一"
   },
-  "rendered_at": "2026-12-28T18:43:47+08:00"
+  "rendered_at": "2026-12-29T03:04:51+08:00"
 }
