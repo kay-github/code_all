@@ -1,42 +1,37 @@
 {
-  "date": "2026-12-24",
-  "prev_date": "2026-12-23",
-  "total": 22065.18,
-  "prev_total": 22070.31,
-  "change": -5.13,
-  "change_pct": -0.02,
-  "rz": 21773.27,
-  "rz_change": -7.18,
-  "change_5d": -189.85,
-  "change_20d": 788.63,
-  "avg_abs_change": 101.86,
-  "vs_avg": 0.05,
-  "ratio_pct": 2.577,
-  "per_pp_yi": 8561,
+  "date": "2026-12-25",
+  "prev_date": "2026-12-24",
+  "total": 21866.86,
+  "prev_total": 22065.18,
+  "change": -198.32,
+  "change_pct": -0.9,
+  "rz": 21573.66,
+  "rz_change": -199.61,
+  "change_5d": -319.75,
+  "change_20d": 500.91,
+  "avg_abs_change": 94.29,
+  "vs_avg": 2.1,
+  "ratio_pct": 2.555,
+  "per_pp_yi": 8559,
   "supports": [
     {
       "pct": 2.5,
       "label": "2025-04 贸易战低点",
-      "gap_pp": 0.077,
-      "gap_yi": 663
+      "gap_pp": 0.055,
+      "gap_yi": 469
     },
     {
       "pct": 2.3,
       "label": "2024-09-24 行情起点",
-      "gap_pp": 0.277,
-      "gap_yi": 2375
+      "gap_pp": 0.255,
+      "gap_yi": 2181
     }
   ],
   "scope": "沪深两市，不含北交所",
   "ratio_base_pct": 2.578,
   "source": "eastmoney",
-  "fetched_at": "2026/12/25 14:27:35",
+  "fetched_at": "2026/12/28 11:36:37",
   "series": [
-    {
-      "date": "2026-09-24",
-      "total": 26289.43,
-      "rz": 25995.11
-    },
     {
       "date": "2026-09-28",
       "total": 26025.19,
@@ -331,6 +326,11 @@
       "date": "2026-12-24",
       "total": 22065.18,
       "rz": 21773.27
+    },
+    {
+      "date": "2026-12-25",
+      "total": 21866.86,
+      "rz": 21573.66
     }
   ]
 }
