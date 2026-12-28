@@ -1,6 +1,6 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2026-12-28T11:52:23+08:00",
+  "updated_at": "2026-12-28T18:43:47+08:00",
   "latest": "2026-12-28",
   "count": 28,
   "dates": [
@@ -37,7 +37,36 @@
         "path": "/tools/market-pulse/data/am/archive/2026-12-28.json",
         "url": "/pulse?date=2026-12-28&session=am"
       },
-      "pm": null
+      "pm": {
+        "label": "收盘后",
+        "rendered_at": "2026-12-28T18:43:47+08:00",
+        "generated_at": "2026-12-28T18:43:47+08:00",
+        "is_final": true,
+        "headline": "指数调整：ETF 在托底，杠杆仍在出清",
+        "weekday": "周一",
+        "sh": {
+          "close": 3553.67,
+          "chg": -0.11
+        },
+        "sz": {
+          "close": 10274.88,
+          "chg": -0.34
+        },
+        "cyb": {
+          "close": 2194.4,
+          "chg": 0.23
+        },
+        "k50": {
+          "close": 1212.07,
+          "chg": -1.83
+        },
+        "turnover_yi": 11412.36,
+        "zt_count": 44.0,
+        "etf_date": "2026-12-25",
+        "etf_d5": 611.26,
+        "path": "/tools/market-pulse/data/archive/2026-12-28.json",
+        "url": "/pulse?date=2026-12-28&session=pm"
+      }
     },
     {
       "date": "2026-12-25",
