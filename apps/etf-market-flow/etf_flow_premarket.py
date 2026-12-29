@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Generate a pre-market ETF subscription/redemption report.
 
-ETF shares come from the Shanghai and Shenzhen exchanges. Shenzhen's daily
-shares are downloaded directly from its official export. The remaining inputs
+ETF shares come directly from the Shanghai and Shenzhen exchanges. The remaining inputs
 use AkShare's public-source adapters. Money-market ETFs are excluded.
 Estimated cash flow is share change multiplied by the latest unit NAV, with
 the latest market price used only when NAV is unavailable.
@@ -13,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import time
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
@@ -126,16 +126,72 @@ def normalize_sse(frame: pd.DataFrame, trade_date: str) -> pd.DataFrame:
         raise RuntimeError(f"SSE ETF response missing columns: {sorted(missing)}")
     result = frame.loc[:, list(required)].copy()
     result["trade_date"] = pd.to_datetime(result["统计日期"]).dt.strftime("%Y%m%d")
-    dates = set(result["trade_date"].dropna())
-    if dates != {trade_date}:
-        raise RuntimeError(f"SSE ETF response date mismatch: expected {trade_date}, got {sorted(dates)}")
-    result["ts_code"] = result["基金代码"].astype(str).str.zfill(6) + ".SH"
+    if result.empty or not result["trade_date"].fillna("").eq(trade_date).all():
+        raise RuntimeError(f"SSE ETF response date mismatch: expected {trade_date}")
+    result["ts_code"] = result["基金代码"].astype(str).str.strip() + ".SH"
     result["exchange_name"] = result["基金简称"].astype(str)
-    result["share_wan"] = pd.to_numeric(result["基金份额"], errors="coerce") / 10000
+    # The exchange's TOT_VOL is already in 10,000 shares.
+    result["share_wan"] = numeric(result["基金份额"])
     result["exchange"] = "SSE"
-    if result["ts_code"].duplicated().any() or result["share_wan"].isna().any():
+    if (result["ts_code"].duplicated().any()
+        or not result["ts_code"].str.fullmatch(r"5\d{5}\.SH").all()
+        or not result["share_wan"].map(math.isfinite).all()
+        or result["share_wan"].lt(0).any()):
         raise RuntimeError(f"Invalid or duplicate SSE ETF shares for {trade_date}")
     return result[["ts_code", "exchange_name", "trade_date", "share_wan", "exchange"]]
+
+
+def download_sse_shares(trade_date: str, page_size: int) -> pd.DataFrame:
+    rows = []
+    page = 1
+    total = None
+    while True:
+        response = requests.get(
+            "https://query.sse.com.cn/commonQuery.do",
+            params={
+                "sqlId": "COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L",
+                "STAT_DATE": datetime.strptime(trade_date, "%Y%m%d").date().isoformat(),
+                "isPagination": "true", "pageHelp.pageSize": page_size,
+                "pageHelp.pageNo": page, "pageHelp.beginPage": page,
+                "pageHelp.endPage": page, "pageHelp.cacheSize": 1,
+            },
+            headers={"Referer": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+                     "User-Agent": "Mozilla/5.0"},
+            timeout=(8, 20),
+        )
+        response.raise_for_status()
+        data = response.json()
+        meta = data.get("pageHelp") if isinstance(data, dict) else None
+        if not isinstance(meta, dict) or not isinstance(data.get("result"), list):
+            raise RuntimeError(f"Invalid SSE response for {trade_date} page {page}")
+        if total is None:
+            total = meta.get("total")
+        if (not isinstance(total, int) or total <= 0 or meta.get("total") != total
+                or meta.get("pageNo") != page
+                or len(data["result"]) != min(page_size, total - len(rows))):
+            raise RuntimeError(f"Incomplete SSE response for {trade_date} page {page}")
+        rows.extend(data["result"])
+        if len(rows) == total:
+            break
+        page += 1
+    frame = pd.DataFrame(rows).rename(columns={
+        "SEC_CODE": "基金代码", "SEC_NAME": "基金简称", "STAT_DATE": "统计日期", "TOT_VOL": "基金份额",
+    })
+    return normalize_sse(frame, trade_date)
+
+
+def fetch_sse_shares(trade_date: str, health: list[dict[str, Any]]) -> pd.DataFrame:
+    for delay, size in ((0, 2000), (2, 500), (6, 500)):
+        if delay:
+            time.sleep(delay)
+        try:
+            return fetch_component(
+                health, f"sse_etf_share_{trade_date}", f"SSE official / page size {size}",
+                lambda: download_sse_shares(trade_date, size),
+            )
+        except (requests.RequestException, ValueError, RuntimeError) as exc:
+            last_error = exc
+    raise RuntimeError(f"SSE ETF shares unavailable for {trade_date}: {last_error}") from last_error
 
 
 def normalize_szse(frame: pd.DataFrame, trade_date: str) -> pd.DataFrame:
@@ -205,25 +261,15 @@ def fetch_szse_shares(previous_date: str, target_date: str, health: list[dict[st
 def fetch_exchange_shares(
     previous_date: str, target_date: str, health: list[dict[str, Any]]
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    sse_previous_raw = fetch_component(
-        health,
-        f"sse_etf_share_{previous_date}",
-        "AkShare.fund_etf_scale_sse / SSE",
-        lambda: ak.fund_etf_scale_sse(date=previous_date),
-    )
-    sse_current_raw = fetch_component(
-        health,
-        f"sse_etf_share_{target_date}",
-        "AkShare.fund_etf_scale_sse / SSE",
-        lambda: ak.fund_etf_scale_sse(date=target_date),
-    )
+    sse_previous = fetch_sse_shares(previous_date, health)
+    sse_current = fetch_sse_shares(target_date, health)
     szse = fetch_szse_shares(previous_date, target_date, health)
     previous = pd.concat(
-        [normalize_sse(sse_previous_raw, previous_date), szse[szse["trade_date"] == previous_date]],
+        [sse_previous, szse[szse["trade_date"] == previous_date]],
         ignore_index=True,
     )
     current = pd.concat(
-        [normalize_sse(sse_current_raw, target_date), szse[szse["trade_date"] == target_date]],
+        [sse_current, szse[szse["trade_date"] == target_date]],
         ignore_index=True,
     )
     return previous, current
