@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T03:07:58+08:00",
+  "generated_at": "2026-12-29T14:59:11+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 14,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-29T03:07:58+08:00",
+  "announcements_updated_at": "2026-12-29T14:59:11+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -65,7 +65,7 @@
  "summary": {
   "classes": 76,
   "families": 27,
-  "on_sale_classes": 56,
+  "on_sale_classes": 57,
   "states": {
    "open": 0,
    "limited": 28,
@@ -76,7 +76,7 @@
   "on_sale_states": {
    "open": 0,
    "limited": 20,
-   "suspended": 36,
+   "suspended": 37,
    "closed": 0,
    "unknown": 0
   },
@@ -3069,7 +3069,7 @@
    "best_code": "019547",
    "best_share": "A",
    "best_on_sale": true,
-   "on_sale_classes": 2,
+   "on_sale_classes": 3,
    "total_classes": 3,
    "class_count_open": 0,
    "class_count_limited": 0,
@@ -3160,9 +3160,9 @@
      "share": "T",
      "state": "suspended",
      "limit": null,
-     "redeem": "暂停赎回",
-     "on_sale": false,
-     "raw": "暂停申购 暂停赎回",
+     "redeem": "开放赎回",
+     "on_sale": true,
+     "raw": "暂停申购 开放赎回",
      "stale": false,
      "changed_today": false,
      "url": "https://fund.eastmoney.com/031611.html"
