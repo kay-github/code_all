@@ -40,7 +40,8 @@
   "last_event_key": "robotics|2026-12-29|idle"
  },
  "cybersecurity": {
-  "last_state": "confirm",
-  "last_event_key": "cybersecurity|2026-12-28|confirm"
+  "last_state": "trend",
+  "last_event_key": "cybersecurity|2026-12-29|trend",
+  "last_push_at": "2026-12-30"
  }
 }

@@ -9,21 +9,16 @@
   "last_tier": 0
  },
  "food_beverage": {
-  "last_tier": 2,
+  "last_tier": 1,
   "last_orange_at": "2026-12-25",
-  "pending": {
-   "from": 2,
-   "to": 1
-  }
+  "last_push_at": "2026-12-30"
  },
  "robotics": {
   "last_tier": 1
  },
  "cybersecurity": {
-  "last_tier": 1,
-  "pending": {
-   "from": 1,
-   "to": 2
-  }
+  "last_tier": 2,
+  "last_push_at": "2026-12-30",
+  "last_orange_at": "2026-12-30"
  }
 }
