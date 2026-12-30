@@ -70,7 +70,7 @@
     "r20": -0.170325,
     "relative5": -0.023034,
     "relative20": -0.139518,
-    "amount_ratio": 0.828941,
+    "amount_ratio": 0.82972,
     "to_high20": -0.171779,
     "to_ma20": -0.079889,
     "ma20": 1.02705,
@@ -139,17 +139,17 @@
    "leaders_total": 3,
    "leaders_available": 3,
    "values": {
-    "close": 0.512,
-    "chg": 0.011858,
-    "r5": -0.026616,
-    "r10": -0.120275,
-    "r20": -0.12628,
-    "relative5": -0.031978,
-    "relative20": -0.095473,
-    "amount_ratio": 0.654103,
-    "to_high20": -0.139496,
-    "to_ma20": -0.079468,
-    "ma20": 0.5562,
+    "close": 0.51,
+    "chg": 0.007905,
+    "r5": -0.030418,
+    "r10": -0.123711,
+    "r20": -0.129693,
+    "relative5": -0.03578,
+    "relative20": -0.098886,
+    "amount_ratio": 0.663636,
+    "to_high20": -0.142857,
+    "to_ma20": -0.082899,
+    "ma20": 0.5561,
     "high20": 0.595
    },
    "conditions": {
@@ -184,7 +184,7 @@
     "r20": -0.032787,
     "relative5": -0.022029,
     "relative20": -0.00198,
-    "amount_ratio": 0.865251,
+    "amount_ratio": 0.871039,
     "to_high20": -0.044832,
     "to_ma20": -0.0238,
     "ma20": 0.7857,
@@ -654,7 +654,7 @@
     "r20": 0.0,
     "relative5": -0.027677,
     "relative20": 0.030806,
-    "amount_ratio": 0.812371,
+    "amount_ratio": 0.813298,
     "to_high20": -0.046259,
     "to_ma20": -0.020471,
     "ma20": 0.71565,
@@ -1399,7 +1399,7 @@
  ],
  "latest_event_date": "2026-12-23",
  "data_sources": {
-  "eastmoney": 12,
-  "tencent": 50
+  "eastmoney": 8,
+  "tencent": 54
  }
 }
