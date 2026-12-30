@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-30T18:14:06+08:00",
+  "generated_at": "2026-12-31T00:12:44+08:00",
   "headline": "指数收红：ETF 在托底，杠杆仍在出清",
   "indices": [
     {
@@ -235,7 +235,7 @@
       "limit_down": -1.0,
       "vol_ratio": 1.07,
       "pe_static": 0,
-      "quote_time": "20261230153408",
+      "quote_time": "20261230153402",
       "is_stale": false,
       "prev_close": 770.14,
       "reversal_from_low": 0.51,
@@ -309,7 +309,7 @@
       "small_yi": -109.61,
       "stocks": 500,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-30T18:08:57",
+      "fetched_at": "2026-12-31T00:05:11",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3080,18 +3080,6 @@
       "tone": "neg"
     },
     {
-      "name": "虚拟电厂",
-      "chg": -1.12,
-      "net": 10.25,
-      "net5": -17.79,
-      "stocks": 160,
-      "leader": "中成股份",
-      "prior4": -28.04,
-      "ratio": 36.55,
-      "label": "弱回补",
-      "tone": "warn"
-    },
-    {
       "name": "固废处理",
       "chg": -1.12,
       "net": -5.04,
@@ -3102,6 +3090,18 @@
       "ratio": -1625.81,
       "label": "转出",
       "tone": "neg"
+    },
+    {
+      "name": "虚拟电厂",
+      "chg": -1.12,
+      "net": 10.25,
+      "net5": -17.79,
+      "stocks": 160,
+      "leader": "中成股份",
+      "prior4": -28.04,
+      "ratio": 36.55,
+      "label": "弱回补",
+      "tone": "warn"
     },
     {
       "name": "共享单车",
@@ -3152,18 +3152,6 @@
       "tone": "neg"
     },
     {
-      "name": "云办公",
-      "chg": -1.18,
-      "net": -16.44,
-      "net5": -4.35,
-      "stocks": 50,
-      "leader": "榕基软件",
-      "prior4": 12.09,
-      "ratio": -135.98,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "POE胶膜",
       "chg": -1.18,
       "net": 6.96,
@@ -3174,6 +3162,18 @@
       "ratio": 71.02,
       "label": "强回补",
       "tone": "warn"
+    },
+    {
+      "name": "云办公",
+      "chg": -1.18,
+      "net": -16.44,
+      "net5": -4.35,
+      "stocks": 50,
+      "leader": "榕基软件",
+      "prior4": 12.09,
+      "ratio": -135.98,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "流感",
@@ -3224,18 +3224,6 @@
       "tone": "warn"
     },
     {
-      "name": "创新药",
-      "chg": -1.23,
-      "net": -4.59,
-      "net5": -17.95,
-      "stocks": 276,
-      "leader": "亚泰集团",
-      "prior4": -13.36,
-      "ratio": -34.36,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "网络安全",
       "chg": -1.23,
       "net": -56.3,
@@ -3245,6 +3233,18 @@
       "prior4": 5.74,
       "ratio": -980.84,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "创新药",
+      "chg": -1.23,
+      "net": -4.59,
+      "net5": -17.95,
+      "stocks": 276,
+      "leader": "亚泰集团",
+      "prior4": -13.36,
+      "ratio": -34.36,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -3572,18 +3572,6 @@
       "tone": "neg"
     },
     {
-      "name": "猪肉",
-      "chg": -1.39,
-      "net": -1.63,
-      "net5": 0.32,
-      "stocks": 32,
-      "leader": "光明肉业",
-      "prior4": 1.95,
-      "ratio": -83.59,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "阿尔茨海默概念",
       "chg": -1.39,
       "net": -1.07,
@@ -3593,6 +3581,18 @@
       "prior4": -3.22,
       "ratio": -33.23,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "猪肉",
+      "chg": -1.39,
+      "net": -1.63,
+      "net5": 0.32,
+      "stocks": 32,
+      "leader": "光明肉业",
+      "prior4": 1.95,
+      "ratio": -83.59,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -3740,15 +3740,15 @@
       "tone": "neg"
     },
     {
-      "name": "硅能源",
+      "name": "数字货币",
       "chg": -1.47,
-      "net": -4.71,
-      "net5": -10.7,
-      "stocks": 74,
-      "leader": "宏柏新材",
-      "prior4": -5.99,
-      "ratio": -78.63,
-      "label": "继续流出",
+      "net": -35.45,
+      "net5": -16.75,
+      "stocks": 92,
+      "leader": "宇信科技",
+      "prior4": 18.7,
+      "ratio": -189.57,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4424,18 +4424,6 @@
       "tone": "neg"
     },
     {
-      "name": "烟草",
-      "chg": -1.78,
-      "net": -9.39,
-      "net5": -2.52,
-      "stocks": 42,
-      "leader": "启明星辰",
-      "prior4": 6.87,
-      "ratio": -136.68,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "辅助生殖",
       "chg": -1.78,
       "net": -0.52,
@@ -4445,6 +4433,18 @@
       "prior4": -6.53,
       "ratio": -7.96,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "烟草",
+      "chg": -1.78,
+      "net": -9.39,
+      "net5": -2.52,
+      "stocks": 42,
+      "leader": "启明星辰",
+      "prior4": 6.87,
+      "ratio": -136.68,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4532,18 +4532,6 @@
       "tone": "neg"
     },
     {
-      "name": "智能电网",
-      "chg": -1.81,
-      "net": -24.96,
-      "net5": -43.55,
-      "stocks": 282,
-      "leader": "电科数字",
-      "prior4": -18.59,
-      "ratio": -134.27,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "腾讯概念",
       "chg": -1.81,
       "net": -66.34,
@@ -4553,6 +4541,18 @@
       "prior4": 14.57,
       "ratio": -455.32,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "智能电网",
+      "chg": -1.81,
+      "net": -24.96,
+      "net5": -43.55,
+      "stocks": 282,
+      "leader": "电科数字",
+      "prior4": -18.59,
+      "ratio": -134.27,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -4628,18 +4628,6 @@
       "tone": "neg"
     },
     {
-      "name": "网红经济",
-      "chg": -1.85,
-      "net": -7.02,
-      "net5": -4.96,
-      "stocks": 118,
-      "leader": "ST华谊",
-      "prior4": 2.06,
-      "ratio": -340.78,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "华为数字能源",
       "chg": -1.85,
       "net": -8.5,
@@ -4649,6 +4637,18 @@
       "prior4": -5.02,
       "ratio": -169.32,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "网红经济",
+      "chg": -1.85,
+      "net": -7.02,
+      "net5": -4.96,
+      "stocks": 118,
+      "leader": "ST华谊",
+      "prior4": 2.06,
+      "ratio": -340.78,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -4844,18 +4844,6 @@
       "tone": "neg"
     },
     {
-      "name": "养老概念",
-      "chg": -1.94,
-      "net": -21.03,
-      "net5": -25.4,
-      "stocks": 226,
-      "leader": "信隆健康",
-      "prior4": -4.37,
-      "ratio": -481.24,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "在线教育",
       "chg": -1.94,
       "net": -17.76,
@@ -4865,6 +4853,18 @@
       "prior4": 2.09,
       "ratio": -849.76,
       "label": "转出",
+      "tone": "neg"
+    },
+    {
+      "name": "养老概念",
+      "chg": -1.94,
+      "net": -21.03,
+      "net5": -25.4,
+      "stocks": 226,
+      "leader": "信隆健康",
+      "prior4": -4.37,
+      "ratio": -481.24,
+      "label": "继续流出",
       "tone": "neg"
     },
     {
@@ -6044,18 +6044,6 @@
       "tone": "neg"
     },
     {
-      "name": "空气能热泵",
-      "chg": -2.52,
-      "net": -5.33,
-      "net5": 3.31,
-      "stocks": 56,
-      "leader": "*ST国中",
-      "prior4": 8.64,
-      "ratio": -61.69,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "元宇宙",
       "chg": -2.52,
       "net": -27.83,
@@ -6065,6 +6053,18 @@
       "prior4": -5.83,
       "ratio": -477.36,
       "label": "继续流出",
+      "tone": "neg"
+    },
+    {
+      "name": "空气能热泵",
+      "chg": -2.52,
+      "net": -5.33,
+      "net5": 3.31,
+      "stocks": 56,
+      "leader": "*ST国中",
+      "prior4": 8.64,
+      "ratio": -61.69,
+      "label": "转出",
       "tone": "neg"
     },
     {
@@ -8623,5 +8623,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-30 · 周三"
   },
-  "rendered_at": "2026-12-30T18:14:06+08:00"
+  "rendered_at": "2026-12-31T00:12:44+08:00"
 }
