@@ -1,7 +1,137 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T14:08:52+08:00",
+ "updated_at": "2027-01-01T00:28:39+08:00",
  "events": [
+  {
+   "id": "2027-01-01-022664-limited:5.0-suspended:None",
+   "date": "2027-01-01",
+   "code": "022664",
+   "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)I",
+   "family_id": "huataibairui-ndx100",
+   "family": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)",
+   "share": "I",
+   "company": "华泰柏瑞基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 5元/日 → 暂停申购"
+  },
+  {
+   "id": "2027-01-01-096001-limited:50.0-limited:10.0",
+   "date": "2027-01-01",
+   "code": "096001",
+   "name": "大成标普500等权重指数(QDII)A人民币",
+   "family_id": "dacheng-sp500ew",
+   "family": "大成标普500等权重指数(QDII)",
+   "share": "A",
+   "company": "大成基金",
+   "index_id": "sp500_ew",
+   "index": "标普500等权重",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.2,
+   "from": {
+    "state": "limited",
+    "limit": 50.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "限大额 50元/日 → 限大额 10元/日"
+  },
+  {
+   "id": "2027-01-01-008971-limited:5.0-limited:2.0",
+   "date": "2027-01-01",
+   "code": "008971",
+   "name": "大成纳斯达克100ETF联接(QDII)C",
+   "family_id": "dacheng-ndx100",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "share": "C",
+   "company": "大成基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.4,
+   "from": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 2.0
+   },
+   "text": "限大额 5元/日 → 限大额 2元/日"
+  },
+  {
+   "id": "2027-01-01-008401-limited:50.0-limited:10.0",
+   "date": "2027-01-01",
+   "code": "008401",
+   "name": "大成标普500等权重指数(QDII)C人民币",
+   "family_id": "dacheng-sp500ew",
+   "family": "大成标普500等权重指数(QDII)",
+   "share": "C",
+   "company": "大成基金",
+   "index_id": "sp500_ew",
+   "index": "标普500等权重",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.2,
+   "from": {
+    "state": "limited",
+    "limit": 50.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "限大额 50元/日 → 限大额 10元/日"
+  },
+  {
+   "id": "2027-01-01-000834-limited:5.0-limited:2.0",
+   "date": "2027-01-01",
+   "code": "000834",
+   "name": "大成纳斯达克100ETF联接(QDII)A",
+   "family_id": "dacheng-ndx100",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "share": "A",
+   "company": "大成基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.4,
+   "from": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 2.0
+   },
+   "text": "限大额 5元/日 → 限大额 2元/日"
+  },
   {
    "id": "2026-12-31-031256-closed:None-limited:None",
    "date": "2026-12-31",

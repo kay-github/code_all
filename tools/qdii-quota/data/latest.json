@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "meta": {
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T14:08:52+08:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T00:28:39+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -10,9 +10,9 @@
   "pool_size": 76,
   "family_count": 27,
   "index_count": 6,
-  "days_tracked": 16,
+  "days_tracked": 17,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-31T14:08:52+08:00",
+  "announcements_updated_at": "2027-01-01T00:28:39+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -68,23 +68,23 @@
   "on_sale_classes": 57,
   "states": {
    "open": 0,
-   "limited": 27,
-   "suspended": 49,
+   "limited": 26,
+   "suspended": 50,
    "closed": 0,
    "unknown": 0
   },
   "on_sale_states": {
    "open": 0,
-   "limited": 18,
-   "suspended": 39,
+   "limited": 17,
+   "suspended": 40,
    "closed": 0,
    "unknown": 0
   },
   "changed_today": 5,
-  "major_today": 3,
-  "events_7d": 37,
-  "events_30d": 63,
-  "major_30d": 61,
+  "major_today": 1,
+  "events_7d": 16,
+  "events_30d": 68,
+  "major_30d": 62,
   "widest": [
    {
     "code": "519981",
@@ -94,24 +94,6 @@
     "state": "limited",
     "limit": 500.0,
     "name": "长信标普100等权重指数人民币"
-   },
-   {
-    "code": "096001",
-    "family": "大成标普500等权重指数(QDII)",
-    "share": "A",
-    "index": "标普500等权",
-    "state": "limited",
-    "limit": 50.0,
-    "name": "大成标普500等权重指数(QDII)A人民币"
-   },
-   {
-    "code": "008401",
-    "family": "大成标普500等权重指数(QDII)",
-    "share": "C",
-    "index": "标普500等权",
-    "state": "limited",
-    "limit": 50.0,
-    "name": "大成标普500等权重指数(QDII)C人民币"
    },
    {
     "code": "539001",
@@ -139,6 +121,24 @@
     "state": "limited",
     "limit": 10.0,
     "name": "建信纳斯达克100指数(QDII)D人民币"
+   },
+   {
+    "code": "160213",
+    "family": "国泰纳斯达克100指数",
+    "share": "主",
+    "index": "纳指100",
+    "state": "limited",
+    "limit": 10.0,
+    "name": "国泰纳斯达克100指数"
+   },
+   {
+    "code": "096001",
+    "family": "大成标普500等权重指数(QDII)",
+    "share": "A",
+    "index": "标普500等权",
+    "state": "limited",
+    "limit": 10.0,
+    "name": "大成标普500等权重指数(QDII)A人民币"
    }
   ]
  },
@@ -150,7 +150,7 @@
    "group": "核心宽基",
    "classes": 51,
    "families": 17,
-   "suspended": 29,
+   "suspended": 30,
    "open": 0
   },
   {
@@ -225,7 +225,7 @@
     "冉凌浩"
    ],
    "best_state": "limited",
-   "best_limit": 5.0,
+   "best_limit": 2.0,
    "best_code": "000834",
    "best_share": "A",
    "best_on_sale": true,
@@ -234,9 +234,9 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 0,
-   "changed_today": false,
-   "last_change": "2026-12-25",
-   "changes_30d": 4,
+   "changed_today": true,
+   "last_change": "2027-01-01",
+   "changes_30d": 6,
    "announcements": [
     {
      "d": "2026-12-31",
@@ -293,12 +293,12 @@
      "name": "大成纳斯达克100ETF联接(QDII)A",
      "share": "A",
      "state": "limited",
-     "limit": 5.0,
+     "limit": 2.0,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
+     "raw": "限大额 ( 单日累计购买上限2.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/000834.html"
     },
     {
@@ -306,12 +306,12 @@
      "name": "大成纳斯达克100ETF联接(QDII)C",
      "share": "C",
      "state": "limited",
-     "limit": 5.0,
+     "limit": 2.0,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
+     "raw": "限大额 ( 单日累计购买上限2.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/008971.html"
     }
    ]
@@ -747,7 +747,7 @@
     "冉凌浩"
    ],
    "best_state": "limited",
-   "best_limit": 50.0,
+   "best_limit": 10.0,
    "best_code": "096001",
    "best_share": "A",
    "best_on_sale": true,
@@ -756,9 +756,9 @@
    "class_count_open": 0,
    "class_count_limited": 2,
    "class_count_suspended": 0,
-   "changed_today": false,
-   "last_change": "2026-12-25",
-   "changes_30d": 4,
+   "changed_today": true,
+   "last_change": "2027-01-01",
+   "changes_30d": 6,
    "announcements": [
     {
      "d": "2026-12-31",
@@ -815,12 +815,12 @@
      "name": "大成标普500等权重指数(QDII)A人民币",
      "share": "A",
      "state": "limited",
-     "limit": 50.0,
+     "limit": 10.0,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限50.00元 ) 开放赎回",
+     "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/096001.html"
     },
     {
@@ -828,12 +828,12 @@
      "name": "大成标普500等权重指数(QDII)C人民币",
      "share": "C",
      "state": "limited",
-     "limit": 50.0,
+     "limit": 10.0,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限50.00元 ) 开放赎回",
+     "raw": "限大额 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/008401.html"
     }
    ]
@@ -1709,7 +1709,7 @@
    "class_count_open": 0,
    "class_count_limited": 4,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-31",
    "changes_30d": 10,
    "announcements": [
@@ -1773,7 +1773,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限2.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/016452.html"
     },
     {
@@ -1786,7 +1786,7 @@
      "on_sale": true,
      "raw": "限大额 ( 单日累计购买上限2.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/016453.html"
     },
     {
@@ -2813,7 +2813,7 @@
    "class_count_open": 0,
    "class_count_limited": 3,
    "class_count_suspended": 0,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-31",
    "changes_30d": 5,
    "announcements": [
@@ -2903,7 +2903,7 @@
      "on_sale": false,
      "raw": "限大额 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/031256.html"
     }
    ]
@@ -2935,11 +2935,11 @@
    "on_sale_classes": 3,
    "total_classes": 4,
    "class_count_open": 0,
-   "class_count_limited": 4,
-   "class_count_suspended": 0,
-   "changed_today": false,
-   "last_change": "2026-12-26",
-   "changes_30d": 8,
+   "class_count_limited": 3,
+   "class_count_suspended": 1,
+   "changed_today": true,
+   "last_change": "2027-01-01",
+   "changes_30d": 9,
    "announcements": [
     {
      "d": "2026-09-22",
@@ -3021,13 +3021,13 @@
      "code": "022664",
      "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)I",
      "share": "I",
-     "state": "limited",
-     "limit": 5.0,
+     "state": "suspended",
+     "limit": null,
      "redeem": "开放赎回",
      "on_sale": true,
-     "raw": "限大额 ( 单日累计购买上限5.00元 ) 开放赎回",
+     "raw": "暂停申购 ( 单日累计购买上限5.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/022664.html"
     },
     {
@@ -3198,7 +3198,7 @@
    "class_count_open": 0,
    "class_count_limited": 0,
    "class_count_suspended": 2,
-   "changed_today": true,
+   "changed_today": false,
    "last_change": "2026-12-31",
    "changes_30d": 6,
    "announcements": [
@@ -3262,7 +3262,7 @@
      "on_sale": true,
      "raw": "暂停申购 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019736.html"
     },
     {
@@ -3275,7 +3275,7 @@
      "on_sale": true,
      "raw": "暂停申购 ( 单日累计购买上限10.00元 ) 开放赎回",
      "stale": false,
-     "changed_today": true,
+     "changed_today": false,
      "url": "https://fund.eastmoney.com/019737.html"
     }
    ]
@@ -3478,6 +3478,136 @@
   }
  ],
  "events": [
+  {
+   "id": "2027-01-01-022664-limited:5.0-suspended:None",
+   "date": "2027-01-01",
+   "code": "022664",
+   "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)I",
+   "family_id": "huataibairui-ndx100",
+   "family": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)",
+   "share": "I",
+   "company": "华泰柏瑞基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "suspend",
+   "label": "暂停申购",
+   "level": "major",
+   "direction": "tighten",
+   "ratio": null,
+   "from": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "to": {
+    "state": "suspended",
+    "limit": null
+   },
+   "text": "限大额 5元/日 → 暂停申购"
+  },
+  {
+   "id": "2027-01-01-096001-limited:50.0-limited:10.0",
+   "date": "2027-01-01",
+   "code": "096001",
+   "name": "大成标普500等权重指数(QDII)A人民币",
+   "family_id": "dacheng-sp500ew",
+   "family": "大成标普500等权重指数(QDII)",
+   "share": "A",
+   "company": "大成基金",
+   "index_id": "sp500_ew",
+   "index": "标普500等权重",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.2,
+   "from": {
+    "state": "limited",
+    "limit": 50.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "限大额 50元/日 → 限大额 10元/日"
+  },
+  {
+   "id": "2027-01-01-008971-limited:5.0-limited:2.0",
+   "date": "2027-01-01",
+   "code": "008971",
+   "name": "大成纳斯达克100ETF联接(QDII)C",
+   "family_id": "dacheng-ndx100",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "share": "C",
+   "company": "大成基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.4,
+   "from": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 2.0
+   },
+   "text": "限大额 5元/日 → 限大额 2元/日"
+  },
+  {
+   "id": "2027-01-01-008401-limited:50.0-limited:10.0",
+   "date": "2027-01-01",
+   "code": "008401",
+   "name": "大成标普500等权重指数(QDII)C人民币",
+   "family_id": "dacheng-sp500ew",
+   "family": "大成标普500等权重指数(QDII)",
+   "share": "C",
+   "company": "大成基金",
+   "index_id": "sp500_ew",
+   "index": "标普500等权重",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.2,
+   "from": {
+    "state": "limited",
+    "limit": 50.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 10.0
+   },
+   "text": "限大额 50元/日 → 限大额 10元/日"
+  },
+  {
+   "id": "2027-01-01-000834-limited:5.0-limited:2.0",
+   "date": "2027-01-01",
+   "code": "000834",
+   "name": "大成纳斯达克100ETF联接(QDII)A",
+   "family_id": "dacheng-ndx100",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "share": "A",
+   "company": "大成基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "limit_cut",
+   "label": "收紧额度",
+   "level": "minor",
+   "direction": "tighten",
+   "ratio": 0.4,
+   "from": {
+    "state": "limited",
+    "limit": 5.0
+   },
+   "to": {
+    "state": "limited",
+    "limit": 2.0
+   },
+   "text": "限大额 5元/日 → 限大额 2元/日"
+  },
   {
    "id": "2026-12-31-031256-closed:None-limited:None",
    "date": "2026-12-31",
