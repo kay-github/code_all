@@ -1,8 +1,10 @@
 name: ETF market flow premarket
 
 on:
+  push:
+    tags: ['codeall-etf-flow-*']  # 个人服务器北京时间 10:10 触发，始终读取 main
   schedule:
-    # 北京时间 10:10，11:35 仅在上轮缺档时重试。
+    # GitHub 定时兜底。所有入口共用并发锁和交易日检查。
     - cron: '10 2 * * 1-6'
     - cron: '35 3 * * 1-6'
   workflow_dispatch:

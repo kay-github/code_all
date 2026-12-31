@@ -19,7 +19,7 @@
 
 ### 2026-12-28 辅助数据及手动更新
 
-全市场 ETF 背景独立于国家队 15 只正式份额。深圳代码先去两端空白，再核验日期、份额、唯一性。周一至周六 10:10 运行，11:35 按需补跑。两融周五数据到下周一 11:20 再判断是否延迟，国家队周六复核维持原时点。逃顶控制台在没有直接触发权限时提供 GitHub 工作流入口。
+全市场 ETF 背景独立于国家队 15 只正式份额。深圳代码先去两端空白，再核验日期、份额、唯一性。周一至周六个人服务器 10:10 主动触发，10:42、11:35 巡检补缺，GitHub 定时兜底。两融周五数据到下周一 11:20 再判断是否延迟，国家队周六复核维持原时点。逃顶控制台在没有直接触发权限时提供 GitHub 工作流入口。
 
 ## 1. 背景
 
@@ -92,7 +92,7 @@
 
 国家队 ETF 承接效率 v1.0 随持仓更新。沪深交易所历史份额计算至 2026-11-02，此后按逐日正式净申赎续算，五指数行情及 15 只基金必须齐全。盘中只校验最近正式版本，盘后齐全才发布试算，次晨正式版、网页和巡检同时检查业务日和三档。分母不足 100 亿元留空，承接信号不进入持仓留存。
 
-国家队 ETF 另有盘中留档和盘后初值。盘中补采窗口为交易日 14:15–14:45，收盘后保留历史值，等下一交易日再采。盘后初值从 20:00 起检查。交易所正式份额从对应交易日的下一自然日 10:40 起检查，周六上午覆盖周五。全市场 ETF 份额背景和沪深两融余额从次日 11:20 起检查。板块轮动前瞻对照按当日 17:15 检查。
+国家队 ETF 另有盘中留档和盘后初值。盘中补采窗口为交易日 14:15–14:45，收盘后保留历史值，等下一交易日再采。盘后初值从 20:00 起检查。交易所正式份额从对应交易日的下一自然日 10:40 起检查，周六上午覆盖周五。全市场 ETF 份额背景从次日 10:42 起检查，沪深两融余额从下一工作日 11:20 起检查。板块轮动前瞻对照按当日 17:15 检查。
 
 资金面收盘版可以在龙虎榜发布前生成。工作日晚间 20:00 后，巡检再核对收盘版里的龙虎榜日期，缺当日披露时补跑原收盘工作流。龙虎榜迟发只记录在巡检报告。两融仍按次日披露口径核对。
 
@@ -193,6 +193,14 @@ Vercel Cron 条数受套餐限制；不够时由 GitHub schedule 或外部 cron 
 两端均读取 main 的完整留档。满足本轮要求时跳过，未齐时保留已有快照。若同时发布，按最新 main 核实是否已有同一轮完整结果，禁止强推。五分钟信号在 `data/intraday/pulse5.json`，完整记录在 `cloud-state/intraday-latest.json`，次晨正式复核才同步完整公开快照。只在连续竞价窗口采集，休市不生成盘中数据。
 
 Windows 任务脚本为 `C:\ProgramData\CodeAllMarketTasks\run-server-etf-intraday.ps1`，用 `-Install` 安装，`-Mode check` 只读预检。WSL 脚本由 `scripts/server-etf-intraday.sh` 安装到 `/usr/local/lib/codeall-etf/etf-intraday.sh`（0755）。Windows 日志见 `%LOCALAPPDATA%\CodeAllMarketTasks\etf-intraday-YYYY-MM-DD.log`。原始行情和快照按日期、时间保存在 WSL 的 `/var/lib/codeall-etf/intraday/archive/`。禁用该计划任务即可暂停服务器主采，保留 GitHub 兜底。
+
+### 全市场 ETF 申赎背景（2026-12-31）
+
+周一至周六北京时间 10:10，服务器任务 `CodeAll-ETF-MarketFlow` 向当时的 main 提交推送当日唯一标签 `codeall-etf-flow-YYYYMMDD`。GitHub 的 `etf-market-flow.yml` 读取最新 main 并采集上一交易日数据。保留 GitHub 10:10、11:35 定时任务，所有入口共用并发组与日期检查，已发布则跳过计算和提交。
+
+服务器原有巡检在 10:42、11:35 检查发布数据。每个检查点允许重试前一时段的失败，同一时段的失败仍受两小时冷却限制。运行中、排队中、main 已更新等待部署均不重复触发。
+
+将 `scripts/server-etf-market-flow.sh` 安装至 Ubuntu-22.04 的 `/usr/local/lib/codeall-etf/etf-market-flow.sh`（0755），将 `scripts/run-server-etf-market-flow.ps1` 放到 Windows 的 `C:\ProgramData\CodeAllMarketTasks`，用 k3 执行 `-Install` 注册隐藏的 S4U 任务。`-Mode check` 只核对 main 上的标签触发配置。日志在 `%LOCALAPPDATA%\CodeAllMarketTasks\etf-market-flow-YYYY-MM-DD.log`。
 
 ### 个人服务器补触发
 

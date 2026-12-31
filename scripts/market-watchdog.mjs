@@ -218,8 +218,9 @@ const JOBS = [
   {
     key: 'etf-market-flow', label: '全市场 ETF 份额背景', path: '/gjd',
     url: '/tools/national-team-etf/data/market_flow/latest.json',
-    pick: data => data?.trade_date?.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'),
-    ready: '11:20', previousSession: true, workflow: 'etf-market-flow.yml',
+    pick: data => data?.status === 'ok' && typeof data.trade_date === 'string' && /^\d{8}$/.test(data.trade_date)
+      ? data.trade_date.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') : null,
+    ready: '10:42', retryAt: '11:35', previousSession: true, workflow: 'etf-market-flow.yml',
   },
   {
     key: 'margin-daily', label: '沪深两融余额', path: '/pulse',
@@ -275,10 +276,17 @@ async function readHeadDate(url, pattern) {
 
 // Only throttle extra watchdog dispatches for single-purpose jobs. The ETF
 // workflow has several independent tasks and its own recovery windows.
-function dispatchHold(latest, now = Date.now(), force = false) {
+function dispatchHold(latest, now = Date.now(), force = false, job = {}) {
   if (!latest) return null;
   if (latest.status !== 'completed') return 'already-running';
   if (!force && latest.conclusion === 'failure' && now - Date.parse(latest.updated_at) < 2 * 60 * 60_000) {
+    // Each morning checkpoint may retry a failure from a previous window once.
+    if (job.retryAt) {
+      const { day, time } = beijing(new Date(now));
+      const checkpoint = time >= job.retryAt ? job.retryAt : job.ready;
+      const since = Date.parse(`${day}T${checkpoint}:00+08:00`);
+      if (now >= since && Date.parse(latest.created_at) < since) return null;
+    }
     return 'recent-failure';
   }
   return null;
@@ -294,12 +302,14 @@ async function dispatch(job) {
     'User-Agent': 'market-watchdog',
   };
   if (!job.inputs) {
-    const runs = await fetch(url + '/runs?branch=main&per_page=1', {
+    // The ETF flow primary run has a tag ref. Include it in the busy check.
+    const query = job.key === 'etf-market-flow' ? 'per_page=1' : 'branch=main&per_page=1';
+    const runs = await fetch(url + '/runs?' + query, {
       headers, signal: AbortSignal.timeout(12_000),
     });
     if (runs.ok) {
       const latest = (await runs.json()).workflow_runs?.[0];
-      const hold = dispatchHold(latest, Date.now(), FORCE);
+      const hold = dispatchHold(latest, Date.now(), FORCE, job);
       if (hold) return hold;
     }
   }

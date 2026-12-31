@@ -256,6 +256,35 @@ test('停用项不补跑，板块对照复用轮动调度，国家队四项保�
   assert.equal(jobs.get('sector-trial').workflow, jobs.get('sector-rotation').workflow);
 });
 
+test('全市场 ETF 10:42 才补缺，10:10 主任务完成后两轮均跳过', () => {
+  const job = JOBS.find(j => j.key === 'etf-market-flow');
+  const now = new Date('2026-12-31T10:42:00+08:00');
+  const row = {...jobTiming(job, now), ready: job.ready, asOf: '2026-12-29'};
+  assert.equal(row.expected, '2026-12-30');
+  assert.equal(classify({...row,now:new Date(+now-1)}), 'pending_source');
+  assert.equal(classify({...row,now}), 'stale');
+  assert.equal(job.pick({status:'failed',trade_date:'20261230'}), null);
+  const asOf = job.pick({status:'ok',trade_date:'20261230'});
+  for (const time of [now, new Date('2026-12-31T11:35:00+08:00')]) {
+    assert.equal(classify({...row,now:time,asOf}), 'current');
+  }
+});
+
+test('全市场 ETF 两次巡检可重试上一轮失败，同一轮失败和在途任务仍防重', () => {
+  const job = JOBS.find(j => j.key === 'etf-market-flow');
+  const at = time => Date.parse('2026-12-31T'+time+':00+08:00');
+  const failure = time => ({status:'completed',conclusion:'failure',
+    created_at:new Date(at(time)).toISOString(),updated_at:new Date(at(time)+60000).toISOString()});
+  const hold = (last, time) => dispatchHold(last,at(time),false,job);
+  assert.equal(hold(failure('10:11'),'10:42'), null);
+  assert.equal(hold(failure('10:43'),'11:34'), 'recent-failure');
+  assert.equal(hold(failure('10:43'),'11:35'), null);
+  assert.equal(hold(failure('11:36'),'11:41'), 'recent-failure');
+  assert.equal(hold({status:'in_progress'},'11:35'), 'already-running');
+  assert.equal(hold({status:'queued'},'10:42'), 'already-running');
+  assert.equal(dispatchHold(failure('10:43'),at('11:35')), 'recent-failure');
+});
+
 test('微信只在指定检查点有异常时推送，干跑、正常、仅强制补跑均不推送', () => {
   assert.equal(shouldNotify([], true, false), false);
   assert.equal(shouldNotify([{}], false, false), false);
