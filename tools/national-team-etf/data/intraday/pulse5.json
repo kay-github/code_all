@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "through": "14:15",
+  "through": "14:35",
   "complete": true,
   "identity": "I0",
   "base_date": "2026-12-30",
@@ -13,6 +13,12 @@
         "amount_yi": 6.5684,
         "excess_yi": 6.0181,
         "ratio": 11.94
+      },
+      {
+        "time": "14:35",
+        "amount_yi": 6.1053,
+        "excess_yi": 5.1576,
+        "ratio": 6.44
       }
     ]
   }
