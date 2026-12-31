@@ -10,10 +10,10 @@
  "coverage": 1.0,
  "status_counts": {
   "watch": 10,
-  "early": 4,
-  "running": 3
+  "early": 3,
+  "running": 4
  },
- "new_today": 4,
+ "new_today": 3,
  "etfs": [
   {
    "code": "515880",
@@ -109,7 +109,7 @@
     "r20": -0.166189,
     "relative5": -0.027887,
     "relative20": -0.14793,
-    "amount_ratio": 0.654909,
+    "amount_ratio": 0.654233,
     "to_high20": -0.166189,
     "to_ma20": -0.054734,
     "ma20": 0.6157,
@@ -147,7 +147,7 @@
     "r20": -0.116239,
     "relative5": -0.040693,
     "relative20": -0.09798,
-    "amount_ratio": 0.610614,
+    "amount_ratio": 0.609927,
     "to_high20": -0.131092,
     "to_ma20": -0.064761,
     "ma20": 0.5528,
@@ -185,7 +185,7 @@
     "r20": -0.013836,
     "relative5": -0.01305,
     "relative20": 0.004422,
-    "amount_ratio": 1.220746,
+    "amount_ratio": 1.219966,
     "to_high20": -0.023661,
     "to_ma20": -0.001465,
     "ma20": 0.78515,
@@ -223,7 +223,7 @@
     "r20": -0.12604,
     "relative5": -0.036934,
     "relative20": -0.107781,
-    "amount_ratio": 0.72743,
+    "amount_ratio": 0.72682,
     "to_high20": -0.12604,
     "to_ma20": -0.059742,
     "ma20": 0.7817,
@@ -261,7 +261,7 @@
     "r20": -0.085457,
     "relative5": -0.039887,
     "relative20": -0.067198,
-    "amount_ratio": 0.960888,
+    "amount_ratio": 0.97003,
     "to_high20": -0.085457,
     "to_ma20": -0.040126,
     "ma20": 0.6355,
@@ -339,7 +339,7 @@
     "r20": -0.015182,
     "relative5": 0.018581,
     "relative20": 0.003077,
-    "amount_ratio": 1.09231,
+    "amount_ratio": 1.091893,
     "to_high20": -0.015182,
     "to_ma20": 0.017995,
     "ma20": 0.9558,
@@ -370,17 +370,17 @@
    "leaders_total": 3,
    "leaders_available": 3,
    "values": {
-    "close": 1.36,
-    "chg": 0.049383,
-    "r5": 0.04535,
-    "r10": 0.017203,
-    "r20": 0.013413,
-    "relative5": 0.031022,
-    "relative20": 0.031672,
-    "amount_ratio": 2.562992,
-    "to_high20": 0.012658,
-    "to_ma20": 0.03367,
-    "ma20": 1.3157,
+    "close": 1.355,
+    "chg": 0.045525,
+    "r5": 0.041507,
+    "r10": 0.013463,
+    "r20": 0.009687,
+    "relative5": 0.027179,
+    "relative20": 0.027946,
+    "amount_ratio": 2.503974,
+    "to_high20": 0.008935,
+    "to_ma20": 0.030066,
+    "ma20": 1.31545,
     "high20": 1.343
    },
    "conditions": {
@@ -419,7 +419,7 @@
     "r20": 0.071429,
     "relative5": 0.009127,
     "relative20": 0.089688,
-    "amount_ratio": 0.573396,
+    "amount_ratio": 0.572863,
     "to_high20": -0.010309,
     "to_ma20": 0.01437,
     "ma20": 0.4732,
@@ -501,7 +501,7 @@
     "r20": -0.01227,
     "relative5": -0.000686,
     "relative20": 0.005989,
-    "amount_ratio": 1.128462,
+    "amount_ratio": 1.127066,
     "to_high20": -0.01227,
     "to_ma20": 0.004106,
     "ma20": 0.96205,
@@ -528,27 +528,27 @@
    "name": "煤炭ETF",
    "theme": "煤炭",
    "source": "https://quote.eastmoney.com/sh515220.html",
-   "status": "early",
-   "reason": "ETF 出现启动结构，但尚未形成放量确认。",
+   "status": "running",
+   "reason": "最近一次提醒仍在有效期内，ETF 保持 20 日线上方。",
    "leaders_active": 0,
    "leaders_total": 3,
    "leaders_available": 3,
    "values": {
-    "close": 1.2,
-    "chg": 0.012658,
-    "r5": 0.016088,
-    "r10": 0.008403,
-    "r20": 0.071429,
-    "relative5": 0.001761,
-    "relative20": 0.089688,
-    "amount_ratio": 0.603634,
-    "to_high20": 0.0,
-    "to_ma20": 0.026343,
-    "ma20": 1.1692,
+    "close": 1.196,
+    "chg": 0.009283,
+    "r5": 0.012701,
+    "r10": 0.005042,
+    "r20": 0.067857,
+    "relative5": -0.001626,
+    "relative20": 0.086116,
+    "amount_ratio": 0.587331,
+    "to_high20": -0.003333,
+    "to_ma20": 0.023097,
+    "ma20": 1.169,
     "high20": 1.2
    },
    "conditions": {
-    "range10": true,
+    "range10": false,
     "range20": false,
     "ma": false,
     "reclaim": false,
@@ -556,12 +556,10 @@
     "volume": false,
     "not_stretched": true
    },
-   "conditions_text": [
-    "10日新高"
-   ],
-   "last_alert": "2026-12-31",
-   "last_stage": "early",
-   "last_alert_index": 726
+   "conditions_text": [],
+   "last_alert": "2026-12-16",
+   "last_stage": "accel",
+   "last_alert_index": 715
   },
   {
    "code": "512980",
@@ -702,15 +700,6 @@
    "code": "512880",
    "name": "证券ETF",
    "theme": "证券",
-   "stage": "early",
-   "leaders_active": 0,
-   "description": "ETF 出现启动结构，但尚未形成放量确认。"
-  },
-  {
-   "date": "2026-12-31",
-   "code": "515220",
-   "name": "煤炭ETF",
-   "theme": "煤炭",
    "stage": "early",
    "leaders_active": 0,
    "description": "ETF 出现启动结构，但尚未形成放量确认。"
@@ -1398,11 +1387,20 @@
    "stage": "accel",
    "leaders_active": 3,
    "description": "5 日加速突破，属于较晚的确认层，不是早期触发。"
+  },
+  {
+   "date": "2026-08-03",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "early",
+   "leaders_active": 2,
+   "description": "ETF 出现启动结构，但尚未形成放量确认。"
   }
  ],
  "latest_event_date": "2026-12-31",
  "data_sources": {
-  "tencent": 32,
-  "eastmoney": 30
+  "eastmoney": 36,
+  "tencent": 26
  }
 }
