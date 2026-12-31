@@ -353,6 +353,30 @@ def fetch_eastmoney_info(trade_date: str) -> pd.DataFrame:
     ].drop_duplicates("ts_code")
 
 
+# Match the dated exchange cancellation to the audited final share count.
+# Unconfirmed zero balances must still pass normal valuation checks.
+LIQUIDATIONS = {
+    ("20261230", "530080.SH"): (
+        10_917_000,
+        "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-17/530080_20261217_1979.pdf",
+    ),
+}
+
+
+def split_liquidations(frame: pd.DataFrame, trade_date: str):
+    excluded = []
+    for (day, code), (shares, source) in LIQUIDATIONS.items():
+        if day != trade_date:
+            continue
+        match = (frame["ts_code"].eq(code) & frame["share_current_wan"].eq(0)
+                 & frame["share_previous_wan"].eq(shares / 10000))
+        if match.any():
+            excluded.append({"ts_code": code, "trade_date": day, "previous_shares": shares,
+                             "current_shares": 0, "source": source})
+            frame = frame.loc[~match].copy()
+    return frame, excluded
+
+
 def records(frame: pd.DataFrame, columns: list[str]) -> list[dict[str, Any]]:
     return clean_for_json(frame.loc[:, columns].to_dict(orient="records"))
 
@@ -408,7 +432,9 @@ def render_markdown(report: dict[str, Any], top: int) -> str:
             "## 数据质量",
             "",
             f"- 比较交易日：{report['previous_trade_date']} → {report['trade_date']}",
-            f"- 交易所两日共同ETF：{q['exchange_matched_etfs']} 只；排除货币型：{q['excluded_money_etfs']} 只；纳入统计：{q['included_etfs']} 只",
+            f"- 交易所两日共同 ETF {q['exchange_matched_etfs']} 只，排除货币型 {q['excluded_money_etfs']} 只、清算注销 {q['excluded_liquidations']} 只，纳入统计 {q['included_etfs']} 只",
+            *[f"- [{x['ts_code']} 清算报告]({x['source']}) 核对末期份额 {x['previous_shares']:,} 份，清算归零不计入当日赎回。"
+              for x in report["excluded_liquidations"]],
             f"- 金额可估算：{q['valued_etfs']} 只；有份额变化但缺少净值与收盘价：{q['unvalued_changed_etfs']} 只",
             f"- 单位净值定价：{q['nav_priced_etfs']} 只；市价降级定价：{q['market_price_priced_etfs']} 只",
             "- 这里的申购/赎回是ETF份额净变化；金额是研究估算值，不是基金管理人披露的申购和赎回成交总额。",
@@ -532,6 +558,7 @@ def main() -> int:
     )
     excluded_money = frame.loc[money_mask].copy()
     frame = frame.loc[~money_mask].copy()
+    frame, liquidations = split_liquidations(frame, target_date)
 
     for column in (
         "share_previous_wan",
@@ -637,6 +664,7 @@ def main() -> int:
             "exchange_matched_etfs": int(len(common_codes)),
             "exchange_unmatched_etfs": int(len(unmatched)),
             "excluded_money_etfs": int(len(excluded_money)),
+            "excluded_liquidations": len(liquidations),
             "included_etfs": int(len(frame)),
             "valued_etfs": int(frame["estimated_flow_yi"].notna().sum()),
             "unvalued_changed_etfs": int(
@@ -667,6 +695,7 @@ def main() -> int:
             unmatched.sort_values(["missing_on", "ts_code"]),
             ["ts_code", "exchange_name", "trade_date", "exchange", "missing_on"],
         ),
+        "excluded_liquidations": liquidations,
         "excluded_money_etfs": records(
             excluded_money.sort_values("ts_code"),
             ["ts_code", "name", "fund_type", "exchange"],
