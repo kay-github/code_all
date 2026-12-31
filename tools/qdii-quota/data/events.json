@@ -1,7 +1,33 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T00:12:13+08:00",
+ "updated_at": "2026-12-31T14:08:52+08:00",
  "events": [
+  {
+   "id": "2026-12-31-031256-closed:None-limited:None",
+   "date": "2026-12-31",
+   "code": "031256",
+   "name": "万家纳斯达克100指数发起式(QDII)T",
+   "family_id": "wanjia-ndx100",
+   "family": "万家纳斯达克100指数发起式(QDII)",
+   "share": "T",
+   "company": "万家基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "closed",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": null
+   },
+   "text": "封闭期 → 限大额（额度未披露）"
+  },
   {
    "id": "2026-12-31-019737-limited:10.0-suspended:None",
    "date": "2026-12-31",

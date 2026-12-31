@@ -2,7 +2,7 @@
  "schema": 1,
  "meta": {
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T00:12:13+08:00",
+  "generated_at": "2026-12-31T14:08:52+08:00",
   "status": "ok",
   "failed_codes": [],
   "stale_codes": [],
@@ -12,7 +12,7 @@
   "index_count": 6,
   "days_tracked": 16,
   "first_date": "2026-12-16",
-  "announcements_updated_at": "2026-12-31T00:12:13+08:00",
+  "announcements_updated_at": "2026-12-31T14:08:52+08:00",
   "source": "天天基金（fund.eastmoney.com）基金页交易状态 + 基金公告",
   "method": "限购额度口径为天天基金展示的「单日累计购买上限」；主动/风格漂移基金不纳入监测池",
   "schedule": "每日 08:15 / 16:15 / 20:15（北京时间）"
@@ -68,9 +68,9 @@
   "on_sale_classes": 57,
   "states": {
    "open": 0,
-   "limited": 26,
+   "limited": 27,
    "suspended": 49,
-   "closed": 1,
+   "closed": 0,
    "unknown": 0
   },
   "on_sale_states": {
@@ -80,11 +80,11 @@
    "closed": 0,
    "unknown": 0
   },
-  "changed_today": 4,
-  "major_today": 2,
-  "events_7d": 36,
-  "events_30d": 62,
-  "major_30d": 60,
+  "changed_today": 5,
+  "major_today": 3,
+  "events_7d": 37,
+  "events_30d": 63,
+  "major_30d": 61,
   "widest": [
    {
     "code": "519981",
@@ -150,7 +150,7 @@
    "group": "核心宽基",
    "classes": 51,
    "families": 17,
-   "suspended": 30,
+   "suspended": 29,
    "open": 0
   },
   {
@@ -239,6 +239,12 @@
    "changes_30d": 4,
    "announcements": [
     {
+     "d": "2026-12-31",
+     "t": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)的公告",
+     "id": "AN202612311833422407",
+     "url": "https://fund.eastmoney.com/gonggao/000834,AN202612311833422407.html"
+    },
+    {
      "d": "2026-11-27",
      "t": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)的公告",
      "id": "AN202611271832088827",
@@ -279,12 +285,6 @@
      "t": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)业务的公告",
      "id": "AN202601171818046412",
      "url": "https://fund.eastmoney.com/gonggao/000834,AN202601171818046412.html"
-    },
-    {
-     "d": "2025-11-13",
-     "t": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)业务的公告",
-     "id": "AN202511131780339755",
-     "url": "https://fund.eastmoney.com/gonggao/000834,AN202511131780339755.html"
     }
    ],
    "classes": [
@@ -761,6 +761,12 @@
    "changes_30d": 4,
    "announcements": [
     {
+     "d": "2026-12-31",
+     "t": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
+     "id": "AN202612311833420604",
+     "url": "https://fund.eastmoney.com/gonggao/096001,AN202612311833420604.html"
+    },
+    {
      "d": "2026-10-15",
      "t": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
      "id": "AN202610151830479604",
@@ -801,12 +807,6 @@
      "t": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)业务的公告",
      "id": "AN202511131780328892",
      "url": "https://fund.eastmoney.com/gonggao/096001,AN202511131780328892.html"
-    },
-    {
-     "d": "2025-10-27",
-     "t": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)业务的公告",
-     "id": "AN202510271769814334",
-     "url": "https://fund.eastmoney.com/gonggao/096001,AN202510271769814334.html"
     }
    ],
    "classes": [
@@ -2811,11 +2811,11 @@
    "on_sale_classes": 2,
    "total_classes": 3,
    "class_count_open": 0,
-   "class_count_limited": 2,
+   "class_count_limited": 3,
    "class_count_suspended": 0,
-   "changed_today": false,
-   "last_change": "2026-12-25",
-   "changes_30d": 4,
+   "changed_today": true,
+   "last_change": "2026-12-31",
+   "changes_30d": 5,
    "announcements": [
     {
      "d": "2026-12-11",
@@ -2897,13 +2897,13 @@
      "code": "031256",
      "name": "万家纳斯达克100指数发起式(QDII)T",
      "share": "T",
-     "state": "closed",
+     "state": "limited",
      "limit": null,
-     "redeem": "封闭期",
+     "redeem": "开放赎回",
      "on_sale": false,
-     "raw": "封闭期",
+     "raw": "限大额 开放赎回",
      "stale": false,
-     "changed_today": false,
+     "changed_today": true,
      "url": "https://fund.eastmoney.com/031256.html"
     }
    ]
@@ -3478,6 +3478,32 @@
   }
  ],
  "events": [
+  {
+   "id": "2026-12-31-031256-closed:None-limited:None",
+   "date": "2026-12-31",
+   "code": "031256",
+   "name": "万家纳斯达克100指数发起式(QDII)T",
+   "family_id": "wanjia-ndx100",
+   "family": "万家纳斯达克100指数发起式(QDII)",
+   "share": "T",
+   "company": "万家基金",
+   "index_id": "ndx100",
+   "index": "纳斯达克100",
+   "type": "resume",
+   "label": "恢复申购",
+   "level": "major",
+   "direction": "loosen",
+   "ratio": null,
+   "from": {
+    "state": "closed",
+    "limit": null
+   },
+   "to": {
+    "state": "limited",
+    "limit": null
+   },
+   "text": "封闭期 → 限大额（额度未披露）"
+  },
   {
    "id": "2026-12-31-019737-limited:10.0-suspended:None",
    "date": "2026-12-31",
@@ -5197,6 +5223,22 @@
  ],
  "announcements": [
   {
+   "d": "2026-12-31",
+   "t": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)的公告",
+   "url": "https://fund.eastmoney.com/gonggao/000834,AN202612311833422407.html",
+   "family": "大成纳斯达克100ETF联接(QDII)",
+   "index": "纳指100",
+   "company": "大成基金"
+  },
+  {
+   "d": "2026-12-31",
+   "t": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
+   "url": "https://fund.eastmoney.com/gonggao/096001,AN202612311833420604.html",
+   "family": "大成标普500等权重指数(QDII)",
+   "index": "标普500等权",
+   "company": "大成基金"
+  },
+  {
    "d": "2026-12-30",
    "t": "关于调整南方纳斯达克100指数发起式证券投资基金(QDII)申购、定投及转换转入业务金额限制的公告",
    "url": "https://fund.eastmoney.com/gonggao/016452,AN202612301833378582.html",
@@ -5419,22 +5461,6 @@
    "family": "长信标普100等权重指数",
    "index": "标普100等权",
    "company": "长信基金"
-  },
-  {
-   "d": "2026-09-09",
-   "t": "关于万家纳斯达克100指数型发起式证券投资基金(QDII)调整大额申购(含定期定额投资)业务金额限制并设置总规模上限的公告",
-   "url": "https://fund.eastmoney.com/gonggao/019441,AN202609081829134250.html",
-   "family": "万家纳斯达克100指数发起式(QDII)",
-   "index": "纳指100",
-   "company": "万家基金"
-  },
-  {
-   "d": "2026-09-08",
-   "t": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
-   "url": "https://fund.eastmoney.com/gonggao/096001,AN202609081829112680.html",
-   "family": "大成标普500等权重指数(QDII)",
-   "index": "标普500等权",
-   "company": "大成基金"
   }
  ]
 }
