@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2026-12-31T18:04:48+08:00",
+  "generated_at": "2027-01-01T00:29:36+08:00",
   "headline": "指数收红：ETF 在托底，大单在回补，杠杆仍在出清",
   "indices": [
     {
@@ -235,7 +235,7 @@
       "limit_down": -1.0,
       "vol_ratio": 1.09,
       "pe_static": 0,
-      "quote_time": "20261231153311",
+      "quote_time": "20261231153332",
       "is_stale": false,
       "prev_close": 758.81,
       "reversal_from_low": 2.42,
@@ -302,14 +302,14 @@
     },
     "em_sh": {
       "date": "2026-12-31",
-      "main_yi": 223.61,
-      "super_yi": 143.64,
-      "large_yi": 79.98,
-      "medium_yi": -97.23,
-      "small_yi": -126.38,
-      "stocks": 1200,
+      "main_yi": 220.5,
+      "super_yi": 143.44,
+      "large_yi": 77.06,
+      "medium_yi": -94.11,
+      "small_yi": -126.39,
+      "stocks": 800,
       "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2026-12-31T17:59:48",
+      "fetched_at": "2027-01-01T00:24:25",
       "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
     },
     "prior4": {
@@ -3516,18 +3516,6 @@
       "tone": "pos"
     },
     {
-      "name": "智能穿戴",
-      "chg": 2.52,
-      "net": 72.51,
-      "net5": 28.54,
-      "stocks": 246,
-      "leader": "宇隆科技",
-      "prior4": -43.97,
-      "ratio": 164.91,
-      "label": "新钱",
-      "tone": "pos"
-    },
-    {
       "name": "芯片概念",
       "chg": 2.52,
       "net": 151.38,
@@ -3536,6 +3524,18 @@
       "leader": "众诚科技",
       "prior4": -142.02,
       "ratio": 106.59,
+      "label": "新钱",
+      "tone": "pos"
+    },
+    {
+      "name": "智能穿戴",
+      "chg": 2.52,
+      "net": 72.51,
+      "net5": 28.54,
+      "stocks": 246,
+      "leader": "宇隆科技",
+      "prior4": -43.97,
+      "ratio": 164.91,
       "label": "新钱",
       "tone": "pos"
     },
@@ -3576,18 +3576,6 @@
       "tone": "pos"
     },
     {
-      "name": "细胞免疫治疗",
-      "chg": 2.48,
-      "net": 9.6,
-      "net5": 0.05,
-      "stocks": 66,
-      "leader": "百普赛斯",
-      "prior4": -9.55,
-      "ratio": 100.52,
-      "label": "新钱",
-      "tone": "pos"
-    },
-    {
       "name": "航空发动机",
       "chg": 2.48,
       "net": 19.14,
@@ -3596,6 +3584,18 @@
       "leader": "中控技术",
       "prior4": -13.0,
       "ratio": 147.23,
+      "label": "新钱",
+      "tone": "pos"
+    },
+    {
+      "name": "细胞免疫治疗",
+      "chg": 2.48,
+      "net": 9.6,
+      "net5": 0.05,
+      "stocks": 66,
+      "leader": "百普赛斯",
+      "prior4": -9.55,
+      "ratio": 100.52,
       "label": "新钱",
       "tone": "pos"
     },
@@ -4164,18 +4164,6 @@
       "tone": "pos"
     },
     {
-      "name": "深圳国企改革",
-      "chg": 2.06,
-      "net": -1.34,
-      "net5": -0.22,
-      "stocks": 58,
-      "leader": "*ST英飞",
-      "prior4": 1.12,
-      "ratio": -119.64,
-      "label": "转出",
-      "tone": "neg"
-    },
-    {
       "name": "医疗器械概念",
       "chg": 2.06,
       "net": 36.46,
@@ -4186,6 +4174,18 @@
       "ratio": 123.89,
       "label": "新钱",
       "tone": "pos"
+    },
+    {
+      "name": "深圳国企改革",
+      "chg": 2.06,
+      "net": -1.34,
+      "net5": -0.22,
+      "stocks": 58,
+      "leader": "*ST英飞",
+      "prior4": 1.12,
+      "ratio": -119.64,
+      "label": "转出",
+      "tone": "neg"
     },
     {
       "name": "华为数字能源",
@@ -4428,18 +4428,6 @@
       "tone": "pos"
     },
     {
-      "name": "高压快充",
-      "chg": 1.92,
-      "net": 8.96,
-      "net5": -2.21,
-      "stocks": 125,
-      "leader": "兆丰股份",
-      "prior4": -11.17,
-      "ratio": 80.21,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "同花顺出海50",
       "chg": 1.92,
       "net": 62.92,
@@ -4450,6 +4438,18 @@
       "ratio": 109.85,
       "label": "新钱",
       "tone": "pos"
+    },
+    {
+      "name": "高压快充",
+      "chg": 1.92,
+      "net": 8.96,
+      "net5": -2.21,
+      "stocks": 125,
+      "leader": "兆丰股份",
+      "prior4": -11.17,
+      "ratio": 80.21,
+      "label": "强回补",
+      "tone": "warn"
     },
     {
       "name": "钒电池",
@@ -4524,18 +4524,6 @@
       "tone": "pos"
     },
     {
-      "name": "MiniLED",
-      "chg": 1.89,
-      "net": 7.96,
-      "net5": -4.27,
-      "stocks": 108,
-      "leader": "艾比森",
-      "prior4": -12.23,
-      "ratio": 65.09,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "柔性直流输电",
       "chg": 1.89,
       "net": 8.23,
@@ -4545,6 +4533,18 @@
       "prior4": -16.47,
       "ratio": 49.97,
       "label": "弱回补",
+      "tone": "warn"
+    },
+    {
+      "name": "MiniLED",
+      "chg": 1.89,
+      "net": 7.96,
+      "net5": -4.27,
+      "stocks": 108,
+      "leader": "艾比森",
+      "prior4": -12.23,
+      "ratio": 65.09,
+      "label": "强回补",
       "tone": "warn"
     },
     {
@@ -4572,18 +4572,6 @@
       "tone": "pos"
     },
     {
-      "name": "成飞概念",
-      "chg": 1.87,
-      "net": 0.88,
-      "net5": 2.06,
-      "stocks": 43,
-      "leader": "川大智胜",
-      "prior4": 1.18,
-      "ratio": 74.58,
-      "label": "持续流入",
-      "tone": "pos"
-    },
-    {
       "name": "合成生物",
       "chg": 1.87,
       "net": 12.33,
@@ -4594,6 +4582,18 @@
       "ratio": 80.64,
       "label": "强回补",
       "tone": "warn"
+    },
+    {
+      "name": "成飞概念",
+      "chg": 1.87,
+      "net": 0.88,
+      "net5": 2.06,
+      "stocks": 43,
+      "leader": "川大智胜",
+      "prior4": 1.18,
+      "ratio": 74.58,
+      "label": "持续流入",
+      "tone": "pos"
     },
     {
       "name": "高端装备",
@@ -4620,18 +4620,6 @@
       "tone": "pos"
     },
     {
-      "name": "雅下水电概念",
-      "chg": 1.84,
-      "net": 15.12,
-      "net5": -3.66,
-      "stocks": 90,
-      "leader": "东华测试",
-      "prior4": -18.78,
-      "ratio": 80.51,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "IP经济(谷子经济)",
       "chg": 1.84,
       "net": 14.1,
@@ -4640,6 +4628,18 @@
       "leader": "荣信文化",
       "prior4": -16.63,
       "ratio": 84.79,
+      "label": "强回补",
+      "tone": "warn"
+    },
+    {
+      "name": "雅下水电概念",
+      "chg": 1.84,
+      "net": 15.12,
+      "net5": -3.66,
+      "stocks": 90,
+      "leader": "东华测试",
+      "prior4": -18.78,
+      "ratio": 80.51,
       "label": "强回补",
       "tone": "warn"
     },
@@ -4740,18 +4740,6 @@
       "tone": "warn"
     },
     {
-      "name": "锂电池概念",
-      "chg": 1.81,
-      "net": 89.76,
-      "net5": -9.03,
-      "stocks": 614,
-      "leader": "长盈精密",
-      "prior4": -98.79,
-      "ratio": 90.86,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "燃料电池",
       "chg": 1.81,
       "net": 39.98,
@@ -4762,6 +4750,18 @@
       "ratio": 167.98,
       "label": "新钱",
       "tone": "pos"
+    },
+    {
+      "name": "锂电池概念",
+      "chg": 1.81,
+      "net": 89.76,
+      "net5": -9.03,
+      "stocks": 614,
+      "leader": "长盈精密",
+      "prior4": -98.79,
+      "ratio": 90.86,
+      "label": "强回补",
+      "tone": "warn"
     },
     {
       "name": "2026中报预增",
@@ -8705,5 +8705,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2026-12-31 · 周四"
   },
-  "rendered_at": "2026-12-31T18:04:48+08:00"
+  "rendered_at": "2027-01-01T00:29:36+08:00"
 }
