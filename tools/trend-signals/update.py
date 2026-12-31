@@ -327,7 +327,13 @@ def build_index(code, name, rows):
     return info
 
 
+_push_restricted = False
+
+
 def push_plus(title, content):
+    global _push_restricted
+    if _push_restricted:
+        return False
     token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
     if token:
         try:
@@ -336,6 +342,10 @@ def push_plus(title, content):
                                          headers={"Content-Type": "application/json"})
             r = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
             log("PushPlus:", r.get("code"), r.get("msg"))
+            if str(r.get("code")) == "900":
+                # The relay uses the same account. Switching transport cannot clear an account restriction.
+                _push_restricted = True
+                return False
             if r.get("code") == 200:
                 return True
         except Exception as e:

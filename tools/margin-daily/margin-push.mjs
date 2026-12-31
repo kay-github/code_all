@@ -363,6 +363,7 @@ async function deliver(title, html) {
     try {
       return await sendViaNotify(title, html);
     } catch (error) {
+      if (/PUSHPLUS_SEND_FAILED:900\b|用户账号使用受限/.test(error.message)) throw error;
       process.stderr.write(`[${nowStamp()}] notify 通道失败：${error.message}，尝试直连\n`);
       if (!process.env.PUSHPLUS_TOKEN) throw error;
     }
