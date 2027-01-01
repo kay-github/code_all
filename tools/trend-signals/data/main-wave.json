@@ -185,7 +185,7 @@
     "r20": -0.013836,
     "relative5": -0.01305,
     "relative20": 0.004422,
-    "amount_ratio": 1.234803,
+    "amount_ratio": 1.220746,
     "to_high20": -0.023661,
     "to_ma20": -0.001465,
     "ma20": 0.78515,
@@ -617,7 +617,7 @@
     "r20": -0.10206,
     "relative5": -0.074131,
     "relative20": -0.083801,
-    "amount_ratio": 0.562292,
+    "amount_ratio": 0.559345,
     "to_high20": -0.119376,
     "to_ma20": -0.076241,
     "ma20": 1.03815,
@@ -1400,6 +1400,7 @@
  ],
  "latest_event_date": "2026-12-31",
  "data_sources": {
-  "tencent": 62
+  "eastmoney": 16,
+  "tencent": 46
  }
 }
