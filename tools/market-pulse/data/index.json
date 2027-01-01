@@ -1,6 +1,6 @@
 {
   "schema": "market-pulse-history-v1",
-  "updated_at": "2027-01-01T23:32:25+08:00",
+  "updated_at": "2027-01-02T00:44:59+08:00",
   "latest": "2027-01-01",
   "count": 32,
   "dates": [
@@ -10,8 +10,8 @@
       "am": null,
       "pm": {
         "label": "收盘后",
-        "rendered_at": "2027-01-01T23:32:25+08:00",
-        "generated_at": "2027-01-01T23:32:25+08:00",
+        "rendered_at": "2027-01-02T00:44:59+08:00",
+        "generated_at": "2027-01-02T00:44:58+08:00",
         "is_final": true,
         "headline": "指数收红：ETF 在托底，大单在回补，杠杆仍在出清",
         "weekday": "周五",

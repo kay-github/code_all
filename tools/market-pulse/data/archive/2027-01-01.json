@@ -8,7 +8,7 @@
     "cutoff_label": "15:00 收盘",
     "is_final": true
   },
-  "generated_at": "2027-01-01T23:32:25+08:00",
+  "generated_at": "2027-01-02T00:44:58+08:00",
   "headline": "指数收红：ETF 在托底，大单在回补，杠杆仍在出清",
   "indices": [
     {
@@ -302,15 +302,14 @@
     },
     "em_sh": {
       "date": "2027-01-01",
-      "main_yi": 223.61,
-      "super_yi": 143.64,
-      "large_yi": 79.98,
-      "medium_yi": -97.23,
-      "small_yi": -126.38,
-      "stocks": 1200,
-      "source": "push2.eastmoney.com clist f62/f66/f72/f78/f84, Shanghai A-share sum",
-      "fetched_at": "2027-01-01T23:26:59",
-      "note": "沪市全 A 单点快照；深市未取到，不与深市同口径比较。"
+      "main_yi": 0.0,
+      "super_yi": 0.0,
+      "large_yi": 0.0,
+      "medium_yi": 0.0,
+      "small_yi": 0.0,
+      "close": 3610.97,
+      "chg": 0.76,
+      "note": "今日未取到东财 push2 沪市资金流快照（收盘后接口限流）；该口径留空，不用 0 值替代真实数据。"
     },
     "prior4": {
       "ths": -1045.39,
@@ -2736,18 +2735,6 @@
       "tone": "pos"
     },
     {
-      "name": "在线教育",
-      "chg": 3.51,
-      "net": 33.98,
-      "net5": -7.03,
-      "stocks": 123,
-      "leader": "荣信文化",
-      "prior4": -41.01,
-      "ratio": 82.86,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "小红书概念",
       "chg": 3.51,
       "net": 14.95,
@@ -2756,6 +2743,18 @@
       "leader": "紫光股份",
       "prior4": -15.34,
       "ratio": 97.46,
+      "label": "强回补",
+      "tone": "warn"
+    },
+    {
+      "name": "在线教育",
+      "chg": 3.51,
+      "net": 33.98,
+      "net5": -7.03,
+      "stocks": 123,
+      "leader": "荣信文化",
+      "prior4": -41.01,
+      "ratio": 82.86,
       "label": "强回补",
       "tone": "warn"
     },
@@ -3576,18 +3575,6 @@
       "tone": "pos"
     },
     {
-      "name": "航空发动机",
-      "chg": 2.48,
-      "net": 19.14,
-      "net5": 6.14,
-      "stocks": 102,
-      "leader": "中控技术",
-      "prior4": -13.0,
-      "ratio": 147.23,
-      "label": "新钱",
-      "tone": "pos"
-    },
-    {
       "name": "细胞免疫治疗",
       "chg": 2.48,
       "net": 9.6,
@@ -3596,6 +3583,18 @@
       "leader": "百普赛斯",
       "prior4": -9.55,
       "ratio": 100.52,
+      "label": "新钱",
+      "tone": "pos"
+    },
+    {
+      "name": "航空发动机",
+      "chg": 2.48,
+      "net": 19.14,
+      "net5": 6.14,
+      "stocks": 102,
+      "leader": "中控技术",
+      "prior4": -13.0,
+      "ratio": 147.23,
       "label": "新钱",
       "tone": "pos"
     },
@@ -4128,18 +4127,6 @@
       "tone": "pos"
     },
     {
-      "name": "摘帽",
-      "chg": 2.07,
-      "net": 4.01,
-      "net5": -1.58,
-      "stocks": 87,
-      "leader": "任子行",
-      "prior4": -5.59,
-      "ratio": 71.74,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "动物疫苗",
       "chg": 2.07,
       "net": 0.35,
@@ -4149,6 +4136,18 @@
       "prior4": -0.77,
       "ratio": 45.45,
       "label": "弱回补",
+      "tone": "warn"
+    },
+    {
+      "name": "摘帽",
+      "chg": 2.07,
+      "net": 4.01,
+      "net5": -1.58,
+      "stocks": 87,
+      "leader": "任子行",
+      "prior4": -5.59,
+      "ratio": 71.74,
+      "label": "强回补",
       "tone": "warn"
     },
     {
@@ -5232,18 +5231,6 @@
       "tone": "warn"
     },
     {
-      "name": "新股与次新股",
-      "chg": 1.57,
-      "net": 6.66,
-      "net5": -1.96,
-      "stocks": 146,
-      "leader": "宇隆科技",
-      "prior4": -8.62,
-      "ratio": 77.26,
-      "label": "强回补",
-      "tone": "warn"
-    },
-    {
       "name": "国企改革",
       "chg": 1.57,
       "net": 152.93,
@@ -5252,6 +5239,18 @@
       "leader": "锐捷网络",
       "prior4": -242.98,
       "ratio": 62.94,
+      "label": "强回补",
+      "tone": "warn"
+    },
+    {
+      "name": "新股与次新股",
+      "chg": 1.57,
+      "net": 6.66,
+      "net5": -1.96,
+      "stocks": 146,
+      "leader": "宇隆科技",
+      "prior4": -8.62,
+      "ratio": 77.26,
       "label": "强回补",
       "tone": "warn"
     },
@@ -5580,18 +5579,6 @@
       "tone": "neg"
     },
     {
-      "name": "大豆",
-      "chg": 1.43,
-      "net": -0.32,
-      "net5": -0.81,
-      "stocks": 15,
-      "leader": "中粮科工",
-      "prior4": -0.49,
-      "ratio": -65.31,
-      "label": "继续流出",
-      "tone": "neg"
-    },
-    {
       "name": "广东自贸区",
       "chg": 1.43,
       "net": 1.75,
@@ -5602,6 +5589,18 @@
       "ratio": 25.85,
       "label": "弱回补",
       "tone": "warn"
+    },
+    {
+      "name": "大豆",
+      "chg": 1.43,
+      "net": -0.32,
+      "net5": -0.81,
+      "stocks": 15,
+      "leader": "中粮科工",
+      "prior4": -0.49,
+      "ratio": -65.31,
+      "label": "继续流出",
+      "tone": "neg"
     },
     {
       "name": "抽水蓄能",
@@ -8705,5 +8704,5 @@
     "method_note": "工作日 11:36 起抓午盘快照；收盘后 16:10 抓正式版、17:10 补龙虎榜并二次更新。午盘与收盘同页切换，数据源失败时保留上一版并在页面注明。",
     "footer_date": "2027-01-01 · 周五"
   },
-  "rendered_at": "2027-01-01T23:32:25+08:00"
+  "rendered_at": "2027-01-02T00:44:59+08:00"
 }
