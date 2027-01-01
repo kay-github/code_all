@@ -2,7 +2,7 @@
  "version": "v2-shadow-2026-11",
  "mode": "shadow",
  "push_policy": "legacy_only",
- "generated_at": "2027-01-01 17:36",
+ "generated_at": "2027-01-01 21:21",
  "note": "V2 只计算、展示、留痕；PushPlus 仍由旧规则触发。",
  "sectors": [
   {
@@ -102,16 +102,16 @@
    "tier": 1,
    "tier_name": "观察",
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "R": 81.2,
+   "R": 80.3,
    "E": 2,
-   "vol20": 0.2169,
+   "vol20": 0.2152,
    "trigger": "E=2，内部开始转弱",
    "red_trend": false,
    "red_accel": false,
    "deep": false,
    "recover": false,
    "stale": false,
-   "coverage": 0.9
+   "coverage": 1.0
   },
   {
    "id": "robotics",
@@ -120,16 +120,16 @@
    "tier": 1,
    "tier_name": "观察",
    "action": "正常持有；E 层转弱时不加仓，暂不减仓",
-   "R": 76.1,
-   "E": 3,
-   "vol20": 0.4919,
+   "R": 76.2,
+   "E": 4,
+   "vol20": 0.4826,
    "trigger": "E≥3 已出现，但近高未过",
    "red_trend": false,
    "red_accel": false,
    "deep": false,
    "recover": false,
    "stale": false,
-   "coverage": 1.0
+   "coverage": 0.95
   },
   {
    "id": "cybersecurity",
@@ -138,16 +138,16 @@
    "tier": 2,
    "tier_name": "橙色预警",
    "action": "停止加仓；止损上移至最近 10 日低点；目标仓位 80%",
-   "R": 97.7,
+   "R": 98.0,
    "E": 1,
-   "vol20": 0.8161,
+   "vol20": 0.7982,
    "trigger": "R≥70 或 E≥3 + 高波 + 近高",
    "red_trend": false,
    "red_accel": false,
    "deep": false,
    "recover": false,
    "stale": false,
-   "coverage": 1.0
+   "coverage": 0.95
   }
  ],
  "events": [
