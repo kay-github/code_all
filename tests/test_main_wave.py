@@ -107,6 +107,57 @@ class WaveTest(unittest.TestCase):
             self.assertNotIn("654321", send.call_args.args[1])
             self.assertEqual(json.loads(path.read_text())["keys"], ["123456:launch", "654321:confirmed"])
 
+    def test_screened_alert_is_visible_but_not_pushed(self):
+        codes = ["1.%06d" % i for i in range(4)]
+        themes = [("group", [], [(code, code, "") for code in codes])]
+        # ETF +5%, CSI300 +2.5%. V4 sees acceleration, V5 sees weak relative strength.
+        data = {code: [dict(row, close=100, high=100, low=100, open=100) for row in self.rows]
+                for code in codes}
+        for rows in data.values():
+            rows[-1].update(close=105, high=105)
+        index = [dict(row, close=self.market[row["date"]]) for row in self.rows]
+        index[-1]["close"] = 102.5
+        snap = wave.build_snapshot(index, data, themes)
+        self.assertEqual(snap["status_counts"], {"screened": 4})
+        self.assertEqual(snap["new_today"], 0)
+        self.assertEqual(len(snap["screened"]), 4)
+        self.assertAlmostEqual(snap["screened"][0]["quality"]["best5"], .025)
+        send = Mock()
+        with tempfile.TemporaryDirectory() as tmp:
+            wave.send_alerts(snap, tmp, self.now, send)
+            send.assert_not_called()
+
+    def test_screening_ignores_future_rows_and_never_restarts_cooldown(self):
+        days = list(self.market)
+        index = dict(self.market)
+        rows = [dict(row, close=100, high=101, low=99) for row in self.rows]
+        rows[-1].update(close=105, high=106)
+        index[self.day] = 102.5
+        breadth = {day: dict(up3=4, up5=4, n=4) for day in days}
+        def check():
+            return wave.launch_quality(days, wave.daily_features(rows, index), breadth, rows, index)
+        first = check()
+        self.assertFalse(first[309]["notify"])
+        for i in range(1, 8):
+            day = (self.now + dt.timedelta(days=i)).date().isoformat()
+            days.append(day)
+            index[day] = 102.5
+            breadth[day] = breadth[self.day]
+            rows.append(dict(rows[-1], date=day, close=111 if i == 7 else 105))
+        self.assertEqual(first, check())
+        # Only 7 days from the old raw event, even though the second move is strong.
+        self.assertTrue(wave.acceleration(wave.daily_features(rows, index)[days[-1]]))
+
+    def test_outcome_categories(self):
+        days = list(self.market)[:41]
+        index = {d: dict(close=100, open=100) for d in days}
+        for n, price, expected in [(2, 91, "loss10"), (11, 91, "loss40"),
+                                   (10, 114, "below15"), (10, 116, "hit")]:
+            bars = {**index, days[n]: dict(close=price, open=100)}
+            self.assertEqual(validate_wave.score(days, 0, bars, index)[-1], expected)
+        self.assertEqual(validate_wave.score(days, 0, bars, {**index, days[10]: dict(close=110)})[-1],
+                         "relative")
+
     def test_session(self):
         for stamp, expected in [("2027-01-04T15:04", "2026-12-31"), ("2027-01-04T15:05", "2027-01-04"),
                                 ("2027-02-14T19:00", "2027-02-04")]:

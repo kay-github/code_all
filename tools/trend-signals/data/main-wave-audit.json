@@ -1,10 +1,556 @@
 {
- "model": "trend-v4",
+ "model": "trend-v5",
  "development": {
+  "qualified": {
+   "n": 164,
+   "hits": 38,
+   "rate": 0.23171,
+   "misses": {
+    "loss10": 14,
+    "loss40": 55,
+    "below15": 50,
+    "relative": 7
+   },
+   "median20": 0.01286,
+   "excess20": 0.01735,
+   "loss8": 0.43293,
+   "waves": 47,
+   "detected": 42,
+   "early": 26,
+   "first5": 14,
+   "median_delay": 11.5,
+   "median_rise": 0.14485,
+   "signals": 170,
+   "days": 105,
+   "annual": {
+    "2018": {
+     "n": 4,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 2,
+      "relative": 0
+     },
+     "median20": 0.01731,
+     "excess20": 0.04049,
+     "loss8": 0.5
+    },
+    "2019": {
+     "n": 18,
+     "hits": 5,
+     "rate": 0.27778,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 6,
+      "relative": 3
+     },
+     "median20": 0.01859,
+     "excess20": -0.00311,
+     "loss8": 0.22222
+    },
+    "2020": {
+     "n": 33,
+     "hits": 9,
+     "rate": 0.27273,
+     "misses": {
+      "loss10": 5,
+      "loss40": 12,
+      "below15": 5,
+      "relative": 2
+     },
+     "median20": -0.00492,
+     "excess20": 0.009,
+     "loss8": 0.51515
+    },
+    "2021": {
+     "n": 39,
+     "hits": 11,
+     "rate": 0.28205,
+     "misses": {
+      "loss10": 7,
+      "loss40": 13,
+      "below15": 8,
+      "relative": 0
+     },
+     "median20": 0.02822,
+     "excess20": 0.03899,
+     "loss8": 0.53846
+    },
+    "2022": {
+     "n": 43,
+     "hits": 12,
+     "rate": 0.27907,
+     "misses": {
+      "loss10": 1,
+      "loss40": 14,
+      "below15": 14,
+      "relative": 2
+     },
+     "median20": 0.02909,
+     "excess20": 0.01766,
+     "loss8": 0.37209
+    },
+    "2023": {
+     "n": 27,
+     "hits": 1,
+     "rate": 0.03704,
+     "misses": {
+      "loss10": 1,
+      "loss40": 10,
+      "below15": 15,
+      "relative": 0
+     },
+     "median20": -0.00886,
+     "excess20": 0.00603,
+     "loss8": 0.40741
+    }
+   }
+  },
+  "screened": {
+   "n": 44,
+   "hits": 2,
+   "rate": 0.04545,
+   "misses": {
+    "loss10": 1,
+    "loss40": 16,
+    "below15": 24,
+    "relative": 1
+   },
+   "median20": -0.00325,
+   "excess20": -0.00375,
+   "loss8": 0.38636,
+   "waves": 47,
+   "detected": 5,
+   "early": 2,
+   "first5": 1,
+   "median_delay": 17,
+   "median_rise": 0.09302,
+   "signals": 45,
+   "days": 41,
+   "annual": {
+    "2018": {
+     "n": 1,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 0,
+      "below15": 1,
+      "relative": 0
+     },
+     "median20": 0.06276,
+     "excess20": 0.02458,
+     "loss8": 0
+    },
+    "2019": {
+     "n": 10,
+     "hits": 1,
+     "rate": 0.1,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 5,
+      "relative": 0
+     },
+     "median20": -0.02259,
+     "excess20": -0.01832,
+     "loss8": 0.4
+    },
+    "2020": {
+     "n": 14,
+     "hits": 1,
+     "rate": 0.07143,
+     "misses": {
+      "loss10": 1,
+      "loss40": 6,
+      "below15": 5,
+      "relative": 1
+     },
+     "median20": -0.00302,
+     "excess20": -0.01398,
+     "loss8": 0.5
+    },
+    "2021": {
+     "n": 7,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 4,
+      "relative": 0
+     },
+     "median20": -0.00488,
+     "excess20": 0.01797,
+     "loss8": 0.42857
+    },
+    "2022": {
+     "n": 4,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 1,
+      "below15": 3,
+      "relative": 0
+     },
+     "median20": -0.01784,
+     "excess20": 0.00122,
+     "loss8": 0.25
+    },
+    "2023": {
+     "n": 8,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 6,
+      "relative": 0
+     },
+     "median20": 0.02315,
+     "excess20": 0.00733,
+     "loss8": 0.25
+    }
+   }
+  },
+  "normal": {
+   "n": 150,
+   "hits": 37,
+   "rate": 0.24667,
+   "misses": {
+    "loss10": 9,
+    "loss40": 50,
+    "below15": 48,
+    "relative": 6
+   },
+   "median20": 0.02022,
+   "excess20": 0.02095,
+   "loss8": 0.40667,
+   "waves": 47,
+   "detected": 40,
+   "early": 24,
+   "first5": 12,
+   "median_delay": 12.0,
+   "median_rise": 0.14672,
+   "signals": 156,
+   "days": 100,
+   "annual": {
+    "2018": {
+     "n": 2,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 1,
+      "below15": 1,
+      "relative": 0
+     },
+     "median20": 0.03697,
+     "excess20": 0.05004,
+     "loss8": 0.5
+    },
+    "2019": {
+     "n": 17,
+     "hits": 5,
+     "rate": 0.29412,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 6,
+      "relative": 3
+     },
+     "median20": 0.02421,
+     "excess20": 0.00116,
+     "loss8": 0.17647
+    },
+    "2020": {
+     "n": 28,
+     "hits": 9,
+     "rate": 0.32143,
+     "misses": {
+      "loss10": 3,
+      "loss40": 9,
+      "below15": 5,
+      "relative": 2
+     },
+     "median20": 0.01344,
+     "excess20": 0.01846,
+     "loss8": 0.42857
+    },
+    "2021": {
+     "n": 36,
+     "hits": 11,
+     "rate": 0.30556,
+     "misses": {
+      "loss10": 4,
+      "loss40": 13,
+      "below15": 8,
+      "relative": 0
+     },
+     "median20": 0.032,
+     "excess20": 0.04674,
+     "loss8": 0.5
+    },
+    "2022": {
+     "n": 40,
+     "hits": 11,
+     "rate": 0.275,
+     "misses": {
+      "loss10": 1,
+      "loss40": 14,
+      "below15": 13,
+      "relative": 1
+     },
+     "median20": 0.02671,
+     "excess20": 0.01652,
+     "loss8": 0.4
+    },
+    "2023": {
+     "n": 27,
+     "hits": 1,
+     "rate": 0.03704,
+     "misses": {
+      "loss10": 1,
+      "loss40": 10,
+      "below15": 15,
+      "relative": 0
+     },
+     "median20": -0.00886,
+     "excess20": 0.00603,
+     "loss8": 0.40741
+    }
+   }
+  },
+  "volume_gate": {
+   "n": 119,
+   "hits": 19,
+   "rate": 0.15966,
+   "misses": {
+    "loss10": 7,
+    "loss40": 45,
+    "below15": 41,
+    "relative": 7
+   },
+   "median20": 0.0056,
+   "excess20": 0.00419,
+   "loss8": 0.43697,
+   "waves": 47,
+   "detected": 31,
+   "early": 15,
+   "first5": 8,
+   "median_delay": 17,
+   "median_rise": 0.14917,
+   "signals": 125,
+   "days": 85,
+   "annual": {
+    "2018": {
+     "n": 5,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 3,
+      "relative": 0
+     },
+     "median20": 0.05008,
+     "excess20": 0.03731,
+     "loss8": 0.4
+    },
+    "2019": {
+     "n": 23,
+     "hits": 6,
+     "rate": 0.26087,
+     "misses": {
+      "loss10": 0,
+      "loss40": 6,
+      "below15": 8,
+      "relative": 3
+     },
+     "median20": 0.01297,
+     "excess20": -0.00375,
+     "loss8": 0.26087
+    },
+    "2020": {
+     "n": 26,
+     "hits": 5,
+     "rate": 0.19231,
+     "misses": {
+      "loss10": 2,
+      "loss40": 13,
+      "below15": 3,
+      "relative": 3
+     },
+     "median20": -0.00715,
+     "excess20": -0.0039,
+     "loss8": 0.57692
+    },
+    "2021": {
+     "n": 19,
+     "hits": 4,
+     "rate": 0.21053,
+     "misses": {
+      "loss10": 3,
+      "loss40": 8,
+      "below15": 4,
+      "relative": 0
+     },
+     "median20": 0.02822,
+     "excess20": 0.01325,
+     "loss8": 0.57895
+    },
+    "2022": {
+     "n": 20,
+     "hits": 4,
+     "rate": 0.2,
+     "misses": {
+      "loss10": 1,
+      "loss40": 7,
+      "below15": 7,
+      "relative": 1
+     },
+     "median20": 0.0097,
+     "excess20": 0.01404,
+     "loss8": 0.4
+    },
+    "2023": {
+     "n": 26,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 1,
+      "loss40": 9,
+      "below15": 16,
+      "relative": 0
+     },
+     "median20": -0.00361,
+     "excess20": -0.00124,
+     "loss8": 0.38462
+    }
+   }
+  },
+  "breakout_gate": {
+   "n": 94,
+   "hits": 24,
+   "rate": 0.25532,
+   "misses": {
+    "loss10": 2,
+    "loss40": 32,
+    "below15": 33,
+    "relative": 3
+   },
+   "median20": 0.0261,
+   "excess20": 0.02021,
+   "loss8": 0.37234,
+   "waves": 47,
+   "detected": 32,
+   "early": 11,
+   "first5": 2,
+   "median_delay": 22.5,
+   "median_rise": 0.20246,
+   "signals": 97,
+   "days": 71,
+   "annual": {
+    "2018": {
+     "n": 2,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 0,
+      "relative": 0
+     },
+     "median20": -0.03888,
+     "excess20": -0.01112,
+     "loss8": 1
+    },
+    "2019": {
+     "n": 16,
+     "hits": 3,
+     "rate": 0.1875,
+     "misses": {
+      "loss10": 0,
+      "loss40": 6,
+      "below15": 6,
+      "relative": 1
+     },
+     "median20": -0.02259,
+     "excess20": -0.00925,
+     "loss8": 0.375
+    },
+    "2020": {
+     "n": 19,
+     "hits": 9,
+     "rate": 0.47368,
+     "misses": {
+      "loss10": 1,
+      "loss40": 5,
+      "below15": 2,
+      "relative": 2
+     },
+     "median20": 0.05556,
+     "excess20": 0.05226,
+     "loss8": 0.31579
+    },
+    "2021": {
+     "n": 16,
+     "hits": 7,
+     "rate": 0.4375,
+     "misses": {
+      "loss10": 0,
+      "loss40": 6,
+      "below15": 3,
+      "relative": 0
+     },
+     "median20": 0.03738,
+     "excess20": 0.05425,
+     "loss8": 0.4375
+    },
+    "2022": {
+     "n": 24,
+     "hits": 5,
+     "rate": 0.20833,
+     "misses": {
+      "loss10": 1,
+      "loss40": 7,
+      "below15": 11,
+      "relative": 0
+     },
+     "median20": 0.0176,
+     "excess20": 0.00216,
+     "loss8": 0.33333
+    },
+    "2023": {
+     "n": 17,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 6,
+      "below15": 11,
+      "relative": 0
+     },
+     "median20": 0.00425,
+     "excess20": 0.00923,
+     "loss8": 0.35294
+    }
+   }
+  },
   "emerging": {
    "n": 399,
    "hits": 66,
    "rate": 0.16541,
+   "misses": {
+    "loss10": 40,
+    "loss40": 131,
+    "below15": 149,
+    "relative": 13
+   },
    "median20": -0.00307,
    "excess20": 0.00909,
    "loss8": 0.43358,
@@ -21,6 +567,12 @@
      "n": 19,
      "hits": 1,
      "rate": 0.05263,
+     "misses": {
+      "loss10": 4,
+      "loss40": 8,
+      "below15": 6,
+      "relative": 0
+     },
      "median20": -0.02023,
      "excess20": 0.00108,
      "loss8": 0.63158
@@ -29,6 +581,12 @@
      "n": 50,
      "hits": 9,
      "rate": 0.18,
+     "misses": {
+      "loss10": 0,
+      "loss40": 13,
+      "below15": 25,
+      "relative": 3
+     },
      "median20": 0.01569,
      "excess20": -0.00529,
      "loss8": 0.26
@@ -37,6 +595,12 @@
      "n": 57,
      "hits": 15,
      "rate": 0.26316,
+     "misses": {
+      "loss10": 6,
+      "loss40": 20,
+      "below15": 11,
+      "relative": 5
+     },
      "median20": -0.00945,
      "excess20": 0.01381,
      "loss8": 0.45614
@@ -45,6 +609,12 @@
      "n": 89,
      "hits": 19,
      "rate": 0.21348,
+     "misses": {
+      "loss10": 12,
+      "loss40": 24,
+      "below15": 34,
+      "relative": 0
+     },
      "median20": 0.00928,
      "excess20": 0.02476,
      "loss8": 0.41573
@@ -53,6 +623,12 @@
      "n": 97,
      "hits": 10,
      "rate": 0.10309,
+     "misses": {
+      "loss10": 9,
+      "loss40": 38,
+      "below15": 36,
+      "relative": 4
+     },
      "median20": -0.00559,
      "excess20": 0.00379,
      "loss8": 0.49485
@@ -61,6 +637,12 @@
      "n": 87,
      "hits": 12,
      "rate": 0.13793,
+     "misses": {
+      "loss10": 9,
+      "loss40": 28,
+      "below15": 37,
+      "relative": 1
+     },
      "median20": -0.01237,
      "excess20": 0.0059,
      "loss8": 0.42529
@@ -71,6 +653,12 @@
    "n": 104,
    "hits": 27,
    "rate": 0.25962,
+   "misses": {
+    "loss10": 9,
+    "loss40": 33,
+    "below15": 32,
+    "relative": 3
+   },
    "median20": 0.00984,
    "excess20": 0.0195,
    "loss8": 0.40385,
@@ -87,6 +675,12 @@
      "n": 5,
      "hits": 0,
      "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 2,
+      "relative": 0
+     },
      "median20": -0.01546,
      "excess20": -0.02064,
      "loss8": 0.6
@@ -95,6 +689,12 @@
      "n": 12,
      "hits": 3,
      "rate": 0.25,
+     "misses": {
+      "loss10": 0,
+      "loss40": 5,
+      "below15": 4,
+      "relative": 0
+     },
      "median20": 0.00856,
      "excess20": 0.01116,
      "loss8": 0.41667
@@ -103,6 +703,12 @@
      "n": 20,
      "hits": 7,
      "rate": 0.35,
+     "misses": {
+      "loss10": 3,
+      "loss40": 6,
+      "below15": 1,
+      "relative": 3
+     },
      "median20": 0.00566,
      "excess20": 0.01388,
      "loss8": 0.45
@@ -111,6 +717,12 @@
      "n": 27,
      "hits": 7,
      "rate": 0.25926,
+     "misses": {
+      "loss10": 4,
+      "loss40": 8,
+      "below15": 8,
+      "relative": 0
+     },
      "median20": 0.02304,
      "excess20": 0.02465,
      "loss8": 0.44444
@@ -119,6 +731,12 @@
      "n": 19,
      "hits": 3,
      "rate": 0.15789,
+     "misses": {
+      "loss10": 1,
+      "loss40": 8,
+      "below15": 7,
+      "relative": 0
+     },
      "median20": -0.00423,
      "excess20": 0.01961,
      "loss8": 0.47368
@@ -127,6 +745,12 @@
      "n": 21,
      "hits": 7,
      "rate": 0.33333,
+     "misses": {
+      "loss10": 1,
+      "loss40": 3,
+      "below15": 10,
+      "relative": 0
+     },
      "median20": 0.0333,
      "excess20": 0.03246,
      "loss8": 0.19048
@@ -137,6 +761,12 @@
    "n": 384,
    "hits": 71,
    "rate": 0.1849,
+   "misses": {
+    "loss10": 39,
+    "loss40": 130,
+    "below15": 133,
+    "relative": 11
+   },
    "median20": -0.00391,
    "excess20": 0.01239,
    "loss8": 0.44271,
@@ -153,6 +783,12 @@
      "n": 17,
      "hits": 1,
      "rate": 0.05882,
+     "misses": {
+      "loss10": 3,
+      "loss40": 7,
+      "below15": 6,
+      "relative": 0
+     },
      "median20": 0.00674,
      "excess20": 0.0152,
      "loss8": 0.58824
@@ -161,6 +797,12 @@
      "n": 33,
      "hits": 7,
      "rate": 0.21212,
+     "misses": {
+      "loss10": 0,
+      "loss40": 9,
+      "below15": 14,
+      "relative": 3
+     },
      "median20": 0.01297,
      "excess20": -0.01026,
      "loss8": 0.27273
@@ -169,6 +811,12 @@
      "n": 62,
      "hits": 16,
      "rate": 0.25806,
+     "misses": {
+      "loss10": 8,
+      "loss40": 21,
+      "below15": 13,
+      "relative": 4
+     },
      "median20": 0.00079,
      "excess20": 0.00805,
      "loss8": 0.46774
@@ -177,6 +825,12 @@
      "n": 96,
      "hits": 22,
      "rate": 0.22917,
+     "misses": {
+      "loss10": 13,
+      "loss40": 26,
+      "below15": 35,
+      "relative": 0
+     },
      "median20": 0.01125,
      "excess20": 0.02564,
      "loss8": 0.41667
@@ -185,6 +839,12 @@
      "n": 101,
      "hits": 14,
      "rate": 0.13861,
+     "misses": {
+      "loss10": 12,
+      "loss40": 36,
+      "below15": 35,
+      "relative": 4
+     },
      "median20": -0.00162,
      "excess20": 0.01663,
      "loss8": 0.47525
@@ -193,6 +853,12 @@
      "n": 75,
      "hits": 11,
      "rate": 0.14667,
+     "misses": {
+      "loss10": 3,
+      "loss40": 31,
+      "below15": 30,
+      "relative": 0
+     },
      "median20": -0.01824,
      "excess20": 0.00265,
      "loss8": 0.45333
@@ -203,6 +869,12 @@
    "n": 208,
    "hits": 40,
    "rate": 0.19231,
+   "misses": {
+    "loss10": 15,
+    "loss40": 71,
+    "below15": 74,
+    "relative": 8
+   },
    "median20": 0.00684,
    "excess20": 0.01289,
    "loss8": 0.42308,
@@ -219,6 +891,12 @@
      "n": 5,
      "hits": 0,
      "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 3,
+      "relative": 0
+     },
      "median20": 0.05008,
      "excess20": 0.03731,
      "loss8": 0.4
@@ -227,6 +905,12 @@
      "n": 28,
      "hits": 6,
      "rate": 0.21429,
+     "misses": {
+      "loss10": 0,
+      "loss40": 8,
+      "below15": 11,
+      "relative": 3
+     },
      "median20": 0.01286,
      "excess20": -0.00854,
      "loss8": 0.28571
@@ -235,6 +919,12 @@
      "n": 47,
      "hits": 10,
      "rate": 0.21277,
+     "misses": {
+      "loss10": 6,
+      "loss40": 18,
+      "below15": 10,
+      "relative": 3
+     },
      "median20": -0.00492,
      "excess20": 0.00215,
      "loss8": 0.51064
@@ -243,6 +933,12 @@
      "n": 46,
      "hits": 11,
      "rate": 0.23913,
+     "misses": {
+      "loss10": 7,
+      "loss40": 16,
+      "below15": 12,
+      "relative": 0
+     },
      "median20": 0.02804,
      "excess20": 0.03579,
      "loss8": 0.52174
@@ -251,6 +947,12 @@
      "n": 47,
      "hits": 12,
      "rate": 0.25532,
+     "misses": {
+      "loss10": 1,
+      "loss40": 15,
+      "below15": 17,
+      "relative": 2
+     },
      "median20": 0.01664,
      "excess20": 0.01626,
      "loss8": 0.3617
@@ -259,18 +961,526 @@
      "n": 35,
      "hits": 1,
      "rate": 0.02857,
+     "misses": {
+      "loss10": 1,
+      "loss40": 12,
+      "below15": 21,
+      "relative": 0
+     },
      "median20": -0.00458,
      "excess20": 0.00633,
      "loss8": 0.37143
     }
    }
+  },
+  "wide": {
+   "n": 14,
+   "hits": 1,
+   "rate": 0.07143,
+   "misses": {
+    "loss10": 5,
+    "loss40": 5,
+    "below15": 2,
+    "relative": 1
+   },
+   "median20": -0.04604,
+   "excess20": -0.02123,
+   "loss8": 0.71429,
+   "waves": 47,
+   "detected": 4,
+   "early": 3,
+   "first5": 2,
+   "median_delay": 5.0,
+   "median_rise": 0.13954,
+   "signals": 14,
+   "days": 12,
+   "annual": {
+    "2018": {
+     "n": 2,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 1,
+      "below15": 1,
+      "relative": 0
+     },
+     "median20": 0.01731,
+     "excess20": 0.03094,
+     "loss8": 0.5
+    },
+    "2019": {
+     "n": 1,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 1,
+      "below15": 0,
+      "relative": 0
+     },
+     "median20": -0.14244,
+     "excess20": -0.07576,
+     "loss8": 1
+    },
+    "2020": {
+     "n": 5,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 2,
+      "loss40": 3,
+      "below15": 0,
+      "relative": 0
+     },
+     "median20": -0.05838,
+     "excess20": -0.04397,
+     "loss8": 1
+    },
+    "2021": {
+     "n": 3,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 3,
+      "loss40": 0,
+      "below15": 0,
+      "relative": 0
+     },
+     "median20": -0.09632,
+     "excess20": -0.05396,
+     "loss8": 1
+    },
+    "2022": {
+     "n": 3,
+     "hits": 1,
+     "rate": 0.33333,
+     "misses": {
+      "loss10": 0,
+      "loss40": 0,
+      "below15": 1,
+      "relative": 1
+     },
+     "median20": 0.04945,
+     "excess20": 0.03281,
+     "loss8": 0
+    },
+    "2023": {
+     "n": 0
+    }
+   }
+  },
+  "comparison": {
+   "same": 41,
+   "later": 1,
+   "lost": 2,
+   "changes": [
+    {
+     "code": "515050",
+     "name": "5G通信ETF华夏",
+     "low": "2022-12-23",
+     "high": "2023-04-07",
+     "duration": 68,
+     "gain": 0.37209,
+     "qualified": {
+      "date": "2023-03-23",
+      "delay": 58,
+      "rise": 0.25969,
+      "early": false
+     },
+     "confirmed": {
+      "date": "2023-01-30",
+      "delay": 20,
+      "rise": 0.13566,
+      "early": true
+     },
+     "launch": {
+      "date": "2023-01-18",
+      "delay": 17,
+      "rise": 0.09302,
+      "early": true
+     }
+    },
+    {
+     "code": "512400",
+     "name": "有色金属ETF",
+     "low": "2019-01-31",
+     "high": "2019-03-07",
+     "duration": 20,
+     "gain": 0.40625,
+     "launch": {
+      "date": "2019-02-12",
+      "delay": 3,
+      "rise": 0.07143,
+      "early": true
+     },
+     "reason": "相对强度未通过"
+    },
+    {
+     "code": "512880",
+     "name": "证券ETF",
+     "low": "2020-05-27",
+     "high": "2020-07-09",
+     "duration": 29,
+     "gain": 0.51279,
+     "confirmed": {
+      "date": "2020-06-23",
+      "delay": 19,
+      "rise": 0.12347,
+      "early": false
+     },
+     "launch": {
+      "date": "2020-06-19",
+      "delay": 17,
+      "rise": 0.08454,
+      "early": false
+     },
+     "reason": "相对强度未通过"
+    }
+   ]
   }
  },
  "review": {
+  "qualified": {
+   "n": 162,
+   "hits": 62,
+   "rate": 0.38272,
+   "misses": {
+    "loss10": 11,
+    "loss40": 43,
+    "below15": 42,
+    "relative": 4
+   },
+   "median20": 0.03723,
+   "excess20": 0.02923,
+   "loss8": 0.35185,
+   "waves": 45,
+   "detected": 42,
+   "early": 29,
+   "first5": 24,
+   "median_delay": 5.0,
+   "median_rise": 0.11871,
+   "signals": 173,
+   "days": 81,
+   "annual": {
+    "2024": {
+     "n": 58,
+     "hits": 14,
+     "rate": 0.24138,
+     "misses": {
+      "loss10": 4,
+      "loss40": 21,
+      "below15": 17,
+      "relative": 2
+     },
+     "median20": -0.01322,
+     "excess20": 0.00197,
+     "loss8": 0.46552
+    },
+    "2025": {
+     "n": 63,
+     "hits": 31,
+     "rate": 0.49206,
+     "misses": {
+      "loss10": 2,
+      "loss40": 9,
+      "below15": 19,
+      "relative": 2
+     },
+     "median20": 0.0611,
+     "excess20": 0.04836,
+     "loss8": 0.1746
+    },
+    "2026": {
+     "n": 41,
+     "hits": 17,
+     "rate": 0.41463,
+     "misses": {
+      "loss10": 5,
+      "loss40": 13,
+      "below15": 6,
+      "relative": 0
+     },
+     "median20": 0.00884,
+     "excess20": 0.03839,
+     "loss8": 0.46341
+    }
+   }
+  },
+  "wide": {
+   "n": 41,
+   "hits": 14,
+   "rate": 0.34146,
+   "misses": {
+    "loss10": 0,
+    "loss40": 15,
+    "below15": 12,
+    "relative": 0
+   },
+   "median20": 0.00798,
+   "excess20": 0.018,
+   "loss8": 0.41463,
+   "waves": 45,
+   "detected": 18,
+   "early": 14,
+   "first5": 13,
+   "median_delay": 3.0,
+   "median_rise": 0.11782,
+   "signals": 41,
+   "days": 20,
+   "annual": {
+    "2024": {
+     "n": 24,
+     "hits": 6,
+     "rate": 0.25,
+     "misses": {
+      "loss10": 0,
+      "loss40": 7,
+      "below15": 11,
+      "relative": 0
+     },
+     "median20": 0.02045,
+     "excess20": 0.01901,
+     "loss8": 0.33333
+    },
+    "2025": {
+     "n": 9,
+     "hits": 3,
+     "rate": 0.33333,
+     "misses": {
+      "loss10": 0,
+      "loss40": 5,
+      "below15": 1,
+      "relative": 0
+     },
+     "median20": -0.05556,
+     "excess20": -0.01455,
+     "loss8": 0.55556
+    },
+    "2026": {
+     "n": 8,
+     "hits": 5,
+     "rate": 0.625,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 0,
+      "relative": 0
+     },
+     "median20": 0.0511,
+     "excess20": 0.05158,
+     "loss8": 0.5
+    }
+   }
+  },
+  "normal": {
+   "n": 121,
+   "hits": 48,
+   "rate": 0.39669,
+   "misses": {
+    "loss10": 11,
+    "loss40": 28,
+    "below15": 30,
+    "relative": 4
+   },
+   "median20": 0.04692,
+   "excess20": 0.03303,
+   "loss8": 0.33058,
+   "waves": 45,
+   "detected": 24,
+   "early": 15,
+   "first5": 11,
+   "median_delay": 11.5,
+   "median_rise": 0.12656,
+   "signals": 132,
+   "days": 70,
+   "annual": {
+    "2024": {
+     "n": 34,
+     "hits": 8,
+     "rate": 0.23529,
+     "misses": {
+      "loss10": 4,
+      "loss40": 14,
+      "below15": 6,
+      "relative": 2
+     },
+     "median20": -0.03682,
+     "excess20": -0.01006,
+     "loss8": 0.55882
+    },
+    "2025": {
+     "n": 54,
+     "hits": 28,
+     "rate": 0.51852,
+     "misses": {
+      "loss10": 2,
+      "loss40": 4,
+      "below15": 18,
+      "relative": 2
+     },
+     "median20": 0.07941,
+     "excess20": 0.05884,
+     "loss8": 0.11111
+    },
+    "2026": {
+     "n": 33,
+     "hits": 12,
+     "rate": 0.36364,
+     "misses": {
+      "loss10": 5,
+      "loss40": 10,
+      "below15": 6,
+      "relative": 0
+     },
+     "median20": 0.00884,
+     "excess20": 0.03519,
+     "loss8": 0.45455
+    }
+   }
+  },
+  "volume_gate": {
+   "n": 100,
+   "hits": 31,
+   "rate": 0.31,
+   "misses": {
+    "loss10": 9,
+    "loss40": 27,
+    "below15": 28,
+    "relative": 5
+   },
+   "median20": 0.01726,
+   "excess20": 0.0218,
+   "loss8": 0.37,
+   "waves": 45,
+   "detected": 20,
+   "early": 12,
+   "first5": 8,
+   "median_delay": 12.0,
+   "median_rise": 0.12656,
+   "signals": 106,
+   "days": 66,
+   "annual": {
+    "2024": {
+     "n": 33,
+     "hits": 7,
+     "rate": 0.21212,
+     "misses": {
+      "loss10": 4,
+      "loss40": 12,
+      "below15": 8,
+      "relative": 2
+     },
+     "median20": -0.03608,
+     "excess20": -0.00527,
+     "loss8": 0.51515
+    },
+    "2025": {
+     "n": 45,
+     "hits": 17,
+     "rate": 0.37778,
+     "misses": {
+      "loss10": 2,
+      "loss40": 6,
+      "below15": 17,
+      "relative": 3
+     },
+     "median20": 0.05275,
+     "excess20": 0.04177,
+     "loss8": 0.17778
+    },
+    "2026": {
+     "n": 22,
+     "hits": 7,
+     "rate": 0.31818,
+     "misses": {
+      "loss10": 3,
+      "loss40": 9,
+      "below15": 3,
+      "relative": 0
+     },
+     "median20": -0.02572,
+     "excess20": 0.02155,
+     "loss8": 0.54545
+    }
+   }
+  },
+  "breakout_gate": {
+   "n": 88,
+   "hits": 28,
+   "rate": 0.31818,
+   "misses": {
+    "loss10": 6,
+    "loss40": 22,
+    "below15": 29,
+    "relative": 3
+   },
+   "median20": 0.03584,
+   "excess20": 0.02277,
+   "loss8": 0.32955,
+   "waves": 45,
+   "detected": 21,
+   "early": 5,
+   "first5": 2,
+   "median_delay": 17,
+   "median_rise": 0.16476,
+   "signals": 90,
+   "days": 62,
+   "annual": {
+    "2024": {
+     "n": 22,
+     "hits": 4,
+     "rate": 0.18182,
+     "misses": {
+      "loss10": 3,
+      "loss40": 7,
+      "below15": 7,
+      "relative": 1
+     },
+     "median20": -0.04143,
+     "excess20": -0.02421,
+     "loss8": 0.5
+    },
+    "2025": {
+     "n": 45,
+     "hits": 17,
+     "rate": 0.37778,
+     "misses": {
+      "loss10": 1,
+      "loss40": 7,
+      "below15": 18,
+      "relative": 2
+     },
+     "median20": 0.05447,
+     "excess20": 0.04463,
+     "loss8": 0.17778
+    },
+    "2026": {
+     "n": 21,
+     "hits": 7,
+     "rate": 0.33333,
+     "misses": {
+      "loss10": 2,
+      "loss40": 8,
+      "below15": 4,
+      "relative": 0
+     },
+     "median20": -0.02291,
+     "excess20": 0.02513,
+     "loss8": 0.47619
+    }
+   }
+  },
   "emerging": {
    "n": 355,
    "hits": 77,
    "rate": 0.2169,
+   "misses": {
+    "loss10": 33,
+    "loss40": 102,
+    "below15": 133,
+    "relative": 10
+   },
    "median20": 0.00244,
    "excess20": 0.00698,
    "loss8": 0.39437,
@@ -287,6 +1497,12 @@
      "n": 96,
      "hits": 12,
      "rate": 0.125,
+     "misses": {
+      "loss10": 13,
+      "loss40": 31,
+      "below15": 37,
+      "relative": 3
+     },
      "median20": -0.01383,
      "excess20": -0.00791,
      "loss8": 0.46875
@@ -295,6 +1511,12 @@
      "n": 147,
      "hits": 43,
      "rate": 0.29252,
+     "misses": {
+      "loss10": 4,
+      "loss40": 30,
+      "below15": 63,
+      "relative": 7
+     },
      "median20": 0.03451,
      "excess20": 0.02269,
      "loss8": 0.23129
@@ -303,6 +1525,12 @@
      "n": 112,
      "hits": 22,
      "rate": 0.19643,
+     "misses": {
+      "loss10": 16,
+      "loss40": 41,
+      "below15": 33,
+      "relative": 0
+     },
      "median20": -0.02128,
      "excess20": -0.00087,
      "loss8": 0.54464
@@ -313,6 +1541,12 @@
    "n": 115,
    "hits": 35,
    "rate": 0.30435,
+   "misses": {
+    "loss10": 9,
+    "loss40": 28,
+    "below15": 39,
+    "relative": 4
+   },
    "median20": 0.01717,
    "excess20": 0.0221,
    "loss8": 0.33913,
@@ -329,6 +1563,12 @@
      "n": 26,
      "hits": 3,
      "rate": 0.11538,
+     "misses": {
+      "loss10": 4,
+      "loss40": 9,
+      "below15": 10,
+      "relative": 0
+     },
      "median20": -0.03561,
      "excess20": -0.00804,
      "loss8": 0.5
@@ -337,6 +1577,12 @@
      "n": 60,
      "hits": 23,
      "rate": 0.38333,
+     "misses": {
+      "loss10": 3,
+      "loss40": 9,
+      "below15": 21,
+      "relative": 4
+     },
      "median20": 0.03889,
      "excess20": 0.03115,
      "loss8": 0.2
@@ -345,6 +1591,12 @@
      "n": 29,
      "hits": 9,
      "rate": 0.31034,
+     "misses": {
+      "loss10": 2,
+      "loss40": 10,
+      "below15": 8,
+      "relative": 0
+     },
      "median20": 0.00518,
      "excess20": 0.0304,
      "loss8": 0.48276
@@ -355,6 +1607,12 @@
    "n": 346,
    "hits": 92,
    "rate": 0.2659,
+   "misses": {
+    "loss10": 44,
+    "loss40": 100,
+    "below15": 100,
+    "relative": 10
+   },
    "median20": 0.00529,
    "excess20": 0.01291,
    "loss8": 0.43642,
@@ -371,6 +1629,12 @@
      "n": 110,
      "hits": 17,
      "rate": 0.15455,
+     "misses": {
+      "loss10": 17,
+      "loss40": 45,
+      "below15": 27,
+      "relative": 4
+     },
      "median20": -0.01005,
      "excess20": -0.00755,
      "loss8": 0.57273
@@ -379,6 +1643,12 @@
      "n": 122,
      "hits": 41,
      "rate": 0.33607,
+     "misses": {
+      "loss10": 5,
+      "loss40": 20,
+      "below15": 52,
+      "relative": 4
+     },
      "median20": 0.04185,
      "excess20": 0.02746,
      "loss8": 0.20492
@@ -387,6 +1657,12 @@
      "n": 114,
      "hits": 34,
      "rate": 0.29825,
+     "misses": {
+      "loss10": 22,
+      "loss40": 35,
+      "below15": 21,
+      "relative": 2
+     },
      "median20": -0.01823,
      "excess20": 0.01709,
      "loss8": 0.55263
@@ -397,6 +1673,12 @@
    "n": 195,
    "hits": 65,
    "rate": 0.33333,
+   "misses": {
+    "loss10": 11,
+    "loss40": 56,
+    "below15": 58,
+    "relative": 5
+   },
    "median20": 0.02718,
    "excess20": 0.0236,
    "loss8": 0.35897,
@@ -413,6 +1695,12 @@
      "n": 69,
      "hits": 15,
      "rate": 0.21739,
+     "misses": {
+      "loss10": 4,
+      "loss40": 27,
+      "below15": 21,
+      "relative": 2
+     },
      "median20": -0.00594,
      "excess20": -0.00042,
      "loss8": 0.47826
@@ -421,6 +1709,12 @@
      "n": 82,
      "hits": 33,
      "rate": 0.40244,
+     "misses": {
+      "loss10": 2,
+      "loss40": 13,
+      "below15": 31,
+      "relative": 3
+     },
      "median20": 0.05512,
      "excess20": 0.0399,
      "loss8": 0.18293
@@ -429,6 +1723,12 @@
      "n": 44,
      "hits": 17,
      "rate": 0.38636,
+     "misses": {
+      "loss10": 5,
+      "loss40": 16,
+      "below15": 6,
+      "relative": 0
+     },
      "median20": 0.00693,
      "excess20": 0.03089,
      "loss8": 0.5
@@ -439,6 +1739,12 @@
    "n": 606,
    "hits": 140,
    "rate": 0.23102,
+   "misses": {
+    "loss10": 64,
+    "loss40": 166,
+    "below15": 221,
+    "relative": 15
+   },
    "median20": 0.00532,
    "excess20": 0.01042,
    "loss8": 0.38944,
@@ -455,6 +1761,12 @@
      "n": 185,
      "hits": 37,
      "rate": 0.2,
+     "misses": {
+      "loss10": 21,
+      "loss40": 60,
+      "below15": 61,
+      "relative": 6
+     },
      "median20": -0.00573,
      "excess20": 0.00778,
      "loss8": 0.44324
@@ -463,6 +1775,12 @@
      "n": 230,
      "hits": 63,
      "rate": 0.27391,
+     "misses": {
+      "loss10": 6,
+      "loss40": 45,
+      "below15": 107,
+      "relative": 9
+     },
      "median20": 0.02926,
      "excess20": 0.02357,
      "loss8": 0.22174
@@ -471,6 +1789,12 @@
      "n": 191,
      "hits": 40,
      "rate": 0.20942,
+     "misses": {
+      "loss10": 37,
+      "loss40": 61,
+      "below15": 53,
+      "relative": 0
+     },
      "median20": -0.02381,
      "excess20": -0.00284,
      "loss8": 0.53927
@@ -481,6 +1805,12 @@
    "n": 306,
    "hits": 75,
    "rate": 0.2451,
+   "misses": {
+    "loss10": 31,
+    "loss40": 80,
+    "below15": 114,
+    "relative": 6
+   },
    "median20": 0.00672,
    "excess20": 0.01136,
    "loss8": 0.38235,
@@ -497,6 +1827,12 @@
      "n": 89,
      "hits": 19,
      "rate": 0.21348,
+     "misses": {
+      "loss10": 13,
+      "loss40": 31,
+      "below15": 24,
+      "relative": 2
+     },
      "median20": -0.01769,
      "excess20": 0.00085,
      "loss8": 0.51685
@@ -505,6 +1841,12 @@
      "n": 131,
      "hits": 36,
      "rate": 0.27481,
+     "misses": {
+      "loss10": 6,
+      "loss40": 22,
+      "below15": 63,
+      "relative": 4
+     },
      "median20": 0.03013,
      "excess20": 0.0223,
      "loss8": 0.21374
@@ -513,6 +1855,12 @@
      "n": 86,
      "hits": 20,
      "rate": 0.23256,
+     "misses": {
+      "loss10": 12,
+      "loss40": 27,
+      "below15": 27,
+      "relative": 0
+     },
      "median20": -0.02236,
      "excess20": 0.00557,
      "loss8": 0.5
@@ -523,6 +1871,12 @@
    "n": 165,
    "hits": 41,
    "rate": 0.24848,
+   "misses": {
+    "loss10": 20,
+    "loss40": 40,
+    "below15": 57,
+    "relative": 7
+   },
    "median20": 0.01096,
    "excess20": 0.01539,
    "loss8": 0.38182,
@@ -539,6 +1893,12 @@
      "n": 44,
      "hits": 4,
      "rate": 0.09091,
+     "misses": {
+      "loss10": 11,
+      "loss40": 14,
+      "below15": 15,
+      "relative": 0
+     },
      "median20": -0.04204,
      "excess20": -0.01392,
      "loss8": 0.59091
@@ -547,6 +1907,12 @@
      "n": 79,
      "hits": 25,
      "rate": 0.31646,
+     "misses": {
+      "loss10": 5,
+      "loss40": 13,
+      "below15": 29,
+      "relative": 7
+     },
      "median20": 0.04294,
      "excess20": 0.02305,
      "loss8": 0.22785
@@ -555,6 +1921,12 @@
      "n": 42,
      "hits": 12,
      "rate": 0.28571,
+     "misses": {
+      "loss10": 4,
+      "loss40": 13,
+      "below15": 13,
+      "relative": 0
+     },
      "median20": 0.01005,
      "excess20": 0.03171,
      "loss8": 0.45238
@@ -565,6 +1937,12 @@
    "n": 222,
    "hits": 70,
    "rate": 0.31532,
+   "misses": {
+    "loss10": 12,
+    "loss40": 66,
+    "below15": 69,
+    "relative": 5
+   },
    "median20": 0.02072,
    "excess20": 0.01962,
    "loss8": 0.36486,
@@ -581,6 +1959,12 @@
      "n": 81,
      "hits": 16,
      "rate": 0.19753,
+     "misses": {
+      "loss10": 4,
+      "loss40": 32,
+      "below15": 27,
+      "relative": 2
+     },
      "median20": -0.00594,
      "excess20": 0.00113,
      "loss8": 0.46914
@@ -589,6 +1973,12 @@
      "n": 92,
      "hits": 37,
      "rate": 0.40217,
+     "misses": {
+      "loss10": 1,
+      "loss40": 15,
+      "below15": 36,
+      "relative": 3
+     },
      "median20": 0.05512,
      "excess20": 0.03592,
      "loss8": 0.17391
@@ -597,6 +1987,12 @@
      "n": 49,
      "hits": 17,
      "rate": 0.34694,
+     "misses": {
+      "loss10": 7,
+      "loss40": 19,
+      "below15": 6,
+      "relative": 0
+     },
      "median20": 0.00588,
      "excess20": 0.01956,
      "loss8": 0.55102
@@ -607,6 +2003,12 @@
    "n": 167,
    "hits": 53,
    "rate": 0.31737,
+   "misses": {
+    "loss10": 12,
+    "loss40": 47,
+    "below15": 50,
+    "relative": 5
+   },
    "median20": 0.02078,
    "excess20": 0.01966,
    "loss8": 0.37126,
@@ -623,6 +2025,12 @@
      "n": 60,
      "hits": 13,
      "rate": 0.21667,
+     "misses": {
+      "loss10": 5,
+      "loss40": 20,
+      "below15": 20,
+      "relative": 2
+     },
      "median20": -0.00557,
      "excess20": 0.0006,
      "loss8": 0.45
@@ -631,6 +2039,12 @@
      "n": 65,
      "hits": 24,
      "rate": 0.36923,
+     "misses": {
+      "loss10": 2,
+      "loss40": 11,
+      "below15": 25,
+      "relative": 3
+     },
      "median20": 0.05035,
      "excess20": 0.03068,
      "loss8": 0.2
@@ -639,6 +2053,12 @@
      "n": 42,
      "hits": 16,
      "rate": 0.38095,
+     "misses": {
+      "loss10": 5,
+      "loss40": 16,
+      "below15": 5,
+      "relative": 0
+     },
      "median20": -0.00161,
      "excess20": 0.02984,
      "loss8": 0.52381
@@ -649,6 +2069,12 @@
    "n": 210,
    "hits": 69,
    "rate": 0.32857,
+   "misses": {
+    "loss10": 11,
+    "loss40": 61,
+    "below15": 64,
+    "relative": 5
+   },
    "median20": 0.02567,
    "excess20": 0.02277,
    "loss8": 0.35714,
@@ -665,6 +2091,12 @@
      "n": 74,
      "hits": 19,
      "rate": 0.25676,
+     "misses": {
+      "loss10": 4,
+      "loss40": 26,
+      "below15": 23,
+      "relative": 2
+     },
      "median20": 0.00331,
      "excess20": 0.00586,
      "loss8": 0.43243
@@ -673,6 +2105,12 @@
      "n": 86,
      "hits": 33,
      "rate": 0.38372,
+     "misses": {
+      "loss10": 2,
+      "loss40": 15,
+      "below15": 33,
+      "relative": 3
+     },
      "median20": 0.05334,
      "excess20": 0.03653,
      "loss8": 0.19767
@@ -681,6 +2119,12 @@
      "n": 50,
      "hits": 17,
      "rate": 0.34,
+     "misses": {
+      "loss10": 5,
+      "loss40": 20,
+      "below15": 8,
+      "relative": 0
+     },
      "median20": 0.00516,
      "excess20": 0.02412,
      "loss8": 0.52
@@ -691,6 +2135,12 @@
    "n": 181,
    "hits": 61,
    "rate": 0.33702,
+   "misses": {
+    "loss10": 12,
+    "loss40": 47,
+    "below15": 57,
+    "relative": 4
+   },
    "median20": 0.02946,
    "excess20": 0.0246,
    "loss8": 0.34254,
@@ -707,6 +2157,12 @@
      "n": 64,
      "hits": 14,
      "rate": 0.21875,
+     "misses": {
+      "loss10": 5,
+      "loss40": 21,
+      "below15": 22,
+      "relative": 2
+     },
      "median20": -0.00136,
      "excess20": 0.00267,
      "loss8": 0.4375
@@ -715,6 +2171,12 @@
      "n": 74,
      "hits": 30,
      "rate": 0.40541,
+     "misses": {
+      "loss10": 2,
+      "loss40": 10,
+      "below15": 30,
+      "relative": 2
+     },
      "median20": 0.0562,
      "excess20": 0.03975,
      "loss8": 0.16216
@@ -723,11 +2185,89 @@
      "n": 43,
      "hits": 17,
      "rate": 0.39535,
+     "misses": {
+      "loss10": 5,
+      "loss40": 16,
+      "below15": 5,
+      "relative": 0
+     },
      "median20": 0.00588,
      "excess20": 0.03117,
      "loss8": 0.51163
     }
    }
+  },
+  "screened": {
+   "n": 33,
+   "hits": 3,
+   "rate": 0.09091,
+   "misses": {
+    "loss10": 0,
+    "loss40": 13,
+    "below15": 16,
+    "relative": 1
+   },
+   "median20": 0.00747,
+   "excess20": -0.00401,
+   "loss8": 0.39394,
+   "waves": 45,
+   "detected": 1,
+   "early": 0,
+   "first5": 0,
+   "median_delay": 14,
+   "median_rise": 0.21583,
+   "signals": 34,
+   "days": 26,
+   "annual": {
+    "2024": {
+     "n": 11,
+     "hits": 1,
+     "rate": 0.09091,
+     "misses": {
+      "loss10": 0,
+      "loss40": 6,
+      "below15": 4,
+      "relative": 0
+     },
+     "median20": 0.00249,
+     "excess20": -0.01301,
+     "loss8": 0.54545
+    },
+    "2025": {
+     "n": 19,
+     "hits": 2,
+     "rate": 0.10526,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 12,
+      "relative": 1
+     },
+     "median20": 0.03874,
+     "excess20": 0.01186,
+     "loss8": 0.21053
+    },
+    "2026": {
+     "n": 3,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 0,
+      "relative": 0
+     },
+     "median20": -0.0878,
+     "excess20": -0.07157,
+     "loss8": 1
+    }
+   }
+  },
+  "comparison": {
+   "same": 42,
+   "later": 0,
+   "lost": 0,
+   "changes": []
   }
  },
  "legs": [
@@ -738,6 +2278,12 @@
    "high": "2026-12-10",
    "duration": 10,
    "gain": 0.2963,
+   "qualified": {
+    "date": "2026-11-30",
+    "delay": 2,
+    "rise": 0.21133,
+    "early": true
+   },
    "launch": {
     "date": "2026-11-30",
     "delay": 2,
@@ -752,6 +2298,12 @@
    "high": "2026-08-18",
    "duration": 11,
    "gain": 0.31405,
+   "qualified": {
+    "date": "2026-08-05",
+    "delay": 2,
+    "rise": 0.15868,
+    "early": true
+   },
    "launch": {
     "date": "2026-08-05",
     "delay": 2,
@@ -766,6 +2318,12 @@
    "high": "2026-08-17",
    "duration": 12,
    "gain": 0.2955,
+   "qualified": {
+    "date": "2026-08-04",
+    "delay": 3,
+    "rise": 0.14775,
+    "early": true
+   },
    "launch": {
     "date": "2026-08-04",
     "delay": 3,
@@ -780,6 +2338,12 @@
    "high": "2026-08-17",
    "duration": 12,
    "gain": 0.30938,
+   "qualified": {
+    "date": "2026-08-04",
+    "delay": 3,
+    "rise": 0.15982,
+    "early": true
+   },
    "launch": {
     "date": "2026-08-04",
     "delay": 3,
@@ -794,6 +2358,12 @@
    "high": "2026-08-17",
    "duration": 12,
    "gain": 0.26788,
+   "qualified": {
+    "date": "2026-08-04",
+    "delay": 3,
+    "rise": 0.11918,
+    "early": true
+   },
    "launch": {
     "date": "2026-08-04",
     "delay": 3,
@@ -808,6 +2378,12 @@
    "high": "2026-08-10",
    "duration": 15,
    "gain": 0.25437,
+   "qualified": {
+    "date": "2026-08-05",
+    "delay": 12,
+    "rise": 0.17994,
+    "early": false
+   },
    "launch": {
     "date": "2026-08-05",
     "delay": 12,
@@ -822,6 +2398,12 @@
    "high": "2026-08-31",
    "duration": 44,
    "gain": 0.29818,
+   "qualified": {
+    "date": "2026-08-06",
+    "delay": 27,
+    "rise": 0.16874,
+    "early": false
+   },
    "launch": {
     "date": "2026-08-06",
     "delay": 27,
@@ -851,6 +2433,12 @@
    "high": "2026-06-30",
    "duration": 15,
    "gain": 0.50601,
+   "qualified": {
+    "date": "2026-06-15",
+    "delay": 5,
+    "rise": 0.11824,
+    "early": true
+   },
    "launch": {
     "date": "2026-06-15",
     "delay": 5,
@@ -874,6 +2462,12 @@
    "high": "2026-05-25",
    "duration": 32,
    "gain": 0.66054,
+   "qualified": {
+    "date": "2026-04-08",
+    "delay": 2,
+    "rise": 0.08345,
+    "early": true
+   },
    "launch": {
     "date": "2026-04-08",
     "delay": 2,
@@ -888,6 +2482,12 @@
    "high": "2026-05-25",
    "duration": 41,
    "gain": 0.70455,
+   "qualified": {
+    "date": "2026-04-08",
+    "delay": 11,
+    "rise": 0.09596,
+    "early": true
+   },
    "launch": {
     "date": "2026-04-08",
     "delay": 11,
@@ -902,6 +2502,12 @@
    "high": "2026-06-25",
    "duration": 67,
    "gain": 0.83984,
+   "qualified": {
+    "date": "2026-04-08",
+    "delay": 15,
+    "rise": 0.16797,
+    "early": true
+   },
    "confirmed": {
     "date": "2026-04-08",
     "delay": 15,
@@ -922,6 +2528,12 @@
    "high": "2026-05-13",
    "duration": 37,
    "gain": 0.47417,
+   "qualified": {
+    "date": "2026-04-08",
+    "delay": 15,
+    "rise": 0.14726,
+    "early": false
+   },
    "confirmed": {
     "date": "2026-04-10",
     "delay": 17,
@@ -942,6 +2554,12 @@
    "high": "2026-03-12",
    "duration": 43,
    "gain": 0.30578,
+   "qualified": {
+    "date": "2026-01-07",
+    "delay": 3,
+    "rise": 0.06474,
+    "early": true
+   },
    "confirmed": {
     "date": "2026-02-04",
     "delay": 23,
@@ -962,6 +2580,12 @@
    "high": "2026-01-14",
    "duration": 19,
    "gain": 0.43074,
+   "qualified": {
+    "date": "2026-01-05",
+    "delay": 12,
+    "rise": 0.12879,
+    "early": false
+   },
    "confirmed": {
     "date": "2026-01-08",
     "delay": 15,
@@ -982,6 +2606,12 @@
    "high": "2026-03-02",
    "duration": 62,
    "gain": 0.38119,
+   "qualified": {
+    "date": "2025-11-28",
+    "delay": 4,
+    "rise": 0.10396,
+    "early": true
+   },
    "confirmed": {
     "date": "2026-02-26",
     "delay": 60,
@@ -1002,6 +2632,12 @@
    "high": "2026-01-29",
    "duration": 46,
    "gain": 0.61425,
+   "qualified": {
+    "date": "2025-12-01",
+    "delay": 5,
+    "rise": 0.07574,
+    "early": true
+   },
    "confirmed": {
     "date": "2025-12-08",
     "delay": 10,
@@ -1022,6 +2658,12 @@
    "high": "2026-01-12",
    "duration": 34,
    "gain": 0.47576,
+   "qualified": {
+    "date": "2025-12-24",
+    "delay": 23,
+    "rise": 0.30404,
+    "early": false
+   },
    "launch": {
     "date": "2025-12-24",
     "delay": 23,
@@ -1036,6 +2678,12 @@
    "high": "2026-01-16",
    "duration": 38,
    "gain": 0.44838,
+   "qualified": {
+    "date": "2025-12-23",
+    "delay": 22,
+    "rise": 0.16519,
+    "early": false
+   },
    "confirmed": {
     "date": "2026-01-05",
     "delay": 29,
@@ -1056,6 +2704,12 @@
    "high": "2026-01-28",
    "duration": 46,
    "gain": 0.33434,
+   "qualified": {
+    "date": "2025-12-24",
+    "delay": 23,
+    "rise": 0.11346,
+    "early": false
+   },
    "confirmed": {
     "date": "2026-01-07",
     "delay": 31,
@@ -1076,6 +2730,12 @@
    "high": "2026-01-12",
    "duration": 34,
    "gain": 0.47285,
+   "qualified": {
+    "date": "2025-12-25",
+    "delay": 24,
+    "rise": 0.15324,
+    "early": false
+   },
    "confirmed": {
     "date": "2025-12-24",
     "delay": 23,
@@ -1096,6 +2756,12 @@
    "high": "2025-10-09",
    "duration": 19,
    "gain": 0.39236,
+   "qualified": {
+    "date": "2025-09-12",
+    "delay": 6,
+    "rise": 0.06944,
+    "early": true
+   },
    "confirmed": {
     "date": "2025-09-22",
     "delay": 12,
@@ -1116,6 +2782,12 @@
    "high": "2025-10-09",
    "duration": 19,
    "gain": 0.31442,
+   "qualified": {
+    "date": "2025-09-11",
+    "delay": 5,
+    "rise": 0.08752,
+    "early": true
+   },
    "launch": {
     "date": "2025-09-11",
     "delay": 5,
@@ -1130,6 +2802,12 @@
    "high": "2025-08-28",
    "duration": 65,
    "gain": 0.4303,
+   "qualified": {
+    "date": "2025-06-25",
+    "delay": 19,
+    "rise": 0.05253,
+    "early": true
+   },
    "confirmed": {
     "date": "2025-08-12",
     "delay": 53,
@@ -1150,6 +2828,12 @@
    "high": "2025-02-14",
    "duration": 18,
    "gain": 0.27832,
+   "qualified": {
+    "date": "2025-01-15",
+    "delay": 2,
+    "rise": 0.06154,
+    "early": true
+   },
    "launch": {
     "date": "2025-01-15",
     "delay": 2,
@@ -1164,6 +2848,12 @@
    "high": "2025-02-26",
    "duration": 31,
    "gain": 0.25214,
+   "qualified": {
+    "date": "2025-02-06",
+    "delay": 17,
+    "rise": 0.13248,
+    "early": false
+   },
    "confirmed": {
     "date": "2025-02-19",
     "delay": 26,
@@ -1184,6 +2874,12 @@
    "high": "2024-11-11",
    "duration": 17,
    "gain": 0.34746,
+   "qualified": {
+    "date": "2024-11-06",
+    "delay": 14,
+    "rise": 0.16949,
+    "early": false
+   },
    "launch": {
     "date": "2024-11-06",
     "delay": 14,
@@ -1198,6 +2894,12 @@
    "high": "2024-11-11",
    "duration": 18,
    "gain": 0.28375,
+   "qualified": {
+    "date": "2024-11-06",
+    "delay": 15,
+    "rise": 0.16476,
+    "early": false
+   },
    "launch": {
     "date": "2024-11-06",
     "delay": 15,
@@ -1212,6 +2914,12 @@
    "high": "2024-11-07",
    "duration": 17,
    "gain": 0.25483,
+   "qualified": {
+    "date": "2024-11-05",
+    "delay": 15,
+    "rise": 0.16375,
+    "early": false
+   },
    "confirmed": {
     "date": "2024-11-05",
     "delay": 15,
@@ -1232,6 +2940,12 @@
    "high": "2024-11-11",
    "duration": 21,
    "gain": 0.25723,
+   "qualified": {
+    "date": "2024-11-06",
+    "delay": 18,
+    "rise": 0.19938,
+    "early": false
+   },
    "confirmed": {
     "date": "2024-11-05",
     "delay": 17,
@@ -1261,6 +2975,12 @@
    "high": "2024-09-30",
    "duration": 21,
    "gain": 0.51982,
+   "qualified": {
+    "date": "2024-08-30",
+    "delay": 2,
+    "rise": 0.05586,
+    "early": true
+   },
    "launch": {
     "date": "2024-08-30",
     "delay": 2,
@@ -1275,6 +2995,12 @@
    "high": "2024-10-08",
    "duration": 23,
    "gain": 0.43238,
+   "qualified": {
+    "date": "2024-08-30",
+    "delay": 3,
+    "rise": 0.04626,
+    "early": true
+   },
    "launch": {
     "date": "2024-08-30",
     "delay": 3,
@@ -1289,6 +3015,12 @@
    "high": "2024-10-08",
    "duration": 25,
    "gain": 0.48646,
+   "qualified": {
+    "date": "2024-08-30",
+    "delay": 5,
+    "rise": 0.04966,
+    "early": true
+   },
    "launch": {
     "date": "2024-08-30",
     "delay": 5,
@@ -1303,6 +3035,12 @@
    "high": "2024-10-08",
    "duration": 59,
    "gain": 0.62834,
+   "qualified": {
+    "date": "2024-07-31",
+    "delay": 17,
+    "rise": 0.12433,
+    "early": true
+   },
    "confirmed": {
     "date": "2024-09-24",
     "delay": 54,
@@ -1323,6 +3061,12 @@
    "high": "2024-05-17",
    "duration": 15,
    "gain": 0.29382,
+   "qualified": {
+    "date": "2024-04-29",
+    "delay": 4,
+    "rise": 0.1304,
+    "early": true
+   },
    "launch": {
     "date": "2024-04-29",
     "delay": 4,
@@ -1337,6 +3081,12 @@
    "high": "2024-03-18",
    "duration": 24,
    "gain": 0.44755,
+   "qualified": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.09091,
+    "early": true
+   },
    "launch": {
     "date": "2024-02-07",
     "delay": 2,
@@ -1351,6 +3101,12 @@
    "high": "2024-03-19",
    "duration": 25,
    "gain": 0.38235,
+   "qualified": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.08824,
+    "early": true
+   },
    "confirmed": {
     "date": "2024-03-08",
     "delay": 18,
@@ -1371,6 +3127,12 @@
    "high": "2024-03-18",
    "duration": 24,
    "gain": 0.3218,
+   "qualified": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.10381,
+    "early": true
+   },
    "launch": {
     "date": "2024-02-07",
     "delay": 2,
@@ -1385,6 +3147,12 @@
    "high": "2024-03-11",
    "duration": 19,
    "gain": 0.27716,
+   "qualified": {
+    "date": "2024-02-08",
+    "delay": 3,
+    "rise": 0.1156,
+    "early": true
+   },
    "launch": {
     "date": "2024-02-08",
     "delay": 3,
@@ -1399,6 +3167,12 @@
    "high": "2024-03-18",
    "duration": 24,
    "gain": 0.26559,
+   "qualified": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.09892,
+    "early": true
+   },
    "launch": {
     "date": "2024-02-07",
     "delay": 2,
@@ -1413,6 +3187,12 @@
    "high": "2024-03-18",
    "duration": 24,
    "gain": 0.27348,
+   "qualified": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.1174,
+    "early": true
+   },
    "launch": {
     "date": "2024-02-07",
     "delay": 2,
@@ -1427,6 +3207,12 @@
    "high": "2024-04-12",
    "duration": 41,
    "gain": 0.47482,
+   "qualified": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.10935,
+    "early": true
+   },
    "confirmed": {
     "date": "2024-03-08",
     "delay": 18,
@@ -1447,6 +3233,12 @@
    "high": "2024-03-22",
    "duration": 28,
    "gain": 0.39655,
+   "qualified": {
+    "date": "2024-02-08",
+    "delay": 3,
+    "rise": 0.13103,
+    "early": true
+   },
    "confirmed": {
     "date": "2024-03-13",
     "delay": 21,
@@ -1462,10 +3254,412 @@
   }
  ],
  "external": {
+  "qualified": {
+   "n": 168,
+   "hits": 38,
+   "rate": 0.22619,
+   "misses": {
+    "loss10": 20,
+    "loss40": 49,
+    "below15": 59,
+    "relative": 2
+   },
+   "median20": 0.01027,
+   "excess20": 0.01028,
+   "loss8": 0.42262,
+   "waves": 32,
+   "detected": 31,
+   "early": 15,
+   "first5": 14,
+   "median_delay": 12,
+   "median_rise": 0.10027,
+   "signals": 180,
+   "days": 61,
+   "annual": {
+    "2024": {
+     "n": 28,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 4,
+      "loss40": 10,
+      "below15": 14,
+      "relative": 0
+     },
+     "median20": -0.00836,
+     "excess20": -0.00173,
+     "loss8": 0.5
+    },
+    "2025": {
+     "n": 86,
+     "hits": 26,
+     "rate": 0.30233,
+     "misses": {
+      "loss10": 8,
+      "loss40": 15,
+      "below15": 36,
+      "relative": 1
+     },
+     "median20": 0.03062,
+     "excess20": 0.01586,
+     "loss8": 0.26744
+    },
+    "2026": {
+     "n": 54,
+     "hits": 12,
+     "rate": 0.22222,
+     "misses": {
+      "loss10": 8,
+      "loss40": 24,
+      "below15": 9,
+      "relative": 1
+     },
+     "median20": -0.02265,
+     "excess20": 0.00761,
+     "loss8": 0.62963
+    }
+   }
+  },
+  "screened": {
+   "n": 35,
+   "hits": 3,
+   "rate": 0.08571,
+   "misses": {
+    "loss10": 1,
+    "loss40": 11,
+    "below15": 18,
+    "relative": 2
+   },
+   "median20": 0.0209,
+   "excess20": 0.0125,
+   "loss8": 0.34286,
+   "waves": 32,
+   "detected": 0,
+   "early": 0,
+   "first5": 0,
+   "median_delay": null,
+   "median_rise": null,
+   "signals": 36,
+   "days": 23,
+   "annual": {
+    "2024": {
+     "n": 8,
+     "hits": 1,
+     "rate": 0.125,
+     "misses": {
+      "loss10": 1,
+      "loss40": 4,
+      "below15": 2,
+      "relative": 0
+     },
+     "median20": -0.00366,
+     "excess20": 0.00888,
+     "loss8": 0.625
+    },
+    "2025": {
+     "n": 19,
+     "hits": 2,
+     "rate": 0.10526,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 12,
+      "relative": 1
+     },
+     "median20": 0.03734,
+     "excess20": 0.01983,
+     "loss8": 0.21053
+    },
+    "2026": {
+     "n": 8,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 4,
+      "relative": 1
+     },
+     "median20": -0.01656,
+     "excess20": -0.00127,
+     "loss8": 0.375
+    }
+   }
+  },
+  "wide": {
+   "n": 47,
+   "hits": 4,
+   "rate": 0.08511,
+   "misses": {
+    "loss10": 5,
+    "loss40": 18,
+    "below15": 20,
+    "relative": 0
+   },
+   "median20": -0.00908,
+   "excess20": 0.00336,
+   "loss8": 0.53191,
+   "waves": 32,
+   "detected": 10,
+   "early": 4,
+   "first5": 4,
+   "median_delay": 14.0,
+   "median_rise": 0.1688,
+   "signals": 47,
+   "days": 16,
+   "annual": {
+    "2024": {
+     "n": 25,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 4,
+      "loss40": 8,
+      "below15": 13,
+      "relative": 0
+     },
+     "median20": -0.00765,
+     "excess20": 0.00136,
+     "loss8": 0.48
+    },
+    "2025": {
+     "n": 10,
+     "hits": 2,
+     "rate": 0.2,
+     "misses": {
+      "loss10": 1,
+      "loss40": 3,
+      "below15": 4,
+      "relative": 0
+     },
+     "median20": -0.05222,
+     "excess20": -0.01194,
+     "loss8": 0.4
+    },
+    "2026": {
+     "n": 12,
+     "hits": 2,
+     "rate": 0.16667,
+     "misses": {
+      "loss10": 0,
+      "loss40": 7,
+      "below15": 3,
+      "relative": 0
+     },
+     "median20": -0.00535,
+     "excess20": 0.02028,
+     "loss8": 0.75
+    }
+   }
+  },
+  "normal": {
+   "n": 121,
+   "hits": 34,
+   "rate": 0.28099,
+   "misses": {
+    "loss10": 15,
+    "loss40": 31,
+    "below15": 39,
+    "relative": 2
+   },
+   "median20": 0.02687,
+   "excess20": 0.01296,
+   "loss8": 0.38017,
+   "waves": 32,
+   "detected": 21,
+   "early": 11,
+   "first5": 10,
+   "median_delay": 12,
+   "median_rise": 0.09245,
+   "signals": 133,
+   "days": 51,
+   "annual": {
+    "2024": {
+     "n": 3,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 1,
+      "relative": 0
+     },
+     "median20": -0.0307,
+     "excess20": -0.02745,
+     "loss8": 0.66667
+    },
+    "2025": {
+     "n": 76,
+     "hits": 24,
+     "rate": 0.31579,
+     "misses": {
+      "loss10": 7,
+      "loss40": 12,
+      "below15": 32,
+      "relative": 1
+     },
+     "median20": 0.03257,
+     "excess20": 0.01952,
+     "loss8": 0.25
+    },
+    "2026": {
+     "n": 42,
+     "hits": 10,
+     "rate": 0.2381,
+     "misses": {
+      "loss10": 8,
+      "loss40": 17,
+      "below15": 6,
+      "relative": 1
+     },
+     "median20": -0.03265,
+     "excess20": 0.00399,
+     "loss8": 0.59524
+    }
+   }
+  },
+  "volume_gate": {
+   "n": 113,
+   "hits": 26,
+   "rate": 0.23009,
+   "misses": {
+    "loss10": 13,
+    "loss40": 32,
+    "below15": 38,
+    "relative": 4
+   },
+   "median20": 0.0189,
+   "excess20": 0.01124,
+   "loss8": 0.39823,
+   "waves": 32,
+   "detected": 16,
+   "early": 6,
+   "first5": 5,
+   "median_delay": 13.0,
+   "median_rise": 0.09962,
+   "signals": 122,
+   "days": 53,
+   "annual": {
+    "2024": {
+     "n": 11,
+     "hits": 1,
+     "rate": 0.09091,
+     "misses": {
+      "loss10": 3,
+      "loss40": 5,
+      "below15": 2,
+      "relative": 0
+     },
+     "median20": -0.04944,
+     "excess20": -0.01145,
+     "loss8": 0.72727
+    },
+    "2025": {
+     "n": 66,
+     "hits": 17,
+     "rate": 0.25758,
+     "misses": {
+      "loss10": 5,
+      "loss40": 14,
+      "below15": 28,
+      "relative": 2
+     },
+     "median20": 0.03734,
+     "excess20": 0.01578,
+     "loss8": 0.28788
+    },
+    "2026": {
+     "n": 36,
+     "hits": 8,
+     "rate": 0.22222,
+     "misses": {
+      "loss10": 5,
+      "loss40": 13,
+      "below15": 8,
+      "relative": 2
+     },
+     "median20": -0.02592,
+     "excess20": 0.00983,
+     "loss8": 0.5
+    }
+   }
+  },
+  "breakout_gate": {
+   "n": 106,
+   "hits": 26,
+   "rate": 0.24528,
+   "misses": {
+    "loss10": 9,
+    "loss40": 27,
+    "below15": 42,
+    "relative": 2
+   },
+   "median20": 0.02905,
+   "excess20": 0.01368,
+   "loss8": 0.33962,
+   "waves": 32,
+   "detected": 19,
+   "early": 2,
+   "first5": 1,
+   "median_delay": 18,
+   "median_rise": 0.1374,
+   "signals": 108,
+   "days": 46,
+   "annual": {
+    "2024": {
+     "n": 14,
+     "hits": 1,
+     "rate": 0.07143,
+     "misses": {
+      "loss10": 5,
+      "loss40": 3,
+      "below15": 5,
+      "relative": 0
+     },
+     "median20": -0.03971,
+     "excess20": -0.0033,
+     "loss8": 0.57143
+    },
+    "2025": {
+     "n": 63,
+     "hits": 19,
+     "rate": 0.30159,
+     "misses": {
+      "loss10": 2,
+      "loss40": 12,
+      "below15": 28,
+      "relative": 2
+     },
+     "median20": 0.0485,
+     "excess20": 0.02734,
+     "loss8": 0.22222
+    },
+    "2026": {
+     "n": 29,
+     "hits": 6,
+     "rate": 0.2069,
+     "misses": {
+      "loss10": 2,
+      "loss40": 12,
+      "below15": 9,
+      "relative": 0
+     },
+     "median20": -0.03518,
+     "excess20": -0.0078,
+     "loss8": 0.48276
+    }
+   }
+  },
   "emerging": {
    "n": 342,
    "hits": 67,
    "rate": 0.19591,
+   "misses": {
+    "loss10": 41,
+    "loss40": 95,
+    "below15": 125,
+    "relative": 14
+   },
    "median20": -0.00267,
    "excess20": 0.00314,
    "loss8": 0.40351,
@@ -1482,6 +3676,12 @@
      "n": 39,
      "hits": 2,
      "rate": 0.05128,
+     "misses": {
+      "loss10": 9,
+      "loss40": 12,
+      "below15": 14,
+      "relative": 2
+     },
      "median20": -0.03021,
      "excess20": -0.01434,
      "loss8": 0.53846
@@ -1490,6 +3690,12 @@
      "n": 175,
      "hits": 52,
      "rate": 0.29714,
+     "misses": {
+      "loss10": 5,
+      "loss40": 33,
+      "below15": 75,
+      "relative": 10
+     },
      "median20": 0.02885,
      "excess20": 0.01735,
      "loss8": 0.21714
@@ -1498,6 +3704,12 @@
      "n": 128,
      "hits": 13,
      "rate": 0.10156,
+     "misses": {
+      "loss10": 27,
+      "loss40": 50,
+      "below15": 36,
+      "relative": 2
+     },
      "median20": -0.03083,
      "excess20": -0.01096,
      "loss8": 0.61719
@@ -1508,6 +3720,12 @@
    "n": 109,
    "hits": 26,
    "rate": 0.23853,
+   "misses": {
+    "loss10": 17,
+    "loss40": 28,
+    "below15": 31,
+    "relative": 7
+   },
    "median20": 0.01176,
    "excess20": 0.00546,
    "loss8": 0.41284,
@@ -1524,6 +3742,12 @@
      "n": 15,
      "hits": 0,
      "rate": 0.0,
+     "misses": {
+      "loss10": 8,
+      "loss40": 7,
+      "below15": 0,
+      "relative": 0
+     },
      "median20": -0.04582,
      "excess20": -0.03029,
      "loss8": 1
@@ -1532,6 +3756,12 @@
      "n": 63,
      "hits": 23,
      "rate": 0.36508,
+     "misses": {
+      "loss10": 4,
+      "loss40": 10,
+      "below15": 19,
+      "relative": 7
+     },
      "median20": 0.0471,
      "excess20": 0.02086,
      "loss8": 0.22222
@@ -1540,6 +3770,12 @@
      "n": 31,
      "hits": 3,
      "rate": 0.09677,
+     "misses": {
+      "loss10": 5,
+      "loss40": 11,
+      "below15": 12,
+      "relative": 0
+     },
      "median20": -0.01562,
      "excess20": -0.00855,
      "loss8": 0.51613
@@ -1550,6 +3786,12 @@
    "n": 330,
    "hits": 65,
    "rate": 0.19697,
+   "misses": {
+    "loss10": 50,
+    "loss40": 92,
+    "below15": 115,
+    "relative": 8
+   },
    "median20": 0.00515,
    "excess20": 0.00372,
    "loss8": 0.44242,
@@ -1566,6 +3808,12 @@
      "n": 45,
      "hits": 2,
      "rate": 0.04444,
+     "misses": {
+      "loss10": 10,
+      "loss40": 13,
+      "below15": 19,
+      "relative": 1
+     },
      "median20": -0.00765,
      "excess20": -0.00194,
      "loss8": 0.51111
@@ -1574,6 +3822,12 @@
      "n": 147,
      "hits": 45,
      "rate": 0.30612,
+     "misses": {
+      "loss10": 7,
+      "loss40": 32,
+      "below15": 60,
+      "relative": 3
+     },
      "median20": 0.03243,
      "excess20": 0.01212,
      "loss8": 0.26531
@@ -1582,6 +3836,12 @@
      "n": 138,
      "hits": 18,
      "rate": 0.13043,
+     "misses": {
+      "loss10": 33,
+      "loss40": 47,
+      "below15": 36,
+      "relative": 4
+     },
      "median20": -0.0287,
      "excess20": -0.00337,
      "loss8": 0.6087
@@ -1592,6 +3852,12 @@
    "n": 203,
    "hits": 41,
    "rate": 0.20197,
+   "misses": {
+    "loss10": 21,
+    "loss40": 60,
+    "below15": 77,
+    "relative": 4
+   },
    "median20": 0.0122,
    "excess20": 0.01066,
    "loss8": 0.40887,
@@ -1608,6 +3874,12 @@
      "n": 36,
      "hits": 1,
      "rate": 0.02778,
+     "misses": {
+      "loss10": 5,
+      "loss40": 14,
+      "below15": 16,
+      "relative": 0
+     },
      "median20": -0.00836,
      "excess20": 0.00063,
      "loss8": 0.52778
@@ -1616,6 +3888,12 @@
      "n": 105,
      "hits": 28,
      "rate": 0.26667,
+     "misses": {
+      "loss10": 8,
+      "loss40": 19,
+      "below15": 48,
+      "relative": 2
+     },
      "median20": 0.03271,
      "excess20": 0.01658,
      "loss8": 0.25714
@@ -1624,11 +3902,691 @@
      "n": 62,
      "hits": 12,
      "rate": 0.19355,
+     "misses": {
+      "loss10": 8,
+      "loss40": 27,
+      "below15": 13,
+      "relative": 2
+     },
      "median20": -0.01883,
      "excess20": 0.00646,
      "loss8": 0.59677
     }
    }
+  },
+  "comparison": {
+   "same": 31,
+   "later": 0,
+   "lost": 0,
+   "changes": []
+  }
+ },
+ "check": {
+  "qualified": {
+   "n": 191,
+   "hits": 37,
+   "rate": 0.19372,
+   "misses": {
+    "loss10": 8,
+    "loss40": 71,
+    "below15": 70,
+    "relative": 5
+   },
+   "median20": 0.00751,
+   "excess20": 0.003,
+   "loss8": 0.42932,
+   "waves": 29,
+   "detected": 25,
+   "early": 11,
+   "first5": 8,
+   "median_delay": 13,
+   "median_rise": 0.10689,
+   "signals": 207,
+   "days": 70,
+   "annual": {
+    "2024": {
+     "n": 25,
+     "hits": 1,
+     "rate": 0.04,
+     "misses": {
+      "loss10": 1,
+      "loss40": 7,
+      "below15": 16,
+      "relative": 0
+     },
+     "median20": 0.00095,
+     "excess20": 0.00616,
+     "loss8": 0.32
+    },
+    "2025": {
+     "n": 105,
+     "hits": 26,
+     "rate": 0.24762,
+     "misses": {
+      "loss10": 3,
+      "loss40": 28,
+      "below15": 43,
+      "relative": 5
+     },
+     "median20": 0.0269,
+     "excess20": 0.0076,
+     "loss8": 0.31429
+    },
+    "2026": {
+     "n": 61,
+     "hits": 10,
+     "rate": 0.16393,
+     "misses": {
+      "loss10": 4,
+      "loss40": 36,
+      "below15": 11,
+      "relative": 0
+     },
+     "median20": -0.0311,
+     "excess20": -0.00622,
+     "loss8": 0.67213
+    }
+   }
+  },
+  "screened": {
+   "n": 42,
+   "hits": 8,
+   "rate": 0.19048,
+   "misses": {
+    "loss10": 0,
+    "loss40": 10,
+    "below15": 19,
+    "relative": 5
+   },
+   "median20": 0.00826,
+   "excess20": 0.01477,
+   "loss8": 0.2381,
+   "waves": 29,
+   "detected": 0,
+   "early": 0,
+   "first5": 0,
+   "median_delay": null,
+   "median_rise": null,
+   "signals": 45,
+   "days": 32,
+   "annual": {
+    "2024": {
+     "n": 10,
+     "hits": 1,
+     "rate": 0.1,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 4,
+      "relative": 1
+     },
+     "median20": 0.0034,
+     "excess20": 0.01524,
+     "loss8": 0.4
+    },
+    "2025": {
+     "n": 18,
+     "hits": 2,
+     "rate": 0.11111,
+     "misses": {
+      "loss10": 0,
+      "loss40": 2,
+      "below15": 11,
+      "relative": 3
+     },
+     "median20": 0.03275,
+     "excess20": 0.00728,
+     "loss8": 0.11111
+    },
+    "2026": {
+     "n": 14,
+     "hits": 5,
+     "rate": 0.35714,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 4,
+      "relative": 1
+     },
+     "median20": 0.00391,
+     "excess20": 0.02406,
+     "loss8": 0.28571
+    }
+   }
+  },
+  "wide": {
+   "n": 44,
+   "hits": 4,
+   "rate": 0.09091,
+   "misses": {
+    "loss10": 1,
+    "loss40": 14,
+    "below15": 25,
+    "relative": 0
+   },
+   "median20": -0.00261,
+   "excess20": 0.00741,
+   "loss8": 0.36364,
+   "waves": 29,
+   "detected": 9,
+   "early": 3,
+   "first5": 3,
+   "median_delay": 15,
+   "median_rise": 0.17979,
+   "signals": 50,
+   "days": 17,
+   "annual": {
+    "2024": {
+     "n": 19,
+     "hits": 1,
+     "rate": 0.05263,
+     "misses": {
+      "loss10": 0,
+      "loss40": 3,
+      "below15": 15,
+      "relative": 0
+     },
+     "median20": 0.01453,
+     "excess20": 0.02291,
+     "loss8": 0.15789
+    },
+    "2025": {
+     "n": 13,
+     "hits": 1,
+     "rate": 0.07692,
+     "misses": {
+      "loss10": 1,
+      "loss40": 5,
+      "below15": 6,
+      "relative": 0
+     },
+     "median20": -0.04752,
+     "excess20": -0.01846,
+     "loss8": 0.46154
+    },
+    "2026": {
+     "n": 12,
+     "hits": 2,
+     "rate": 0.16667,
+     "misses": {
+      "loss10": 0,
+      "loss40": 6,
+      "below15": 4,
+      "relative": 0
+     },
+     "median20": -0.00208,
+     "excess20": 0.0109,
+     "loss8": 0.58333
+    }
+   }
+  },
+  "normal": {
+   "n": 147,
+   "hits": 33,
+   "rate": 0.22449,
+   "misses": {
+    "loss10": 7,
+    "loss40": 57,
+    "below15": 45,
+    "relative": 5
+   },
+   "median20": 0.01807,
+   "excess20": 0.00168,
+   "loss8": 0.44898,
+   "waves": 29,
+   "detected": 16,
+   "early": 8,
+   "first5": 5,
+   "median_delay": 10.5,
+   "median_rise": 0.098,
+   "signals": 157,
+   "days": 62,
+   "annual": {
+    "2024": {
+     "n": 6,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 1,
+      "loss40": 4,
+      "below15": 1,
+      "relative": 0
+     },
+     "median20": -0.06444,
+     "excess20": -0.04689,
+     "loss8": 0.83333
+    },
+    "2025": {
+     "n": 92,
+     "hits": 25,
+     "rate": 0.27174,
+     "misses": {
+      "loss10": 2,
+      "loss40": 23,
+      "below15": 37,
+      "relative": 5
+     },
+     "median20": 0.03702,
+     "excess20": 0.01128,
+     "loss8": 0.29348
+    },
+    "2026": {
+     "n": 49,
+     "hits": 8,
+     "rate": 0.16327,
+     "misses": {
+      "loss10": 4,
+      "loss40": 30,
+      "below15": 7,
+      "relative": 0
+     },
+     "median20": -0.03764,
+     "excess20": -0.01041,
+     "loss8": 0.69388
+    }
+   }
+  },
+  "volume_gate": {
+   "n": 117,
+   "hits": 33,
+   "rate": 0.28205,
+   "misses": {
+    "loss10": 3,
+    "loss40": 39,
+    "below15": 35,
+    "relative": 7
+   },
+   "median20": 0.03279,
+   "excess20": 0.01399,
+   "loss8": 0.37607,
+   "waves": 29,
+   "detected": 13,
+   "early": 6,
+   "first5": 4,
+   "median_delay": 13,
+   "median_rise": 0.09843,
+   "signals": 131,
+   "days": 63,
+   "annual": {
+    "2024": {
+     "n": 10,
+     "hits": 1,
+     "rate": 0.1,
+     "misses": {
+      "loss10": 0,
+      "loss40": 4,
+      "below15": 4,
+      "relative": 1
+     },
+     "median20": 0.0034,
+     "excess20": 0.01419,
+     "loss8": 0.4
+    },
+    "2025": {
+     "n": 72,
+     "hits": 22,
+     "rate": 0.30556,
+     "misses": {
+      "loss10": 0,
+      "loss40": 20,
+      "below15": 24,
+      "relative": 6
+     },
+     "median20": 0.04128,
+     "excess20": 0.0133,
+     "loss8": 0.30556
+    },
+    "2026": {
+     "n": 35,
+     "hits": 10,
+     "rate": 0.28571,
+     "misses": {
+      "loss10": 3,
+      "loss40": 15,
+      "below15": 7,
+      "relative": 0
+     },
+     "median20": -0.0311,
+     "excess20": 0.01535,
+     "loss8": 0.51429
+    }
+   }
+  },
+  "breakout_gate": {
+   "n": 121,
+   "hits": 29,
+   "rate": 0.23967,
+   "misses": {
+    "loss10": 5,
+    "loss40": 43,
+    "below15": 38,
+    "relative": 6
+   },
+   "median20": 0.01453,
+   "excess20": 0.00725,
+   "loss8": 0.41322,
+   "waves": 29,
+   "detected": 17,
+   "early": 1,
+   "first5": 0,
+   "median_delay": 18,
+   "median_rise": 0.16312,
+   "signals": 124,
+   "days": 53,
+   "annual": {
+    "2024": {
+     "n": 12,
+     "hits": 1,
+     "rate": 0.08333,
+     "misses": {
+      "loss10": 1,
+      "loss40": 5,
+      "below15": 4,
+      "relative": 1
+     },
+     "median20": -0.02778,
+     "excess20": -0.00553,
+     "loss8": 0.5
+    },
+    "2025": {
+     "n": 74,
+     "hits": 21,
+     "rate": 0.28378,
+     "misses": {
+      "loss10": 2,
+      "loss40": 19,
+      "below15": 27,
+      "relative": 5
+     },
+     "median20": 0.04477,
+     "excess20": 0.01803,
+     "loss8": 0.31081
+    },
+    "2026": {
+     "n": 35,
+     "hits": 7,
+     "rate": 0.2,
+     "misses": {
+      "loss10": 2,
+      "loss40": 19,
+      "below15": 7,
+      "relative": 0
+     },
+     "median20": -0.04533,
+     "excess20": -0.01114,
+     "loss8": 0.6
+    }
+   }
+  },
+  "emerging": {
+   "n": 427,
+   "hits": 81,
+   "rate": 0.1897,
+   "misses": {
+    "loss10": 41,
+    "loss40": 128,
+    "below15": 160,
+    "relative": 17
+   },
+   "median20": -0.00325,
+   "excess20": -0.00168,
+   "loss8": 0.40984,
+   "waves": 29,
+   "detected": 29,
+   "early": 13,
+   "first5": 8,
+   "median_delay": 10,
+   "median_rise": 0.08274,
+   "signals": 451,
+   "days": 196,
+   "annual": {
+    "2024": {
+     "n": 43,
+     "hits": 2,
+     "rate": 0.04651,
+     "misses": {
+      "loss10": 8,
+      "loss40": 15,
+      "below15": 18,
+      "relative": 0
+     },
+     "median20": -0.02268,
+     "excess20": -0.00521,
+     "loss8": 0.53488
+    },
+    "2025": {
+     "n": 221,
+     "hits": 60,
+     "rate": 0.27149,
+     "misses": {
+      "loss10": 6,
+      "loss40": 41,
+      "below15": 98,
+      "relative": 16
+     },
+     "median20": 0.03178,
+     "excess20": 0.0113,
+     "loss8": 0.22624
+    },
+    "2026": {
+     "n": 163,
+     "hits": 19,
+     "rate": 0.11656,
+     "misses": {
+      "loss10": 27,
+      "loss40": 72,
+      "below15": 44,
+      "relative": 1
+     },
+     "median20": -0.0343,
+     "excess20": -0.01835,
+     "loss8": 0.62577
+    }
+   }
+  },
+  "confirmed": {
+   "n": 161,
+   "hits": 35,
+   "rate": 0.21739,
+   "misses": {
+    "loss10": 22,
+    "loss40": 35,
+    "below15": 57,
+    "relative": 12
+   },
+   "median20": 0.02035,
+   "excess20": 0.00686,
+   "loss8": 0.36646,
+   "waves": 29,
+   "detected": 18,
+   "early": 0,
+   "first5": 0,
+   "median_delay": 24.0,
+   "median_rise": 0.18909,
+   "signals": 162,
+   "days": 102,
+   "annual": {
+    "2024": {
+     "n": 15,
+     "hits": 0,
+     "rate": 0.0,
+     "misses": {
+      "loss10": 6,
+      "loss40": 7,
+      "below15": 2,
+      "relative": 0
+     },
+     "median20": -0.04059,
+     "excess20": -0.01052,
+     "loss8": 0.86667
+    },
+    "2025": {
+     "n": 96,
+     "hits": 28,
+     "rate": 0.29167,
+     "misses": {
+      "loss10": 7,
+      "loss40": 15,
+      "below15": 34,
+      "relative": 12
+     },
+     "median20": 0.02622,
+     "excess20": 0.00805,
+     "loss8": 0.23958
+    },
+    "2026": {
+     "n": 50,
+     "hits": 7,
+     "rate": 0.14,
+     "misses": {
+      "loss10": 9,
+      "loss40": 13,
+      "below15": 21,
+      "relative": 0
+     },
+     "median20": 0.00412,
+     "excess20": 0.0098,
+     "loss8": 0.46
+    }
+   }
+  },
+  "speed": {
+   "n": 379,
+   "hits": 69,
+   "rate": 0.18206,
+   "misses": {
+    "loss10": 35,
+    "loss40": 122,
+    "below15": 143,
+    "relative": 10
+   },
+   "median20": 0.00353,
+   "excess20": -0.00034,
+   "loss8": 0.42744,
+   "waves": 29,
+   "detected": 28,
+   "early": 17,
+   "first5": 12,
+   "median_delay": 6.0,
+   "median_rise": 0.07568,
+   "signals": 402,
+   "days": 165,
+   "annual": {
+    "2024": {
+     "n": 43,
+     "hits": 4,
+     "rate": 0.09302,
+     "misses": {
+      "loss10": 7,
+      "loss40": 12,
+      "below15": 19,
+      "relative": 1
+     },
+     "median20": -0.00316,
+     "excess20": 0.00239,
+     "loss8": 0.44186
+    },
+    "2025": {
+     "n": 173,
+     "hits": 46,
+     "rate": 0.2659,
+     "misses": {
+      "loss10": 4,
+      "loss40": 36,
+      "below15": 79,
+      "relative": 8
+     },
+     "median20": 0.0335,
+     "excess20": 0.00582,
+     "loss8": 0.24277
+    },
+    "2026": {
+     "n": 163,
+     "hits": 19,
+     "rate": 0.11656,
+     "misses": {
+      "loss10": 24,
+      "loss40": 74,
+      "below15": 45,
+      "relative": 1
+     },
+     "median20": -0.02703,
+     "excess20": -0.00759,
+     "loss8": 0.61963
+    }
+   }
+  },
+  "launch": {
+   "n": 233,
+   "hits": 45,
+   "rate": 0.19313,
+   "misses": {
+    "loss10": 8,
+    "loss40": 81,
+    "below15": 89,
+    "relative": 10
+   },
+   "median20": 0.00751,
+   "excess20": 0.00512,
+   "loss8": 0.39485,
+   "waves": 29,
+   "detected": 25,
+   "early": 11,
+   "first5": 8,
+   "median_delay": 13,
+   "median_rise": 0.10689,
+   "signals": 252,
+   "days": 81,
+   "annual": {
+    "2024": {
+     "n": 35,
+     "hits": 2,
+     "rate": 0.05714,
+     "misses": {
+      "loss10": 1,
+      "loss40": 11,
+      "below15": 20,
+      "relative": 1
+     },
+     "median20": 0.00095,
+     "excess20": 0.00875,
+     "loss8": 0.34286
+    },
+    "2025": {
+     "n": 123,
+     "hits": 28,
+     "rate": 0.22764,
+     "misses": {
+      "loss10": 3,
+      "loss40": 30,
+      "below15": 54,
+      "relative": 8
+     },
+     "median20": 0.02709,
+     "excess20": 0.00755,
+     "loss8": 0.28455
+    },
+    "2026": {
+     "n": 75,
+     "hits": 15,
+     "rate": 0.2,
+     "misses": {
+      "loss10": 4,
+      "loss40": 40,
+      "below15": 15,
+      "relative": 1
+     },
+     "median20": -0.01916,
+     "excess20": -0.00057,
+     "loss8": 0.6
+    }
+   }
+  },
+  "comparison": {
+   "same": 25,
+   "later": 0,
+   "lost": 0,
+   "changes": []
   }
  },
  "inputs": {
@@ -1855,6 +4813,174 @@
    800
   ],
   "1.516510": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512100": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512290": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512560": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515990": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516010": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516110": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516150": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516220": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516290": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516520": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516800": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516970": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159611": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159755": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159766": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159790": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159801": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159819": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159851": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159865": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159870": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159875": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159883": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159901": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159915": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159949": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159967": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159998": [
    "tencent",
    "2023-09-12",
    "2026-12-31",

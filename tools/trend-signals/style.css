@@ -518,3 +518,7 @@ button { font: inherit; color: inherit; }
 .wave-ledger { max-height: 480px; }
 .wave-ledger th { position: sticky; top: 0; background: var(--surface); }
 .wave-details label { display: inline-flex; align-items: center; min-height: 40px; gap: 7px; }
+
+.wave-badge.screened { color: var(--amber); background: var(--amber-soft); }
+#wave-pool-choice { margin: 6px 0 6px 8px; max-width: 95%; min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--surface); font: inherit; }
+#wave-screened-today:empty { display: none; }

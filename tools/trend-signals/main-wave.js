@@ -3,7 +3,7 @@
 
   const byId = id => document.getElementById(id);
   const labels = {
-    launch: '启动预警', isolated: '独立走强', tracking: '启动跟踪',
+    launch: '启动预警', screened: '仅观察', isolated: '独立走强', tracking: '启动跟踪',
     emerging: '初步转强',
     early: '趋势观察',
     broken: '趋势转弱',
@@ -173,6 +173,9 @@
         element('span', up >= min ? '达标' : `还差 ${min-up} 只`));
       return group;
     }));
+    const screened = snapshot.screened.filter(e => e.date === snapshot.data_date);
+    byId('wave-screened-today').textContent = screened.length
+      ? `仅网页观察 · ${screened.map(e => e.name).join('、')}。相对强度未通过筛选。` : '';
     const unique = new Map(today.map(event => [event.code, event]));
     const list = byId('wave-today-list');
     byId('wave-today-count').textContent = unique.size ? `${unique.size} 条` : '无新触发';
@@ -195,7 +198,7 @@
 
   function renderGroups(snapshot, stale) {
     const themes = new Map();
-    const rank = {launch: 0, tracking: 1, isolated: 2, confirmed: 3, emerging: 4, early: 5, running: 6, cooldown: 7, broken: 8};
+    const rank = {launch: 0, screened: 1, tracking: 1, isolated: 2, confirmed: 3, emerging: 4, early: 5, running: 6, cooldown: 7, broken: 8};
     for (const etf of [...snapshot.etfs].sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9))) {
       if (!themes.has(etf.theme)) themes.set(etf.theme, []);
       themes.get(etf.theme).push(etf);
@@ -214,6 +217,11 @@
   }
 
   function renderHistory(snapshot) {
+    byId('wave-screened').replaceChildren(...snapshot.screened.map(event => {
+      const item = element('li');
+      item.append(element('time', event.date), element('strong', event.name), element('span', event.description));
+      return item;
+    }));
     const events = snapshot.history.slice(0, 30);
     byId('wave-history').replaceChildren(...(events.length ? events.map(event => {
       const item = element('li');
@@ -227,13 +235,14 @@
   }
 
   function renderValidation() {
-    const data = validation?.review;
+    const choice = byId('wave-pool-choice');
+    const data = validation?.[choice.value || 'review'];
     const note = byId('wave-conclusion');
     if (!data) {
       note.textContent = '历史比较数据暂时无法读取。';
       return;
     }
-    const names = {confirmed: '原微信 · 放量确认', emerging: '网页 · 初步转强', speed: '仅 3 日加速', launch: '新微信 · 启动预警'};
+    const names = {launch: 'V4 · 加速与共振', volume_gate: 'V4 加放量门槛', breakout_gate: 'V4 加 20 日突破', qualified: 'V5 · 相对强度筛选'};
     byId('wave-audit-rows').replaceChildren(...Object.entries(names).map(([key, name]) => {
       const v = data[key];
       const row = element('tr');
@@ -241,35 +250,28 @@
         `${v.hits} / ${v.n}`, pct(v.rate), pct(v.loss8), String(v.days)].map(value => element('td', value)));
       return row;
     }));
-    const a = data.launch, old = data.confirmed;
-    byId('wave-timing').textContent = `各自捕捉到的波段中，首次信号距低点的中位数从 ${old.median_delay} 个交易日缩短到 ${a.median_delay} 个。启动预警出现时，距低点的涨幅中位数已达 ${pct(a.median_rise)}。`;
-    const paired = validation.legs.filter(leg => leg.confirmed && leg.launch);
-    if (paired.length) {
-      const shifts = paired.map(leg => leg.confirmed.delay - leg.launch.delay).sort((a, b) => a - b);
-      const middle = Math.floor(shifts.length / 2);
-      const median = (shifts[middle] + shifts[Math.floor((shifts.length - 1) / 2)]) / 2;
-      byId('wave-timing').textContent += ` 两种规则都捕捉到的 ${paired.length} 段中，新版有 ${shifts.filter(n => n > 0).length} 段更早，提前天数中位数为 ${median} 个交易日。`;
-    }
-    note.textContent = `启动预警有 ${a.n - a.hits} 次未达标。分年达标率为 ` +
-      Object.entries(a.annual).map(([y, v]) => `${y} 年 ${pct(v.rate)}`).join('、') + '。';
-    const ext = validation.external, dev = validation.development;
-    byId('wave-external').textContent = `2018 至 2023 年，达标率从 ${pct(dev.confirmed.rate)} 降至 ${pct(dev.launch.rate)}。` +
-      (ext ? `另测 21 只 ETF，捕捉从 ${ext.confirmed.detected} 段增至 ${ext.launch.detected} 段（共 ${ext.launch.waves} 段），达标率从 ${pct(ext.confirmed.rate)} 降至 ${pct(ext.launch.rate)}。` : '') +
-      '更早发现的效果较稳定，准确率改善尚未得到稳定验证。';
+    const {qualified: a, launch: old, screened, comparison: delta, wide, normal} = data;
+    const misses = old.misses;
+    byId('wave-timing').textContent = `原先捕捉的 ${old.detected} 段中，${delta.same} 段首次预警日期相同，${delta.later} 段推迟，${delta.lost} 段漏掉。距低点中位数为 ${a.median_delay} 个交易日。`;
+    byId('wave-failures').textContent = `V4 有 ${old.n - old.hits} 次未达标。前 10 日跌至 −8% 的有 ${misses.loss10} 次，第 11–40 日首次跌至 −8% 的有 ${misses.loss40} 次。其余 ${misses.below15} 次涨幅不足 15%，${misses.relative} 次未同时达到超额目标。`;
+    note.textContent = `V5 将 ${screened.n} 次可评估信号降为观察，减少 ${screened.n-screened.hits} 次未达标提醒，也去掉了 ${screened.hits} 次达标提醒。保留的信号中，振幅放大组达标 ${wide.hits}/${wide.n}，其余为 ${normal.hits}/${normal.n}。`;
+    byId('wave-external').textContent = `V5 年度达标率 · ` + Object.entries(a.annual).filter(([, v]) => v.n)
+      .map(([y, v]) => `${y} 年 ${pct(v.rate)}`).join('、') +
+      '。放量门槛要求成交量达到前 20 日均量的 1.25 倍，突破要求收盘超过前 20 日最高收盘价。新增 28 只检验组的准确率基本持平。';
     renderLegs();
   }
 
   function renderLegs() {
     const misses = byId('wave-misses').checked;
-    const rows = (validation?.legs || []).filter(leg => !misses || !leg.launch);
+    const rows = (validation?.legs || []).filter(leg => !misses || !leg.qualified);
     byId('wave-ledger-rows').replaceChildren(...rows.map(leg => {
       const row = element('tr');
-      const a = leg.launch;
+      const a = leg.qualified;
       const title = element('td', leg.name);
       title.append(element('small', leg.code));
       row.append(title, ...[`${leg.low} → ${leg.high}`, pct(leg.gain),
         a ? a.date : leg.reason, a ? `${a.delay} 日${a.early ? ' · 前 1/3' : ''}` : '—',
-        a ? pct(a.rise) : '—', leg.confirmed?.date || '未捕捉'].map(value => element('td', value)));
+        a ? pct(a.rise) : '—', leg.launch?.date || '未捕捉', leg.confirmed?.date || '未捕捉'].map(value => element('td', value)));
       return row;
     }));
   }
@@ -299,7 +301,7 @@
     status.textContent = '正在读取 ETF 收盘数据…';
     try {
       const snapshot = await getJSON('data/main-wave.json');
-      if (snapshot.model !== 'trend-v4') throw new Error('快照版本待更新');
+      if (snapshot.model !== 'trend-v5') throw new Error('快照版本待更新');
       const meta = await getJSON('data/main-wave-status.json').catch(() => null);
       validation = await getJSON('data/main-wave-audit.json').catch(() => null);
       if (validation?.model !== snapshot.model) validation = null;
@@ -322,6 +324,7 @@
   }
 
   byId('wave-theme').addEventListener('click', () => window.ToolSiteTheme?.toggle());
+  byId('wave-pool-choice').addEventListener('change', renderValidation);
   byId('wave-misses').addEventListener('change', renderLegs);
   byId('wave-retry').addEventListener('click', load);
   load();

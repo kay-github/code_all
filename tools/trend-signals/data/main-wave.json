@@ -1,5 +1,5 @@
 {
- "model": "trend-v4",
+ "model": "trend-v5",
  "breadth": {
   "n": 17,
   "up3": 15,
@@ -168,6 +168,7 @@
     0.368,
     0.372
    ],
+   "quality_today": null,
    "last_confirmation": "2026-05-28",
    "launch_offsets": [
     -24
@@ -357,6 +358,7 @@
     0.945,
     0.964
    ],
+   "quality_today": null,
    "last_confirmation": "2026-05-28",
    "launch_offsets": [
     -24
@@ -546,6 +548,7 @@
     0.571,
     0.582
    ],
+   "quality_today": null,
    "last_confirmation": "2026-06-16",
    "launch_offsets": [
     -24
@@ -735,6 +738,7 @@
     0.512,
     0.517
    ],
+   "quality_today": null,
    "last_confirmation": "2026-01-05",
    "launch_offsets": [
     -23
@@ -924,6 +928,7 @@
     0.767,
     0.784
    ],
+   "quality_today": null,
    "last_confirmation": "2026-08-20",
    "launch_offsets": [
     -67
@@ -1113,6 +1118,7 @@
     0.725,
     0.735
    ],
+   "quality_today": null,
    "last_confirmation": "2026-01-07",
    "launch_offsets": [
     -66,
@@ -1303,6 +1309,7 @@
     0.599,
     0.61
    ],
+   "quality_today": null,
    "last_confirmation": "2026-03-12",
    "launch_offsets": [
     -23
@@ -1492,6 +1499,7 @@
     1.233,
     1.255
    ],
+   "quality_today": null,
    "last_confirmation": "2025-11-13",
    "launch_offsets": [
     -23
@@ -1684,6 +1692,7 @@
     0.945,
     0.973
    ],
+   "quality_today": null,
    "last_confirmation": "2026-05-13",
    "launch_offsets": [
     -23
@@ -1873,6 +1882,7 @@
     1.296,
     1.355
    ],
+   "quality_today": null,
    "last_confirmation": "2025-12-24",
    "launch_offsets": [
     -24
@@ -2068,6 +2078,7 @@
     0.479,
     0.48
    ],
+   "quality_today": null,
    "last_confirmation": "2026-12-07",
    "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
@@ -2106,9 +2117,9 @@
     "20 日线上行",
     "跑赢沪深300"
    ],
-   "last_alert": "2025-08-20",
+   "last_alert": "2024-11-08",
    "last_stage": "launch",
-   "last_alert_index": 395,
+   "last_alert_index": 204,
    "feed": "eastmoney"
   },
   {
@@ -2258,6 +2269,7 @@
     0.94,
     0.924
    ],
+   "quality_today": null,
    "last_confirmation": "2026-12-29",
    "launch_offsets": [],
    "reason": "2026-12-28 突破前 10 日收盘高点，5 日涨超 3% 且领先基准超 1 个百分点。",
@@ -2298,9 +2310,9 @@
     "跑赢沪深300",
     "放量"
    ],
-   "last_alert": "2024-02-21",
-   "last_stage": "launch",
-   "last_alert_index": 30,
+   "last_alert": null,
+   "last_stage": null,
+   "last_alert_index": null,
    "feed": "eastmoney"
   },
   {
@@ -2450,6 +2462,7 @@
     0.96,
     0.966
    ],
+   "quality_today": null,
    "last_confirmation": "2026-07-01",
    "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
@@ -2637,6 +2650,7 @@
     1.185,
     1.196
    ],
+   "quality_today": null,
    "last_confirmation": "2026-06-03",
    "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
@@ -2827,6 +2841,7 @@
     0.719,
     0.738
    ],
+   "quality_today": null,
    "last_confirmation": "2026-01-08",
    "launch_offsets": [
     -23
@@ -3016,10 +3031,10 @@
     0.958,
     0.959
    ],
+   "quality_today": null,
    "last_confirmation": "2026-09-29",
    "launch_offsets": [
-    -67,
-    -22
+    -67
    ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
@@ -3054,9 +3069,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-12-01",
+   "last_alert": "2026-09-21",
    "last_stage": "launch",
-   "last_alert_index": 704,
+   "last_alert_index": 659,
    "feed": "eastmoney"
   },
   {
@@ -3206,6 +3221,7 @@
     0.701,
     0.711
    ],
+   "quality_today": null,
    "last_confirmation": "2026-09-04",
    "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
@@ -3244,22 +3260,13 @@
     "20 日线上行",
     "跑赢沪深300"
    ],
-   "last_alert": "2025-07-22",
-   "last_stage": "launch",
-   "last_alert_index": 374,
+   "last_alert": null,
+   "last_stage": null,
+   "last_alert_index": null,
    "feed": "tencent"
   }
  ],
  "history": [
-  {
-   "date": "2026-12-01",
-   "code": "512200",
-   "name": "房地产ETF",
-   "theme": "房地产",
-   "stage": "launch",
-   "leaders_active": 0,
-   "description": "3 日涨 8.1%，领先沪深300 3.5 个百分点。收盘 1.064，3 日起算价 0.984。"
-  },
   {
    "date": "2026-11-30",
    "code": "159516",
@@ -3267,7 +3274,16 @@
    "theme": "半导体材料设备",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 18.3%，领先沪深300 12.8 个百分点。收盘 0.556，3 日起算价 0.470。短线涨幅已超 12%，注意回落。"
+   "description": "3 日涨 18.3%，领先沪深300 12.8 个百分点。收盘 0.556，3 日起算价 0.470。短线涨幅已超 12%，注意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.031228,
+    "best5": 0.156524,
+    "best20": 0.246007,
+    "range_ratio": 1.3
+   }
   },
   {
    "date": "2026-11-30",
@@ -3276,7 +3292,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 19.1%，领先沪深300 13.5 个百分点。收盘 0.843，3 日起算价 0.708。短线涨幅已超 12%，注意回落。"
+   "description": "3 日涨 19.1%，领先沪深300 13.5 个百分点。收盘 0.843，3 日起算价 0.708。短线涨幅已超 12%，注意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.025435,
+    "best5": 0.156402,
+    "best20": 0.174551,
+    "range_ratio": 1.32
+   }
   },
   {
    "date": "2026-11-30",
@@ -3285,7 +3310,16 @@
    "theme": "光伏",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 8.7%，领先沪深300 3.1 个百分点。收盘 0.678，3 日起算价 0.624。"
+   "description": "3 日涨 8.7%，领先沪深300 3.1 个百分点。收盘 0.678，3 日起算价 0.624。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.015,
+    "best5": 0.04051,
+    "best20": 0.04051,
+    "range_ratio": 1.316
+   }
   },
   {
    "date": "2026-11-30",
@@ -3294,7 +3328,16 @@
    "theme": "新能源车",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 8.3%，领先沪深300 2.8 个百分点。收盘 1.261，3 日起算价 1.164。"
+   "description": "3 日涨 8.3%，领先沪深300 2.8 个百分点。收盘 1.261，3 日起算价 1.164。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013658,
+    "best5": 0.043627,
+    "best20": 0.043627,
+    "range_ratio": 1.251
+   }
   },
   {
    "date": "2026-11-30",
@@ -3303,7 +3346,16 @@
    "theme": "军工",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 10.8%，领先沪深300 5.2 个百分点。收盘 0.986，3 日起算价 0.890。"
+   "description": "3 日涨 10.8%，领先沪深300 5.2 个百分点。收盘 0.986，3 日起算价 0.890。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.017165,
+    "best5": 0.064378,
+    "best20": 0.064378,
+    "range_ratio": 1.201
+   }
   },
   {
    "date": "2026-11-30",
@@ -3312,7 +3364,16 @@
    "theme": "传媒",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 9.0%，领先沪深300 3.5 个百分点。收盘 0.775，3 日起算价 0.711。"
+   "description": "3 日涨 9.0%，领先沪深300 3.5 个百分点。收盘 0.775，3 日起算价 0.711。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.021018,
+    "best5": 0.044486,
+    "best20": 0.052693,
+    "range_ratio": 1.292
+   }
   },
   {
    "date": "2026-11-27",
@@ -3321,7 +3382,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 9.6%，领先沪深300 7.1 个百分点。收盘 0.421，3 日起算价 0.384。"
+   "description": "3 日涨 9.6%，领先沪深300 7.1 个百分点。收盘 0.421，3 日起算价 0.384。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.027417,
+    "best5": 0.086406,
+    "best20": 0.135549,
+    "range_ratio": 1.398
+   }
   },
   {
    "date": "2026-11-27",
@@ -3330,7 +3400,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 8.8%，领先沪深300 6.3 个百分点。收盘 1.042，3 日起算价 0.958。"
+   "description": "3 日涨 8.8%，领先沪深300 6.3 个百分点。收盘 1.042，3 日起算价 0.958。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.026715,
+    "best5": 0.078149,
+    "best20": 0.122676,
+    "range_ratio": 1.361
+   }
   },
   {
    "date": "2026-11-27",
@@ -3339,7 +3418,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 7.9%，领先沪深300 5.4 个百分点。收盘 0.657，3 日起算价 0.609。"
+   "description": "3 日涨 7.9%，领先沪深300 5.4 个百分点。收盘 0.657，3 日起算价 0.609。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.026021,
+    "best5": 0.07697,
+    "best20": 0.113191,
+    "range_ratio": 1.355
+   }
   },
   {
    "date": "2026-11-27",
@@ -3348,7 +3436,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 5.1%，领先沪深300 2.6 个百分点。收盘 1.310，3 日起算价 1.246。"
+   "description": "3 日涨 5.1%，领先沪深300 2.6 个百分点。收盘 1.310，3 日起算价 1.246。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.021789,
+    "best5": 0.037686,
+    "best20": 0.037686,
+    "range_ratio": 1.036
+   }
   },
   {
    "date": "2026-09-22",
@@ -3357,7 +3454,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 5.0%，领先沪深300 3.1 个百分点。收盘 1.051，3 日起算价 1.001。"
+   "description": "3 日涨 5.0%，领先沪深300 3.1 个百分点。收盘 1.051，3 日起算价 1.001。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.02333,
+    "best5": 0.03102,
+    "best20": 0.095421,
+    "range_ratio": 0.827
+   }
   },
   {
    "date": "2026-09-21",
@@ -3366,7 +3472,16 @@
    "theme": "创新药",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 5.2%，领先沪深300 3.9 个百分点。收盘 0.869，3 日起算价 0.826。"
+   "description": "3 日涨 5.2%，领先沪深300 3.9 个百分点。收盘 0.869，3 日起算价 0.826。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016806,
+    "best5": 0.038822,
+    "best20": 0.075671,
+    "range_ratio": 0.841
+   }
   },
   {
    "date": "2026-09-21",
@@ -3375,7 +3490,16 @@
    "theme": "房地产",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 8.6%，领先沪深300 7.2 个百分点。收盘 1.282，3 日起算价 1.181。"
+   "description": "3 日涨 8.6%，领先沪深300 7.2 个百分点。收盘 1.282，3 日起算价 1.181。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013853,
+    "best5": 0.076545,
+    "best20": 0.076545,
+    "range_ratio": 1.187
+   }
   },
   {
    "date": "2026-08-27",
@@ -3384,7 +3508,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.6%，领先沪深300 3.2 个百分点。收盘 0.678，3 日起算价 0.648。"
+   "description": "3 日涨 4.6%，领先沪深300 3.2 个百分点。收盘 0.678，3 日起算价 0.648。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.026613,
+    "best5": 0.037694,
+    "best20": 0.155777,
+    "range_ratio": 1.151
+   }
   },
   {
    "date": "2026-08-27",
@@ -3393,7 +3526,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.7%，领先沪深300 3.2 个百分点。收盘 1.050，3 日起算价 1.003。"
+   "description": "3 日涨 4.7%，领先沪深300 3.2 个百分点。收盘 1.050，3 日起算价 1.003。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.024669,
+    "best5": 0.032144,
+    "best20": 0.141049,
+    "range_ratio": 1.179
+   }
   },
   {
    "date": "2026-08-27",
@@ -3402,7 +3544,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 5.2%，领先沪深300 3.8 个百分点。收盘 1.063，3 日起算价 1.010。"
+   "description": "3 日涨 5.2%，领先沪深300 3.8 个百分点。收盘 1.063，3 日起算价 1.010。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.024084,
+    "best5": 0.037759,
+    "best20": 0.135009,
+    "range_ratio": 1.167
+   }
   },
   {
    "date": "2026-08-12",
@@ -3411,7 +3562,16 @@
    "theme": "房地产",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 5.3%，领先沪深300 5.4 个百分点。收盘 1.271，3 日起算价 1.207。"
+   "description": "3 日涨 5.3%，领先沪深300 5.4 个百分点。收盘 1.271，3 日起算价 1.207。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013371,
+    "best5": 0.053774,
+    "best20": 0.122814,
+    "range_ratio": 1.151
+   }
   },
   {
    "date": "2026-08-07",
@@ -3420,7 +3580,16 @@
    "theme": "创新药",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 6.2%，领先沪深300 4.2 个百分点。收盘 0.910，3 日起算价 0.857。"
+   "description": "3 日涨 6.2%，领先沪深300 4.2 个百分点。收盘 0.910，3 日起算价 0.857。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.016197,
+    "best5": 0.064414,
+    "best20": 0.074892,
+    "range_ratio": 1.604
+   }
   },
   {
    "date": "2026-08-06",
@@ -3429,7 +3598,16 @@
    "theme": "煤炭",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 5.8%，领先沪深300 3.4 个百分点。收盘 1.219，3 日起算价 1.152。"
+   "description": "3 日涨 5.8%，领先沪深300 3.4 个百分点。收盘 1.219，3 日起算价 1.152。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.022249,
+    "best5": 0.061468,
+    "best20": 0.140325,
+    "range_ratio": 1.359
+   }
   },
   {
    "date": "2026-08-05",
@@ -3438,7 +3616,16 @@
    "theme": "半导体材料设备",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.6%，领先沪深300 3.1 个百分点。收盘 0.701，3 日起算价 0.670。"
+   "description": "3 日涨 4.6%，领先沪深300 3.1 个百分点。收盘 0.701，3 日起算价 0.670。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.028327,
+    "best5": 0.133372,
+    "best20": 0.133372,
+    "range_ratio": 2.055
+   }
   },
   {
    "date": "2026-08-05",
@@ -3447,7 +3634,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.1%，领先沪深300 2.6 个百分点。收盘 1.033，3 日起算价 0.992。"
+   "description": "3 日涨 4.1%，领先沪深300 2.6 个百分点。收盘 1.033，3 日起算价 0.992。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.023707,
+    "best5": 0.096301,
+    "best20": 0.096301,
+    "range_ratio": 1.999
+   }
   },
   {
    "date": "2026-08-05",
@@ -3456,7 +3652,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 6.5%，领先沪深300 5.0 个百分点。收盘 1.823，3 日起算价 1.712。"
+   "description": "3 日涨 6.5%，领先沪深300 5.0 个百分点。收盘 1.823，3 日起算价 1.712。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.022241,
+    "best5": 0.069749,
+    "best20": 0.166924,
+    "range_ratio": 1.177
+   }
   },
   {
    "date": "2026-08-04",
@@ -3465,7 +3670,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 14.8%，领先沪深300 13.6 个百分点。收盘 0.637，3 日起算价 0.555。短线涨幅已超 12%，注意回落。"
+   "description": "3 日涨 14.8%，领先沪深300 13.6 个百分点。收盘 0.637，3 日起算价 0.555。短线涨幅已超 12%，注意回落。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.026424,
+    "best5": 0.136492,
+    "best20": 0.136492,
+    "range_ratio": 1.548
+   }
   },
   {
    "date": "2026-08-04",
@@ -3474,7 +3688,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 16.0%，领先沪深300 14.9 个百分点。收盘 1.582，3 日起算价 1.364。短线涨幅已超 12%，注意回落。"
+   "description": "3 日涨 16.0%，领先沪深300 14.9 个百分点。收盘 1.582，3 日起算价 1.364。短线涨幅已超 12%，注意回落。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.025522,
+    "best5": 0.148568,
+    "best20": 0.148568,
+    "range_ratio": 1.567
+   }
   },
   {
    "date": "2026-08-04",
@@ -3483,7 +3706,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 11.9%，领先沪深300 10.8 个百分点。收盘 0.986，3 日起算价 0.881。"
+   "description": "3 日涨 11.9%，领先沪深300 10.8 个百分点。收盘 0.986，3 日起算价 0.881。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.024399,
+    "best5": 0.107927,
+    "best20": 0.107927,
+    "range_ratio": 1.674
+   }
   },
   {
    "date": "2026-08-04",
@@ -3492,7 +3724,16 @@
    "theme": "光伏",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 4.7%，领先沪深300 3.6 个百分点。收盘 0.842，3 日起算价 0.804。"
+   "description": "3 日涨 4.7%，领先沪深300 3.6 个百分点。收盘 0.842，3 日起算价 0.804。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016801,
+    "best5": 0.036008,
+    "best20": 0.072044,
+    "range_ratio": 1.13
+   }
   },
   {
    "date": "2026-08-04",
@@ -3501,7 +3742,16 @@
    "theme": "军工",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.0%，领先沪深300 2.9 个百分点。收盘 1.116，3 日起算价 1.073。"
+   "description": "3 日涨 4.0%，领先沪深300 2.9 个百分点。收盘 1.116，3 日起算价 1.073。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016933,
+    "best5": 0.028819,
+    "best20": 0.057252,
+    "range_ratio": 1.39
+   }
   },
   {
    "date": "2026-08-04",
@@ -3510,7 +3760,16 @@
    "theme": "传媒",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 10.7%，领先沪深300 9.6 个百分点。收盘 0.880，3 日起算价 0.795。"
+   "description": "3 日涨 10.7%，领先沪深300 9.6 个百分点。收盘 0.880，3 日起算价 0.795。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.01909,
+    "best5": 0.106773,
+    "best20": 0.194768,
+    "range_ratio": 1.519
+   }
   },
   {
    "date": "2026-06-15",
@@ -3519,7 +3778,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.3%，领先沪深300 3.3 个百分点。收盘 1.116，3 日起算价 1.050。"
+   "description": "3 日涨 6.3%，领先沪深300 3.3 个百分点。收盘 1.116，3 日起算价 1.050。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.018859,
+    "best5": 0.039098,
+    "best20": 0.081114,
+    "range_ratio": 1.732
+   }
   },
   {
    "date": "2026-06-15",
@@ -3528,7 +3796,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 12.5%，领先沪深300 9.5 个百分点。收盘 1.983，3 日起算价 1.763。短线涨幅已超 12%，注意回落。"
+   "description": "3 日涨 12.5%，领先沪深300 9.5 个百分点。收盘 1.983，3 日起算价 1.763。短线涨幅已超 12%，注意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.020631,
+    "best5": 0.094648,
+    "best20": 0.101878,
+    "range_ratio": 1.294
+   }
   },
   {
    "date": "2026-06-15",
@@ -3537,7 +3814,16 @@
    "theme": "证券",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 5.3%，领先沪深300 2.3 个百分点。收盘 1.072，3 日起算价 1.018。"
+   "description": "3 日涨 5.3%，领先沪深300 2.3 个百分点。收盘 1.072，3 日起算价 1.018。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.009968,
+    "best5": 0.047945,
+    "best20": 0.05453,
+    "range_ratio": 1.287
+   }
   },
   {
    "date": "2026-05-07",
@@ -3546,7 +3832,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.5%，领先沪深300 4.6 个百分点。收盘 0.707，3 日起算价 0.664。"
+   "description": "3 日涨 6.5%，领先沪深300 4.6 个百分点。收盘 0.707，3 日起算价 0.664。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.022253,
+    "best5": 0.050204,
+    "best20": 0.165735,
+    "range_ratio": 1.037
+   }
   },
   {
    "date": "2026-05-07",
@@ -3555,7 +3850,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.9%，领先沪深300 5.1 个百分点。收盘 1.744，3 日起算价 1.631。"
+   "description": "3 日涨 6.9%，领先沪深300 5.1 个百分点。收盘 1.744，3 日起算价 1.631。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.021709,
+    "best5": 0.05054,
+    "best20": 0.159289,
+    "range_ratio": 1.022
+   }
   },
   {
    "date": "2026-05-07",
@@ -3564,7 +3868,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.5%，领先沪深300 4.6 个百分点。收盘 1.055，3 日起算价 0.991。"
+   "description": "3 日涨 6.5%，领先沪深300 4.6 个百分点。收盘 1.055，3 日起算价 0.991。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.019994,
+    "best5": 0.047347,
+    "best20": 0.23019,
+    "range_ratio": 1.101
+   }
   },
   {
    "date": "2026-05-07",
@@ -3573,7 +3886,16 @@
    "theme": "军工",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 5.0%，领先沪深300 3.1 个百分点。收盘 1.446，3 日起算价 1.377。"
+   "description": "3 日涨 5.0%，领先沪深300 3.1 个百分点。收盘 1.446，3 日起算价 1.377。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.015816,
+    "best5": 0.031366,
+    "best20": 0.035916,
+    "range_ratio": 0.89
+   }
   },
   {
    "date": "2026-05-07",
@@ -3582,7 +3904,16 @@
    "theme": "传媒",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.0%，领先沪深300 2.1 个百分点。收盘 1.038，3 日起算价 0.998。"
+   "description": "3 日涨 4.0%，领先沪深300 2.1 个百分点。收盘 1.038，3 日起算价 0.998。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016522,
+    "best5": 0.03442,
+    "best20": 0.03442,
+    "range_ratio": 0.926
+   }
   },
   {
    "date": "2026-05-06",
@@ -3591,7 +3922,16 @@
    "theme": "新能源车",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 8.4%，领先沪深300 5.9 个百分点。收盘 2.202，3 日起算价 2.032。"
+   "description": "3 日涨 8.4%，领先沪深300 5.9 个百分点。收盘 2.202，3 日起算价 2.032。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013477,
+    "best5": 0.058677,
+    "best20": 0.128493,
+    "range_ratio": 1.117
+   }
   },
   {
    "date": "2026-05-06",
@@ -3600,16 +3940,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 7.9%，领先沪深300 5.4 个百分点。收盘 2.119，3 日起算价 1.963。"
-  },
-  {
-   "date": "2026-05-06",
-   "code": "512200",
-   "name": "房地产ETF",
-   "theme": "房地产",
-   "stage": "launch",
-   "leaders_active": 3,
-   "description": "3 日涨 5.6%，领先沪深300 3.1 个百分点。收盘 1.462，3 日起算价 1.385。"
+   "description": "3 日涨 7.9%，领先沪深300 5.4 个百分点。收盘 2.119，3 日起算价 1.963。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.019725,
+    "best5": 0.054486,
+    "best20": 0.054486,
+    "range_ratio": 0.898
+   }
   },
   {
    "date": "2026-04-13",
@@ -3618,7 +3958,16 @@
    "theme": "新能源车",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 4.9%，领先沪深300 3.8 个百分点。收盘 1.956，3 日起算价 1.865。"
+   "description": "3 日涨 4.9%，领先沪深300 3.8 个百分点。收盘 1.956，3 日起算价 1.865。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.01332,
+    "best5": 0.042803,
+    "best20": 0.073547,
+    "range_ratio": 1.22
+   }
   },
   {
    "date": "2026-04-08",
@@ -3627,7 +3976,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 10.5%，领先沪深300 7.9 个百分点。收盘 0.598，3 日起算价 0.541。"
+   "description": "3 日涨 10.5%，领先沪深300 7.9 个百分点。收盘 0.598，3 日起算价 0.541。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.022431,
+    "best5": 0.079316,
+    "best20": 0.177,
+    "range_ratio": 1.035
+   }
   },
   {
    "date": "2026-04-08",
@@ -3636,7 +3994,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 10.4%，领先沪深300 7.8 个百分点。收盘 1.488，3 日起算价 1.348。"
+   "description": "3 日涨 10.4%，领先沪深300 7.8 个百分点。收盘 1.488，3 日起算价 1.348。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.021627,
+    "best5": 0.077813,
+    "best20": 0.156294,
+    "range_ratio": 1.018
+   }
   },
   {
    "date": "2026-04-08",
@@ -3645,7 +4012,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 9.9%，领先沪深300 7.3 个百分点。收盘 0.851，3 日起算价 0.774。"
+   "description": "3 日涨 9.9%，领先沪深300 7.3 个百分点。收盘 0.851，3 日起算价 0.774。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.020317,
+    "best5": 0.073439,
+    "best20": 0.100056,
+    "range_ratio": 1.049
+   }
   },
   {
    "date": "2026-04-08",
@@ -3654,7 +4030,16 @@
    "theme": "半导体材料设备",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 8.0%，领先沪深300 5.4 个百分点。收盘 0.434，3 日起算价 0.402。"
+   "description": "3 日涨 8.0%，领先沪深300 5.4 个百分点。收盘 0.434，3 日起算价 0.402。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.018675,
+    "best5": 0.053558,
+    "best20": 0.055769,
+    "range_ratio": 1.078
+   }
   },
   {
    "date": "2026-04-08",
@@ -3663,7 +4048,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 8.3%，领先沪深300 5.7 个百分点。收盘 0.766，3 日起算价 0.707。"
+   "description": "3 日涨 8.3%，领先沪深300 5.7 个百分点。收盘 0.766，3 日起算价 0.707。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.01639,
+    "best5": 0.057407,
+    "best20": 0.057407,
+    "range_ratio": 1.06
+   }
   },
   {
    "date": "2026-04-08",
@@ -3672,7 +4066,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.7%，领先沪深300 4.1 个百分点。收盘 2.039，3 日起算价 1.911。"
+   "description": "3 日涨 6.7%，领先沪深300 4.1 个百分点。收盘 2.039，3 日起算价 1.911。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.019681,
+    "best5": 0.043414,
+    "best20": 0.129632,
+    "range_ratio": 1.145
+   }
   },
   {
    "date": "2026-04-08",
@@ -3681,7 +4084,16 @@
    "theme": "传媒",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.1%，领先沪深300 3.5 个百分点。收盘 1.039，3 日起算价 0.979。"
+   "description": "3 日涨 6.1%，领先沪深300 3.5 个百分点。收盘 1.039，3 日起算价 0.979。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016485,
+    "best5": 0.056535,
+    "best20": 0.056535,
+    "range_ratio": 1.077
+   }
   },
   {
    "date": "2026-03-11",
@@ -3690,7 +4102,16 @@
    "theme": "光伏",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 4.7%，领先沪深300 3.8 个百分点。收盘 1.180，3 日起算价 1.127。"
+   "description": "3 日涨 4.7%，领先沪深300 3.8 个百分点。收盘 1.180，3 日起算价 1.127。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.015848,
+    "best5": 0.037573,
+    "best20": 0.071314,
+    "range_ratio": 1.208
+   }
   },
   {
    "date": "2026-03-11",
@@ -3699,7 +4120,16 @@
    "theme": "新能源车",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 5.1%，领先沪深300 4.2 个百分点。收盘 1.914，3 日起算价 1.821。"
+   "description": "3 日涨 5.1%，领先沪深300 4.2 个百分点。收盘 1.914，3 日起算价 1.821。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013099,
+    "best5": 0.041617,
+    "best20": 0.051331,
+    "range_ratio": 0.941
+   }
   },
   {
    "date": "2026-01-08",
@@ -3708,16 +4138,16 @@
    "theme": "光伏",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.3%，领先沪深300 3.9 个百分点。收盘 1.020，3 日起算价 0.978。"
-  },
-  {
-   "date": "2026-01-07",
-   "code": "159992",
-   "name": "创新药ETF银华",
-   "theme": "创新药",
-   "stage": "launch",
-   "leaders_active": 2,
-   "description": "3 日涨 6.1%，领先沪深300 3.0 个百分点。收盘 0.882，3 日起算价 0.831。"
+   "description": "3 日涨 4.3%，领先沪深300 3.9 个百分点。收盘 1.020，3 日起算价 0.978。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013563,
+    "best5": 0.038727,
+    "best20": 0.057351,
+    "range_ratio": 0.85
+   }
   },
   {
    "date": "2026-01-07",
@@ -3726,16 +4156,16 @@
    "theme": "煤炭",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.5%，领先沪深300 3.3 个百分点。收盘 1.069，3 日起算价 1.004。"
-  },
-  {
-   "date": "2026-01-06",
-   "code": "512880",
-   "name": "证券ETF",
-   "theme": "证券",
-   "stage": "launch",
-   "leaders_active": 2,
-   "description": "3 日涨 5.8%，领先沪深300 2.8 个百分点。收盘 1.286，3 日起算价 1.216。"
+   "description": "3 日涨 6.5%，领先沪深300 3.3 个百分点。收盘 1.069，3 日起算价 1.004。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.013988,
+    "best5": 0.045927,
+    "best20": 0.045927,
+    "range_ratio": 0.81
+   }
   },
   {
    "date": "2026-01-05",
@@ -3744,7 +4174,16 @@
    "theme": "传媒",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 8.4%，领先沪深300 6.7 个百分点。收盘 1.043，3 日起算价 0.962。"
+   "description": "3 日涨 8.4%，领先沪深300 6.7 个百分点。收盘 1.043，3 日起算价 0.962。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.012804,
+    "best5": 0.067305,
+    "best20": 0.079828,
+    "range_ratio": 0.831
+   }
   },
   {
    "date": "2025-12-25",
@@ -3753,7 +4192,16 @@
    "theme": "军工",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 4.4%，领先沪深300 3.7 个百分点。收盘 1.317，3 日起算价 1.262。"
+   "description": "3 日涨 4.4%，领先沪深300 3.7 个百分点。收盘 1.317，3 日起算价 1.262。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.012387,
+    "best5": 0.054813,
+    "best20": 0.101998,
+    "range_ratio": 1.028
+   }
   },
   {
    "date": "2025-12-24",
@@ -3762,7 +4210,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.5%，领先沪深300 3.1 个百分点。收盘 1.291，3 日起算价 1.235。"
+   "description": "3 日涨 4.5%，领先沪深300 3.1 个百分点。收盘 1.291，3 日起算价 1.235。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.020789,
+    "best5": 0.034309,
+    "best20": 0.163583,
+    "range_ratio": 1.083
+   }
   },
   {
    "date": "2025-12-24",
@@ -3771,7 +4228,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 5.3%，领先沪深300 3.9 个百分点。收盘 0.736，3 日起算价 0.699。"
+   "description": "3 日涨 5.3%，领先沪深300 3.9 个百分点。收盘 0.736，3 日起算价 0.699。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016132,
+    "best5": 0.038511,
+    "best20": 0.043488,
+    "range_ratio": 0.878
+   }
   },
   {
    "date": "2025-12-23",
@@ -3780,7 +4246,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 5.1%，领先沪深300 3.6 个百分点。收盘 0.512，3 日起算价 0.487。"
+   "description": "3 日涨 5.1%，领先沪深300 3.6 个百分点。收盘 0.512，3 日起算价 0.487。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.022277,
+    "best5": 0.036412,
+    "best20": 0.132935,
+    "range_ratio": 1.144
+   }
   },
   {
    "date": "2025-12-23",
@@ -3789,7 +4264,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.2%，领先沪深300 2.7 个百分点。收盘 0.751，3 日起算价 0.721。"
+   "description": "3 日涨 4.2%，领先沪深300 2.7 个百分点。收盘 0.751，3 日起算价 0.721。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.020196,
+    "best5": 0.027224,
+    "best20": 0.090916,
+    "range_ratio": 1.103
+   }
   },
   {
    "date": "2025-12-23",
@@ -3798,16 +4282,16 @@
    "theme": "半导体材料设备",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 5.9%，领先沪深300 4.4 个百分点。收盘 0.395，3 日起算价 0.373。"
-  },
-  {
-   "date": "2025-12-23",
-   "code": "515030",
-   "name": "新能源车ETF",
-   "theme": "新能源车",
-   "stage": "launch",
-   "leaders_active": 0,
-   "description": "3 日涨 4.7%，领先沪深300 3.2 个百分点。收盘 1.818，3 日起算价 1.737。"
+   "description": "3 日涨 5.9%，领先沪深300 4.4 个百分点。收盘 0.395，3 日起算价 0.373。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.016171,
+    "best5": 0.053187,
+    "best20": 0.121601,
+    "range_ratio": 1.05
+   }
   },
   {
    "date": "2025-12-22",
@@ -3816,7 +4300,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 4.2%，领先沪深300 3.6 个百分点。收盘 1.767，3 日起算价 1.695。"
+   "description": "3 日涨 4.2%，领先沪深300 3.6 个百分点。收盘 1.767，3 日起算价 1.695。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.014588,
+    "best5": 0.055371,
+    "best20": 0.087727,
+    "range_ratio": 1.038
+   }
   },
   {
    "date": "2025-12-01",
@@ -3825,7 +4318,16 @@
    "theme": "有色金属",
    "stage": "launch",
    "leaders_active": 2,
-   "description": "3 日涨 5.1%，领先沪深300 3.8 个百分点。收盘 1.676，3 日起算价 1.594。"
+   "description": "3 日涨 5.1%，领先沪深300 3.8 个百分点。收盘 1.676，3 日起算价 1.594。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.01432,
+    "best5": 0.038414,
+    "best20": 0.06522,
+    "range_ratio": 1.257
+   }
   },
   {
    "date": "2025-11-28",
@@ -3834,7 +4336,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 6.4%，领先沪深300 5.6 个百分点。收盘 0.446，3 日起算价 0.419。"
+   "description": "3 日涨 6.4%，领先沪深300 5.6 个百分点。收盘 0.446，3 日起算价 0.419。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.021813,
+    "best5": 0.086287,
+    "best20": 0.086287,
+    "range_ratio": 1.148
+   }
   },
   {
    "date": "2025-11-28",
@@ -3843,7 +4354,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 5.1%，领先沪深300 4.3 个百分点。收盘 0.676，3 日起算价 0.643。"
+   "description": "3 日涨 5.1%，领先沪深300 4.3 个百分点。收盘 0.676，3 日起算价 0.643。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.019818,
+    "best5": 0.074411,
+    "best20": 0.074411,
+    "range_ratio": 1.135
+   }
   },
   {
    "date": "2025-10-29",
@@ -3852,7 +4372,16 @@
    "theme": "光伏",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 8.3%，领先沪深300 6.4 个百分点。收盘 1.010，3 日起算价 0.933。"
+   "description": "3 日涨 8.3%，领先沪深300 6.4 个百分点。收盘 1.010，3 日起算价 0.933。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.014924,
+    "best5": 0.070699,
+    "best20": 0.077302,
+    "range_ratio": 1.403
+   }
   },
   {
    "date": "2025-10-29",
@@ -3861,16 +4390,16 @@
    "theme": "新能源车",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.7%，领先沪深300 2.8 个百分点。收盘 1.888，3 日起算价 1.804。"
-  },
-  {
-   "date": "2025-10-28",
-   "code": "512660",
-   "name": "军工ETF",
-   "theme": "军工",
-   "stage": "launch",
-   "leaders_active": 0,
-   "description": "3 日涨 4.9%，领先沪深300 3.1 个百分点。收盘 1.236，3 日起算价 1.178。"
+   "description": "3 日涨 4.7%，领先沪深300 2.8 个百分点。收盘 1.888，3 日起算价 1.804。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.012538,
+    "best5": 0.032943,
+    "best20": 0.042588,
+    "range_ratio": 1.448
+   }
   },
   {
    "date": "2025-10-27",
@@ -3879,7 +4408,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 9.0%，领先沪深300 6.3 个百分点。收盘 0.486，3 日起算价 0.446。"
+   "description": "3 日涨 9.0%，领先沪深300 6.3 个百分点。收盘 0.486，3 日起算价 0.446。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.021742,
+    "best5": 0.085778,
+    "best20": 0.158058,
+    "range_ratio": 1.419
+   }
   },
   {
    "date": "2025-10-27",
@@ -3888,7 +4426,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 3,
-   "description": "3 日涨 8.8%，领先沪深300 6.1 个百分点。收盘 0.753，3 日起算价 0.692。"
+   "description": "3 日涨 8.8%，领先沪深300 6.1 个百分点。收盘 0.753，3 日起算价 0.692。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.01968,
+    "best5": 0.085173,
+    "best20": 0.141126,
+    "range_ratio": 1.43
+   }
   },
   {
    "date": "2025-10-27",
@@ -3897,7 +4444,16 @@
    "theme": "半导体材料设备",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 8.1%，领先沪深300 5.5 个百分点。收盘 0.385，3 日起算价 0.356。"
+   "description": "3 日涨 8.1%，领先沪深300 5.5 个百分点。收盘 0.385，3 日起算价 0.356。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.017487,
+    "best5": 0.060696,
+    "best20": 0.103068,
+    "range_ratio": 1.508
+   }
   },
   {
    "date": "2025-10-27",
@@ -3906,25 +4462,16 @@
    "theme": "半导体芯片",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 6.7%，领先沪深300 4.0 个百分点。收盘 0.783，3 日起算价 0.734。"
-  },
-  {
-   "date": "2025-10-27",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "launch",
-   "leaders_active": 1,
-   "description": "3 日涨 5.7%，领先沪深300 3.0 个百分点。收盘 1.661，3 日起算价 1.572。"
-  },
-  {
-   "date": "2025-10-09",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "launch",
-   "leaders_active": 1,
-   "description": "3 日涨 6.3%，领先沪深300 2.8 个百分点。收盘 0.982，3 日起算价 0.924。"
+   "description": "3 日涨 6.7%，领先沪深300 4.0 个百分点。收盘 0.783，3 日起算价 0.734。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.017493,
+    "best5": 0.051739,
+    "best20": 0.055018,
+    "range_ratio": 1.371
+   }
   },
   {
    "date": "2025-09-17",
@@ -3933,7 +4480,16 @@
    "theme": "新能源车",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 5.2%，领先沪深300 4.6 个百分点。收盘 1.731，3 日起算价 1.645。"
+   "description": "3 日涨 5.2%，领先沪深300 4.6 个百分点。收盘 1.731，3 日起算价 1.645。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.012769,
+    "best5": 0.045862,
+    "best20": 0.191793,
+    "range_ratio": 1.365
+   }
   },
   {
    "date": "2025-09-17",
@@ -3942,7 +4498,16 @@
    "theme": "煤炭",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 4.0%，领先沪深300 3.4 个百分点。收盘 1.036，3 日起算价 0.996。"
+   "description": "3 日涨 4.0%，领先沪深300 3.4 个百分点。收盘 1.036，3 日起算价 0.996。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.014039,
+    "best5": 0.043697,
+    "best20": 0.043697,
+    "range_ratio": 0.845
+   }
   },
   {
    "date": "2025-09-12",
@@ -3951,7 +4516,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 11.8%，领先沪深300 9.8 个百分点。收盘 0.437，3 日起算价 0.391。"
+   "description": "3 日涨 11.8%，领先沪深300 9.8 个百分点。收盘 0.437，3 日起算价 0.391。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.021033,
+    "best5": 0.09832,
+    "best20": 0.222428,
+    "range_ratio": 2.013
+   }
   },
   {
    "date": "2025-09-12",
@@ -3960,7 +4534,16 @@
    "theme": "光通信 / CPO",
    "stage": "launch",
    "leaders_active": 1,
-   "description": "3 日涨 12.4%，领先沪深300 10.4 个百分点。收盘 0.672，3 日起算价 0.598。短线涨幅已超 12%，注意回落。"
+   "description": "3 日涨 12.4%，领先沪深300 10.4 个百分点。收盘 0.672，3 日起算价 0.598。短线涨幅已超 12%，注意回落。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.019042,
+    "best5": 0.104419,
+    "best20": 0.215785,
+    "range_ratio": 1.837
+   }
   },
   {
    "date": "2025-09-12",
@@ -3969,10 +4552,709 @@
    "theme": "半导体材料设备",
    "stage": "launch",
    "leaders_active": 0,
-   "description": "3 日涨 4.4%，领先沪深300 2.5 个百分点。收盘 0.308，3 日起算价 0.295。"
+   "description": "3 日涨 4.4%，领先沪深300 2.5 个百分点。收盘 0.308，3 日起算价 0.295。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.019512,
+    "best5": 0.026827,
+    "best20": 0.033526,
+    "range_ratio": 1.44
+   }
+  },
+  {
+   "date": "2025-09-11",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.0%，领先沪深300 3.2 个百分点。收盘 0.671，3 日起算价 0.639。近 20 日平均振幅明显放大，留意回落。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": true,
+    "spread": 0.020082,
+    "best5": 0.050126,
+    "best20": 0.080653,
+    "range_ratio": 1.528
+   }
+  },
+  {
+   "date": "2025-08-29",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 4.1%，领先沪深300 3.1 个百分点。收盘 1.492，3 日起算价 1.433。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.012207,
+    "best5": 0.036698,
+    "best20": 0.052727,
+    "range_ratio": 0.918
+   }
+  },
+  {
+   "date": "2025-08-25",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 7.1%，领先沪深300 2.5 个百分点。收盘 1.351，3 日起算价 1.261。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.012306,
+    "best5": 0.040437,
+    "best20": 0.094776,
+    "range_ratio": 1.004
+   }
+  },
+  {
+   "date": "2025-08-22",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 9.2%，领先沪深300 5.5 个百分点。收盘 0.310，3 日起算价 0.284。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.018948,
+    "best5": 0.054936,
+    "best20": 0.081937,
+    "range_ratio": 0.885
+   }
+  },
+  {
+   "date": "2025-08-19",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 5.0%，领先沪深300 3.8 个百分点。收盘 0.783，3 日起算价 0.746。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.014155,
+    "best5": 0.037603,
+    "best20": 0.057316,
+    "range_ratio": 0.915
+   }
+  },
+  {
+   "date": "2025-08-15",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 4.8%，领先沪深300 3.4 个百分点。收盘 0.325，3 日起算价 0.310。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.017483,
+    "best5": 0.063966,
+    "best20": 0.183659,
+    "range_ratio": 1.069
+   }
+  },
+  {
+   "date": "2025-08-15",
+   "code": "512880",
+   "name": "证券ETF",
+   "theme": "证券",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 6.5%，领先沪深300 5.1 个百分点。收盘 1.300，3 日起算价 1.221。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.012217,
+    "best5": 0.050592,
+    "best20": 0.07311,
+    "range_ratio": 0.924
+   }
+  },
+  {
+   "date": "2025-08-13",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 4.5%，领先沪深300 2.7 个百分点。收盘 0.562，3 日起算价 0.538。",
+   "quality": {
+    "notify": true,
+    "known": true,
+    "wide": false,
+    "spread": 0.018778,
+    "best5": 0.027165,
+    "best20": 0.068863,
+    "range_ratio": 0.685
+   }
   }
  ],
- "latest_event_date": "2026-12-01",
+ "screened": [
+  {
+   "date": "2026-12-01",
+   "name": "房地产ETF",
+   "code": "512200",
+   "stage": "screened",
+   "description": "日超额波动 1.41%，近 5 / 20 日最大领先 3.5 / 3.5 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014116,
+    "best5": 0.034713,
+    "best20": 0.034713,
+    "range_ratio": 1.182
+   }
+  },
+  {
+   "date": "2026-05-06",
+   "name": "房地产ETF",
+   "code": "512200",
+   "stage": "screened",
+   "description": "日超额波动 1.13%，近 5 / 20 日最大领先 3.7 / 3.7 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.011273,
+    "best5": 0.037173,
+    "best20": 0.037173,
+    "range_ratio": 0.95
+   }
+  },
+  {
+   "date": "2026-01-07",
+   "name": "创新药ETF银华",
+   "code": "159992",
+   "stage": "screened",
+   "description": "日超额波动 1.21%，近 5 / 20 日最大领先 3.0 / 3.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012062,
+    "best5": 0.02968,
+    "best20": 0.02968,
+    "range_ratio": 0.733
+   }
+  },
+  {
+   "date": "2026-01-06",
+   "name": "证券ETF",
+   "code": "512880",
+   "stage": "screened",
+   "description": "日超额波动 0.96%，近 5 / 20 日最大领先 2.8 / 2.9 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.009619,
+    "best5": 0.027593,
+    "best20": 0.029466,
+    "range_ratio": 0.862
+   }
+  },
+  {
+   "date": "2025-12-23",
+   "name": "新能源车ETF",
+   "code": "515030",
+   "stage": "screened",
+   "description": "日超额波动 1.27%，近 5 / 20 日最大领先 3.2 / 3.2 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012706,
+    "best5": 0.031709,
+    "best20": 0.032052,
+    "range_ratio": 0.991
+   }
+  },
+  {
+   "date": "2025-10-28",
+   "name": "军工ETF",
+   "code": "512660",
+   "stage": "screened",
+   "description": "日超额波动 1.34%，近 5 / 20 日最大领先 3.1 / 3.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.013407,
+    "best5": 0.030646,
+    "best20": 0.030646,
+    "range_ratio": 0.981
+   }
+  },
+  {
+   "date": "2025-10-27",
+   "name": "有色金属ETF",
+   "code": "512400",
+   "stage": "screened",
+   "description": "日超额波动 1.40%，近 5 / 20 日最大领先 3.0 / 14.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": true,
+    "spread": 0.014012,
+    "best5": 0.029735,
+    "best20": 0.140474,
+    "range_ratio": 1.568
+   }
+  },
+  {
+   "date": "2025-10-09",
+   "name": "光伏ETF",
+   "code": "515790",
+   "stage": "screened",
+   "description": "日超额波动 1.46%，近 5 / 20 日最大领先 2.8 / 8.2 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014562,
+    "best5": 0.027731,
+    "best20": 0.08189,
+    "range_ratio": 1.28
+   }
+  },
+  {
+   "date": "2025-08-20",
+   "name": "酒ETF",
+   "code": "512690",
+   "stage": "screened",
+   "description": "日超额波动 1.20%，近 5 / 20 日最大领先 3.3 / 3.3 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012028,
+    "best5": 0.03348,
+    "best20": 0.03348,
+    "range_ratio": 0.687
+   }
+  },
+  {
+   "date": "2025-08-20",
+   "name": "传媒ETF",
+   "code": "512980",
+   "stage": "screened",
+   "description": "日超额波动 1.44%，近 5 / 20 日最大领先 2.4 / 5.9 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014449,
+    "best5": 0.024006,
+    "best20": 0.058509,
+    "range_ratio": 0.62
+   }
+  },
+  {
+   "date": "2025-08-13",
+   "name": "新能源车ETF",
+   "code": "515030",
+   "stage": "screened",
+   "description": "日超额波动 1.20%，近 5 / 20 日最大领先 2.3 / 2.6 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.011967,
+    "best5": 0.023239,
+    "best20": 0.026384,
+    "range_ratio": 0.716
+   }
+  },
+  {
+   "date": "2025-07-22",
+   "name": "农业ETF",
+   "code": "159825",
+   "stage": "screened",
+   "description": "日超额波动 1.04%，近 5 / 20 日最大领先 2.8 / 4.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.010439,
+    "best5": 0.028043,
+    "best20": 0.040562,
+    "range_ratio": 0.628
+   }
+  },
+  {
+   "date": "2025-07-21",
+   "name": "军工ETF",
+   "code": "512660",
+   "stage": "screened",
+   "description": "日超额波动 1.36%，近 5 / 20 日最大领先 2.7 / 5.9 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.013585,
+    "best5": 0.02723,
+    "best20": 0.058503,
+    "range_ratio": 0.788
+   }
+  },
+  {
+   "date": "2025-07-21",
+   "name": "煤炭ETF",
+   "code": "515220",
+   "stage": "screened",
+   "description": "日超额波动 1.33%，近 5 / 20 日最大领先 2.8 / 3.3 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.013265,
+    "best5": 0.027712,
+    "best20": 0.033402,
+    "range_ratio": 0.68
+   }
+  },
+  {
+   "date": "2025-06-25",
+   "name": "新能源车ETF",
+   "code": "515030",
+   "stage": "screened",
+   "description": "日超额波动 1.22%，近 5 / 20 日最大领先 3.5 / 3.5 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012226,
+    "best5": 0.035218,
+    "best20": 0.035326,
+    "range_ratio": 0.667
+   }
+  },
+  {
+   "date": "2025-06-25",
+   "name": "军工ETF",
+   "code": "512660",
+   "stage": "screened",
+   "description": "日超额波动 1.35%，近 5 / 20 日最大领先 2.6 / 3.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.013543,
+    "best5": 0.025638,
+    "best20": 0.031074,
+    "range_ratio": 0.691
+   }
+  },
+  {
+   "date": "2025-05-08",
+   "name": "光伏ETF",
+   "code": "515790",
+   "stage": "screened",
+   "description": "日超额波动 1.49%，近 5 / 20 日最大领先 2.5 / 3.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.01489,
+    "best5": 0.024628,
+    "best20": 0.030402,
+    "range_ratio": 0.704
+   }
+  },
+  {
+   "date": "2025-04-14",
+   "name": "创新药ETF银华",
+   "code": "159992",
+   "stage": "screened",
+   "description": "日超额波动 1.13%，近 5 / 20 日最大领先 2.8 / 5.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.011336,
+    "best5": 0.028341,
+    "best20": 0.051207,
+    "range_ratio": 1.138
+   }
+  },
+  {
+   "date": "2025-04-14",
+   "name": "新能源车ETF",
+   "code": "515030",
+   "stage": "screened",
+   "description": "日超额波动 1.29%，近 5 / 20 日最大领先 3.0 / 3.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012882,
+    "best5": 0.029925,
+    "best20": 0.029925,
+    "range_ratio": 0.884
+   }
+  },
+  {
+   "date": "2025-03-17",
+   "name": "酒ETF",
+   "code": "512690",
+   "stage": "screened",
+   "description": "日超额波动 1.31%，近 5 / 20 日最大领先 2.7 / 10.2 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.013085,
+    "best5": 0.02716,
+    "best20": 0.102349,
+    "range_ratio": 0.982
+   }
+  },
+  {
+   "date": "2025-03-07",
+   "name": "有色金属ETF",
+   "code": "512400",
+   "stage": "screened",
+   "description": "日超额波动 1.43%，近 5 / 20 日最大领先 3.0 / 6.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014327,
+    "best5": 0.029708,
+    "best20": 0.061267,
+    "range_ratio": 0.657
+   }
+  },
+  {
+   "date": "2025-02-07",
+   "name": "军工ETF",
+   "code": "512660",
+   "stage": "screened",
+   "description": "日超额波动 1.43%，近 5 / 20 日最大领先 2.9 / 4.4 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014295,
+    "best5": 0.029169,
+    "best20": 0.043611,
+    "range_ratio": 0.948
+   }
+  },
+  {
+   "date": "2025-02-07",
+   "name": "有色金属ETF",
+   "code": "512400",
+   "stage": "screened",
+   "description": "日超额波动 1.48%，近 5 / 20 日最大领先 2.1 / 6.7 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014802,
+    "best5": 0.02127,
+    "best20": 0.066926,
+    "range_ratio": 0.818
+   }
+  },
+  {
+   "date": "2024-12-12",
+   "name": "酒ETF",
+   "code": "512690",
+   "stage": "screened",
+   "description": "日超额波动 1.29%，近 5 / 20 日最大领先 4.0 / 4.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012911,
+    "best5": 0.039592,
+    "best20": 0.039592,
+    "range_ratio": 0.931
+   }
+  },
+  {
+   "date": "2024-11-29",
+   "name": "证券ETF",
+   "code": "512880",
+   "stage": "screened",
+   "description": "日超额波动 1.24%，近 5 / 20 日最大领先 2.4 / 2.4 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": true,
+    "spread": 0.012354,
+    "best5": 0.02419,
+    "best20": 0.02419,
+    "range_ratio": 1.871
+   }
+  },
+  {
+   "date": "2024-07-12",
+   "name": "光伏ETF",
+   "code": "515790",
+   "stage": "screened",
+   "description": "日超额波动 1.43%，近 5 / 20 日最大领先 3.6 / 3.6 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014271,
+    "best5": 0.035627,
+    "best20": 0.035627,
+    "range_ratio": 0.985
+   }
+  },
+  {
+   "date": "2024-05-06",
+   "name": "酒ETF",
+   "code": "512690",
+   "stage": "screened",
+   "description": "日超额波动 1.03%，近 5 / 20 日最大领先 2.9 / 6.6 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.010339,
+    "best5": 0.028561,
+    "best20": 0.065819,
+    "range_ratio": 0.977
+   }
+  },
+  {
+   "date": "2024-04-29",
+   "name": "光伏ETF",
+   "code": "515790",
+   "stage": "screened",
+   "description": "日超额波动 1.49%，近 5 / 20 日最大领先 3.2 / 3.2 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.014898,
+    "best5": 0.032148,
+    "best20": 0.032148,
+    "range_ratio": 0.994
+   }
+  },
+  {
+   "date": "2024-04-29",
+   "name": "新能源车ETF",
+   "code": "515030",
+   "stage": "screened",
+   "description": "日超额波动 1.22%，近 5 / 20 日最大领先 4.0 / 4.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.012168,
+    "best5": 0.039757,
+    "best20": 0.039757,
+    "range_ratio": 1.186
+   }
+  },
+  {
+   "date": "2024-03-04",
+   "name": "创新药ETF银华",
+   "code": "159992",
+   "stage": "screened",
+   "description": "日超额波动 1.29%，近 5 / 20 日最大领先 2.7 / 12.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": true,
+    "spread": 0.01295,
+    "best5": 0.027184,
+    "best20": 0.121492,
+    "range_ratio": 1.866
+   }
+  },
+  {
+   "date": "2024-03-04",
+   "name": "有色金属ETF",
+   "code": "512400",
+   "stage": "screened",
+   "description": "日超额波动 1.03%，近 5 / 20 日最大领先 2.1 / 10.9 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": true,
+    "spread": 0.010336,
+    "best5": 0.021086,
+    "best20": 0.109451,
+    "range_ratio": 1.632
+   }
+  },
+  {
+   "date": "2024-02-21",
+   "name": "银行ETF",
+   "code": "512800",
+   "stage": "screened",
+   "description": "日超额波动 0.82%，近 5 / 20 日最大领先 3.0 / 4.9 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": true,
+    "spread": 0.008208,
+    "best5": 0.02982,
+    "best20": 0.048858,
+    "range_ratio": 1.517
+   }
+  },
+  {
+   "date": "2024-02-08",
+   "name": "酒ETF",
+   "code": "512690",
+   "stage": "screened",
+   "description": "日超额波动 1.01%，近 5 / 20 日最大领先 2.1 / 2.1 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": false,
+    "spread": 0.010084,
+    "best5": 0.020504,
+    "best20": 0.020504,
+    "range_ratio": 1.307
+   }
+  },
+  {
+   "date": "2024-02-08",
+   "name": "证券ETF",
+   "code": "512880",
+   "stage": "screened",
+   "description": "日超额波动 1.00%，近 5 / 20 日最大领先 3.0 / 3.0 个百分点。仅网页观察。",
+   "quality": {
+    "notify": false,
+    "known": true,
+    "wide": true,
+    "spread": 0.010016,
+    "best5": 0.029579,
+    "best20": 0.029579,
+    "range_ratio": 1.624
+   }
+  }
+ ],
+ "latest_event_date": "2026-11-30",
  "data_sources": {
   "tencent": 13,
   "eastmoney": 49

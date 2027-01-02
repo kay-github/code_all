@@ -1,4 +1,4 @@
-"""Offline review. python tools/trend-signals/validate_wave.py CACHE [--download]"""
+"""Offline review. validate_wave.py CACHE --extra EXTRA --check-pool CHECK [--download]"""
 import argparse
 import json
 import statistics
@@ -66,7 +66,9 @@ def score(ds, i, bars, base):
     returns = [bars[d]["close"]/p-1 for d in future]
     excess = [r-(base[d]["close"]/q-1) for d, r in zip(future, returns)]
     hit = any(r >= .15 and excess[j] >= .10 and min(returns[:j+1]) > -.08 for j, r in enumerate(returns))
-    return (ds[i], hit, returns[19], excess[19], min(returns) <= -.08)
+    reason = ("hit" if hit else "loss10" if min(returns[:10]) <= -.08 else
+              "loss40" if min(returns) <= -.08 else "below15" if max(returns) < .15 else "relative")
+    return (ds[i], hit, returns[19], excess[19], min(returns) <= -.08, reason)
 
 
 def summarize(rows):
@@ -74,7 +76,9 @@ def summarize(rows):
     if not n:
         return dict(n=0)
     hits = sum(x[1] for x in rows)
-    return dict(n=n, hits=hits, rate=round(hits/n, 5),
+    misses = {reason: sum(row[5] == reason for row in rows)
+              for reason in ("loss10", "loss40", "below15", "relative")}
+    return dict(n=n, hits=hits, rate=round(hits/n, 5), misses=misses,
                 median20=round(statistics.median(x[2] for x in rows), 5),
                 excess20=round(statistics.mean(x[3] for x in rows), 5),
                 loss8=round(statistics.mean(x[4] for x in rows), 5))
@@ -91,7 +95,14 @@ def evaluate(inputs, base, breadth, start, end, detailed=False):
         def events(predicate):
             return wave.event_indices([bool(d in features and predicate(features[d])) for d in ds])
 
+        checks = wave.launch_quality(ds, features, breadth, rows, index)
         methods = {
+            "qualified": [i for i, item in checks.items() if item["notify"]],
+            "screened": [i for i, item in checks.items() if not item["notify"]],
+            "wide": [i for i, item in checks.items() if item["notify"] and item["wide"]],
+            "normal": [i for i, item in checks.items() if item["notify"] and not item["wide"]],
+            "volume_gate": [i for i in checks if features[ds[i]]["volume_ratio"] >= 1.25],
+            "breakout_gate": [i for i in checks if features[ds[i]]["range20"]],
             "emerging": events(wave.emerging),
             "confirmed": events(wave.confirmed),
             "speed": events(wave.acceleration),
@@ -124,9 +135,11 @@ def evaluate(inputs, base, breadth, start, end, detailed=False):
                     elapsed = i-a
                     rise = bars[ds[i]]["close"]/low-1
                     delays[strategy].append((elapsed, elapsed*3 <= b-a, rise))
-                    if strategy in ("launch", "confirmed"):
+                    if strategy in ("launch", "confirmed", "qualified"):
                         leg[strategy] = dict(date=ds[i], delay=elapsed, rise=round(rise, 5),
                                              early=elapsed*3 <= b-a)
+            if "launch" in leg and "qualified" not in leg:
+                leg["reason"] = "相对强度未通过"
             if "launch" not in leg:
                 candidates = [d for d in ds[a:b] if wave.acceleration(features.get(d))]
                 leg["reason"] = ("启动条件处于冷却期" if any(wave.broad_rally(breadth.get(d)) for d in candidates)
@@ -142,13 +155,22 @@ def evaluate(inputs, base, breadth, start, end, detailed=False):
                             signals=len(signals[key]), days=len(set(signals[key])),
                             annual={str(y): summarize([r for r in values if r[0][:4] == str(y)])
                                     for y in range(int(start), int(end[:4])+1)})
+    captured = [leg for leg in ledger if "launch" in leg]
+    summary["comparison"] = dict(
+        same=sum(leg.get("qualified") == leg["launch"] for leg in captured),
+        later=sum("qualified" in leg and leg["qualified"]["delay"] > leg["launch"]["delay"] for leg in captured),
+        lost=sum("qualified" not in leg for leg in captured),
+        changes=[leg for leg in captured if leg.get("qualified") != leg["launch"]])
     return summary, sorted(ledger, key=lambda leg: leg["low"], reverse=True)
 
 
 EXTRA = ["1.512170","1.512010","1.512760","1.512000","0.159995","1.515000","1.512580","1.512720","0.159869","0.159928","1.516160","1.515700","1.515170","1.512070","1.515230","1.515400","1.515980","1.515210","1.512710","1.515750","1.516510"]
 
 
-def run(cache, download, extra=None):
+CHECK = ["1.512100","1.512290","1.512560","1.515990","1.516010","1.516110","1.516150","1.516220","1.516290","1.516520","1.516800","1.516970","0.159611","0.159755","0.159766","0.159790","0.159801","0.159819","0.159851","0.159865","0.159870","0.159875","0.159883","0.159901","0.159915","0.159949","0.159967","0.159998"]
+
+
+def run(cache, download, extra=None, check=None):
     base = {b["date"]: b for b in update.read_csv(update.HIST+"/sh000300.csv") if b["date"] <= END}
     index = {d: b["close"] for d, b in base.items()}
 
@@ -169,6 +191,10 @@ def run(cache, download, extra=None):
         other = load(extra, EXTRA)
         report["external"], _ = evaluate(other, base, breadth, "2024", END)
         inputs.update(other)
+    if check:
+        fresh = load(check, CHECK)
+        report["check"], _ = evaluate(fresh, base, breadth, "2024", END)
+        inputs.update(fresh)
     report["inputs"] = {k: [src, rows[0]["date"], rows[-1]["date"], len(rows)]
                         for k, (src, rows, _) in inputs.items()}
     wave.write_json(update.DATA+"/main-wave-audit.json", report)
@@ -179,5 +205,6 @@ if __name__ == "__main__":
     parser.add_argument("cache", type=Path)
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--extra", type=Path)
+    parser.add_argument("--check-pool", type=Path)
     args = parser.parse_args()
-    run(args.cache, args.download, args.extra)
+    run(args.cache, args.download, args.extra, args.check_pool)

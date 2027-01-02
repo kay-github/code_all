@@ -18,7 +18,7 @@ REARM = 5
 LEADER_WINDOW = 5
 WARMUP = 252
 
-MODEL = "trend-v4"
+MODEL = "trend-v5"
 LABELS = {"launch": "启动预警", "early": "趋势观察", "confirmed": "放量确认", "accel": "加速确认",
           "running": "趋势延续", "leaders": "龙头先动", "extended": "涨幅已扩大",
           "cooldown": "条件成立·冷却中", "watch": "继续观察", "missing": "数据待齐"}
@@ -160,6 +160,43 @@ def launch_indices(days, features, breadth, gain=.04, excess=.02):
                           for day in days])
 
 
+def launch_quality(days, features, breadth, rows, market, *, dispersion=.015, short=.03, medium=.04):
+    """Qualify V4 events after cooldown. Discarding an event never resets the episode.
+    Only trailing data through each event is used. Gaps cannot enter as one-day returns.
+    """
+    ids = launch_indices(days, features, breadth)
+    dates = [row["date"] for row in rows]
+    by_date = {d: i for i, d in enumerate(dates)}
+    calendar = {d: i for i, d in enumerate(sorted(market))}
+    result = {}
+    for i in ids:
+        j = by_date[days[i]]
+        spread, ranges = [], []
+        for k in range(max(1, j-249), j+1):
+            a, b = dates[k-1], dates[k]
+            if a not in calendar or b not in calendar or calendar[b] != calendar[a]+1:
+                continue
+            prev = rows[k-1]["close"]
+            spread.append(rows[k]["close"]/prev - market[b]/market[a])
+            ranges.append((rows[k]["high"]-rows[k]["low"])/prev)
+        # Do not suppress the first alert on uncertain history.
+        if (len(spread) < 240 or any(calendar.get(d) != calendar[days[i]] - n
+                                     for n, d in enumerate(reversed(dates[j-19:j+1])))):
+            result[i] = dict(notify=True, known=False, wide=False)
+            continue
+        leads = [rows[j]["close"]/rows[k]["close"] - market[dates[j]]/market[dates[k]]
+                 for k in range(j-19, j+1)]
+        sd = statistics.stdev(spread)
+        best5, best20 = max(leads[-5:]), max(leads)
+        weak = sd < dispersion and (best5 < short or best20 < medium)
+        avg = statistics.fmean(ranges)
+        ratio = statistics.fmean(ranges[-20:])/avg if avg else 0
+        result[i] = dict(notify=not weak, known=True, wide=ratio >= 1.4,
+                         spread=round(sd, 6), best5=round(best5, 6), best20=round(best20, 6),
+                         range_ratio=round(ratio, 3))
+    return result
+
+
 def _event_reasons(f):
     return [label for flag, label in (
         (round(f["r3"], 10) > .04, "3 日涨超 4%"),
@@ -235,7 +272,7 @@ def build_snapshot(benchmark, series, themes=THEMES):
     pool = {code: daily_features(series.get(code, []), market)
             for _, _, members in themes for code, _, _ in members}
     breadth = breadth_by_date(pool)
-    out_etfs, history = [], []
+    out_etfs, history, observations_only = [], [], []
     for theme, leaders, members in themes:
         leader_features = []
         for code in leaders:
@@ -251,7 +288,15 @@ def build_snapshot(benchmark, series, themes=THEMES):
                 out_etfs.append(current)
                 continue
             features = pool[code]
-            indices = launch_indices(day_list, features, breadth)
+            checked = launch_quality(day_list, features, breadth, rows, market)
+            indices = [i for i, q in checked.items() if q["notify"]]
+            for i, q in checked.items():
+                if q["notify"]:
+                    continue
+                note = (f"日超额波动 {q['spread']:.2%}，近 5 / 20 日最大领先 "
+                        f"{q['best5']*100:.1f} / {q['best20']*100:.1f} 个百分点。仅网页观察。")
+                observations_only.append(dict(date=day_list[i], name=name, code=code.split(".")[-1],
+                                              stage="screened", description=note, quality=q))
             confirmations = event_indices([confirmed(features.get(day)) for day in day_list])
             events = []
             for i in indices:
@@ -262,6 +307,10 @@ def build_snapshot(benchmark, series, themes=THEMES):
                                f"收盘 {f['close']:.3f}，3 日起算价 {base:.3f}。")
                 if f["r3"] > .12:
                     description += "短线涨幅已超 12%，注意回落。"
+                if checked[i]["wide"]:
+                    description += "近 20 日平均振幅明显放大，留意回落。"
+                if not checked[i]["known"]:
+                    description += "可用历史不足，未做强度筛选。"
                 events.append(dict(index=i, date=day, stage="launch", base=base, description=description))
             last_index = len(day_list) - 1
             last_day = day_list[last_index]
@@ -278,6 +327,8 @@ def build_snapshot(benchmark, series, themes=THEMES):
             status, reason = _status(feature, today_events[-1] if today_events else None,
                                      last_event, last_index, observation,
                                      broad_rally(breadth.get(last_day)), last_index in confirmations)
+            if last_index in checked and not checked[last_index]["notify"]:
+                status, reason = "screened", observations_only[-1]["description"]
             values = None
             conditions = {}
             if feature:
@@ -289,6 +340,7 @@ def build_snapshot(benchmark, series, themes=THEMES):
             out_etfs.append(dict(
                 code=code.split(".")[-1], name=name, theme=theme, source=source, status=status,
                 chart=[round(x["close"], 4) for x in rows[-139:]],
+                quality_today=checked.get(last_index),
                 last_confirmation=day_list[confirmations[-1]] if confirmations else None,
                 launch_offsets=[i-last_index for i in indices if i-last_index > -80],
                 reason=reason, leaders_active=active, leaders_total=len(leaders), leaders_available=available,
@@ -299,8 +351,9 @@ def build_snapshot(benchmark, series, themes=THEMES):
             ))
             history.extend(dict(date=event["date"], code=code.split(".")[-1], name=name, theme=theme,
                                 stage=event["stage"], leaders_active=counts.get(event["date"], (0, 0))[0],
-                                description=event["description"]) for event in events)
+                                description=event["description"], quality=checked[event["index"]]) for event in events)
     history.sort(key=lambda event: event["date"], reverse=True)
+    observations_only.sort(key=lambda e: e["date"], reverse=True)
     current_dates = [event["date"] for event in history]
     data_date = dates[-1]
     etf_coverage = sum(1 for etf in out_etfs if etf["values"] is not None) / max(len(out_etfs), 1)
@@ -312,7 +365,7 @@ def build_snapshot(benchmark, series, themes=THEMES):
         market=MARKET_NAME, universe=dict(themes=len(themes), etfs=len(out_etfs)),
         coverage=round(etf_coverage, 3), status_counts=status_counts,
         new_today=sum(1 for event in history if event["date"] == data_date),
-        etfs=out_etfs, history=history[:80],
+        etfs=out_etfs, history=history[:80], screened=observations_only[:40],
         latest_event_date=current_dates[0] if current_dates else None,
     )
 

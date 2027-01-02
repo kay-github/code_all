@@ -545,7 +545,7 @@ def update_main_wave(now, no_push, expected=None):
     except Exception as e:
         write_main_wave_status("failed", None, expected, str(e))
         raise
-    log("主升浪发现器 v4", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
+    log("主升浪发现器", main_wave_v2.MODEL, snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
         "来源", snapshot.get("data_sources"))
     if not no_push:
         main_wave_v2.send_alerts(snapshot, DATA, now, push_plus)
