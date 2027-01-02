@@ -1,5 +1,10 @@
 {
- "model": "trend-v3",
+ "model": "trend-v4",
+ "breadth": {
+  "n": 17,
+  "up3": 15,
+  "up5": 8
+ },
  "data_date": "2026-12-31",
  "history_start": "2024-01-02",
  "fetch_start": "2022-01-04",
@@ -11,8 +16,8 @@
  "coverage": 1.0,
  "status_counts": {
   "watch": 15,
-  "emerging": 1,
-  "running": 1
+  "isolated": 1,
+  "emerging": 1
  },
  "new_today": 0,
  "etfs": [
@@ -163,6 +168,10 @@
     0.368,
     0.372
    ],
+   "last_confirmation": "2026-05-28",
+   "launch_offsets": [
+    -24
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -170,6 +179,8 @@
    "values": {
     "close": 0.372,
     "chg": 0.01087,
+    "r3": 0.01087,
+    "relative3": -0.011141,
     "r5": -0.015873,
     "r10": -0.130841,
     "r20": -0.173333,
@@ -194,9 +205,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-05-28",
-   "last_stage": "confirmed",
-   "last_alert_index": 578,
+   "last_alert": "2026-11-27",
+   "last_stage": "launch",
+   "last_alert_index": 702,
    "feed": "eastmoney"
   },
   {
@@ -346,6 +357,10 @@
     0.945,
     0.964
    ],
+   "last_confirmation": "2026-05-28",
+   "launch_offsets": [
+    -24
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -353,6 +368,8 @@
    "values": {
     "close": 0.964,
     "chg": 0.020106,
+    "r3": 0.022269,
+    "relative3": 0.000259,
     "r5": -0.001036,
     "r10": -0.11883,
     "r20": -0.155127,
@@ -377,9 +394,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-05-28",
-   "last_stage": "confirmed",
-   "last_alert_index": 578,
+   "last_alert": "2026-11-27",
+   "last_stage": "launch",
+   "last_alert_index": 702,
    "feed": "eastmoney"
   },
   {
@@ -529,6 +546,10 @@
     0.571,
     0.582
    ],
+   "last_confirmation": "2026-06-16",
+   "launch_offsets": [
+    -24
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -536,6 +557,8 @@
    "values": {
     "close": 0.582,
     "chg": 0.019264,
+    "r3": 0.022847,
+    "relative3": 0.000837,
     "r5": -0.013559,
     "r10": -0.116844,
     "r20": -0.166189,
@@ -560,9 +583,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-06-16",
-   "last_stage": "confirmed",
-   "last_alert_index": 591,
+   "last_alert": "2026-11-27",
+   "last_stage": "launch",
+   "last_alert_index": 702,
    "feed": "eastmoney"
   },
   {
@@ -712,6 +735,10 @@
     0.512,
     0.517
    ],
+   "last_confirmation": "2026-01-05",
+   "launch_offsets": [
+    -23
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -719,6 +746,8 @@
    "values": {
     "close": 0.517,
     "chg": 0.009766,
+    "r3": 0.025794,
+    "relative3": 0.003783,
     "r5": -0.026365,
     "r10": -0.096154,
     "r20": -0.116239,
@@ -743,9 +772,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-01-05",
-   "last_stage": "confirmed",
-   "last_alert_index": 485,
+   "last_alert": "2026-11-30",
+   "last_stage": "launch",
+   "last_alert_index": 703,
    "feed": "eastmoney"
   },
   {
@@ -895,6 +924,10 @@
     0.767,
     0.784
    ],
+   "last_confirmation": "2026-08-20",
+   "launch_offsets": [
+    -67
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -902,6 +935,8 @@
    "values": {
     "close": 0.784,
     "chg": 0.022164,
+    "r3": 0.026178,
+    "relative3": 0.004168,
     "r5": 0.001277,
     "r10": 0.001277,
     "r20": -0.013836,
@@ -926,9 +961,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-08-20",
-   "last_stage": "confirmed",
-   "last_alert_index": 637,
+   "last_alert": "2026-09-21",
+   "last_stage": "launch",
+   "last_alert_index": 659,
    "feed": "eastmoney"
   },
   {
@@ -1078,6 +1113,11 @@
     0.725,
     0.735
    ],
+   "last_confirmation": "2026-01-07",
+   "launch_offsets": [
+    -66,
+    -23
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -1085,6 +1125,8 @@
    "values": {
     "close": 0.735,
     "chg": 0.013793,
+    "r3": 0.023677,
+    "relative3": 0.001666,
     "r5": -0.022606,
     "r10": -0.089219,
     "r20": -0.12604,
@@ -1109,9 +1151,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-01-07",
-   "last_stage": "confirmed",
-   "last_alert_index": 487,
+   "last_alert": "2026-11-30",
+   "last_stage": "launch",
+   "last_alert_index": 703,
    "feed": "eastmoney"
   },
   {
@@ -1261,6 +1303,10 @@
     0.599,
     0.61
    ],
+   "last_confirmation": "2026-03-12",
+   "launch_offsets": [
+    -23
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -1268,6 +1314,8 @@
    "values": {
     "close": 0.61,
     "chg": 0.018364,
+    "r3": -0.00813,
+    "relative3": -0.030141,
     "r5": -0.025559,
     "r10": -0.058642,
     "r20": -0.085457,
@@ -1292,9 +1340,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-03-12",
-   "last_stage": "confirmed",
-   "last_alert_index": 527,
+   "last_alert": "2026-11-30",
+   "last_stage": "launch",
+   "last_alert_index": 703,
    "feed": "eastmoney"
   },
   {
@@ -1444,6 +1492,10 @@
     1.233,
     1.255
    ],
+   "last_confirmation": "2025-11-13",
+   "launch_offsets": [
+    -23
+   ],
    "reason": "已创新高，均线或相对强度尚未确认。",
    "leaders_active": 2,
    "leaders_total": 3,
@@ -1451,6 +1503,8 @@
    "values": {
     "close": 1.255,
     "chg": 0.017843,
+    "r3": 0.030378,
+    "relative3": 0.008367,
     "r5": 0.018669,
     "r10": 0.009654,
     "r20": 0.004,
@@ -1478,9 +1532,9 @@
     "跑赢沪深300",
     "20 日新高"
    ],
-   "last_alert": "2025-11-13",
-   "last_stage": "confirmed",
-   "last_alert_index": 450,
+   "last_alert": "2026-11-30",
+   "last_stage": "launch",
+   "last_alert_index": 703,
    "feed": "eastmoney"
   },
   {
@@ -1630,6 +1684,10 @@
     0.945,
     0.973
    ],
+   "last_confirmation": "2026-05-13",
+   "launch_offsets": [
+    -23
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -1637,6 +1695,8 @@
    "values": {
     "close": 0.973,
     "chg": 0.02963,
+    "r3": 0.034006,
+    "relative3": 0.011996,
     "r5": 0.032909,
     "r10": 0.019916,
     "r20": -0.015182,
@@ -1661,9 +1721,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-05-13",
-   "last_stage": "confirmed",
-   "last_alert_index": 567,
+   "last_alert": "2026-11-30",
+   "last_stage": "launch",
+   "last_alert_index": 703,
    "feed": "eastmoney"
   },
   {
@@ -1671,7 +1731,7 @@
    "name": "有色金属ETF",
    "theme": "有色金属",
    "source": "https://quote.eastmoney.com/sh512400.html",
-   "status": "emerging",
+   "status": "isolated",
    "chart": [
     1.8,
     1.896,
@@ -1813,13 +1873,19 @@
     1.296,
     1.355
    ],
-   "reason": "2026-12-31 突破前 10 日收盘高点，5 日涨超 3% 且领先基准超 1 个百分点，等待趋势确认。",
+   "last_confirmation": "2025-12-24",
+   "launch_offsets": [
+    -24
+   ],
+   "reason": "3 日涨幅和超额达标，跟踪池同步上涨的 ETF 数量不足。",
    "leaders_active": 2,
    "leaders_total": 3,
    "leaders_available": 3,
    "values": {
     "close": 1.355,
     "chg": 0.045525,
+    "r3": 0.058594,
+    "relative3": 0.036583,
     "r5": 0.041507,
     "r10": 0.013463,
     "r20": 0.009687,
@@ -1844,13 +1910,15 @@
     "not_stretched": true
    },
    "conditions_text": [
+    "3 日涨超 4%",
+    "3 日领先超 2 个百分点",
     "跑赢沪深300",
     "20 日新高",
     "放量"
    ],
-   "last_alert": "2025-12-24",
-   "last_stage": "confirmed",
-   "last_alert_index": 479,
+   "last_alert": "2026-11-27",
+   "last_stage": "launch",
+   "last_alert_index": 702,
    "feed": "eastmoney"
   },
   {
@@ -2000,6 +2068,8 @@
     0.479,
     0.48
    ],
+   "last_confirmation": "2026-12-07",
+   "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -2007,6 +2077,8 @@
    "values": {
     "close": 0.48,
     "chg": 0.002088,
+    "r3": 0.027837,
+    "relative3": 0.005827,
     "r5": 0.023454,
     "r10": 0.032258,
     "r20": 0.071429,
@@ -2034,9 +2106,9 @@
     "20 日线上行",
     "跑赢沪深300"
    ],
-   "last_alert": "2026-12-07",
-   "last_stage": "confirmed",
-   "last_alert_index": 708,
+   "last_alert": "2025-08-20",
+   "last_stage": "launch",
+   "last_alert_index": 395,
    "feed": "eastmoney"
   },
   {
@@ -2044,7 +2116,7 @@
    "name": "银行ETF",
    "theme": "银行",
    "source": "https://quote.eastmoney.com/sh512800.html",
-   "status": "running",
+   "status": "emerging",
    "chart": [
     0.802,
     0.814,
@@ -2186,13 +2258,17 @@
     0.94,
     0.924
    ],
-   "reason": "已确认过，均线多头且相对强度仍在。",
+   "last_confirmation": "2026-12-29",
+   "launch_offsets": [],
+   "reason": "2026-12-28 突破前 10 日收盘高点，5 日涨超 3% 且领先基准超 1 个百分点。",
    "leaders_active": 1,
    "leaders_total": 3,
    "leaders_available": 3,
    "values": {
     "close": 0.924,
     "chg": -0.017021,
+    "r3": 0.007634,
+    "relative3": -0.014377,
     "r5": 0.017621,
     "r10": 0.03937,
     "r20": 0.026667,
@@ -2222,9 +2298,9 @@
     "跑赢沪深300",
     "放量"
    ],
-   "last_alert": "2026-12-29",
-   "last_stage": "confirmed",
-   "last_alert_index": 724,
+   "last_alert": "2024-02-21",
+   "last_stage": "launch",
+   "last_alert_index": 30,
    "feed": "eastmoney"
   },
   {
@@ -2374,6 +2450,8 @@
     0.96,
     0.966
    ],
+   "last_confirmation": "2026-07-01",
+   "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -2381,6 +2459,8 @@
    "values": {
     "close": 0.966,
     "chg": 0.00625,
+    "r3": 0.00625,
+    "relative3": -0.01576,
     "r5": 0.013641,
     "r10": 0.008351,
     "r20": -0.01227,
@@ -2405,9 +2485,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-07-01",
-   "last_stage": "confirmed",
-   "last_alert_index": 601,
+   "last_alert": "2026-06-15",
+   "last_stage": "launch",
+   "last_alert_index": 590,
    "feed": "eastmoney"
   },
   {
@@ -2557,6 +2637,8 @@
     1.185,
     1.196
    ],
+   "last_confirmation": "2026-06-03",
+   "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -2564,6 +2646,8 @@
    "values": {
     "close": 1.196,
     "chg": 0.009283,
+    "r3": 0.017872,
+    "relative3": -0.004138,
     "r5": 0.012701,
     "r10": 0.005042,
     "r20": 0.067857,
@@ -2591,9 +2675,9 @@
     "20 日线上行",
     "跑赢沪深300"
    ],
-   "last_alert": "2026-06-03",
-   "last_stage": "confirmed",
-   "last_alert_index": 582,
+   "last_alert": "2026-08-06",
+   "last_stage": "launch",
+   "last_alert_index": 627,
    "feed": "eastmoney"
   },
   {
@@ -2743,6 +2827,10 @@
     0.719,
     0.738
    ],
+   "last_confirmation": "2026-01-08",
+   "launch_offsets": [
+    -23
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -2750,6 +2838,8 @@
    "values": {
     "close": 0.738,
     "chg": 0.026426,
+    "r3": 0.027855,
+    "relative3": 0.005845,
     "r5": -0.025099,
     "r10": -0.005391,
     "r20": -0.022517,
@@ -2774,9 +2864,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-01-08",
-   "last_stage": "confirmed",
-   "last_alert_index": 488,
+   "last_alert": "2026-11-30",
+   "last_stage": "launch",
+   "last_alert_index": 703,
    "feed": "eastmoney"
   },
   {
@@ -2926,6 +3016,11 @@
     0.958,
     0.959
    ],
+   "last_confirmation": "2026-09-29",
+   "launch_offsets": [
+    -67,
+    -22
+   ],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 0,
    "leaders_total": 3,
@@ -2933,6 +3028,8 @@
    "values": {
     "close": 0.959,
     "chg": 0.001044,
+    "r3": -0.023422,
+    "relative3": -0.045432,
     "r5": -0.059804,
     "r10": -0.096987,
     "r20": -0.10206,
@@ -2957,9 +3054,9 @@
     "not_stretched": true
    },
    "conditions_text": [],
-   "last_alert": "2026-09-29",
-   "last_stage": "confirmed",
-   "last_alert_index": 664,
+   "last_alert": "2026-12-01",
+   "last_stage": "launch",
+   "last_alert_index": 704,
    "feed": "eastmoney"
   },
   {
@@ -3109,6 +3206,8 @@
     0.701,
     0.711
    ],
+   "last_confirmation": "2026-09-04",
+   "launch_offsets": [],
    "reason": "等待均线多头、20 日线上行且持续强于基准。",
    "leaders_active": 1,
    "leaders_total": 3,
@@ -3116,6 +3215,8 @@
    "values": {
     "close": 0.711,
     "chg": 0.014265,
+    "r3": 0.012821,
+    "relative3": -0.00919,
     "r5": -0.001404,
     "r10": -0.01387,
     "r20": 0.014265,
@@ -3143,735 +3244,735 @@
     "20 日线上行",
     "跑赢沪深300"
    ],
-   "last_alert": "2026-09-04",
-   "last_stage": "confirmed",
-   "last_alert_index": 648,
+   "last_alert": "2025-07-22",
+   "last_stage": "launch",
+   "last_alert_index": 374,
    "feed": "tencent"
   }
  ],
  "history": [
   {
-   "date": "2026-12-29",
-   "code": "512800",
-   "name": "银行ETF",
-   "theme": "银行",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.917，成交量为前 20 日均量的 1.53 倍，20 日领先沪深300 6.2 个百分点。"
-  },
-  {
-   "date": "2026-12-07",
-   "code": "512690",
-   "name": "酒ETF",
-   "theme": "酒类",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.459，成交量为前 20 日均量的 2.66 倍，20 日领先沪深300 8.7 个百分点。"
-  },
-  {
-   "date": "2026-10-12",
-   "code": "512800",
-   "name": "银行ETF",
-   "theme": "银行",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.859，成交量为前 20 日均量的 1.39 倍，20 日领先沪深300 8.1 个百分点。"
-  },
-  {
-   "date": "2026-09-29",
+   "date": "2026-12-01",
    "code": "512200",
    "name": "房地产ETF",
    "theme": "房地产",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.288，成交量为前 20 日均量的 3.75 倍，20 日领先沪深300 12.3 个百分点。"
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 8.1%，领先沪深300 3.5 个百分点。收盘 1.064，3 日起算价 0.984。"
   },
   {
-   "date": "2026-09-04",
-   "code": "159825",
-   "name": "农业ETF",
-   "theme": "农业",
-   "stage": "confirmed",
+   "date": "2026-11-30",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
    "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 0.768，成交量为前 20 日均量的 1.34 倍，20 日领先沪深300 10.2 个百分点。"
+   "description": "3 日涨 18.3%，领先沪深300 12.8 个百分点。收盘 0.556，3 日起算价 0.470。短线涨幅已超 12%，注意回落。"
   },
   {
-   "date": "2026-08-20",
-   "code": "159992",
-   "name": "创新药ETF银华",
-   "theme": "创新药",
-   "stage": "confirmed",
+   "date": "2026-11-30",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 19.1%，领先沪深300 13.5 个百分点。收盘 0.843，3 日起算价 0.708。短线涨幅已超 12%，注意回落。"
+  },
+  {
+   "date": "2026-11-30",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
    "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.929，成交量为前 20 日均量的 1.71 倍，20 日领先沪深300 9.5 个百分点。"
+   "description": "3 日涨 8.7%，领先沪深300 3.1 个百分点。收盘 0.678，3 日起算价 0.624。"
   },
   {
-   "date": "2026-08-18",
-   "code": "159825",
-   "name": "农业ETF",
-   "theme": "农业",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.742，成交量为前 20 日均量的 3.16 倍，20 日领先沪深300 5.7 个百分点。"
-  },
-  {
-   "date": "2026-07-28",
-   "code": "512800",
-   "name": "银行ETF",
-   "theme": "银行",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 0.808，成交量为前 20 日均量的 1.43 倍，20 日领先沪深300 19.7 个百分点。"
-  },
-  {
-   "date": "2026-07-14",
-   "code": "159992",
-   "name": "创新药ETF银华",
-   "theme": "创新药",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.870，成交量为前 20 日均量的 1.25 倍，20 日领先沪深300 21.9 个百分点。"
-  },
-  {
-   "date": "2026-07-01",
-   "code": "512880",
-   "name": "证券ETF",
-   "theme": "证券",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.149，成交量为前 20 日均量的 1.77 倍，20 日领先沪深300 12.5 个百分点。"
-  },
-  {
-   "date": "2026-06-16",
-   "code": "515050",
-   "name": "5G通信ETF华夏",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
+   "date": "2026-11-30",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
    "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.280，成交量为前 20 日均量的 1.30 倍，20 日领先沪深300 13.9 个百分点。"
+   "description": "3 日涨 8.3%，领先沪深300 2.8 个百分点。收盘 1.261，3 日起算价 1.164。"
   },
   {
-   "date": "2026-06-03",
-   "code": "515220",
-   "name": "煤炭ETF",
-   "theme": "煤炭",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.345，成交量为前 20 日均量的 2.11 倍，20 日领先沪深300 4.7 个百分点。"
-  },
-  {
-   "date": "2026-05-28",
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.781，成交量为前 20 日均量的 1.25 倍，20 日领先沪深300 16.5 个百分点。"
-  },
-  {
-   "date": "2026-05-28",
-   "code": "159583",
-   "name": "通信ETF富国",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.912，成交量为前 20 日均量的 1.28 倍，20 日领先沪深300 14.3 个百分点。"
-  },
-  {
-   "date": "2026-05-25",
-   "code": "515050",
-   "name": "5G通信ETF华夏",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.156，成交量为前 20 日均量的 2.47 倍，20 日领先沪深300 14.2 个百分点。"
-  },
-  {
-   "date": "2026-05-13",
+   "date": "2026-11-30",
    "code": "512660",
    "name": "军工ETF",
    "theme": "军工",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.483，成交量为前 20 日均量的 1.29 倍，20 日领先沪深300 3.3 个百分点。"
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 10.8%，领先沪深300 5.2 个百分点。收盘 0.986，3 日起算价 0.890。"
   },
   {
-   "date": "2026-04-10",
+   "date": "2026-11-30",
+   "code": "512980",
+   "name": "传媒ETF",
+   "theme": "传媒",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 9.0%，领先沪深300 3.5 个百分点。收盘 0.775，3 日起算价 0.711。"
+  },
+  {
+   "date": "2026-11-27",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 9.6%，领先沪深300 7.1 个百分点。收盘 0.421，3 日起算价 0.384。"
+  },
+  {
+   "date": "2026-11-27",
    "code": "159583",
    "name": "通信ETF富国",
    "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.507，成交量为前 20 日均量的 1.36 倍，20 日领先沪深300 11.8 个百分点。"
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 8.8%，领先沪深300 6.3 个百分点。收盘 1.042，3 日起算价 0.958。"
   },
   {
-   "date": "2026-04-10",
+   "date": "2026-11-27",
    "code": "515050",
    "name": "5G通信ETF华夏",
    "theme": "光通信 / CPO",
-   "stage": "confirmed",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 7.9%，领先沪深300 5.4 个百分点。收盘 0.657，3 日起算价 0.609。"
+  },
+  {
+   "date": "2026-11-27",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.1%，领先沪深300 2.6 个百分点。收盘 1.310，3 日起算价 1.246。"
+  },
+  {
+   "date": "2026-09-22",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 5.0%，领先沪深300 3.1 个百分点。收盘 1.051，3 日起算价 1.001。"
+  },
+  {
+   "date": "2026-09-21",
+   "code": "159992",
+   "name": "创新药ETF银华",
+   "theme": "创新药",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.2%，领先沪深300 3.9 个百分点。收盘 0.869，3 日起算价 0.826。"
+  },
+  {
+   "date": "2026-09-21",
+   "code": "512200",
+   "name": "房地产ETF",
+   "theme": "房地产",
+   "stage": "launch",
    "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.860，成交量为前 20 日均量的 1.32 倍，20 日领先沪深300 11.0 个百分点。"
+   "description": "3 日涨 8.6%，领先沪深300 7.2 个百分点。收盘 1.282，3 日起算价 1.181。"
+  },
+  {
+   "date": "2026-08-27",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.6%，领先沪深300 3.2 个百分点。收盘 0.678，3 日起算价 0.648。"
+  },
+  {
+   "date": "2026-08-27",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.7%，领先沪深300 3.2 个百分点。收盘 1.050，3 日起算价 1.003。"
+  },
+  {
+   "date": "2026-08-27",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.2%，领先沪深300 3.8 个百分点。收盘 1.063，3 日起算价 1.010。"
+  },
+  {
+   "date": "2026-08-12",
+   "code": "512200",
+   "name": "房地产ETF",
+   "theme": "房地产",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 5.3%，领先沪深300 5.4 个百分点。收盘 1.271，3 日起算价 1.207。"
+  },
+  {
+   "date": "2026-08-07",
+   "code": "159992",
+   "name": "创新药ETF银华",
+   "theme": "创新药",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 6.2%，领先沪深300 4.2 个百分点。收盘 0.910，3 日起算价 0.857。"
+  },
+  {
+   "date": "2026-08-06",
+   "code": "515220",
+   "name": "煤炭ETF",
+   "theme": "煤炭",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.8%，领先沪深300 3.4 个百分点。收盘 1.219，3 日起算价 1.152。"
+  },
+  {
+   "date": "2026-08-05",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.6%，领先沪深300 3.1 个百分点。收盘 0.701，3 日起算价 0.670。"
+  },
+  {
+   "date": "2026-08-05",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.1%，领先沪深300 2.6 个百分点。收盘 1.033，3 日起算价 0.992。"
+  },
+  {
+   "date": "2026-08-05",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 6.5%，领先沪深300 5.0 个百分点。收盘 1.823，3 日起算价 1.712。"
+  },
+  {
+   "date": "2026-08-04",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 14.8%，领先沪深300 13.6 个百分点。收盘 0.637，3 日起算价 0.555。短线涨幅已超 12%，注意回落。"
+  },
+  {
+   "date": "2026-08-04",
+   "code": "159583",
+   "name": "通信ETF富国",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 16.0%，领先沪深300 14.9 个百分点。收盘 1.582，3 日起算价 1.364。短线涨幅已超 12%，注意回落。"
+  },
+  {
+   "date": "2026-08-04",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 11.9%，领先沪深300 10.8 个百分点。收盘 0.986，3 日起算价 0.881。"
+  },
+  {
+   "date": "2026-08-04",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 4.7%，领先沪深300 3.6 个百分点。收盘 0.842，3 日起算价 0.804。"
+  },
+  {
+   "date": "2026-08-04",
+   "code": "512660",
+   "name": "军工ETF",
+   "theme": "军工",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.0%，领先沪深300 2.9 个百分点。收盘 1.116，3 日起算价 1.073。"
+  },
+  {
+   "date": "2026-08-04",
+   "code": "512980",
+   "name": "传媒ETF",
+   "theme": "传媒",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 10.7%，领先沪深300 9.6 个百分点。收盘 0.880，3 日起算价 0.795。"
+  },
+  {
+   "date": "2026-06-15",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 6.3%，领先沪深300 3.3 个百分点。收盘 1.116，3 日起算价 1.050。"
+  },
+  {
+   "date": "2026-06-15",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 12.5%，领先沪深300 9.5 个百分点。收盘 1.983，3 日起算价 1.763。短线涨幅已超 12%，注意回落。"
+  },
+  {
+   "date": "2026-06-15",
+   "code": "512880",
+   "name": "证券ETF",
+   "theme": "证券",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 5.3%，领先沪深300 2.3 个百分点。收盘 1.072，3 日起算价 1.018。"
+  },
+  {
+   "date": "2026-05-07",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 6.5%，领先沪深300 4.6 个百分点。收盘 0.707，3 日起算价 0.664。"
+  },
+  {
+   "date": "2026-05-07",
+   "code": "159583",
+   "name": "通信ETF富国",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 6.9%，领先沪深300 5.1 个百分点。收盘 1.744，3 日起算价 1.631。"
+  },
+  {
+   "date": "2026-05-07",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 6.5%，领先沪深300 4.6 个百分点。收盘 1.055，3 日起算价 0.991。"
+  },
+  {
+   "date": "2026-05-07",
+   "code": "512660",
+   "name": "军工ETF",
+   "theme": "军工",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.0%，领先沪深300 3.1 个百分点。收盘 1.446，3 日起算价 1.377。"
+  },
+  {
+   "date": "2026-05-07",
+   "code": "512980",
+   "name": "传媒ETF",
+   "theme": "传媒",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.0%，领先沪深300 2.1 个百分点。收盘 1.038，3 日起算价 0.998。"
+  },
+  {
+   "date": "2026-05-06",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 8.4%，领先沪深300 5.9 个百分点。收盘 2.202，3 日起算价 2.032。"
+  },
+  {
+   "date": "2026-05-06",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 7.9%，领先沪深300 5.4 个百分点。收盘 2.119，3 日起算价 1.963。"
+  },
+  {
+   "date": "2026-05-06",
+   "code": "512200",
+   "name": "房地产ETF",
+   "theme": "房地产",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 5.6%，领先沪深300 3.1 个百分点。收盘 1.462，3 日起算价 1.385。"
+  },
+  {
+   "date": "2026-04-13",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 4.9%，领先沪深300 3.8 个百分点。收盘 1.956，3 日起算价 1.865。"
   },
   {
    "date": "2026-04-08",
    "code": "515880",
    "name": "通信ETF国泰",
    "theme": "光通信 / CPO",
-   "stage": "confirmed",
+   "stage": "launch",
    "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.557，成交量为前 20 日均量的 1.37 倍，20 日领先沪深300 10.4 个百分点。"
+   "description": "3 日涨 10.5%，领先沪深300 7.9 个百分点。收盘 0.598，3 日起算价 0.541。"
   },
   {
-   "date": "2026-03-12",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.180，成交量为前 20 日均量的 1.29 倍，20 日领先沪深300 2.5 个百分点。"
-  },
-  {
-   "date": "2026-03-06",
-   "code": "159825",
-   "name": "农业ETF",
-   "theme": "农业",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.876，成交量为前 20 日均量的 2.23 倍，20 日领先沪深300 4.7 个百分点。"
-  },
-  {
-   "date": "2026-03-02",
-   "code": "515220",
-   "name": "煤炭ETF",
-   "theme": "煤炭",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.178，成交量为前 20 日均量的 1.88 倍，20 日领先沪深300 15.0 个百分点。"
-  },
-  {
-   "date": "2026-02-26",
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.545，成交量为前 20 日均量的 1.53 倍，20 日领先沪深300 7.9 个百分点。"
-  },
-  {
-   "date": "2026-02-04",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.155，成交量为前 20 日均量的 1.63 倍，20 日领先沪深300 16.3 个百分点。"
-  },
-  {
-   "date": "2026-02-04",
-   "code": "515220",
-   "name": "煤炭ETF",
-   "theme": "煤炭",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.106，成交量为前 20 日均量的 3.24 倍，20 日领先沪深300 8.5 个百分点。"
-  },
-  {
-   "date": "2026-01-29",
-   "code": "512200",
-   "name": "房地产ETF",
-   "theme": "房地产",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.587，成交量为前 20 日均量的 4.18 倍，20 日领先沪深300 6.3 个百分点。"
-  },
-  {
-   "date": "2026-01-26",
-   "code": "159825",
-   "name": "农业ETF",
-   "theme": "农业",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.858，成交量为前 20 日均量的 1.77 倍，20 日领先沪深300 3.6 个百分点。"
-  },
-  {
-   "date": "2026-01-08",
-   "code": "512980",
-   "name": "传媒ETF",
-   "theme": "传媒",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.072，成交量为前 20 日均量的 2.04 倍，20 日领先沪深300 10.8 个百分点。"
-  },
-  {
-   "date": "2026-01-07",
-   "code": "512480",
-   "name": "半导体芯片ETF",
-   "theme": "半导体芯片",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 0.782，成交量为前 20 日均量的 1.53 倍，20 日领先沪深300 7.9 个百分点。"
-  },
-  {
-   "date": "2026-01-05",
-   "code": "515050",
-   "name": "5G通信ETF华夏",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.770，成交量为前 20 日均量的 1.50 倍，20 日领先沪深300 8.2 个百分点。"
-  },
-  {
-   "date": "2026-01-05",
-   "code": "159516",
-   "name": "半导体设备ETF国泰",
-   "theme": "半导体材料设备",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.397，成交量为前 20 日均量的 2.23 倍，20 日领先沪深300 9.2 个百分点。"
-  },
-  {
-   "date": "2025-12-24",
-   "code": "512660",
-   "name": "军工ETF",
-   "theme": "军工",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.262，成交量为前 20 日均量的 1.34 倍，20 日领先沪深300 7.6 个百分点。"
-  },
-  {
-   "date": "2025-12-24",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.779，成交量为前 20 日均量的 1.50 倍，20 日领先沪深300 9.7 个百分点。"
-  },
-  {
-   "date": "2025-12-08",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.714，成交量为前 20 日均量的 1.34 倍，20 日领先沪深300 5.2 个百分点。"
-  },
-  {
-   "date": "2025-11-13",
-   "code": "515030",
-   "name": "新能源车ETF",
-   "theme": "新能源车",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.912，成交量为前 20 日均量的 1.47 倍，20 日领先沪深300 7.3 个百分点。"
-  },
-  {
-   "date": "2025-11-13",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.704，成交量为前 20 日均量的 1.30 倍，20 日领先沪深300 3.7 个百分点。"
-  },
-  {
-   "date": "2025-11-03",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.010，成交量为前 20 日均量的 1.41 倍，20 日领先沪深300 9.1 个百分点。"
-  },
-  {
-   "date": "2025-10-10",
-   "code": "515220",
-   "name": "煤炭ETF",
-   "theme": "煤炭",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.036，成交量为前 20 日均量的 1.76 倍，20 日领先沪深300 2.1 个百分点。"
-  },
-  {
-   "date": "2025-09-30",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.515，成交量为前 20 日均量的 1.30 倍，20 日领先沪深300 7.7 个百分点。"
-  },
-  {
-   "date": "2025-09-30",
-   "code": "512200",
-   "name": "房地产ETF",
-   "theme": "房地产",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.624，成交量为前 20 日均量的 1.47 倍，20 日领先沪深300 5.4 个百分点。"
-  },
-  {
-   "date": "2025-09-24",
-   "code": "515050",
-   "name": "5G通信ETF华夏",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.714，成交量为前 20 日均量的 1.47 倍，20 日领先沪深300 16.6 个百分点。"
-  },
-  {
-   "date": "2025-09-22",
-   "code": "159516",
-   "name": "半导体设备ETF国泰",
-   "theme": "半导体材料设备",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.332，成交量为前 20 日均量的 1.41 倍，20 日领先沪深300 7.9 个百分点。"
-  },
-  {
-   "date": "2025-09-12",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.438，成交量为前 20 日均量的 1.45 倍，20 日领先沪深300 9.7 个百分点。"
-  },
-  {
-   "date": "2025-08-29",
-   "code": "515030",
-   "name": "新能源车ETF",
-   "theme": "新能源车",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.439，成交量为前 20 日均量的 1.78 倍，20 日领先沪深300 4.7 个百分点。"
-  },
-  {
-   "date": "2025-08-25",
-   "code": "512980",
-   "name": "传媒ETF",
-   "theme": "传媒",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.976，成交量为前 20 日均量的 2.68 倍，20 日领先沪深300 4.8 个百分点。"
-  },
-  {
-   "date": "2025-08-18",
-   "code": "159516",
-   "name": "半导体设备ETF国泰",
-   "theme": "半导体材料设备",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.282，成交量为前 20 日均量的 1.25 倍，20 日领先沪深300 6.1 个百分点。"
-  },
-  {
-   "date": "2025-08-18",
-   "code": "159992",
-   "name": "创新药ETF银华",
-   "theme": "创新药",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 0.939，成交量为前 20 日均量的 1.44 倍，20 日领先沪深300 4.4 个百分点。"
-  },
-  {
-   "date": "2025-08-18",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.251，成交量为前 20 日均量的 1.44 倍，20 日领先沪深300 7.7 个百分点。"
-  },
-  {
-   "date": "2025-08-15",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.757，成交量为前 20 日均量的 1.35 倍，20 日领先沪深300 4.4 个百分点。"
-  },
-  {
-   "date": "2025-08-15",
-   "code": "512880",
-   "name": "证券ETF",
-   "theme": "证券",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.243，成交量为前 20 日均量的 2.01 倍，20 日领先沪深300 7.5 个百分点。"
-  },
-  {
-   "date": "2025-08-15",
-   "code": "512200",
-   "name": "房地产ETF",
-   "theme": "房地产",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.476，成交量为前 20 日均量的 1.57 倍，20 日领先沪深300 3.1 个百分点。"
-  },
-  {
-   "date": "2025-08-13",
-   "code": "512660",
-   "name": "军工ETF",
-   "theme": "军工",
-   "stage": "confirmed",
-   "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.247，成交量为前 20 日均量的 1.40 倍，20 日领先沪深300 7.6 个百分点。"
-  },
-  {
-   "date": "2025-08-12",
-   "code": "512480",
-   "name": "半导体芯片ETF",
-   "theme": "半导体芯片",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.549，成交量为前 20 日均量的 1.36 倍，20 日领先沪深300 5.9 个百分点。"
-  },
-  {
-   "date": "2025-07-31",
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.290，成交量为前 20 日均量的 2.03 倍，20 日领先沪深300 18.0 个百分点。"
-  },
-  {
-   "date": "2025-07-29",
+   "date": "2026-04-08",
    "code": "159583",
    "name": "通信ETF富国",
    "theme": "光通信 / CPO",
-   "stage": "confirmed",
+   "stage": "launch",
    "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.716，成交量为前 20 日均量的 2.25 倍，20 日领先沪深300 11.8 个百分点。"
+   "description": "3 日涨 10.4%，领先沪深300 7.8 个百分点。收盘 1.488，3 日起算价 1.348。"
   },
   {
-   "date": "2025-07-29",
+   "date": "2026-04-08",
    "code": "515050",
    "name": "5G通信ETF华夏",
    "theme": "光通信 / CPO",
-   "stage": "confirmed",
+   "stage": "launch",
    "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.451，成交量为前 20 日均量的 1.33 倍，20 日领先沪深300 12.7 个百分点。"
+   "description": "3 日涨 9.9%，领先沪深300 7.3 个百分点。收盘 0.851，3 日起算价 0.774。"
   },
   {
-   "date": "2025-07-29",
-   "code": "159992",
-   "name": "创新药ETF银华",
-   "theme": "创新药",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 0.912，成交量为前 20 日均量的 1.43 倍，20 日领先沪深300 10.8 个百分点。"
+   "date": "2026-04-08",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 8.0%，领先沪深300 5.4 个百分点。收盘 0.434，3 日起算价 0.402。"
   },
   {
-   "date": "2025-07-24",
-   "code": "515030",
-   "name": "新能源车ETF",
-   "theme": "新能源车",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.325，成交量为前 20 日均量的 1.51 倍，20 日领先沪深300 2.2 个百分点。"
+   "date": "2026-04-08",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 8.3%，领先沪深300 5.7 个百分点。收盘 0.766，3 日起算价 0.707。"
   },
   {
-   "date": "2025-07-24",
-   "code": "512660",
-   "name": "军工ETF",
-   "theme": "军工",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.168，成交量为前 20 日均量的 1.30 倍，20 日领先沪深300 2.5 个百分点。"
-  },
-  {
-   "date": "2025-07-24",
-   "code": "515220",
-   "name": "煤炭ETF",
-   "theme": "煤炭",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 1.065，成交量为前 20 日均量的 1.52 倍，20 日领先沪深300 11.2 个百分点。"
-  },
-  {
-   "date": "2025-07-24",
-   "code": "512200",
-   "name": "房地产ETF",
-   "theme": "房地产",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.446，成交量为前 20 日均量的 1.75 倍，20 日领先沪深300 3.1 个百分点。"
-  },
-  {
-   "date": "2025-07-22",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.730，成交量为前 20 日均量的 1.68 倍，20 日领先沪深300 9.4 个百分点。"
-  },
-  {
-   "date": "2025-07-22",
-   "code": "159825",
-   "name": "农业ETF",
-   "theme": "农业",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 0.754，成交量为前 20 日均量的 3.64 倍，20 日领先沪深300 2.8 个百分点。"
-  },
-  {
-   "date": "2025-07-21",
+   "date": "2026-04-08",
    "code": "512400",
    "name": "有色金属ETF",
    "theme": "有色金属",
-   "stage": "confirmed",
+   "stage": "launch",
    "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.094，成交量为前 20 日均量的 1.84 倍，20 日领先沪深300 6.7 个百分点。"
+   "description": "3 日涨 6.7%，领先沪深300 4.1 个百分点。收盘 2.039，3 日起算价 1.911。"
   },
   {
-   "date": "2025-07-15",
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.248，成交量为前 20 日均量的 1.94 倍，20 日领先沪深300 13.1 个百分点。"
-  },
-  {
-   "date": "2025-07-11",
-   "code": "512880",
-   "name": "证券ETF",
-   "theme": "证券",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.158，成交量为前 20 日均量的 2.33 倍，20 日领先沪深300 5.9 个百分点。"
-  },
-  {
-   "date": "2025-07-10",
-   "code": "512800",
-   "name": "银行ETF",
-   "theme": "银行",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.895，成交量为前 20 日均量的 1.92 倍，20 日领先沪深300 5.9 个百分点。"
-  },
-  {
-   "date": "2025-07-08",
-   "code": "515050",
-   "name": "5G通信ETF华夏",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.397，成交量为前 20 日均量的 1.91 倍，20 日领先沪深300 10.3 个百分点。"
-  },
-  {
-   "date": "2025-07-03",
-   "code": "515030",
-   "name": "新能源车ETF",
-   "theme": "新能源车",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.267，成交量为前 20 日均量的 1.98 倍，20 日领先沪深300 2.1 个百分点。"
-  },
-  {
-   "date": "2025-07-02",
-   "code": "515790",
-   "name": "光伏ETF",
-   "theme": "光伏",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.674，成交量为前 20 日均量的 3.84 倍，20 日领先沪深300 5.0 个百分点。"
-  },
-  {
-   "date": "2025-06-30",
+   "date": "2026-04-08",
    "code": "512980",
    "name": "传媒ETF",
    "theme": "传媒",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.844，成交量为前 20 日均量的 1.72 倍，20 日领先沪深300 5.0 个百分点。"
-  },
-  {
-   "date": "2025-06-27",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 2,
-   "description": "突破前 20 日收盘高点 1.022，成交量为前 20 日均量的 2.96 倍，20 日领先沪深300 7.4 个百分点。"
-  },
-  {
-   "date": "2025-06-26",
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.230，成交量为前 20 日均量的 1.94 倍，20 日领先沪深300 10.9 个百分点。"
-  },
-  {
-   "date": "2025-06-25",
-   "code": "512660",
-   "name": "军工ETF",
-   "theme": "军工",
-   "stage": "confirmed",
+   "stage": "launch",
    "leaders_active": 0,
-   "description": "突破前 20 日收盘高点 1.062，成交量为前 20 日均量的 2.02 倍，20 日领先沪深300 2.3 个百分点。"
+   "description": "3 日涨 6.1%，领先沪深300 3.5 个百分点。收盘 1.039，3 日起算价 0.979。"
   },
   {
-   "date": "2025-06-20",
-   "code": "512800",
-   "name": "银行ETF",
-   "theme": "银行",
-   "stage": "confirmed",
+   "date": "2026-03-11",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
    "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.842，成交量为前 20 日均量的 1.31 倍，20 日领先沪深300 6.3 个百分点。"
+   "description": "3 日涨 4.7%，领先沪深300 3.8 个百分点。收盘 1.180，3 日起算价 1.127。"
   },
   {
-   "date": "2025-06-18",
-   "code": "515050",
-   "name": "5G通信ETF华夏",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
+   "date": "2026-03-11",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
    "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.365，成交量为前 20 日均量的 1.29 倍，20 日领先沪深300 8.4 个百分点。"
+   "description": "3 日涨 5.1%，领先沪深300 4.2 个百分点。收盘 1.914，3 日起算价 1.821。"
   },
   {
-   "date": "2025-06-16",
-   "code": "512880",
-   "name": "证券ETF",
-   "theme": "证券",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 1.089，成交量为前 20 日均量的 1.31 倍，20 日领先沪深300 2.7 个百分点。"
+   "date": "2026-01-08",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.3%，领先沪深300 3.9 个百分点。收盘 1.020，3 日起算价 0.978。"
   },
   {
-   "date": "2025-06-11",
-   "code": "512400",
-   "name": "有色金属ETF",
-   "theme": "有色金属",
-   "stage": "confirmed",
-   "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.988，成交量为前 20 日均量的 1.70 倍，20 日领先沪深300 4.5 个百分点。"
-  },
-  {
-   "date": "2025-06-09",
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "theme": "光通信 / CPO",
-   "stage": "confirmed",
-   "leaders_active": 3,
-   "description": "突破前 20 日收盘高点 0.218，成交量为前 20 日均量的 1.29 倍，20 日领先沪深300 6.3 个百分点。"
-  },
-  {
-   "date": "2025-06-09",
+   "date": "2026-01-07",
    "code": "159992",
    "name": "创新药ETF银华",
    "theme": "创新药",
-   "stage": "confirmed",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 6.1%，领先沪深300 3.0 个百分点。收盘 0.882，3 日起算价 0.831。"
+  },
+  {
+   "date": "2026-01-07",
+   "code": "515220",
+   "name": "煤炭ETF",
+   "theme": "煤炭",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 6.5%，领先沪深300 3.3 个百分点。收盘 1.069，3 日起算价 1.004。"
+  },
+  {
+   "date": "2026-01-06",
+   "code": "512880",
+   "name": "证券ETF",
+   "theme": "证券",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 5.8%，领先沪深300 2.8 个百分点。收盘 1.286，3 日起算价 1.216。"
+  },
+  {
+   "date": "2026-01-05",
+   "code": "512980",
+   "name": "传媒ETF",
+   "theme": "传媒",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 8.4%，领先沪深300 6.7 个百分点。收盘 1.043，3 日起算价 0.962。"
+  },
+  {
+   "date": "2025-12-25",
+   "code": "512660",
+   "name": "军工ETF",
+   "theme": "军工",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 4.4%，领先沪深300 3.7 个百分点。收盘 1.317，3 日起算价 1.262。"
+  },
+  {
+   "date": "2025-12-24",
+   "code": "159583",
+   "name": "通信ETF富国",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.5%，领先沪深300 3.1 个百分点。收盘 1.291，3 日起算价 1.235。"
+  },
+  {
+   "date": "2025-12-24",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
    "leaders_active": 1,
-   "description": "突破前 20 日收盘高点 0.811，成交量为前 20 日均量的 1.30 倍，20 日领先沪深300 10.5 个百分点。"
+   "description": "3 日涨 5.3%，领先沪深300 3.9 个百分点。收盘 0.736，3 日起算价 0.699。"
+  },
+  {
+   "date": "2025-12-23",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 5.1%，领先沪深300 3.6 个百分点。收盘 0.512，3 日起算价 0.487。"
+  },
+  {
+   "date": "2025-12-23",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.2%，领先沪深300 2.7 个百分点。收盘 0.751，3 日起算价 0.721。"
+  },
+  {
+   "date": "2025-12-23",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 5.9%，领先沪深300 4.4 个百分点。收盘 0.395，3 日起算价 0.373。"
+  },
+  {
+   "date": "2025-12-23",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.7%，领先沪深300 3.2 个百分点。收盘 1.818，3 日起算价 1.737。"
+  },
+  {
+   "date": "2025-12-22",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 4.2%，领先沪深300 3.6 个百分点。收盘 1.767，3 日起算价 1.695。"
+  },
+  {
+   "date": "2025-12-01",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 2,
+   "description": "3 日涨 5.1%，领先沪深300 3.8 个百分点。收盘 1.676，3 日起算价 1.594。"
+  },
+  {
+   "date": "2025-11-28",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 6.4%，领先沪深300 5.6 个百分点。收盘 0.446，3 日起算价 0.419。"
+  },
+  {
+   "date": "2025-11-28",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 5.1%，领先沪深300 4.3 个百分点。收盘 0.676，3 日起算价 0.643。"
+  },
+  {
+   "date": "2025-10-29",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 8.3%，领先沪深300 6.4 个百分点。收盘 1.010，3 日起算价 0.933。"
+  },
+  {
+   "date": "2025-10-29",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.7%，领先沪深300 2.8 个百分点。收盘 1.888，3 日起算价 1.804。"
+  },
+  {
+   "date": "2025-10-28",
+   "code": "512660",
+   "name": "军工ETF",
+   "theme": "军工",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.9%，领先沪深300 3.1 个百分点。收盘 1.236，3 日起算价 1.178。"
+  },
+  {
+   "date": "2025-10-27",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 9.0%，领先沪深300 6.3 个百分点。收盘 0.486，3 日起算价 0.446。"
+  },
+  {
+   "date": "2025-10-27",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 3,
+   "description": "3 日涨 8.8%，领先沪深300 6.1 个百分点。收盘 0.753，3 日起算价 0.692。"
+  },
+  {
+   "date": "2025-10-27",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 8.1%，领先沪深300 5.5 个百分点。收盘 0.385，3 日起算价 0.356。"
+  },
+  {
+   "date": "2025-10-27",
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "theme": "半导体芯片",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 6.7%，领先沪深300 4.0 个百分点。收盘 0.783，3 日起算价 0.734。"
+  },
+  {
+   "date": "2025-10-27",
+   "code": "512400",
+   "name": "有色金属ETF",
+   "theme": "有色金属",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 5.7%，领先沪深300 3.0 个百分点。收盘 1.661，3 日起算价 1.572。"
+  },
+  {
+   "date": "2025-10-09",
+   "code": "515790",
+   "name": "光伏ETF",
+   "theme": "光伏",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 6.3%，领先沪深300 2.8 个百分点。收盘 0.982，3 日起算价 0.924。"
+  },
+  {
+   "date": "2025-09-17",
+   "code": "515030",
+   "name": "新能源车ETF",
+   "theme": "新能源车",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 5.2%，领先沪深300 4.6 个百分点。收盘 1.731，3 日起算价 1.645。"
+  },
+  {
+   "date": "2025-09-17",
+   "code": "515220",
+   "name": "煤炭ETF",
+   "theme": "煤炭",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 4.0%，领先沪深300 3.4 个百分点。收盘 1.036，3 日起算价 0.996。"
+  },
+  {
+   "date": "2025-09-12",
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 11.8%，领先沪深300 9.8 个百分点。收盘 0.437，3 日起算价 0.391。"
+  },
+  {
+   "date": "2025-09-12",
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "theme": "光通信 / CPO",
+   "stage": "launch",
+   "leaders_active": 1,
+   "description": "3 日涨 12.4%，领先沪深300 10.4 个百分点。收盘 0.672，3 日起算价 0.598。短线涨幅已超 12%，注意回落。"
+  },
+  {
+   "date": "2025-09-12",
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "theme": "半导体材料设备",
+   "stage": "launch",
+   "leaders_active": 0,
+   "description": "3 日涨 4.4%，领先沪深300 2.5 个百分点。收盘 0.308，3 日起算价 0.295。"
   }
  ],
- "latest_event_date": "2026-12-29",
+ "latest_event_date": "2026-12-01",
  "data_sources": {
   "tencent": 13,
   "eastmoney": 49

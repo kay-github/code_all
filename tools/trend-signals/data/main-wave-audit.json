@@ -1,66 +1,6 @@
 {
+ "model": "trend-v4",
  "development": {
-  "previous": {
-   "n": 701,
-   "hits": 126,
-   "rate": 0.17974,
-   "median20": -0.00093,
-   "excess20": 0.00965,
-   "loss8": 0.39515,
-   "waves": 47,
-   "detected": 47,
-   "early": 42,
-   "annual": {
-    "2018": {
-     "n": 36,
-     "hits": 2,
-     "rate": 0.05556,
-     "median20": -0.00493,
-     "excess20": 0.00827,
-     "loss8": 0.52778
-    },
-    "2019": {
-     "n": 77,
-     "hits": 15,
-     "rate": 0.19481,
-     "median20": 0.03005,
-     "excess20": 0.00367,
-     "loss8": 0.25974
-    },
-    "2020": {
-     "n": 111,
-     "hits": 31,
-     "rate": 0.27928,
-     "median20": 0.00883,
-     "excess20": 0.01238,
-     "loss8": 0.30631
-    },
-    "2021": {
-     "n": 161,
-     "hits": 39,
-     "rate": 0.24224,
-     "median20": 0.01199,
-     "excess20": 0.0216,
-     "loss8": 0.37888
-    },
-    "2022": {
-     "n": 174,
-     "hits": 20,
-     "rate": 0.11494,
-     "median20": -0.00975,
-     "excess20": 0.00058,
-     "loss8": 0.52299
-    },
-    "2023": {
-     "n": 142,
-     "hits": 19,
-     "rate": 0.1338,
-     "median20": -0.0158,
-     "excess20": 0.00865,
-     "loss8": 0.3662
-    }
-   }
-  },
   "emerging": {
    "n": 399,
    "hits": 66,
@@ -71,6 +11,11 @@
    "waves": 47,
    "detected": 47,
    "early": 35,
+   "first5": 17,
+   "median_delay": 7,
+   "median_rise": 0.11439,
+   "signals": 416,
+   "days": 322,
    "annual": {
     "2018": {
      "n": 19,
@@ -122,128 +67,6 @@
     }
    }
   },
-  "breakout": {
-   "n": 329,
-   "hits": 59,
-   "rate": 0.17933,
-   "median20": -0.00354,
-   "excess20": 0.00799,
-   "loss8": 0.42553,
-   "waves": 47,
-   "detected": 47,
-   "early": 26,
-   "annual": {
-    "2018": {
-     "n": 15,
-     "hits": 0,
-     "rate": 0.0,
-     "median20": -0.01546,
-     "excess20": 0.0107,
-     "loss8": 0.53333
-    },
-    "2019": {
-     "n": 42,
-     "hits": 8,
-     "rate": 0.19048,
-     "median20": 0.03552,
-     "excess20": 0.00339,
-     "loss8": 0.28571
-    },
-    "2020": {
-     "n": 54,
-     "hits": 17,
-     "rate": 0.31481,
-     "median20": 0.0036,
-     "excess20": 0.02054,
-     "loss8": 0.40741
-    },
-    "2021": {
-     "n": 78,
-     "hits": 15,
-     "rate": 0.19231,
-     "median20": -0.00798,
-     "excess20": 0.00803,
-     "loss8": 0.46154
-    },
-    "2022": {
-     "n": 76,
-     "hits": 8,
-     "rate": 0.10526,
-     "median20": 0.00144,
-     "excess20": 0.0009,
-     "loss8": 0.46053
-    },
-    "2023": {
-     "n": 64,
-     "hits": 11,
-     "rate": 0.17188,
-     "median20": -0.01864,
-     "excess20": 0.00815,
-     "loss8": 0.42188
-    }
-   }
-  },
-  "trend": {
-   "n": 142,
-   "hits": 35,
-   "rate": 0.24648,
-   "median20": 0.00081,
-   "excess20": 0.01443,
-   "loss8": 0.47887,
-   "waves": 47,
-   "detected": 37,
-   "early": 7,
-   "annual": {
-    "2018": {
-     "n": 6,
-     "hits": 0,
-     "rate": 0.0,
-     "median20": -0.02903,
-     "excess20": -0.01937,
-     "loss8": 0.66667
-    },
-    "2019": {
-     "n": 15,
-     "hits": 3,
-     "rate": 0.2,
-     "median20": 0.00438,
-     "excess20": 0.00382,
-     "loss8": 0.46667
-    },
-    "2020": {
-     "n": 27,
-     "hits": 11,
-     "rate": 0.40741,
-     "median20": 0.00888,
-     "excess20": 0.03451,
-     "loss8": 0.37037
-    },
-    "2021": {
-     "n": 39,
-     "hits": 10,
-     "rate": 0.25641,
-     "median20": 0.00727,
-     "excess20": 0.02055,
-     "loss8": 0.5641
-    },
-    "2022": {
-     "n": 30,
-     "hits": 3,
-     "rate": 0.1,
-     "median20": -0.02871,
-     "excess20": -0.00297,
-     "loss8": 0.56667
-    },
-    "2023": {
-     "n": 25,
-     "hits": 8,
-     "rate": 0.32,
-     "median20": 0.0056,
-     "excess20": 0.01854,
-     "loss8": 0.32
-    }
-   }
-  },
   "confirmed": {
    "n": 104,
    "hits": 27,
@@ -254,6 +77,11 @@
    "waves": 47,
    "detected": 31,
    "early": 6,
+   "first5": 1,
+   "median_delay": 27,
+   "median_rise": 0.18648,
+   "signals": 105,
+   "days": 96,
    "annual": {
     "2018": {
      "n": 5,
@@ -304,46 +132,141 @@
      "loss8": 0.19048
     }
    }
-  }
- },
- "review": {
-  "previous": {
-   "n": 606,
-   "hits": 140,
-   "rate": 0.23102,
-   "median20": 0.00532,
-   "excess20": 0.01042,
-   "loss8": 0.38944,
-   "waves": 45,
-   "detected": 44,
-   "early": 37,
+  },
+  "speed": {
+   "n": 384,
+   "hits": 71,
+   "rate": 0.1849,
+   "median20": -0.00391,
+   "excess20": 0.01239,
+   "loss8": 0.44271,
+   "waves": 47,
+   "detected": 47,
+   "early": 39,
+   "first5": 24,
+   "median_delay": 5,
+   "median_rise": 0.09732,
+   "signals": 403,
+   "days": 291,
    "annual": {
-    "2024": {
-     "n": 185,
-     "hits": 37,
-     "rate": 0.2,
-     "median20": -0.00573,
-     "excess20": 0.00778,
-     "loss8": 0.44324
+    "2018": {
+     "n": 17,
+     "hits": 1,
+     "rate": 0.05882,
+     "median20": 0.00674,
+     "excess20": 0.0152,
+     "loss8": 0.58824
     },
-    "2025": {
-     "n": 230,
-     "hits": 63,
-     "rate": 0.27391,
-     "median20": 0.02926,
-     "excess20": 0.02357,
-     "loss8": 0.22174
+    "2019": {
+     "n": 33,
+     "hits": 7,
+     "rate": 0.21212,
+     "median20": 0.01297,
+     "excess20": -0.01026,
+     "loss8": 0.27273
     },
-    "2026": {
-     "n": 191,
-     "hits": 40,
-     "rate": 0.20942,
-     "median20": -0.02381,
-     "excess20": -0.00284,
-     "loss8": 0.53927
+    "2020": {
+     "n": 62,
+     "hits": 16,
+     "rate": 0.25806,
+     "median20": 0.00079,
+     "excess20": 0.00805,
+     "loss8": 0.46774
+    },
+    "2021": {
+     "n": 96,
+     "hits": 22,
+     "rate": 0.22917,
+     "median20": 0.01125,
+     "excess20": 0.02564,
+     "loss8": 0.41667
+    },
+    "2022": {
+     "n": 101,
+     "hits": 14,
+     "rate": 0.13861,
+     "median20": -0.00162,
+     "excess20": 0.01663,
+     "loss8": 0.47525
+    },
+    "2023": {
+     "n": 75,
+     "hits": 11,
+     "rate": 0.14667,
+     "median20": -0.01824,
+     "excess20": 0.00265,
+     "loss8": 0.45333
     }
    }
   },
+  "launch": {
+   "n": 208,
+   "hits": 40,
+   "rate": 0.19231,
+   "median20": 0.00684,
+   "excess20": 0.01289,
+   "loss8": 0.42308,
+   "waves": 47,
+   "detected": 44,
+   "early": 28,
+   "first5": 15,
+   "median_delay": 11.5,
+   "median_rise": 0.13871,
+   "signals": 215,
+   "days": 124,
+   "annual": {
+    "2018": {
+     "n": 5,
+     "hits": 0,
+     "rate": 0.0,
+     "median20": 0.05008,
+     "excess20": 0.03731,
+     "loss8": 0.4
+    },
+    "2019": {
+     "n": 28,
+     "hits": 6,
+     "rate": 0.21429,
+     "median20": 0.01286,
+     "excess20": -0.00854,
+     "loss8": 0.28571
+    },
+    "2020": {
+     "n": 47,
+     "hits": 10,
+     "rate": 0.21277,
+     "median20": -0.00492,
+     "excess20": 0.00215,
+     "loss8": 0.51064
+    },
+    "2021": {
+     "n": 46,
+     "hits": 11,
+     "rate": 0.23913,
+     "median20": 0.02804,
+     "excess20": 0.03579,
+     "loss8": 0.52174
+    },
+    "2022": {
+     "n": 47,
+     "hits": 12,
+     "rate": 0.25532,
+     "median20": 0.01664,
+     "excess20": 0.01626,
+     "loss8": 0.3617
+    },
+    "2023": {
+     "n": 35,
+     "hits": 1,
+     "rate": 0.02857,
+     "median20": -0.00458,
+     "excess20": 0.00633,
+     "loss8": 0.37143
+    }
+   }
+  }
+ },
+ "review": {
   "emerging": {
    "n": 355,
    "hits": 77,
@@ -354,6 +277,11 @@
    "waves": 45,
    "detected": 42,
    "early": 24,
+   "first5": 13,
+   "median_delay": 9.0,
+   "median_rise": 0.12152,
+   "signals": 370,
+   "days": 228,
    "annual": {
     "2024": {
      "n": 96,
@@ -381,6 +309,174 @@
     }
    }
   },
+  "confirmed": {
+   "n": 115,
+   "hits": 35,
+   "rate": 0.30435,
+   "median20": 0.01717,
+   "excess20": 0.0221,
+   "loss8": 0.33913,
+   "waves": 45,
+   "detected": 19,
+   "early": 2,
+   "first5": 0,
+   "median_delay": 21,
+   "median_rise": 0.1829,
+   "signals": 118,
+   "days": 96,
+   "annual": {
+    "2024": {
+     "n": 26,
+     "hits": 3,
+     "rate": 0.11538,
+     "median20": -0.03561,
+     "excess20": -0.00804,
+     "loss8": 0.5
+    },
+    "2025": {
+     "n": 60,
+     "hits": 23,
+     "rate": 0.38333,
+     "median20": 0.03889,
+     "excess20": 0.03115,
+     "loss8": 0.2
+    },
+    "2026": {
+     "n": 29,
+     "hits": 9,
+     "rate": 0.31034,
+     "median20": 0.00518,
+     "excess20": 0.0304,
+     "loss8": 0.48276
+    }
+   }
+  },
+  "speed": {
+   "n": 346,
+   "hits": 92,
+   "rate": 0.2659,
+   "median20": 0.00529,
+   "excess20": 0.01291,
+   "loss8": 0.43642,
+   "waves": 45,
+   "detected": 43,
+   "early": 34,
+   "first5": 28,
+   "median_delay": 3,
+   "median_rise": 0.09077,
+   "signals": 368,
+   "days": 204,
+   "annual": {
+    "2024": {
+     "n": 110,
+     "hits": 17,
+     "rate": 0.15455,
+     "median20": -0.01005,
+     "excess20": -0.00755,
+     "loss8": 0.57273
+    },
+    "2025": {
+     "n": 122,
+     "hits": 41,
+     "rate": 0.33607,
+     "median20": 0.04185,
+     "excess20": 0.02746,
+     "loss8": 0.20492
+    },
+    "2026": {
+     "n": 114,
+     "hits": 34,
+     "rate": 0.29825,
+     "median20": -0.01823,
+     "excess20": 0.01709,
+     "loss8": 0.55263
+    }
+   }
+  },
+  "launch": {
+   "n": 195,
+   "hits": 65,
+   "rate": 0.33333,
+   "median20": 0.02718,
+   "excess20": 0.0236,
+   "loss8": 0.35897,
+   "waves": 45,
+   "detected": 42,
+   "early": 29,
+   "first5": 24,
+   "median_delay": 5.0,
+   "median_rise": 0.11871,
+   "signals": 207,
+   "days": 92,
+   "annual": {
+    "2024": {
+     "n": 69,
+     "hits": 15,
+     "rate": 0.21739,
+     "median20": -0.00594,
+     "excess20": -0.00042,
+     "loss8": 0.47826
+    },
+    "2025": {
+     "n": 82,
+     "hits": 33,
+     "rate": 0.40244,
+     "median20": 0.05512,
+     "excess20": 0.0399,
+     "loss8": 0.18293
+    },
+    "2026": {
+     "n": 44,
+     "hits": 17,
+     "rate": 0.38636,
+     "median20": 0.00693,
+     "excess20": 0.03089,
+     "loss8": 0.5
+    }
+   }
+  },
+  "previous": {
+   "n": 606,
+   "hits": 140,
+   "rate": 0.23102,
+   "median20": 0.00532,
+   "excess20": 0.01042,
+   "loss8": 0.38944,
+   "waves": 45,
+   "detected": 44,
+   "early": 37,
+   "first5": 25,
+   "median_delay": 5.0,
+   "median_rise": 0.08126,
+   "signals": 637,
+   "days": 328,
+   "annual": {
+    "2024": {
+     "n": 185,
+     "hits": 37,
+     "rate": 0.2,
+     "median20": -0.00573,
+     "excess20": 0.00778,
+     "loss8": 0.44324
+    },
+    "2025": {
+     "n": 230,
+     "hits": 63,
+     "rate": 0.27391,
+     "median20": 0.02926,
+     "excess20": 0.02357,
+     "loss8": 0.22174
+    },
+    "2026": {
+     "n": 191,
+     "hits": 40,
+     "rate": 0.20942,
+     "median20": -0.02381,
+     "excess20": -0.00284,
+     "loss8": 0.53927
+    }
+   }
+  },
   "breakout": {
    "n": 306,
    "hits": 75,
@@ -391,6 +487,11 @@
    "waves": 45,
    "detected": 40,
    "early": 16,
+   "first5": 5,
+   "median_delay": 11.0,
+   "median_rise": 0.14112,
+   "signals": 316,
+   "days": 221,
    "annual": {
     "2024": {
      "n": 89,
@@ -428,6 +529,11 @@
    "waves": 45,
    "detected": 25,
    "early": 3,
+   "first5": 0,
+   "median_delay": 20,
+   "median_rise": 0.17308,
+   "signals": 169,
+   "days": 131,
    "annual": {
     "2024": {
      "n": 44,
@@ -455,40 +561,1072 @@
     }
    }
   },
-  "confirmed": {
-   "n": 115,
-   "hits": 35,
-   "rate": 0.30435,
-   "median20": 0.01717,
-   "excess20": 0.0221,
-   "loss8": 0.33913,
+  "gain0.035_excess0.02": {
+   "n": 222,
+   "hits": 70,
+   "rate": 0.31532,
+   "median20": 0.02072,
+   "excess20": 0.01962,
+   "loss8": 0.36486,
    "waves": 45,
-   "detected": 19,
-   "early": 2,
+   "detected": 42,
+   "early": 29,
+   "first5": 24,
+   "median_delay": 5.0,
+   "median_rise": 0.11867,
+   "signals": 235,
+   "days": 95,
    "annual": {
     "2024": {
-     "n": 26,
-     "hits": 3,
-     "rate": 0.11538,
-     "median20": -0.03561,
-     "excess20": -0.00804,
-     "loss8": 0.5
+     "n": 81,
+     "hits": 16,
+     "rate": 0.19753,
+     "median20": -0.00594,
+     "excess20": 0.00113,
+     "loss8": 0.46914
     },
     "2025": {
+     "n": 92,
+     "hits": 37,
+     "rate": 0.40217,
+     "median20": 0.05512,
+     "excess20": 0.03592,
+     "loss8": 0.17391
+    },
+    "2026": {
+     "n": 49,
+     "hits": 17,
+     "rate": 0.34694,
+     "median20": 0.00588,
+     "excess20": 0.01956,
+     "loss8": 0.55102
+    }
+   }
+  },
+  "gain0.045_excess0.02": {
+   "n": 167,
+   "hits": 53,
+   "rate": 0.31737,
+   "median20": 0.02078,
+   "excess20": 0.01966,
+   "loss8": 0.37126,
+   "waves": 45,
+   "detected": 38,
+   "early": 26,
+   "first5": 22,
+   "median_delay": 4.5,
+   "median_rise": 0.12176,
+   "signals": 179,
+   "days": 83,
+   "annual": {
+    "2024": {
      "n": 60,
-     "hits": 23,
-     "rate": 0.38333,
-     "median20": 0.03889,
-     "excess20": 0.03115,
+     "hits": 13,
+     "rate": 0.21667,
+     "median20": -0.00557,
+     "excess20": 0.0006,
+     "loss8": 0.45
+    },
+    "2025": {
+     "n": 65,
+     "hits": 24,
+     "rate": 0.36923,
+     "median20": 0.05035,
+     "excess20": 0.03068,
      "loss8": 0.2
     },
     "2026": {
-     "n": 29,
-     "hits": 9,
-     "rate": 0.31034,
-     "median20": 0.00518,
-     "excess20": 0.0304,
-     "loss8": 0.48276
+     "n": 42,
+     "hits": 16,
+     "rate": 0.38095,
+     "median20": -0.00161,
+     "excess20": 0.02984,
+     "loss8": 0.52381
+    }
+   }
+  },
+  "gain0.04_excess0.015": {
+   "n": 210,
+   "hits": 69,
+   "rate": 0.32857,
+   "median20": 0.02567,
+   "excess20": 0.02277,
+   "loss8": 0.35714,
+   "waves": 45,
+   "detected": 43,
+   "early": 29,
+   "first5": 24,
+   "median_delay": 5,
+   "median_rise": 0.11824,
+   "signals": 223,
+   "days": 94,
+   "annual": {
+    "2024": {
+     "n": 74,
+     "hits": 19,
+     "rate": 0.25676,
+     "median20": 0.00331,
+     "excess20": 0.00586,
+     "loss8": 0.43243
+    },
+    "2025": {
+     "n": 86,
+     "hits": 33,
+     "rate": 0.38372,
+     "median20": 0.05334,
+     "excess20": 0.03653,
+     "loss8": 0.19767
+    },
+    "2026": {
+     "n": 50,
+     "hits": 17,
+     "rate": 0.34,
+     "median20": 0.00516,
+     "excess20": 0.02412,
+     "loss8": 0.52
+    }
+   }
+  },
+  "gain0.04_excess0.025": {
+   "n": 181,
+   "hits": 61,
+   "rate": 0.33702,
+   "median20": 0.02946,
+   "excess20": 0.0246,
+   "loss8": 0.34254,
+   "waves": 45,
+   "detected": 41,
+   "early": 27,
+   "first5": 24,
+   "median_delay": 5,
+   "median_rise": 0.11918,
+   "signals": 193,
+   "days": 96,
+   "annual": {
+    "2024": {
+     "n": 64,
+     "hits": 14,
+     "rate": 0.21875,
+     "median20": -0.00136,
+     "excess20": 0.00267,
+     "loss8": 0.4375
+    },
+    "2025": {
+     "n": 74,
+     "hits": 30,
+     "rate": 0.40541,
+     "median20": 0.0562,
+     "excess20": 0.03975,
+     "loss8": 0.16216
+    },
+    "2026": {
+     "n": 43,
+     "hits": 17,
+     "rate": 0.39535,
+     "median20": 0.00588,
+     "excess20": 0.03117,
+     "loss8": 0.51163
+    }
+   }
+  }
+ },
+ "legs": [
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2026-11-26",
+   "high": "2026-12-10",
+   "duration": 10,
+   "gain": 0.2963,
+   "launch": {
+    "date": "2026-11-30",
+    "delay": 2,
+    "rise": 0.21133,
+    "early": true
+   }
+  },
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2026-08-03",
+   "high": "2026-08-18",
+   "duration": 11,
+   "gain": 0.31405,
+   "launch": {
+    "date": "2026-08-05",
+    "delay": 2,
+    "rise": 0.15868,
+    "early": true
+   }
+  },
+  {
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "low": "2026-07-30",
+   "high": "2026-08-17",
+   "duration": 12,
+   "gain": 0.2955,
+   "launch": {
+    "date": "2026-08-04",
+    "delay": 3,
+    "rise": 0.14775,
+    "early": true
+   }
+  },
+  {
+   "code": "159583",
+   "name": "通信ETF富国",
+   "low": "2026-07-30",
+   "high": "2026-08-17",
+   "duration": 12,
+   "gain": 0.30938,
+   "launch": {
+    "date": "2026-08-04",
+    "delay": 3,
+    "rise": 0.15982,
+    "early": true
+   }
+  },
+  {
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "low": "2026-07-30",
+   "high": "2026-08-17",
+   "duration": 12,
+   "gain": 0.26788,
+   "launch": {
+    "date": "2026-08-04",
+    "delay": 3,
+    "rise": 0.11918,
+    "early": true
+   }
+  },
+  {
+   "code": "512400",
+   "name": "有色金属ETF",
+   "low": "2026-07-20",
+   "high": "2026-08-10",
+   "duration": 15,
+   "gain": 0.25437,
+   "launch": {
+    "date": "2026-08-05",
+    "delay": 12,
+    "rise": 0.17994,
+    "early": false
+   }
+  },
+  {
+   "code": "515220",
+   "name": "煤炭ETF",
+   "low": "2026-06-30",
+   "high": "2026-08-31",
+   "duration": 44,
+   "gain": 0.29818,
+   "launch": {
+    "date": "2026-08-06",
+    "delay": 27,
+    "rise": 0.16874,
+    "early": false
+   }
+  },
+  {
+   "code": "159992",
+   "name": "创新药ETF银华",
+   "low": "2026-06-08",
+   "high": "2026-07-15",
+   "duration": 26,
+   "gain": 0.28996,
+   "confirmed": {
+    "date": "2026-07-14",
+    "delay": 25,
+    "rise": 0.24187,
+    "early": false
+   },
+   "reason": "跟踪池未同步走强"
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2026-06-08",
+   "high": "2026-06-30",
+   "duration": 15,
+   "gain": 0.50601,
+   "launch": {
+    "date": "2026-06-15",
+    "delay": 5,
+    "rise": 0.11824,
+    "early": true
+   }
+  },
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2026-06-01",
+   "high": "2026-07-01",
+   "duration": 21,
+   "gain": 0.74301,
+   "reason": "跟踪池未同步走强"
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2026-04-03",
+   "high": "2026-05-25",
+   "duration": 32,
+   "gain": 0.66054,
+   "launch": {
+    "date": "2026-04-08",
+    "delay": 2,
+    "rise": 0.08345,
+    "early": true
+   }
+  },
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2026-03-23",
+   "high": "2026-05-25",
+   "duration": 41,
+   "gain": 0.70455,
+   "launch": {
+    "date": "2026-04-08",
+    "delay": 11,
+    "rise": 0.09596,
+    "early": true
+   }
+  },
+  {
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "low": "2026-03-17",
+   "high": "2026-06-25",
+   "duration": 67,
+   "gain": 0.83984,
+   "confirmed": {
+    "date": "2026-04-08",
+    "delay": 15,
+    "rise": 0.16797,
+    "early": true
+   },
+   "launch": {
+    "date": "2026-04-08",
+    "delay": 15,
+    "rise": 0.16797,
+    "early": true
+   }
+  },
+  {
+   "code": "159583",
+   "name": "通信ETF富国",
+   "low": "2026-03-17",
+   "high": "2026-05-13",
+   "duration": 37,
+   "gain": 0.47417,
+   "confirmed": {
+    "date": "2026-04-10",
+    "delay": 17,
+    "rise": 0.1835,
+    "early": false
+   },
+   "launch": {
+    "date": "2026-04-08",
+    "delay": 15,
+    "rise": 0.14726,
+    "early": false
+   }
+  },
+  {
+   "code": "515220",
+   "name": "煤炭ETF",
+   "low": "2025-12-31",
+   "high": "2026-03-12",
+   "duration": 43,
+   "gain": 0.30578,
+   "confirmed": {
+    "date": "2026-02-04",
+    "delay": 23,
+    "rise": 0.13745,
+    "early": false
+   },
+   "launch": {
+    "date": "2026-01-07",
+    "delay": 3,
+    "rise": 0.06474,
+    "early": true
+   }
+  },
+  {
+   "code": "512980",
+   "name": "传媒ETF",
+   "low": "2025-12-16",
+   "high": "2026-01-14",
+   "duration": 19,
+   "gain": 0.43074,
+   "confirmed": {
+    "date": "2026-01-08",
+    "delay": 15,
+    "rise": 0.1829,
+    "early": false
+   },
+   "launch": {
+    "date": "2026-01-05",
+    "delay": 12,
+    "rise": 0.12879,
+    "early": false
+   }
+  },
+  {
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "low": "2025-11-24",
+   "high": "2026-03-02",
+   "duration": 62,
+   "gain": 0.38119,
+   "confirmed": {
+    "date": "2026-02-26",
+    "delay": 60,
+    "rise": 0.37624,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-11-28",
+    "delay": 4,
+    "rise": 0.10396,
+    "early": true
+   }
+  },
+  {
+   "code": "512400",
+   "name": "有色金属ETF",
+   "low": "2025-11-24",
+   "high": "2026-01-29",
+   "duration": 46,
+   "gain": 0.61425,
+   "confirmed": {
+    "date": "2025-12-08",
+    "delay": 10,
+    "rise": 0.10783,
+    "early": true
+   },
+   "launch": {
+    "date": "2025-12-01",
+    "delay": 5,
+    "rise": 0.07574,
+    "early": true
+   }
+  },
+  {
+   "code": "159583",
+   "name": "通信ETF富国",
+   "low": "2025-11-21",
+   "high": "2026-01-12",
+   "duration": 34,
+   "gain": 0.47576,
+   "launch": {
+    "date": "2025-12-24",
+    "delay": 23,
+    "rise": 0.30404,
+    "early": false
+   }
+  },
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2025-11-21",
+   "high": "2026-01-16",
+   "duration": 38,
+   "gain": 0.44838,
+   "confirmed": {
+    "date": "2026-01-05",
+    "delay": 29,
+    "rise": 0.20649,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-12-23",
+    "delay": 22,
+    "rise": 0.16519,
+    "early": false
+   }
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2025-11-21",
+   "high": "2026-01-28",
+   "duration": 46,
+   "gain": 0.33434,
+   "confirmed": {
+    "date": "2026-01-07",
+    "delay": 31,
+    "rise": 0.21331,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-12-24",
+    "delay": 23,
+    "rise": 0.11346,
+    "early": false
+   }
+  },
+  {
+   "code": "512660",
+   "name": "军工ETF",
+   "low": "2025-11-21",
+   "high": "2026-01-12",
+   "duration": 34,
+   "gain": 0.47285,
+   "confirmed": {
+    "date": "2025-12-24",
+    "delay": 23,
+    "rise": 0.11909,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-12-25",
+    "delay": 24,
+    "rise": 0.15324,
+    "early": false
+   }
+  },
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2025-09-04",
+   "high": "2025-10-09",
+   "duration": 19,
+   "gain": 0.39236,
+   "confirmed": {
+    "date": "2025-09-22",
+    "delay": 12,
+    "rise": 0.16667,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-09-12",
+    "delay": 6,
+    "rise": 0.06944,
+    "early": true
+   }
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2025-09-04",
+   "high": "2025-10-09",
+   "duration": 19,
+   "gain": 0.31442,
+   "launch": {
+    "date": "2025-09-11",
+    "delay": 5,
+    "rise": 0.08752,
+    "early": true
+   }
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2025-05-28",
+   "high": "2025-08-28",
+   "duration": 65,
+   "gain": 0.4303,
+   "confirmed": {
+    "date": "2025-08-12",
+    "delay": 53,
+    "rise": 0.12525,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-06-25",
+    "delay": 19,
+    "rise": 0.05253,
+    "early": true
+   }
+  },
+  {
+   "code": "512980",
+   "name": "传媒ETF",
+   "low": "2025-01-13",
+   "high": "2025-02-14",
+   "duration": 18,
+   "gain": 0.27832,
+   "launch": {
+    "date": "2025-01-15",
+    "delay": 2,
+    "rise": 0.06154,
+    "early": true
+   }
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2025-01-06",
+   "high": "2025-02-26",
+   "duration": 31,
+   "gain": 0.25214,
+   "confirmed": {
+    "date": "2025-02-19",
+    "delay": 26,
+    "rise": 0.17735,
+    "early": false
+   },
+   "launch": {
+    "date": "2025-02-06",
+    "delay": 17,
+    "rise": 0.13248,
+    "early": false
+   }
+  },
+  {
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "low": "2024-10-17",
+   "high": "2024-11-11",
+   "duration": 17,
+   "gain": 0.34746,
+   "launch": {
+    "date": "2024-11-06",
+    "delay": 14,
+    "rise": 0.16949,
+    "early": false
+   }
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2024-10-16",
+   "high": "2024-11-11",
+   "duration": 18,
+   "gain": 0.28375,
+   "launch": {
+    "date": "2024-11-06",
+    "delay": 15,
+    "rise": 0.16476,
+    "early": false
+   }
+  },
+  {
+   "code": "512880",
+   "name": "证券ETF",
+   "low": "2024-10-15",
+   "high": "2024-11-07",
+   "duration": 17,
+   "gain": 0.25483,
+   "confirmed": {
+    "date": "2024-11-05",
+    "delay": 15,
+    "rise": 0.16375,
+    "early": false
+   },
+   "launch": {
+    "date": "2024-11-05",
+    "delay": 15,
+    "rise": 0.16375,
+    "early": false
+   }
+  },
+  {
+   "code": "512660",
+   "name": "军工ETF",
+   "low": "2024-10-11",
+   "high": "2024-11-11",
+   "duration": 21,
+   "gain": 0.25723,
+   "confirmed": {
+    "date": "2024-11-05",
+    "delay": 17,
+    "rise": 0.18905,
+    "early": false
+   },
+   "launch": {
+    "date": "2024-11-06",
+    "delay": 18,
+    "rise": 0.19938,
+    "early": false
+   }
+  },
+  {
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "low": "2024-09-06",
+   "high": "2024-10-08",
+   "duration": 15,
+   "gain": 0.46012,
+   "reason": "涨幅、相对强度或过热过滤未通过"
+  },
+  {
+   "code": "512200",
+   "name": "房地产ETF",
+   "low": "2024-08-28",
+   "high": "2024-09-30",
+   "duration": 21,
+   "gain": 0.51982,
+   "launch": {
+    "date": "2024-08-30",
+    "delay": 2,
+    "rise": 0.05586,
+    "early": true
+   }
+  },
+  {
+   "code": "512980",
+   "name": "传媒ETF",
+   "low": "2024-08-27",
+   "high": "2024-10-08",
+   "duration": 23,
+   "gain": 0.43238,
+   "launch": {
+    "date": "2024-08-30",
+    "delay": 3,
+    "rise": 0.04626,
+    "early": true
+   }
+  },
+  {
+   "code": "515030",
+   "name": "新能源车ETF",
+   "low": "2024-08-23",
+   "high": "2024-10-08",
+   "duration": 25,
+   "gain": 0.48646,
+   "launch": {
+    "date": "2024-08-30",
+    "delay": 5,
+    "rise": 0.04966,
+    "early": true
+   }
+  },
+  {
+   "code": "512880",
+   "name": "证券ETF",
+   "low": "2024-07-08",
+   "high": "2024-10-08",
+   "duration": 59,
+   "gain": 0.62834,
+   "confirmed": {
+    "date": "2024-09-24",
+    "delay": 54,
+    "rise": 0.15775,
+    "early": false
+   },
+   "launch": {
+    "date": "2024-07-31",
+    "delay": 17,
+    "rise": 0.12433,
+    "early": true
+   }
+  },
+  {
+   "code": "512200",
+   "name": "房地产ETF",
+   "low": "2024-04-23",
+   "high": "2024-05-17",
+   "duration": 15,
+   "gain": 0.29382,
+   "launch": {
+    "date": "2024-04-29",
+    "delay": 4,
+    "rise": 0.1304,
+    "early": true
+   }
+  },
+  {
+   "code": "515880",
+   "name": "通信ETF国泰",
+   "low": "2024-02-05",
+   "high": "2024-03-18",
+   "duration": 24,
+   "gain": 0.44755,
+   "launch": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.09091,
+    "early": true
+   }
+  },
+  {
+   "code": "515050",
+   "name": "5G通信ETF华夏",
+   "low": "2024-02-05",
+   "high": "2024-03-19",
+   "duration": 25,
+   "gain": 0.38235,
+   "confirmed": {
+    "date": "2024-03-08",
+    "delay": 18,
+    "rise": 0.33613,
+    "early": false
+   },
+   "launch": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.08824,
+    "early": true
+   }
+  },
+  {
+   "code": "512480",
+   "name": "半导体芯片ETF",
+   "low": "2024-02-05",
+   "high": "2024-03-18",
+   "duration": 24,
+   "gain": 0.3218,
+   "launch": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.10381,
+    "early": true
+   }
+  },
+  {
+   "code": "515790",
+   "name": "光伏ETF",
+   "low": "2024-02-05",
+   "high": "2024-03-11",
+   "duration": 19,
+   "gain": 0.27716,
+   "launch": {
+    "date": "2024-02-08",
+    "delay": 3,
+    "rise": 0.1156,
+    "early": true
+   }
+  },
+  {
+   "code": "515030",
+   "name": "新能源车ETF",
+   "low": "2024-02-05",
+   "high": "2024-03-18",
+   "duration": 24,
+   "gain": 0.26559,
+   "launch": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.09892,
+    "early": true
+   }
+  },
+  {
+   "code": "512660",
+   "name": "军工ETF",
+   "low": "2024-02-05",
+   "high": "2024-03-18",
+   "duration": 24,
+   "gain": 0.27348,
+   "launch": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.1174,
+    "early": true
+   }
+  },
+  {
+   "code": "512400",
+   "name": "有色金属ETF",
+   "low": "2024-02-05",
+   "high": "2024-04-12",
+   "duration": 41,
+   "gain": 0.47482,
+   "confirmed": {
+    "date": "2024-03-08",
+    "delay": 18,
+    "rise": 0.26763,
+    "early": false
+   },
+   "launch": {
+    "date": "2024-02-07",
+    "delay": 2,
+    "rise": 0.10935,
+    "early": true
+   }
+  },
+  {
+   "code": "512980",
+   "name": "传媒ETF",
+   "low": "2024-02-05",
+   "high": "2024-03-22",
+   "duration": 28,
+   "gain": 0.39655,
+   "confirmed": {
+    "date": "2024-03-13",
+    "delay": 21,
+    "rise": 0.32414,
+    "early": false
+   },
+   "launch": {
+    "date": "2024-02-08",
+    "delay": 3,
+    "rise": 0.13103,
+    "early": true
+   }
+  }
+ ],
+ "external": {
+  "emerging": {
+   "n": 342,
+   "hits": 67,
+   "rate": 0.19591,
+   "median20": -0.00267,
+   "excess20": 0.00314,
+   "loss8": 0.40351,
+   "waves": 32,
+   "detected": 32,
+   "early": 13,
+   "first5": 9,
+   "median_delay": 9.0,
+   "median_rise": 0.09131,
+   "signals": 364,
+   "days": 164,
+   "annual": {
+    "2024": {
+     "n": 39,
+     "hits": 2,
+     "rate": 0.05128,
+     "median20": -0.03021,
+     "excess20": -0.01434,
+     "loss8": 0.53846
+    },
+    "2025": {
+     "n": 175,
+     "hits": 52,
+     "rate": 0.29714,
+     "median20": 0.02885,
+     "excess20": 0.01735,
+     "loss8": 0.21714
+    },
+    "2026": {
+     "n": 128,
+     "hits": 13,
+     "rate": 0.10156,
+     "median20": -0.03083,
+     "excess20": -0.01096,
+     "loss8": 0.61719
+    }
+   }
+  },
+  "confirmed": {
+   "n": 109,
+   "hits": 26,
+   "rate": 0.23853,
+   "median20": 0.01176,
+   "excess20": 0.00546,
+   "loss8": 0.41284,
+   "waves": 32,
+   "detected": 15,
+   "early": 1,
+   "first5": 0,
+   "median_delay": 25,
+   "median_rise": 0.16378,
+   "signals": 114,
+   "days": 75,
+   "annual": {
+    "2024": {
+     "n": 15,
+     "hits": 0,
+     "rate": 0.0,
+     "median20": -0.04582,
+     "excess20": -0.03029,
+     "loss8": 1
+    },
+    "2025": {
+     "n": 63,
+     "hits": 23,
+     "rate": 0.36508,
+     "median20": 0.0471,
+     "excess20": 0.02086,
+     "loss8": 0.22222
+    },
+    "2026": {
+     "n": 31,
+     "hits": 3,
+     "rate": 0.09677,
+     "median20": -0.01562,
+     "excess20": -0.00855,
+     "loss8": 0.51613
+    }
+   }
+  },
+  "speed": {
+   "n": 330,
+   "hits": 65,
+   "rate": 0.19697,
+   "median20": 0.00515,
+   "excess20": 0.00372,
+   "loss8": 0.44242,
+   "waves": 32,
+   "detected": 30,
+   "early": 20,
+   "first5": 15,
+   "median_delay": 6.0,
+   "median_rise": 0.0859,
+   "signals": 355,
+   "days": 144,
+   "annual": {
+    "2024": {
+     "n": 45,
+     "hits": 2,
+     "rate": 0.04444,
+     "median20": -0.00765,
+     "excess20": -0.00194,
+     "loss8": 0.51111
+    },
+    "2025": {
+     "n": 147,
+     "hits": 45,
+     "rate": 0.30612,
+     "median20": 0.03243,
+     "excess20": 0.01212,
+     "loss8": 0.26531
+    },
+    "2026": {
+     "n": 138,
+     "hits": 18,
+     "rate": 0.13043,
+     "median20": -0.0287,
+     "excess20": -0.00337,
+     "loss8": 0.6087
+    }
+   }
+  },
+  "launch": {
+   "n": 203,
+   "hits": 41,
+   "rate": 0.20197,
+   "median20": 0.0122,
+   "excess20": 0.01066,
+   "loss8": 0.40887,
+   "waves": 32,
+   "detected": 31,
+   "early": 15,
+   "first5": 14,
+   "median_delay": 12,
+   "median_rise": 0.10027,
+   "signals": 216,
+   "days": 69,
+   "annual": {
+    "2024": {
+     "n": 36,
+     "hits": 1,
+     "rate": 0.02778,
+     "median20": -0.00836,
+     "excess20": 0.00063,
+     "loss8": 0.52778
+    },
+    "2025": {
+     "n": 105,
+     "hits": 28,
+     "rate": 0.26667,
+     "median20": 0.03271,
+     "excess20": 0.01658,
+     "loss8": 0.25714
+    },
+    "2026": {
+     "n": 62,
+     "hits": 12,
+     "rate": 0.19355,
+     "median20": -0.01883,
+     "excess20": 0.00646,
+     "loss8": 0.59677
     }
    }
   }
@@ -591,6 +1729,132 @@
    2249
   ],
   "0.159825": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512170": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512010": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512760": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512000": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159995": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515000": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512580": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512720": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159869": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "0.159928": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516160": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515700": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515170": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512070": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515230": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515400": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515980": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515210": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.512710": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.515750": [
+   "tencent",
+   "2023-09-12",
+   "2026-12-31",
+   800
+  ],
+  "1.516510": [
    "tencent",
    "2023-09-12",
    "2026-12-31",

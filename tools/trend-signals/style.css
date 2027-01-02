@@ -501,10 +501,20 @@ button { font: inherit; color: inherit; }
 .wave-chart { display: block; width: 100%; fill: none; margin: 9px 0; }
 .wave-badge.emerging { color: var(--amber); background: var(--amber-soft); }
 .wave-badge.broken { color: var(--red, #d45151); }
-.wave-ma20 dd, .wave-audit tr:last-child td { color: var(--accent); }
+.wave-ma20 dd, .wave-audit:not(.wave-ledger) tbody tr:last-child td { color: var(--accent); }
 .wave-ma60 dd { color: var(--amber); }
 .wave-audit { overflow-x: auto; margin: 15px 0; }
 .wave-audit table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .wave-audit :is(th, td) { padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: right; }
 .wave-audit :is(th, td):first-child { text-align: left; }
-.wave-audit tr:last-child td { background: var(--accent-soft); font-weight: 600; }
+.wave-audit:not(.wave-ledger) tbody tr:last-child td { background: var(--accent-soft); font-weight: 600; }
+
+.wave-pool { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 10px 22px; margin-top: 14px; }
+.wave-pool > div { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.wave-pool progress { flex: 1; min-width: 40px; height: 8px; accent-color: var(--accent); }
+.wave-pool strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.wave-badge.launch, .wave-badge.tracking { color: var(--accent); background: var(--accent-soft); }
+.wave-badge.isolated { color: var(--amber); background: var(--amber-soft); }
+.wave-ledger { max-height: 480px; }
+.wave-ledger th { position: sticky; top: 0; background: var(--surface); }
+.wave-details label { display: inline-flex; align-items: center; min-height: 40px; gap: 7px; }

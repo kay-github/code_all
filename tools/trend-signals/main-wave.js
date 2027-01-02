@@ -3,6 +3,7 @@
 
   const byId = id => document.getElementById(id);
   const labels = {
+    launch: '启动预警', isolated: '独立走强', tracking: '启动跟踪',
     emerging: '初步转强',
     early: '趋势观察',
     broken: '趋势转弱',
@@ -50,7 +51,7 @@
     return element('span', labels[stage] || stage, `wave-badge ${stage}`);
   }
 
-  function chart(prices) {
+  function chart(prices, offsets) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 300 76');
     svg.setAttribute('class', 'wave-chart');
@@ -70,6 +71,17 @@
       if (i === 2) path.setAttribute('stroke-dasharray', '4 2');
       svg.append(path);
     });
+    for (const offset of offsets || []) {
+      const j = 79 + offset;
+      if (j < 0 || j > 79) continue;
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', 2 + j * 296 / 79);
+      dot.setAttribute('cy', 72 - (series[0][j] - low) * 68 / span);
+      dot.setAttribute('r', 3.6);
+      dot.setAttribute('fill', 'var(--accent)');
+      dot.setAttribute('stroke', 'var(--surface)');
+      svg.append(dot);
+    }
     return svg;
   }
 
@@ -82,11 +94,13 @@
     header.append(heading, badge(etf.status));
     node.append(header, element('p', etf.reason || '等待新的 ETF 结构。', 'wave-description'));
 
-    if (etf.chart?.length >= 139) node.append(chart(etf.chart));
+    if (etf.chart?.length >= 139) node.append(chart(etf.chart, etf.launch_offsets));
     const metrics = element('dl', '', 'wave-metrics');
     const values = etf.values;
     if (values) {
       metrics.append(
+        metric('3 日涨跌', pct(values.r3, 2, true)),
+        metric('3 日领先 · 百分点', pp(values.relative3).replace('pp', '')),
         metric('收盘 · ' + (etf.feed === 'eastmoney' ? '东财' : '腾讯'), num(values.close, 3)),
         metric('前 20 日收盘高点', num(values.high20, 3)),
         metric('20 日超额 · 百分点', pp(values.relative20).replace('pp', '')),
@@ -107,11 +121,12 @@
     const footer = element('div', '', 'wave-card-footer');
     if (etf.last_alert) {
       const today = !stale && etf.last_alert === date;
-      footer.append(element('span', today ? `本期新触发 · ${etf.last_alert}` : `上次确认 · ${etf.last_alert}`,
+      footer.append(element('span', today ? `本期新触发 · ${etf.last_alert}` : `上次启动 · ${etf.last_alert}`,
         today ? 'wave-new' : ''));
     } else {
-      footer.append(element('span', '区间内暂无确认'));
+      footer.append(element('span', '区间内暂无启动预警'));
     }
+    if (etf.last_confirmation) footer.append(element('span', `放量确认 · ${etf.last_confirmation}`));
     const source = element('a', '基金资料');
     source.href = etf.source;
     source.target = '_blank';
@@ -127,9 +142,9 @@
     const box = byId('wave-kpis');
     const items = [
       ['覆盖 ETF', `${snapshot.universe.etfs}`],
-      ['初步转强', String(counts.emerging || 0)],
-      ['新确认', String(counts.confirmed || 0)],
-      ['趋势观察', String(counts.early || 0)],
+      ['独立走强', String(counts.isolated || 0)],
+      ['启动预警', String(snapshot.new_today)],
+      ['放量确认', String(snapshot.etfs.filter(e => e.last_confirmation === snapshot.data_date).length)],
       ['趋势延续', String(counts.running || 0)],
     ];
     box.replaceChildren(...items.map(([label, value], index) => {
@@ -146,16 +161,23 @@
 
   function renderToday(snapshot, stale) {
     const today = snapshot.history.filter(event => event.date === snapshot.data_date);
-    const unique = new Map();
-    const priority = { confirmed: 3, early: 2, accel: 1 };
-    for (const event of today) {
-      const existing = unique.get(event.code);
-      if (!existing || (priority[event.stage] || 0) > (priority[existing.stage] || 0)) unique.set(event.code, event);
-    }
+    const b = snapshot.breadth;
+    const pool = byId('wave-pool');
+    pool.replaceChildren(...[[3, b.up3, Math.floor(b.n / 2) + 1], [5, b.up5, Math.ceil(b.n * .75)]].map(([days, up, min]) => {
+      const group = element('div');
+      const bar = element('progress');
+      bar.max = b.n;
+      bar.value = up;
+      bar.setAttribute('aria-label', `近 ${days} 日上涨 ETF 数`);
+      group.append(element('strong', `${days} 日上涨 ${up} / ${b.n}`), bar,
+        element('span', up >= min ? '达标' : `还差 ${min-up} 只`));
+      return group;
+    }));
+    const unique = new Map(today.map(event => [event.code, event]));
     const list = byId('wave-today-list');
     byId('wave-today-count').textContent = unique.size ? `${unique.size} 条` : '无新触发';
     if (!unique.size) {
-      const empty = element('p', stale ? '当前快照没有当日新触发，下面展示最近一次状态。' : '本期没有新的放量确认。初步转强和趋势观察只在网页展示。',
+      const empty = element('p', stale ? '当前快照没有当日新触发，下面展示最近一次状态。' : '本期没有新的启动预警。独立走强、初步转强和放量确认只在网页展示。',
         'wave-empty');
       list.replaceChildren(empty);
       return;
@@ -173,8 +195,8 @@
 
   function renderGroups(snapshot, stale) {
     const themes = new Map();
-    const rank = {confirmed: 0, emerging: 1, early: 2, running: 3, cooldown: 4, broken: 5};
-    for (const etf of [...snapshot.etfs].sort((a, b) => (rank[a.status] ?? 6) - (rank[b.status] ?? 6))) {
+    const rank = {launch: 0, tracking: 1, isolated: 2, confirmed: 3, emerging: 4, early: 5, running: 6, cooldown: 7, broken: 8};
+    for (const etf of [...snapshot.etfs].sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9))) {
       if (!themes.has(etf.theme)) themes.set(etf.theme, []);
       themes.get(etf.theme).push(etf);
     }
@@ -198,7 +220,7 @@
       const date = element('time', event.date);
       date.dateTime = event.date;
       const main = element('div', '', 'wave-history-main');
-      main.append(element('strong', event.name), element('span', `${event.theme} · 龙头 ${event.leaders_active} 只`));
+      main.append(element('strong', event.name), element('span', event.description));
       item.append(date, main, badge(event.stage));
       return item;
     }) : [element('li', '当前快照暂无提醒。', 'wave-empty')]));
@@ -211,16 +233,45 @@
       note.textContent = '历史比较数据暂时无法读取。';
       return;
     }
-    const names = {previous: '旧版合并', breakout: '单纯突破', emerging: '初步转强 · 网页', trend: '趋势突破', confirmed: '放量确认 · 微信'};
+    const names = {confirmed: '原微信 · 放量确认', emerging: '网页 · 初步转强', speed: '仅 3 日加速', launch: '新微信 · 启动预警'};
     byId('wave-audit-rows').replaceChildren(...Object.entries(names).map(([key, name]) => {
       const v = data[key];
       const row = element('tr');
-      row.append(...[name, `${v.hits} / ${v.n}`, pct(v.rate), pct(v.median20, 2, true), pct(v.loss8),
-        `${v.detected} / ${v.waves}`, `${v.early} / ${v.waves}`].map(value => element('td', value)));
+      row.append(...[name, `${v.detected} / ${v.waves}`, `${v.early} / ${v.waves}`, `${v.first5} / ${v.waves}`,
+        `${v.hits} / ${v.n}`, pct(v.rate), pct(v.loss8), String(v.days)].map(value => element('td', value)));
       return row;
     }));
-    note.textContent = `确认信号在 ${data.confirmed.waves} 段上涨中遗漏 ${data.confirmed.waves - data.confirmed.detected} 段。按触发年分组，达标率为 ` +
-      Object.entries(data.confirmed.annual).map(([y, v]) => `${y} 年 ${pct(v.rate)}`).join('、') + '。';
+    const a = data.launch, old = data.confirmed;
+    byId('wave-timing').textContent = `各自捕捉到的波段中，首次信号距低点的中位数从 ${old.median_delay} 个交易日缩短到 ${a.median_delay} 个。启动预警出现时，距低点的涨幅中位数已达 ${pct(a.median_rise)}。`;
+    const paired = validation.legs.filter(leg => leg.confirmed && leg.launch);
+    if (paired.length) {
+      const shifts = paired.map(leg => leg.confirmed.delay - leg.launch.delay).sort((a, b) => a - b);
+      const middle = Math.floor(shifts.length / 2);
+      const median = (shifts[middle] + shifts[Math.floor((shifts.length - 1) / 2)]) / 2;
+      byId('wave-timing').textContent += ` 两种规则都捕捉到的 ${paired.length} 段中，新版有 ${shifts.filter(n => n > 0).length} 段更早，提前天数中位数为 ${median} 个交易日。`;
+    }
+    note.textContent = `启动预警有 ${a.n - a.hits} 次未达标。分年达标率为 ` +
+      Object.entries(a.annual).map(([y, v]) => `${y} 年 ${pct(v.rate)}`).join('、') + '。';
+    const ext = validation.external, dev = validation.development;
+    byId('wave-external').textContent = `2018 至 2023 年，达标率从 ${pct(dev.confirmed.rate)} 降至 ${pct(dev.launch.rate)}。` +
+      (ext ? `另测 21 只 ETF，捕捉从 ${ext.confirmed.detected} 段增至 ${ext.launch.detected} 段（共 ${ext.launch.waves} 段），达标率从 ${pct(ext.confirmed.rate)} 降至 ${pct(ext.launch.rate)}。` : '') +
+      '更早发现的效果较稳定，准确率改善尚未得到稳定验证。';
+    renderLegs();
+  }
+
+  function renderLegs() {
+    const misses = byId('wave-misses').checked;
+    const rows = (validation?.legs || []).filter(leg => !misses || !leg.launch);
+    byId('wave-ledger-rows').replaceChildren(...rows.map(leg => {
+      const row = element('tr');
+      const a = leg.launch;
+      const title = element('td', leg.name);
+      title.append(element('small', leg.code));
+      row.append(title, ...[`${leg.low} → ${leg.high}`, pct(leg.gain),
+        a ? a.date : leg.reason, a ? `${a.delay} 日${a.early ? ' · 前 1/3' : ''}` : '—',
+        a ? pct(a.rise) : '—', leg.confirmed?.date || '未捕捉'].map(value => element('td', value)));
+      return row;
+    }));
   }
 
   function render(snapshot, stale) {
@@ -248,15 +299,16 @@
     status.textContent = '正在读取 ETF 收盘数据…';
     try {
       const snapshot = await getJSON('data/main-wave.json');
-      if (snapshot.model !== 'trend-v3') throw new Error('快照版本待更新');
+      if (snapshot.model !== 'trend-v4') throw new Error('快照版本待更新');
       const meta = await getJSON('data/main-wave-status.json').catch(() => null);
       validation = await getJSON('data/main-wave-audit.json').catch(() => null);
+      if (validation?.model !== snapshot.model) validation = null;
       const closures = await getJSON('data/exchange-closures.json').catch(() => []);
       const day = new Date(Date.now() + 8 * 3600000 - 15.25 * 3600000);
       while ([0, 6].includes(day.getUTCDay()) || closures.includes(day.toISOString().slice(0, 10))) {
         day.setUTCDate(day.getUTCDate() - 1);
       }
-      const stale = meta?.status !== 'current' || meta.expected > snapshot.data_date ||
+      const stale = meta?.status !== 'current' || meta.asOf !== snapshot.data_date || meta.expected > snapshot.data_date ||
         day.toISOString().slice(0, 10) > snapshot.data_date;
       render(snapshot, stale);
       renderValidation();
@@ -270,6 +322,7 @@
   }
 
   byId('wave-theme').addEventListener('click', () => window.ToolSiteTheme?.toggle());
+  byId('wave-misses').addEventListener('change', renderLegs);
   byId('wave-retry').addEventListener('click', load);
   load();
 })();

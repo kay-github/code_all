@@ -3,7 +3,7 @@
 
 抓取东财指数日线（不复权，含成交额）→ 合并全历史 → 计算指标与信号
 → 输出 data/history/*.csv、data/signals.json、data/meta.json
-→ 指数只更新数据，仅 --main-wave-only 发送主升浪确认。
+→ 指数只更新数据，仅 --main-wave-only 发送主升浪启动预警。
 
 用法：
   python update.py            # 抓数 + 重建
@@ -536,7 +536,7 @@ def update_main_wave(now, no_push, expected=None):
                     previous = json.load(src)
             except ValueError:
                 pass
-        if (previous.get("model") == "trend-v3" and previous.get("data_date") == expected
+        if (previous.get("model") == main_wave_v2.MODEL and previous.get("data_date") == expected
                 and previous.get("coverage") == 1 and previous.get("etfs")):
             snapshot = previous
         else:
@@ -545,7 +545,7 @@ def update_main_wave(now, no_push, expected=None):
     except Exception as e:
         write_main_wave_status("failed", None, expected, str(e))
         raise
-    log("主升浪发现器 v3", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
+    log("主升浪发现器 v4", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
         "来源", snapshot.get("data_sources"))
     if not no_push:
         main_wave_v2.send_alerts(snapshot, DATA, now, push_plus)
