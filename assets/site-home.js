@@ -29,6 +29,7 @@
     cycleMirror: '/mirror',
     trendSignals: '/trend',
     waveDiscovery: '/wave',
+    tTrade: '/zuot',
   };
   const aliases = new Map([['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
   const normalizedPath = path => path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');

@@ -375,6 +375,17 @@
       "headers": {
         "Cache-Control": "no-store"
       }
+    },
+    {
+      "src": "^/zuot/?$",
+      "dest": "/tools/t-trade/index.html"
+    },
+    {
+      "src": "^/tools/t-trade/data/(.*)$",
+      "dest": "/tools/t-trade/data/$1",
+      "headers": {
+        "Cache-Control": "no-store"
+      }
     }
   ]
 }

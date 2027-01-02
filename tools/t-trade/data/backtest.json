@@ -1,0 +1,685 @@
+{
+ "meta": {
+  "symbol": "sz300502",
+  "name": "新易盛",
+  "code": "300502",
+  "generatedAt": "2027-01-02 23:52:15",
+  "sample": "2024-01-02 ~ 2026-12-31",
+  "days": 727,
+  "bars": 34896,
+  "bar": "5分钟",
+  "source": "Baostock 前复权5分钟线（与日线收盘核对误差<0.02元）+ 腾讯前复权日线",
+  "strategy": "深跌区（250日回撤≤-45%）+ 5分钟布林突破（20根, BBz>1.8）+ 收盘高于当日VWAP>1% → 下一根5分钟开盘买入；目标+1%，止损-1%，14:55未达标强制平T；每日最多1笔；底仓不变（先买后卖，T+1合规）",
+  "feeModel": "按每次1000股测算：佣金万2.5（最低5元/笔）、印花税卖出0.05%、过户费0.001%、滑点1跳/边（0.01元）",
+  "caveat": "样本仅727个交易日、主策略23笔，集中于2026年深跌反弹段；同业只在双龙（新易盛/中际旭创）为正，小市值光芯片样本为负。小样本策略，不构成投资建议。"
+ },
+ "headline": {
+  "n": 23,
+  "winRate": 73.9,
+  "avgNet": 0.384,
+  "avgGross": 0.486,
+  "avgCost": 0.102,
+  "total": 17111.0,
+  "perShare": 17.11,
+  "pf": 3.42,
+  "maxDD": -2510.0,
+  "tStat": 2.23,
+  "maxConsecLoss": 2,
+  "avgHoldBars": 2.4,
+  "exitReasons": {
+   "target": 16,
+   "stop": 4,
+   "time": 3
+  }
+ },
+ "equity": [
+  {
+   "date": "2024-01-11",
+   "hm": "13:25",
+   "pnl": -191.0,
+   "cum": -191.0
+  },
+  {
+   "date": "2024-01-15",
+   "hm": "13:25",
+   "pnl": -269.0,
+   "cum": -460.0
+  },
+  {
+   "date": "2025-04-09",
+   "hm": "13:55",
+   "pnl": 311.0,
+   "cum": -148.0
+  },
+  {
+   "date": "2025-04-11",
+   "hm": "13:10",
+   "pnl": 345.0,
+   "cum": 197.0
+  },
+  {
+   "date": "2025-04-18",
+   "hm": "14:20",
+   "pnl": -81.0,
+   "cum": 116.0
+  },
+  {
+   "date": "2025-04-21",
+   "hm": "14:05",
+   "pnl": 39.0,
+   "cum": 156.0
+  },
+  {
+   "date": "2025-04-23",
+   "hm": "11:15",
+   "pnl": 394.0,
+   "cum": 549.0
+  },
+  {
+   "date": "2026-10-23",
+   "hm": "13:10",
+   "pnl": 2225.0,
+   "cum": 2774.0
+  },
+  {
+   "date": "2026-10-26",
+   "hm": "13:10",
+   "pnl": 2230.0,
+   "cum": 5004.0
+  },
+  {
+   "date": "2026-11-02",
+   "hm": "13:05",
+   "pnl": -2224.0,
+   "cum": 2781.0
+  },
+  {
+   "date": "2026-11-04",
+   "hm": "13:45",
+   "pnl": 1640.0,
+   "cum": 4421.0
+  },
+  {
+   "date": "2026-11-11",
+   "hm": "11:20",
+   "pnl": 1771.0,
+   "cum": 6191.0
+  },
+  {
+   "date": "2026-11-18",
+   "hm": "13:25",
+   "pnl": -1794.0,
+   "cum": 4397.0
+  },
+  {
+   "date": "2026-11-19",
+   "hm": "13:15",
+   "pnl": 1477.0,
+   "cum": 5874.0
+  },
+  {
+   "date": "2026-11-23",
+   "hm": "11:20",
+   "pnl": 1563.0,
+   "cum": 7437.0
+  },
+  {
+   "date": "2026-11-26",
+   "hm": "14:30",
+   "pnl": 1660.0,
+   "cum": 9097.0
+  },
+  {
+   "date": "2026-11-27",
+   "hm": "11:15",
+   "pnl": 1804.0,
+   "cum": 10901.0
+  },
+  {
+   "date": "2026-11-30",
+   "hm": "11:30",
+   "pnl": 2075.0,
+   "cum": 12976.0
+  },
+  {
+   "date": "2026-12-02",
+   "hm": "13:20",
+   "pnl": -2510.0,
+   "cum": 10466.0
+  },
+  {
+   "date": "2026-12-08",
+   "hm": "13:05",
+   "pnl": 1653.0,
+   "cum": 12119.0
+  },
+  {
+   "date": "2026-12-11",
+   "hm": "11:25",
+   "pnl": 1578.0,
+   "cum": 13698.0
+  },
+  {
+   "date": "2026-12-15",
+   "hm": "11:20",
+   "pnl": 1663.0,
+   "cum": 15361.0
+  },
+  {
+   "date": "2026-12-16",
+   "hm": "11:15",
+   "pnl": 1750.0,
+   "cum": 17111.0
+  }
+ ],
+ "yearly": [
+  {
+   "year": "2024",
+   "n": 2,
+   "winRate": 0.0,
+   "avgNet": -0.979,
+   "total": -460.0,
+   "perShare": -0.46
+  },
+  {
+   "year": "2025",
+   "n": 5,
+   "winRate": 80.0,
+   "avgNet": 0.502,
+   "total": 1009.0,
+   "perShare": 1.01
+  },
+  {
+   "year": "2026",
+   "n": 16,
+   "winRate": 81.2,
+   "avgNet": 0.517,
+   "total": 16562.0,
+   "perShare": 16.56
+  }
+ ],
+ "trades": [
+  {
+   "date": "2026-12-16",
+   "sigHm": "11::10",
+   "entryHm": "11::15",
+   "exitHm": "11::15",
+   "entryPx": 196.21,
+   "exitPx": 198.16,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1750.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-12-15",
+   "sigHm": "11::15",
+   "entryHm": "11::20",
+   "exitHm": "11::20",
+   "entryPx": 186.49,
+   "exitPx": 188.34,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1663.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-12-11",
+   "sigHm": "11::20",
+   "entryHm": "11::25",
+   "exitHm": "13::30",
+   "entryPx": 177.03,
+   "exitPx": 178.79,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1578.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-12-08",
+   "sigHm": "11::30",
+   "entryHm": "13::05",
+   "exitHm": "13::05",
+   "entryPx": 185.34,
+   "exitPx": 187.18,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1653.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-12-02",
+   "sigHm": "13::15",
+   "entryHm": "13::20",
+   "exitHm": "13::25",
+   "entryPx": 227.01,
+   "exitPx": 224.73,
+   "reason": "stop",
+   "ret": -1.11,
+   "pnl": -2510.0,
+   "regime": "深跌·修复"
+  },
+  {
+   "date": "2026-11-30",
+   "sigHm": "11::25",
+   "entryHm": "11::30",
+   "exitHm": "13::05",
+   "entryPx": 232.36,
+   "exitPx": 234.67,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 2075.0,
+   "regime": "深跌·修复"
+  },
+  {
+   "date": "2026-11-27",
+   "sigHm": "11::10",
+   "entryHm": "11::15",
+   "exitHm": "11::15",
+   "entryPx": 202.22,
+   "exitPx": 204.23,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1804.0,
+   "regime": "深跌·修复"
+  },
+  {
+   "date": "2026-11-26",
+   "sigHm": "14::25",
+   "entryHm": "14::30",
+   "exitHm": "14::35",
+   "entryPx": 186.08,
+   "exitPx": 187.93,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1660.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-11-23",
+   "sigHm": "11::15",
+   "entryHm": "11::20",
+   "exitHm": "11::20",
+   "entryPx": 175.29,
+   "exitPx": 177.03,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1563.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-11-19",
+   "sigHm": "13::10",
+   "entryHm": "13::15",
+   "exitHm": "13::15",
+   "entryPx": 165.76,
+   "exitPx": 167.41,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1477.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-11-18",
+   "sigHm": "13::20",
+   "entryHm": "13::25",
+   "exitHm": "13::25",
+   "entryPx": 162.0,
+   "exitPx": 160.37,
+   "reason": "stop",
+   "ret": -1.11,
+   "pnl": -1794.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-11-11",
+   "sigHm": "11::15",
+   "entryHm": "11::20",
+   "exitHm": "11::20",
+   "entryPx": 198.46,
+   "exitPx": 200.43,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1771.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-11-04",
+   "sigHm": "13::40",
+   "entryHm": "13::45",
+   "exitHm": "13::45",
+   "entryPx": 183.88,
+   "exitPx": 185.71,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 1640.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-11-02",
+   "sigHm": "11::30",
+   "entryHm": "13::05",
+   "exitHm": "13::05",
+   "entryPx": 201.01,
+   "exitPx": 198.99,
+   "reason": "stop",
+   "ret": -1.11,
+   "pnl": -2224.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-10-26",
+   "sigHm": "13::05",
+   "entryHm": "13::10",
+   "exitHm": "13::10",
+   "entryPx": 249.68,
+   "exitPx": 252.17,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 2230.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2026-10-23",
+   "sigHm": "13::05",
+   "entryHm": "13::10",
+   "exitHm": "13::10",
+   "entryPx": 249.07,
+   "exitPx": 251.55,
+   "reason": "target",
+   "ret": 0.89,
+   "pnl": 2225.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2025-04-23",
+   "sigHm": "11::10",
+   "entryHm": "11::15",
+   "exitHm": "11::15",
+   "entryPx": 44.98,
+   "exitPx": 45.42,
+   "reason": "target",
+   "ret": 0.88,
+   "pnl": 394.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2025-04-21",
+   "sigHm": "14::00",
+   "entryHm": "14::05",
+   "exitHm": "14::55",
+   "entryPx": 41.19,
+   "exitPx": 41.27,
+   "reason": "time",
+   "ret": 0.1,
+   "pnl": 39.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2025-04-18",
+   "sigHm": "14::15",
+   "entryHm": "14::20",
+   "exitHm": "14::55",
+   "entryPx": 39.53,
+   "exitPx": 39.49,
+   "reason": "time",
+   "ret": -0.2,
+   "pnl": -81.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2025-04-11",
+   "sigHm": "13::05",
+   "entryHm": "13::10",
+   "exitHm": "13::20",
+   "entryPx": 39.6,
+   "exitPx": 39.99,
+   "reason": "target",
+   "ret": 0.87,
+   "pnl": 345.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2025-04-09",
+   "sigHm": "13::50",
+   "entryHm": "13::55",
+   "exitHm": "14::35",
+   "entryPx": 35.8,
+   "exitPx": 36.15,
+   "reason": "target",
+   "ret": 0.87,
+   "pnl": 311.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2024-01-15",
+   "sigHm": "13::20",
+   "entryHm": "13::25",
+   "exitHm": "13::25",
+   "entryPx": 23.52,
+   "exitPx": 23.27,
+   "reason": "stop",
+   "ret": -1.14,
+   "pnl": -269.0,
+   "regime": "深跌·弱势"
+  },
+  {
+   "date": "2024-01-11",
+   "sigHm": "13::20",
+   "entryHm": "13::25",
+   "exitHm": "14::55",
+   "entryPx": 23.4,
+   "exitPx": 23.23,
+   "reason": "time",
+   "ret": -0.82,
+   "pnl": -191.0,
+   "regime": "深跌·弱势"
+  }
+ ],
+ "comparisons": [
+  {
+   "n": 23,
+   "winRate": 73.9,
+   "avgNet": 0.384,
+   "avgGross": 0.486,
+   "avgCost": 0.102,
+   "total": 17111.0,
+   "perShare": 17.11,
+   "pf": 3.42,
+   "maxDD": -2510.0,
+   "tStat": 2.23,
+   "maxConsecLoss": 2,
+   "avgHoldBars": 2.4,
+   "exitReasons": {
+    "target": 16,
+    "stop": 4,
+    "time": 3
+   },
+   "key": "main",
+   "name": "右侧动量正T（主策略）",
+   "rule": "深跌区 + 5m布林突破(BBz>1.8) + 收盘高于VWAP 1% 以上；目标+1%，止损-1%，14:55 平T"
+  },
+  {
+   "n": 28,
+   "winRate": 64.3,
+   "avgNet": 0.217,
+   "avgGross": 0.319,
+   "avgCost": 0.102,
+   "total": 9320.0,
+   "perShare": 9.32,
+   "pf": 1.61,
+   "maxDD": -4849.0,
+   "tStat": 1.27,
+   "maxConsecLoss": 2,
+   "avgHoldBars": 3.1,
+   "exitReasons": {
+    "target": 16,
+    "stop": 7,
+    "time": 5
+   },
+   "key": "base",
+   "name": "基础版动量正T",
+   "rule": "深跌区 + BBz>1.8（不要求偏离VWAP>1%）；其余同主策略"
+  },
+  {
+   "n": 184,
+   "winRate": 51.6,
+   "avgNet": -0.044,
+   "avgGross": 0.058,
+   "avgCost": 0.102,
+   "total": -31328.0,
+   "perShare": -31.33,
+   "pf": 0.84,
+   "maxDD": -46683.0,
+   "tStat": -0.63,
+   "maxConsecLoss": 7,
+   "avgHoldBars": 4.7,
+   "exitReasons": {
+    "target": 90,
+    "stop": 76,
+    "time": 18
+   },
+   "key": "dip",
+   "name": "左侧低吸正T",
+   "rule": "MA20上 + 5m收盘低于VWAP 1.5% 买入；目标+1%，止损-1%"
+  },
+  {
+   "n": 36,
+   "winRate": 52.8,
+   "avgNet": -0.146,
+   "avgGross": -0.044,
+   "avgCost": 0.102,
+   "total": -7662.0,
+   "perShare": -7.66,
+   "pf": 0.84,
+   "maxDD": -11101.0,
+   "tStat": -0.67,
+   "maxConsecLoss": 2,
+   "avgHoldBars": 7.9,
+   "exitReasons": {
+    "target": 17,
+    "stop": 15,
+    "time": 4
+   },
+   "key": "short",
+   "name": "破位反T（先卖后买）",
+   "rule": "深跌·弱势 + 跌破6根低点 + 低于VWAP 1.5% 卖出；目标-1.2%，止损+1.5%"
+  },
+  {
+   "n": 320,
+   "winRate": 46.2,
+   "avgNet": -0.12,
+   "avgGross": -0.018,
+   "avgCost": 0.102,
+   "total": -42852.0,
+   "perShare": -42.85,
+   "pf": 0.84,
+   "maxDD": -58146.0,
+   "tStat": -2.35,
+   "maxConsecLoss": 7,
+   "avgHoldBars": 5.4,
+   "exitReasons": {
+    "target": 128,
+    "stop": 124,
+    "time": 68
+   },
+   "key": "all",
+   "name": "不限状态动量正T",
+   "rule": "所有日线状态下 BBz>1.8 都做；其余同主策略"
+  }
+ ],
+ "peers": [
+  {
+   "code": "300502",
+   "name": "新易盛",
+   "n": 23,
+   "winRate": 73.9,
+   "avgNet": 0.384,
+   "total": 17111.0,
+   "perShare": 17.11,
+   "pf": 3.42,
+   "verdict": "为正"
+  },
+  {
+   "code": "300308",
+   "name": "中际旭创",
+   "n": 25,
+   "winRate": 60.0,
+   "avgNet": 0.236,
+   "total": 31616.0,
+   "perShare": 31.62,
+   "pf": 2.29,
+   "verdict": "为正"
+  },
+  {
+   "code": "688498",
+   "name": "源杰科技",
+   "n": 78,
+   "winRate": 47.4,
+   "avgNet": -0.096,
+   "total": 10355.0,
+   "perShare": 10.35,
+   "pf": 1.13,
+   "verdict": "为负"
+  },
+  {
+   "code": "688048",
+   "name": "长光华芯",
+   "n": 98,
+   "winRate": 46.9,
+   "avgNet": -0.165,
+   "total": -19755.0,
+   "perShare": -19.76,
+   "pf": 0.58,
+   "verdict": "为负"
+  }
+ ],
+ "sensitivity": [
+  {
+   "label": "目标+0.8% / 止损-0.8%",
+   "n": 23,
+   "winRate": 69.6,
+   "avgNet": 0.204,
+   "perShare": 12.32
+  },
+  {
+   "label": "目标+1.0% / 止损-1.0%",
+   "n": 23,
+   "winRate": 73.9,
+   "avgNet": 0.384,
+   "perShare": 17.11
+  },
+  {
+   "label": "目标+1.2% / 止损-1.0%",
+   "n": 23,
+   "winRate": 69.6,
+   "avgNet": 0.465,
+   "perShare": 22.05
+  },
+  {
+   "label": "目标+1.5% / 止损-1.0%",
+   "n": 23,
+   "winRate": 65.2,
+   "avgNet": 0.552,
+   "perShare": 25.43
+  }
+ ],
+ "costStress": [
+  {
+   "extraCost": 0,
+   "avgNet": 0.384
+  },
+  {
+   "extraCost": 0.05,
+   "avgNet": 0.334
+  },
+  {
+   "extraCost": 0.1,
+   "avgNet": 0.284
+  },
+  {
+   "extraCost": 0.2,
+   "avgNet": 0.184
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/tools/t-trade/">
+<meta name="description" content="新易盛（300502）做T降本助手：日线环境闸门、技术面止跌评分、5分钟右侧动量正T信号、回测证据与做T成本账本。">
+<title>做T降本助手 · 新易盛 300502</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%236b4fb3'/%3E%3Cpath d='M9 27l6-8 5 4 5-9 6 6' stroke='%23fff' fill='none' stroke-width='2.6'/%3E%3Ccircle cx='31' cy='20' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/workspace-theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="/assets/site-theme.js"></script>
+<script src="/assets/data-status.js" defer></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="mark">T</span>
+      <div class="brand-txt"><b>做T降本助手</b><small>T-TRADE ASSISTANT · 新易盛 300502</small></div>
+    </div>
+    <div class="quote-strip" id="quoteStrip">
+      <span class="q-name">新易盛 <em>300502</em></span>
+      <strong id="qPrice">—</strong>
+      <span id="qPct" class="chg">—</span>
+      <span id="qTime" class="q-time">—</span>
+      <span id="sessionPill" class="session-pill">—</span>
+    </div>
+    <div class="top-right">
+      <span class="data-status" data-status-url="/tools/t-trade/data/status.json" hidden></span>
+      <span class="data-date">数据日 <b id="dataDate">—</b></span>
+      <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>
+      <a class="tool-home tool-standalone" href="/">工具站</a>
+    </div>
+  </header>
+
+  <div class="stale" id="stale" hidden></div>
+
+  <!-- 顶部结论 + 环境闸门 -->
+  <section class="hero-grid">
+    <div class="card verdict-card" id="verdictCard">
+      <div class="eyebrow">今日做T结论 · 数据日 <span id="verdictDate">—</span></div>
+      <div class="verdict-head">
+        <span class="verdict-badge" id="verdictBadge">加载中</span>
+        <h1 id="verdictTitle">正在读取状态…</h1>
+      </div>
+      <p class="verdict-desc" id="verdictDesc">—</p>
+      <div class="verdict-actions">
+        <button class="alert-btn" id="alertBtn" type="button">开启页面提醒（声音 + 桌面通知）</button>
+        <button class="ghost-btn" id="refreshBtn" type="button">刷新行情</button>
+        <span class="alert-state" id="alertState"></span>
+      </div>
+      <div class="plan-box" id="planBox"></div>
+    </div>
+
+    <div class="card regime-card">
+      <div class="card-head">
+        <div><h2>日线环境闸门</h2><div class="sub">用上一交易日收盘判定，盘中不变</div></div>
+        <span class="pill regime-pill" id="regimePill">—</span>
+      </div>
+      <div class="state-nums" id="stateNums"></div>
+      <div class="gate-row">
+        <div><span class="muted">策略开关</span><b id="gateText">—</b></div>
+        <div class="gate-sub" id="gateSub">—</div>
+      </div>
+      <div class="blocked-row" id="blockedRow"></div>
+    </div>
+  </section>
+
+  <!-- 底部评分 + 关键价位 -->
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div><h2>技术面止跌评分</h2><div class="sub" id="bottomLabel">—</div></div>
+        <div class="score-big"><span id="bottomScore">—</span><small>/100</small></div>
+      </div>
+      <div class="score-bars" id="bottomBars"></div>
+      <div class="note">只用量价与均线，不含估值和基本面；分数高只说明“更像筑底区间”，不代表会涨，也不是买入信号。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2>关键价位 · 下一交易日参考</h2><div class="sub">枢轴点与 ATR 由最近收盘日计算</div></div></div>
+      <div class="levels-grid" id="levelsGrid"></div>
+      <div class="note">仅作纪律参考：触价不等于信号，主策略只认 5 分钟右侧确认。</div>
+      <canvas id="dailyChart" class="mini-chart" aria-label="近180日收盘与均线"></canvas>
+      <div class="chart-legend small"><span><i class="sw px"></i>收盘</span><span><i class="sw ma20"></i>MA20</span><span><i class="sw ma60"></i>MA60</span><span><i class="sw ma120"></i>MA120</span></div>
+    </div>
+  </section>
+
+  <!-- 日内信号台 -->
+  <section class="card intraday-card">
+    <div class="card-head">
+      <div><h2>日内做T信号台</h2><div class="sub" id="intradaySub">5 分钟线 · 右侧动量正T · 盘中每 20 秒自动刷新</div></div>
+      <div class="day-tabs" id="dayTabs" role="tablist" aria-label="选择交易日"></div>
+    </div>
+    <div class="live-grid">
+      <div class="live-panel">
+        <div class="live-quote">
+          <strong id="livePrice">—</strong>
+          <span id="liveChg" class="chg">—</span>
+          <span id="liveTime" class="muted">—</span>
+        </div>
+        <div class="live-metrics" id="liveMetrics"></div>
+        <div class="signal-status" id="signalStatus">等待数据…</div>
+        <div class="rule-steps" id="ruleSteps"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="intradayChart" class="intraday-canvas" aria-label="5分钟价格、VWAP与布林带"></canvas>
+        <div class="chart-legend" id="intradayLegend">
+          <span><i class="sw px"></i>5m收盘</span><span><i class="sw vwap"></i>VWAP</span>
+          <span><i class="sw band"></i>布林(20,2)</span><span><i class="sig-b">B</i>正T信号</span>
+        </div>
+      </div>
+    </div>
+    <div class="recent-signals" id="recentSignals"></div>
+  </section>
+
+  <!-- 回测 -->
+  <section class="card backtest-card">
+    <div class="card-head backtest-head">
+      <div><h2>回测与证据</h2><div class="sub" id="btSub">—</div></div>
+      <nav class="seg" id="btTabs" role="tablist">
+        <button data-tab="summary" class="on">主策略</button>
+        <button data-tab="compare">对照与稳健性</button>
+        <button data-tab="trades">成交明细</button>
+        <button data-tab="method">方法与理论</button>
+      </nav>
+    </div>
+
+    <div class="bt-panel" id="bt-summary">
+      <div class="kpi-grid" id="btKpis"></div>
+      <div class="bt-grid">
+        <div class="sub-card">
+          <div class="sub-head"><h3>做T累计降本曲线</h3><span id="eqNote">每 1000 股 T 单位的累计费后盈亏（元）</span></div>
+          <canvas id="equityChart" class="equity-canvas" aria-label="做T累计盈亏曲线"></canvas>
+          <div class="chart-legend small" id="eqLegend"></div>
+        </div>
+        <div class="sub-card">
+          <div class="sub-head"><h3>分年度</h3><span class="muted">扣费后</span></div>
+          <div class="table-wrap"><table class="tbl" id="yearlyTable"></table></div>
+          <div class="stress-row" id="costStress"></div>
+        </div>
+      </div>
+      <div class="caveat" id="btCaveat"></div>
+    </div>
+
+    <div class="bt-panel" id="bt-compare" hidden>
+      <div class="table-wrap"><table class="tbl" id="compareTable"></table></div>
+      <div class="two-col">
+        <div>
+          <h3 class="block-title">同业复验（同一规则、同一费用口径）</h3>
+          <div class="table-wrap"><table class="tbl" id="peerTable"></table></div>
+          <div class="note" id="peerNote"></div>
+        </div>
+        <div>
+          <h3 class="block-title">参数敏感性</h3>
+          <div class="table-wrap"><table class="tbl" id="sensTable"></table></div>
+          <div class="note">主策略参数只取一套，不做逐日调参；样本内参数邻域同向为正，才保留。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bt-panel" id="bt-trades" hidden>
+      <div class="table-wrap"><table class="tbl trades-tbl" id="tradesTable"></table></div>
+    </div>
+
+    <div class="bt-panel method-panel" id="bt-method" hidden>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>1 · 口径：底仓做T，不是无风险套利</h3>
+          <p>A 股 T+1，当天买入不能当天卖出；所谓“做T”是拿<strong>昨日以前已持有的底仓</strong>做日内回转：先买同数量、再卖等量老股（正T），或先卖老股、再买回同数量（反T），收盘股数不变。深交所 2017 年《“T+1”交易规则下的典型“T+0”账户研究》专门研究过这类做法。</p>
+          <p>每笔做T都要付双边佣金（最低 5 元）、卖出印花税 0.05%、过户费和滑点。按每次 1000 股测算，2024–2026 年平均每笔硬成本约 <strong>0.102%</strong>，意味着 0.3% 的小反弹里有三分之一是给券商和税局的。</p>
+          <p class="ref"><a href="https://www.szse.cn/aboutus/research/secuities/documents/P020180328493900861435.pdf" target="_blank" rel="noopener">深交所《“T+1”交易规则下的典型“T+0”账户研究》(2017)</a></p>
+        </article>
+
+        <article class="method-card">
+          <h3>2 · 为什么简单“低吸高抛”在新易盛不成立</h3>
+          <p>短期反转在横截面上有文献支持（Lehmann 1990；Jegadeesh 1990；Nagel 2012 把短期反转视为提供流动性的补偿），A 股也有隔夜–日内反转、开盘半小时动量反转的实证。但反转是<strong>条件性</strong>的：在恐慌下跌段，跌破 VWAP 往往意味着继续跌。</p>
+          <p>我们用 2024–2026 年 727 个交易日、34,896 根 5 分钟线逐条回测：MA20 上方“低于 VWAP 1.5% 就低吸”184 笔，扣费后平均 <strong>−0.044%/笔</strong>；深跌段“破位追空（反T）”36 笔，平均 <strong>−0.146%/笔</strong>；VWAP 偏离带限价挂单、开盘区间突破也全部为负。原因很直接：深跌段的尾部是动量延续，不是反转；再加上 0.10% 硬成本。</p>
+        </article>
+
+        <article class="method-card">
+          <h3>3 · 保留的规则：深跌区 + 右侧动量正T</h3>
+          <p>只保留一个在数据里活下来的口袋：<strong>日线处于深跌区（距 250 日高回撤 ≥45%）</strong>时，不猜底，等 5 分钟级别出现<strong>右侧确认</strong>——价格突破 20 根 5 分钟布林上轨（BBz&gt;1.8）且收盘高于当日 VWAP 1% 以上，下一根 5 分钟开盘买入；目标 +1%，止损 −1%，14:55 未达标强制平T；每日最多 1 笔。</p>
+          <p>理论拼图：VWAP 作为日内公允价锚（Berkowitz–Logue–Noser 1988）、布林带/ATR 做波动率归一（Bollinger 2001；Wilder 1978）、执行上把目标/止损放在流动性较好的时段（Almgren–Chriss 2001 的“冲击成本 vs 等待风险”权衡）。Avellaneda–Stoikov (2008) 的库存风险视角也解释了为什么<strong>不隔夜增加敞口、14:55 强平</strong>。</p>
+          <p class="ref">2024–2026 回测：23 笔，胜率 73.9%，费后平均 +0.384%/笔，累计 +17.11 元/股（每 1000 股 T 单位），PF 3.42，t=2.23。</p>
+        </article>
+
+        <article class="method-card">
+          <h3>4 · 为什么不每天做、不无脑做</h3>
+          <p>深跌区的动量延续只在<strong>双龙这种高流动性大市值龙头</strong>上看到正期望：同口径复验，新易盛 +0.384%/笔、中际旭创 +0.236%/笔，但小市值光芯片源杰科技 −0.096%/笔、长光华芯 −0.165%/笔（深跌两态口径）。所以本页只服务新易盛，不推广到小票，也不建议把做T当主要收益来源。</p>
+          <p>样本只有 23 笔且集中在 2026 年 10–12 月的深跌反弹段；2024 年 2 笔全亏。我们按 Bailey–Borwein–López de Prado–Zhu (2014)《The Probability of Backtest Overfitting》的提醒，不因回测好看就加大仓位：单次 T 单位建议不超过底仓 10%–20%，每日最多 1 笔，先按纪律做满 20 次再评估。</p>
+          <p class="ref"><a href="https://carmamaths.org/jon/backtest2.pdf" target="_blank" rel="noopener">Bailey et al. (2014), The Probability of Backtest Overfitting</a></p>
+        </article>
+
+        <article class="method-card">
+          <h3>5 · 工具、项目与复现</h3>
+          <p>研究阶段对照过开源量化生态：<a href="https://github.com/microsoft/qlib" target="_blank" rel="noopener">Microsoft Qlib</a>（AI 量化平台）、<a href="https://github.com/vnpy/vnpy" target="_blank" rel="noopener">vn.py</a>（国内交易系统框架）、<a href="https://github.com/ni-cheng/vectorbt" target="_blank" rel="noopener">vectorbt</a>、Backtrader、NautilusTrader 等；它们适合大规模多标的研究和实盘接入，但本任务只需要单票、A股T+1、逐笔精确费用的事件回测，所以用纯 Python 写了可审计的轻量引擎（5 分钟线，下一根开盘成交，止损优先假设，1000 股逐笔计费）。</p>
+          <p>数据：Baostock 前复权 5 分钟线（与日线收盘核对误差 &lt;0.02 元）+ 腾讯前复权日线；页面实时信号用腾讯 5 日分时在浏览器端按同一套公式重算（VWAP 用累计成交额/累计成交量，BBz 用 20 根 5 分钟收盘样本标准差）。</p>
+          <p class="ref">研究全文与脚本：<code>D:\work_code2\t_trade\研究设计.md</code></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成本计算器与账本 -->
+  <section class="card calc-card">
+    <div class="card-head">
+      <div><h2>做T成本计算器 · 我的降本账本</h2><div class="sub">按真实费率估算每笔做T的费后盈亏与每股降本；账本只保存在当前浏览器</div></div>
+      <span class="pill soft">本地存储</span>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-form">
+        <label>底仓股数<input type="number" id="cBase" value="10000" min="100" step="100"></label>
+        <label>本次 T 股数<input type="number" id="cShares" value="1000" min="100" step="100"></label>
+        <label>原持仓成本价（可选）<input type="number" id="cCost" placeholder="如 187.50" step="0.01"></label>
+        <label>买入价<input type="number" id="cBuy" placeholder="如 153.70" step="0.01"></label>
+        <label>卖出价<input type="number" id="cSell" placeholder="如 155.24" step="0.01"></label>
+        <label>佣金率<input type="number" id="cComm" value="0.00025" step="0.00005"></label>
+      </div>
+      <div class="calc-result" id="calcResult">填入买入价与卖出价后自动计算</div>
+    </div>
+    <div class="calc-actions">
+      <button class="primary-btn" id="ledgerAdd" type="button">记入账本</button>
+      <button class="ghost-btn" id="ledgerClear" type="button">清空账本</button>
+      <span class="muted" id="ledgerSummary"></span>
+    </div>
+    <div class="table-wrap"><table class="tbl" id="ledgerTable"></table></div>
+  </section>
+
+  <footer class="foot">
+    <p>做T降本助手是规则化研究与纪律工具，不构成投资建议。回测样本有限，实盘滑点、涨跌停、停牌与流动性冲击均可能让结果变差；任何一次做T都应先设好止损与最晚平T时间。</p>
+    <p>信号口径：深跌区 + 5m BBz(20,2)&gt;1.8 + 收盘高于VWAP 1% → 下一根5分钟开盘正T；+1%止盈 / −1%止损 / 14:55 强平；每日最多 1 笔。</p>
+  </footer>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

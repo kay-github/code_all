@@ -1,0 +1,63 @@
+name: T-trade assistant
+
+# 做T降本助手：交易日盘中每 10 分钟检查右侧动量正T信号并推送；
+# 收盘后（15:50 起）或次日清晨定稿日线环境与底部评分。
+# 说明：GitHub schedule 不是准点闹钟，可能延迟数分钟到数小时；
+# 页面打开时会用腾讯分时在浏览器端实时计算信号，云端推送作为离线备份。
+on:
+  schedule:
+    - cron: '*/10 1-7 * * 1-5'   # 北京 09:00–15:50 每 10 分钟
+    - cron: '10 8 * * 1-5'       # 北京 16:10 收盘定稿兜底
+    - cron: '20 9 * * 1-5'       # 北京 17:20 收盘定稿兜底
+    - cron: '0 22 * * 0-4'       # 北京 06:00（周二至周六）补前一日
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: t-trade-assistant
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Shanghai
+      PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install --quiet requests
+
+      - name: Update T-trade state
+        run: python -X utf8 tools/t-trade/pipeline/update.py --auto
+
+      - name: Commit data (whitelist)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/t-trade/data/latest.json tools/t-trade/data/history.json tools/t-trade/data/push_state.json tools/t-trade/data/status.json
+          if git diff --cached --quiet; then
+            echo "no data changes"
+            exit 0
+          fi
+          git commit -m "T-trade update $(date '+%F %H:%M')"
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              echo "pushed on attempt ${i}"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "push failed after retries"
+          exit 1
