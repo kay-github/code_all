@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02 10:49",
+ "updated_at": "2027-01-02 11:43",
  "source": "remote+local",
  "escape_reference": {
   "id": "399006",
@@ -172,7 +172,7 @@
    "tier_name": "正常",
    "action": "正常持有",
    "R": 22.9,
-   "idx": 3.7875,
+   "idx": 4.1373,
    "dd250": -0.5057,
    "coverage": 1.0,
    "stale": false,
@@ -182,7 +182,7 @@
    "v2_R": 22.9,
    "v2_E": 3,
    "v2_vol20": 0.4838,
-   "v2_updated_at": "2027-01-02 10:44",
+   "v2_updated_at": "2027-01-02 11:37",
    "escape_state": "waiting",
    "escape_state_name": "深跌后等待反弹",
    "escape_action": "等待反弹成形，不操作",
@@ -190,7 +190,7 @@
    "escape_color": "#8A7A55",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2027-01-02 10:44"
+   "updated_at": "2027-01-02 11:37"
   },
   {
    "id": "semi_equip",
@@ -214,7 +214,7 @@
    "v2_R": 25.7,
    "v2_E": 3,
    "v2_vol20": 0.4166,
-   "v2_updated_at": "2027-01-02 10:45",
+   "v2_updated_at": "2027-01-02 11:38",
    "escape_state": "confirm",
    "escape_state_name": "逃命确认",
    "escape_action": "再减 1/3；不接飞刀，等重新站上 MA20",
@@ -222,7 +222,7 @@
    "escape_color": "#7A1F1A",
    "escape_warn_date": "2026-12-23",
    "escape_confirm_date": "2026-12-23",
-   "updated_at": "2027-01-02 10:45"
+   "updated_at": "2027-01-02 11:38"
   },
   {
    "id": "litho_cn",
@@ -246,7 +246,7 @@
    "v2_R": 33.2,
    "v2_E": 4,
    "v2_vol20": 0.4078,
-   "v2_updated_at": "2027-01-02 10:45",
+   "v2_updated_at": "2027-01-02 11:38",
    "escape_state": "confirm",
    "escape_state_name": "逃命确认",
    "escape_action": "再减 1/3；不接飞刀，等重新站上 MA20",
@@ -254,7 +254,7 @@
    "escape_color": "#7A1F1A",
    "escape_warn_date": "2026-12-25",
    "escape_confirm_date": "2026-12-25",
-   "updated_at": "2027-01-02 10:45"
+   "updated_at": "2027-01-02 11:38"
   },
   {
    "id": "storage",
@@ -268,25 +268,25 @@
    "tier_name": "正常",
    "action": "正常持有",
    "R": 20.8,
-   "idx": 2.8383,
-   "dd250": -0.5457,
-   "coverage": 1.0,
+   "idx": 2.8763,
+   "dd250": -0.5479,
+   "coverage": 0.984,
    "stale": false,
    "v2_tier": 1,
    "v2_tier_name": "观察",
    "v2_action": "正常持有；E 层转弱时不加仓，暂不减仓",
    "v2_R": 20.8,
    "v2_E": 3,
-   "v2_vol20": 0.3977,
-   "v2_updated_at": "2027-01-02 10:46",
+   "v2_vol20": 0.4008,
+   "v2_updated_at": "2027-01-02 11:40",
    "escape_state": "confirm",
    "escape_state_name": "逃命确认",
    "escape_action": "再减 1/3；不接飞刀，等重新站上 MA20",
-   "escape_trigger": "已跌破 MA20 / 自高点回落 16.3%；逃命确认",
+   "escape_trigger": "已跌破 MA20 / 自高点回落 16.4%；逃命确认",
    "escape_color": "#7A1F1A",
    "escape_warn_date": "2026-12-18",
    "escape_confirm_date": "2026-12-18",
-   "updated_at": "2027-01-02 10:46"
+   "updated_at": "2027-01-02 11:40"
   },
   {
    "id": "ai_edge",
@@ -310,7 +310,7 @@
    "v2_R": 39.0,
    "v2_E": 3,
    "v2_vol20": 0.3942,
-   "v2_updated_at": "2027-01-02 10:47",
+   "v2_updated_at": "2027-01-02 11:40",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -318,7 +318,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2027-01-02 10:47"
+   "updated_at": "2027-01-02 11:40"
   },
   {
    "id": "food_beverage",
@@ -342,7 +342,7 @@
    "v2_R": 80.6,
    "v2_E": 2,
    "v2_vol20": 0.2147,
-   "v2_updated_at": "2027-01-02 10:48",
+   "v2_updated_at": "2027-01-02 11:41",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -350,7 +350,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2027-01-02 10:48"
+   "updated_at": "2027-01-02 11:41"
   },
   {
    "id": "robotics",
@@ -374,7 +374,7 @@
    "v2_R": 76.1,
    "v2_E": 3,
    "v2_vol20": 0.4919,
-   "v2_updated_at": "2027-01-02 10:48",
+   "v2_updated_at": "2027-01-02 11:42",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -382,7 +382,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2027-01-02 10:48"
+   "updated_at": "2027-01-02 11:42"
   },
   {
    "id": "cybersecurity",
@@ -406,7 +406,7 @@
    "v2_R": 97.7,
    "v2_E": 1,
    "v2_vol20": 0.8161,
-   "v2_updated_at": "2027-01-02 10:49",
+   "v2_updated_at": "2027-01-02 11:43",
    "escape_state": "idle",
    "escape_state_name": "无深跌场景",
    "escape_action": "正常跟踪，不操作",
@@ -414,7 +414,7 @@
    "escape_color": "#6D675B",
    "escape_warn_date": null,
    "escape_confirm_date": null,
-   "updated_at": "2027-01-02 10:49"
+   "updated_at": "2027-01-02 11:43"
   }
  ]
 }
