@@ -300,7 +300,7 @@
   function currentLiveSignal() {
     const days = allDays();
     const newest = days[days.length - 1];
-    if (S.liveDays && newest && S.quote && S.quote.date === newest.date) return { live: newest.live, day: newest, fresh: true };
+    if (S.liveDays && newest) return { live: newest.live, day: newest, fresh: true };
     return { live: S.latest?.intraday?.liveSignal || { status: 'none' }, day: newest, fresh: false };
   }
 
@@ -966,7 +966,7 @@
         }
         renderQuote(); renderVerdict(); renderRegime(); renderDayTabs(); renderIntraday(); renderRecentSignals(); drawAll();
         const live = newest.live;
-        if (live && live.sig && newest.date === bj.date && session) {
+        if (live && live.sig && newest.date === bj.date && session && !['target', 'stop', 'time'].includes(live.status)) {
           notifySignal(newest, live);
         }
       } else {
