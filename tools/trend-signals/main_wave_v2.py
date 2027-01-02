@@ -1,20 +1,4 @@
-"""Main-wave scanner v2: industry ETF early-discovery with a breadth context.
-
-Two independent layers:
-  * watch: close above prior 10-day high OR 20/60-day MA uptrend OR a
-    pullback/reclaim setup, only when the ETF is not already stretched.
-  * acceleration: 5-day thrust breakout. It is a later, higher-precision
-    confirmation; it is not the early-warning trigger.
-
-The 12-day cooldown / 5-day re-arm / one-of-three watch rule is exactly the
-rule selected on the 2018-2023 development sample. The 2024-2026 holdout is
-never used to choose parameters here.
-
-Leader baskets are an industry thermometer only. They are not a hard gate:
-the separate holdings study shows a 3-of-5 leader gate cuts early coverage
-from 70% to 10%.
-"""
-
+"""Industry ETF trend discovery. Daily observations are separate from push confirmations."""
 import json
 import math
 import os
@@ -34,7 +18,7 @@ REARM = 5
 LEADER_WINDOW = 5
 WARMUP = 252
 
-LABELS = {"early": "启动观察", "confirmed": "放量确认", "accel": "加速确认",
+LABELS = {"early": "趋势观察", "confirmed": "放量确认", "accel": "加速确认",
           "running": "趋势延续", "leaders": "龙头先动", "extended": "涨幅已扩大",
           "cooldown": "条件成立·冷却中", "watch": "继续观察", "missing": "数据待齐"}
 
@@ -47,10 +31,12 @@ def daily_features(rows, market, start=WARMUP):
     """Return date -> feature dict. Rows must be unique, ascending daily bars."""
     closes = [row["close"] for row in rows]
     amounts = [row["amount"] for row in rows]
+    volumes = [row.get("volume", 0) for row in rows]
+    market_index = {d: i for i, d in enumerate(sorted(market))}
     out = {}
     for i in range(start, len(rows)):
         date = rows[i]["date"]
-        if date not in market:
+        if date not in market or rows[i - 5]["date"] not in market or rows[i - 10]["date"] not in market or rows[i - 20]["date"] not in market:
             continue
         c = closes[i]
         r5, r10, r20, r63, r252 = (c / closes[i - n] - 1 for n in (5, 10, 20, 63, 252))
@@ -74,7 +60,13 @@ def daily_features(rows, market, start=WARMUP):
         if avg_amount <= 0 or amounts[i] <= 0:
             continue
         amount_ratio = amounts[i] / avg_amount
+        avg_volume = statistics.fmean(volumes[i - 20:i])
+        volume_ratio = volumes[i] / avg_volume if avg_volume > 0 and min(volumes[i - 20:i + 1]) > 0 else 0
+        complete = market_index[date] - market_index.get(rows[i - 59]["date"], -999) == 59
         flags = dict(
+            complete=complete, volume_ratio=volume_ratio,
+            trend=ma10 > ma20 > ma60 and ma20 > old_ma20 and r20 > 0 and relative20 > 0.02,
+            slope20=ma20 / old_ma20 - 1,
             range10=c > high10,
             range20=c > high20,
             range55=c > high55,
@@ -126,18 +118,25 @@ def _candidate(feature, methods):
     return bool(feature) and any(feature[name] for name in methods) and feature["not_stretched"]
 
 
-def _event_reasons(feature):
-    reasons = []
-    for name, label in (("range10", "10日新高"), ("ma", "20/60日均线多头"), ("reclaim", "回踩再启动")):
-        if feature[name]:
-            reasons.append(label)
-    if feature["thrust"]:
-        reasons.append("5日加速")
-    if feature["amount_ratio"] >= 1.25:
-        reasons.append("放量")
-    if feature["relative5"] >= 0.02:
-        reasons.append("相对强度")
-    return reasons
+def emerging(f):
+    return bool(f and f["complete"] and f["volume_ratio"] > 0 and f["not_stretched"]
+                and f["range10"] and f["close"] > f["ma20"]
+                and f["r5"] > .03 and f["relative5"] > .01)
+
+
+def confirmed(f):
+    return bool(f and f["complete"] and f["trend"] and f["range20"]
+                and f["volume_ratio"] >= 1.25 and f["not_stretched"])
+
+
+def _event_reasons(f):
+    return [label for flag, label in (
+        (f["ma10"] > f["ma20"] > f["ma60"], "均线多头"),
+        (f["slope20"] > 0, "20 日线上行"),
+        (f["relative20"] > .02 and f["r20"] > 0, "跑赢沪深300"),
+        (f["range20"], "20 日新高"),
+        (f["volume_ratio"] >= 1.25, "放量"),
+    ) if flag]
 
 
 def leader_counts(dates, leader_features):
@@ -147,13 +146,13 @@ def leader_counts(dates, leader_features):
         active = available = 0
         for j, feature_map in enumerate(leader_features):
             feature = feature_map.get(day)
-            if feature is None:
-                continue
-            available += 1
-            if not (feature["close"] > feature["ma20"]):
+            if not feature or not feature["complete"] or feature["volume_ratio"] <= 0:
                 last_breakout[j] = None
                 continue
-            if feature["leader_breakout"]:
+            available += 1
+            if feature["close"] <= feature["ma20"]:
+                last_breakout[j] = None
+            elif feature["leader_breakout"]:
                 last_breakout[j] = i
             last = last_breakout[j]
             active += last is not None and i - last < LEADER_WINDOW
@@ -161,20 +160,28 @@ def leader_counts(dates, leader_features):
     return out
 
 
-def _status(feature, today_event, last_event, last_index, leaders_active, leader_total):
-    if feature is None:
-        return "missing", "当日没有可用的 ETF 日线。"
+def _status(feature, today_event, last_event, last_index, observation):
+    if not feature or not feature["complete"] or feature["volume_ratio"] <= 0:
+        return "missing", "近期日线不连续或缺成交量，暂不判断。"
     if today_event:
         return today_event["stage"], today_event["description"]
-    if last_event and last_index - last_event["index"] <= 20 and feature["close"] > feature["ma20"]:
-        return "running", "最近一次提醒仍在有效期内，ETF 保持 20 日线上方。"
-    if feature["to_ma20"] > 0.12 or feature["r10"] > 0.18:
-        return "extended", "ETF 已偏离 20 日线超过 12% 或 10 日涨幅超过 18%，暂停追高提醒。"
-    if _candidate(feature, WATCH_METHODS):
-        return "cooldown", "启动条件成立，但同一轮提醒仍在冷却期。"
-    if leaders_active >= 2:
-        return "leaders", f"{leaders_active}/{leader_total} 只代表成分股先放量走强，等 ETF 自身确认。"
-    return "watch", "等待 ETF 突破、均线转多或回踩再启动。"
+    if not feature["not_stretched"]:
+        return "extended", "偏离 20 日线超过 12% 或 10 日涨幅超过 18%，暂停提醒。"
+    if observation and (not last_event or last_event["index"] < observation["index"]):
+        return "emerging", f"{observation['date']} 突破前 10 日收盘高点，5 日涨超 3% 且领先基准超 1 个百分点，等待趋势确认。"
+    if last_event and last_index - last_event["index"] <= 20:
+        if feature["close"] < feature["ma20"]:
+            return "broken", "确认后收盘跌破 20 日线，原趋势转弱。"
+        if feature["trend"]:
+            return "running", "已确认过，均线多头且相对强度仍在。"
+    if confirmed(feature):
+        return "cooldown", "条件仍满足，同一轮行情只发一次。"
+    if feature["trend"]:
+        return "early", ("突破后量能不足，等待放量。" if feature["range20"]
+                         else "均线与相对强度达标，等待放量突破前 20 日收盘高点。")
+    if feature["range20"]:
+        return "watch", "已创新高，均线或相对强度尚未确认。"
+    return "watch", "等待均线多头、20 日线上行且持续强于基准。"
 
 
 def build_snapshot(benchmark, series, themes=THEMES):
@@ -194,7 +201,7 @@ def build_snapshot(benchmark, series, themes=THEMES):
         counts = leader_counts(dates, leader_features)
         for code, name, source in members:
             rows = series.get(code, [])
-            if len(rows) <= WARMUP + 20:
+            if len(rows) < WARMUP + 20:
                 current = dict(code=code.split(".")[-1], name=name, theme=theme, source=source,
                                status="missing", reason="ETF 日线不足。", leaders_active=0, leaders_total=len(leaders),
                                leaders_available=0, values=None, conditions={}, last_alert=None, last_stage=None)
@@ -202,40 +209,38 @@ def build_snapshot(benchmark, series, themes=THEMES):
                 continue
             features = daily_features(rows, market)
             day_list = [day for day in dates if day >= START]
-            watch_flags = [_candidate(features.get(day), WATCH_METHODS) for day in day_list]
-            confirm_flags = [_candidate(features.get(day), CONFIRM_METHODS) for day in day_list]
-            watch_indices = event_indices(watch_flags)
-            confirm_indices = event_indices(confirm_flags)
-            confirm_set = set(confirm_indices)
+            indices = event_indices([confirmed(features.get(d)) for d in day_list])
             events = []
-            for i in watch_indices:
-                stage = "confirmed" if i in confirm_set else "early"
-                events.append(dict(index=i, date=day_list[i], stage=stage,
-                                   description="ETF 与成交额同步突破，启动观察升级为放量确认。"
-                                   if stage == "confirmed" else "ETF 出现启动结构，但尚未形成放量确认。"))
-            for i in confirm_indices:
-                if i not in {event["index"] for event in events}:
-                    events.append(dict(index=i, date=day_list[i], stage="accel",
-                                       description="5 日加速突破，属于较晚的确认层，不是早期触发。"))
-            events.sort(key=lambda event: event["index"])
+            for i in indices:
+                f = features[day_list[i]]
+                description = (f"突破前 20 日收盘高点 {f['high20']:.3f}，成交量为前 20 日均量的 {f['volume_ratio']:.2f} 倍，"
+                               f"20 日领先沪深300 {f['relative20']*100:.1f} 个百分点。")
+                events.append(dict(index=i, date=day_list[i], stage="confirmed", description=description))
             last_index = len(day_list) - 1
             last_day = day_list[last_index]
             today_events = [event for event in events if event["date"] == last_day]
             last_event = events[-1] if events else None
             feature = features.get(last_day)
             active, available = counts.get(last_day, (0, 0))
+            observations = event_indices([emerging(features.get(d)) for d in day_list])
+            observation = None
+            if observations and last_index - observations[-1] < 5 and all(
+                    features.get(d) and features[d]["close"] > features[d]["ma20"]
+                    for d in day_list[observations[-1]:]):
+                observation = dict(index=observations[-1], date=day_list[observations[-1]])
             status, reason = _status(feature, today_events[-1] if today_events else None,
-                                    last_event, last_index, active, len(leaders))
+                                     last_event, last_index, observation)
             values = None
             conditions = {}
             if feature:
                 values = {key: (round(feature[key], 6) if finite(feature[key]) else None)
-                          for key in ("close", "chg", "r5", "r10", "r20", "relative5", "relative20",
+                          for key in ("close", "chg", "r5", "r10", "r20", "relative5", "relative20", "volume_ratio", "ma10", "ma60", "slope20",
                                       "amount_ratio", "to_high20", "to_ma20", "ma20", "high20")}
                 conditions = {key: bool(feature[key]) for key in
-                              ("range10", "range20", "ma", "reclaim", "thrust", "volume", "not_stretched")}
+                              ("range10", "range20", "ma", "trend", "complete", "not_stretched")}
             out_etfs.append(dict(
                 code=code.split(".")[-1], name=name, theme=theme, source=source, status=status,
+                chart=[round(x["close"], 4) for x in rows[-139:]],
                 reason=reason, leaders_active=active, leaders_total=len(leaders), leaders_available=available,
                 values=values, conditions=conditions, conditions_text=_event_reasons(feature) if feature else [],
                 last_alert=last_event["date"] if last_event else None,
@@ -253,7 +258,7 @@ def build_snapshot(benchmark, series, themes=THEMES):
     for etf in out_etfs:
         status_counts[etf["status"]] = status_counts.get(etf["status"], 0) + 1
     return dict(
-        data_date=data_date, history_start=max(dates[start_index], START), fetch_start=dates[0],
+        model="trend-v3", data_date=data_date, history_start=max(dates[start_index], START), fetch_start=min((r[0]["date"] for r in series.values() if r), default=None),
         market=MARKET_NAME, universe=dict(themes=len(themes), etfs=len(out_etfs)),
         coverage=round(etf_coverage, 3), status_counts=status_counts,
         new_today=sum(1 for event in history if event["date"] == data_date),
@@ -294,22 +299,37 @@ def refresh(benchmark, data_dir, now, fetch, fallback_fetch=None):
     through = benchmark[-1]["date"]
     codes = sorted(set(ALL_ETFS) | set(ALL_LEADERS))
 
+    def accept(code, rows, source):
+        rows = _normalize_rows(rows, through)
+        if rows[-1]["date"] != through:
+            raise ValueError("行情尚未更新")
+        if code in ALL_ETFS:
+            if [b["date"] for b in rows[-60:]] != [b["date"] for b in benchmark[-60:]]:
+                raise ValueError("ETF 最近 60 日有缺口")
+            if any(not finite(b.get("volume")) or b["volume"] <= 0 for b in rows[-60:]):
+                raise ValueError("ETF 成交量缺失")
+            if any(abs(y["close"]/x["close"] - 1) > .22 for x,y in zip(rows[-61:-1], rows[-60:])):
+                raise ValueError("价格跳变，检查复权")
+        return code, rows, source
+
     def load(code):
         last_error = None
         for host in ("push2his.eastmoney.com", "33.push2his.eastmoney.com"):
             try:
                 rows = fetch(code, START_FETCH.replace("-", ""), adjustment=1,
                              end=through.replace("-", ""), host=host, timeout=15)
-                return code, _normalize_rows(rows, through), "eastmoney"
+                return accept(code, rows, "eastmoney")
             except (OSError, ValueError, RuntimeError) as error:
                 last_error = error
         if fallback_fetch is not None:
             try:
                 rows = fallback_fetch(code, START_FETCH.replace("-", ""), adjustment=1,
                                       end=through.replace("-", ""), timeout=20)
-                return code, _normalize_rows(rows, through), "tencent"
+                return accept(code, rows, "tencent")
             except (OSError, ValueError, RuntimeError) as error:
                 last_error = error
+        if code not in ALL_ETFS:
+            return code, [], "missing"
         raise RuntimeError(f"主升浪行情读取失败（{code}）") from last_error
 
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -319,7 +339,10 @@ def refresh(benchmark, data_dir, now, fetch, fallback_fetch=None):
     for _, _, source in loaded:
         sources[source] = sources.get(source, 0) + 1
     snapshot = build_snapshot(benchmark, series)
-    if snapshot["coverage"] < 0.8:
+    feed = {code.split(".")[-1]: src for code, _, src in loaded if code in ALL_ETFS}
+    for etf in snapshot["etfs"]:
+        etf["feed"] = feed[etf["code"]]
+    if snapshot["coverage"] < 1 or snapshot["status_counts"].get("missing"):
         raise RuntimeError(f"主升浪 ETF 日线覆盖不足：{snapshot['coverage']:.0%}，保留上次快照")
     snapshot["data_sources"] = sources
     write_json(os.path.join(data_dir, "main-wave.json"), snapshot)
@@ -338,7 +361,7 @@ def send_alerts(snapshot, data_dir, now, send):
     sent = set(state.get("keys", [])) if state.get("date") == day else set()
     fresh = {}
     for event in snapshot["history"]:
-        if event["date"] != day:
+        if event["date"] != day or event["stage"] != "confirmed":
             continue
         key = f"{event['code']}:{event['stage']}"
         if key not in sent:
@@ -348,6 +371,8 @@ def send_alerts(snapshot, data_dir, now, send):
     lines = [f"{day} 收盘后生成", ""]
     for event in fresh.values():
         lines.append(f"- **{event['name']}（{event['code']}）** · {LABELS.get(event['stage'], event['stage'])}，"
-                     f"{event['leaders_active']} 只代表成分股共振")
-    if send("主升浪发现器｜行业ETF早期提醒", "\n".join(lines)):
+                     f"{event['description']}")
+    if send("主升浪发现器｜行业ETF趋势确认", "\n".join(lines)):
         write_json(path, dict(date=day, keys=sorted(sent | {f"{e['code']}:{e['stage']}" for e in fresh.values()})))
+    else:
+        raise RuntimeError("主升浪微信提交未获受理，保留数据等待当天重试")

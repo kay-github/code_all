@@ -6,7 +6,7 @@ used only as an industry thermometer (breadth), never as a hard gate or as
 individual-stock advice.
 """
 
-START_FETCH = "2023-01-01"
+START_FETCH = "2022-01-01"  # 2024 年初也要留足 252 日预热期
 HISTORY_START = "2024-01-01"
 MARKET = "1.000300"
 MARKET_NAME = "沪深300"

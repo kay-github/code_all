@@ -3,7 +3,6 @@ const { numeric } = require('../lib/stockMarket');
 const { sendJson } = require('../lib/gridHttp');
 const store = require('../lib/gridStore');
 const { CONFIG, investmentStatePath, matchesSecret, matchesImport, runGoalAlerts } = require('../lib/investmentAlerts');
-const { sendPushplus } = require('../lib/pushplus');
 const crowding = require('../lib/investmentCrowding');
 const { createInvestmentQuotes, TENCENT_HOST } = require('../lib/investmentQuotes');
 const quotes = createInvestmentQuotes();
@@ -204,12 +203,11 @@ module.exports = async function handler(req, res) {
       }
       const config = (await store.read(CONFIG))?.value;
       if (!config) return sendJson(res, 503, { error: '目标提醒尚未配置' });
-      if (!process.env.PUSHPLUS_TOKEN) return sendJson(res, 503, { error: '推加尚未配置' });
       const scheduled = req.query.scheduled === '1';
       const snapshot = config.ownerId && (await store.read(investmentStatePath(config.ownerId)))?.value?.payload;
       const stats = await runGoalAlerts({
         store, config, snapshot, quotes: dryRun && req.query.mode === 'fallback' ? diagnosticQuotes('fallback') : quotes,
-        send: sendPushplus, dryRun, scheduled,
+        dryRun: true, scheduled,
       });
       return sendJson(res, 200, stats);
     }

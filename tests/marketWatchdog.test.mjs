@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  JOBS, shouldNotify, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
+  JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
 } from '../scripts/market-watchdog.mjs';
 
 test('重复补跑只对近期失败退避，强制补跑可越过冷却，运行中不重复触发', () => {
@@ -285,11 +286,10 @@ test('全市场 ETF 两次巡检可重试上一轮失败，同一轮失败和在
   assert.equal(dispatchHold(failure('10:43'),at('11:35')), 'recent-failure');
 });
 
-test('微信只在指定检查点有异常时推送，干跑、正常、仅强制补跑均不推送', () => {
-  assert.equal(shouldNotify([], true, false), false);
-  assert.equal(shouldNotify([{}], false, false), false);
-  assert.equal(shouldNotify([{}], true, true), false);
-  assert.equal(shouldNotify([{}], true, false), true);
+test('巡检保留补跑，不再调用推送接口', () => {
+  const script = readFileSync(new URL('../scripts/market-watchdog.mjs', import.meta.url),'utf8');
+  assert.doesNotMatch(script, /pushplus|shouldNotify/i);
+  assert.match(script,/workflow_dispatch/);
 });
 
 test('周五两融到周一午前再催，国家队正式份额仍按周六检查', () => {
@@ -302,4 +302,10 @@ test('周五两融到周一午前再催，国家队正式份额仍按周六检�
   assert.equal(classify({...row,now:weekend}), 'pending_source');
   assert.equal(classify({...row,now:monday}), 'stale');
   assert.equal(jobTiming(JOBS.find(j => j.key === 'national-team'),weekend).readyOn,'2026-12-26');
+});
+
+test('2027 年交易所休市期间沿用最近收盘日', () => {
+  assert.equal(previousWorkday('2027-01-01'), '2026-12-31');
+  assert.equal(previousWorkday('2027-02-14'), '2027-02-04');
+  assert.equal(previousWorkday('2027-02-15'), '2027-02-15');
 });

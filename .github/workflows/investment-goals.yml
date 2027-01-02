@@ -1,4 +1,4 @@
-name: Investment goal reminders
+name: Investment goals (read-only diagnostic)
 
 on:
   workflow_dispatch:

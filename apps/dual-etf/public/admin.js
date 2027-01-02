@@ -33,7 +33,7 @@ function show(){
  const c=state.config;
  $("dashboard").hidden=false;$("login").hidden=true;$("logout").hidden=false;$("preview").hidden=true;
  for(const k of ["source","target"])setting[k].value=c[k];
- for(const k of ["enabled","mainNotify"])setting[k].checked=c[k];
+ for(const k of ["enabled"])setting[k].checked=c[k];
  for(const [k,m] of Object.entries(multipliers))setting[k].value=Math.round(c[k]*m*100)/100;
  setting.reset.checked=false;
  holdingInputs();
@@ -60,11 +60,11 @@ $("settings").oninput=()=>{draft=null;$("preview").hidden=true;};
 $("settings").onsubmit=e=>{
  e.preventDefault();const c={};
  for(const k of ["source","target"])c[k]=setting[k].value;
- for(const k of ["enabled","mainNotify"])c[k]=setting[k].checked;
+ for(const k of ["enabled"])c[k]=setting[k].checked;
  for(const [k,m] of Object.entries(multipliers))c[k]=Number(setting[k].value)/m;
  c.holdings=Object.fromEntries(codes().map(k=>[k,Number(setting.namedItem("h-"+k).value)]).filter(([,n])=>n>0));
  draft={revision:state.revision,config:c,reset:setting.reset.checked};
- $("preview-text").textContent=(draft.reset?"建立新账本 · ":"保存现有账本设置 · ")+(c.source==="sz399006"?"创业板指":"科创50")+" · "+(c.target==="basket"?"7只细分ETF":"同指数ETF")+" · "+(c.enabled?"启用":"暂停")+" · 主策略提醒"+(c.mainNotify?"开启":"关闭");
+ $("preview-text").textContent=(draft.reset?"建立新账本 · ":"保存现有账本设置 · ")+(c.source==="sz399006"?"创业板指":"科创50")+" · "+(c.target==="basket"?"7只细分ETF":"同指数ETF")+" · "+(c.enabled?"启用":"暂停");
  $("preview").hidden=false;
 };
 $("apply").onclick=async()=>{if(!draft)return;try{state=await request(api+"save","POST",draft);show();text("设置已保存 · 刷新已排队");}catch(x){text(x.message);}};
@@ -78,6 +78,5 @@ $("record").onsubmit=async e=>{
  catch(x){text(x.message);}
 };
 $("refresh").onclick=async()=>{try{state=await request(api+"refresh","POST",{});show();text(state.dispatched?"已启动刷新任务":"刷新已排队，定时任务运行后更新");}catch(x){text(x.message);}};
-$("test").onclick=async()=>{try{const x=await request(api+"test","POST",{id:crypto.randomUUID()});await load();text(x.result==="accepted"?"PushPlus 已受理演练提醒":"演练提醒状态 "+x.result);}catch(e){text(e.message);}};
 auth();
 })();

@@ -34,9 +34,7 @@ jobs:
         run: |
           python -m unittest discover -s tools/industry-heat/tests -v
           python tools/industry-heat/tests/check_data.py
-      - name: Notify on state change
-        env:
-          MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
+      - name: Record local state only
         run: python tools/industry-heat/monitor.py
       - name: Commit monitor data
         run: |

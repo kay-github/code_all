@@ -3,10 +3,10 @@
 
 抓取东财指数日线（不复权，含成交额）→ 合并全历史 → 计算指标与信号
 → 输出 data/history/*.csv、data/signals.json、data/meta.json
-→ 可选 PushPlus 推送（仅当日新信号）。
+→ 指数只更新数据，仅 --main-wave-only 发送主升浪确认。
 
 用法：
-  python update.py            # 抓数 + 重建 + 推送
+  python update.py            # 抓数 + 重建
   python update.py --no-push  # 只更新数据
   python update.py --rebuild  # 不抓数，用现有 CSV 重建
   python update.py --check    # 只检查数据新鲜度，不写文件
@@ -14,11 +14,6 @@
 """
 import os, sys, csv, json, math, argparse, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
-
-try:
-    import main_wave
-except ImportError:
-    main_wave = None
 
 try:
     import main_wave_v2
@@ -95,7 +90,7 @@ def fetch_tx_kline(code, beg=None, adjustment=1, end=None, timeout=20):
     """腾讯日线备用源：优先前复权，前复权缺失或价格异常时回退不复权。
 
     code 为东财 secid（1.xxxxxx / 0.xxxxxx）；beg/end 为 YYYYMMDD，仅用于过滤。
-    腾讯不返回成交额，用 volume（手）×100×close 估算，供主升浪的成交额门槛使用。
+    腾讯不返回成交额，用 volume（手）×100×close 估算，仅供辅助指标使用，主升浪信号使用成交量。
     """
     market, symbol = code.split(".", 1)
     tx_code = ("sh" if market == "1" else "sz") + symbol
@@ -371,6 +366,17 @@ def push_plus(title, content):
     return False
 
 
+def expected_wave_day(now):
+    day = now.date()
+    if (now.hour, now.minute) < (15, 5):
+        day -= timedelta(days=1)
+    with open(os.path.join(DATA, "exchange-closures.json"), encoding="utf-8") as src:
+        holidays = json.load(src)
+    while day.weekday() >= 5 or day.isoformat() in holidays:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
 def refresh_benchmark(now, today):
     """只刷新沪深300基准日线（供 --main-wave-only 使用，不触碰其它指数与趋势数据）。"""
     code, secid, _name = next(x for x in INDICES if x[0] == "sh000300")
@@ -414,22 +420,21 @@ def main():
     if a.main_wave_only:
         if a.rebuild or a.check:
             ap.error("--main-wave-only 需要读取行情，不能与 --rebuild 或 --check 同用")
-        if main_wave_v2 is None and main_wave is None:
+        if main_wave_v2 is None:
             ap.error("主升浪模块未部署，无法执行 --main-wave-only")
-        bench = refresh_benchmark(now, today)
-        update_main_wave(now, a.no_push, expected=bench[-1]["date"])
+        expected = expected_wave_day(now)
+        try:
+            bench = refresh_benchmark(now, today)
+        except Exception as error:
+            write_main_wave_status("failed", None, expected, str(error))
+            raise
+        if bench[-1]["date"] != expected:
+            write_main_wave_status("source_pending", bench[-1]["date"], expected, "沪深300日线未对齐")
+            raise RuntimeError("沪深300日线未对齐，保留已有快照")
+        update_main_wave(now, a.no_push, expected=expected)
         return
 
-    prev_push = {}
-    push_path = os.path.join(DATA, "push_state.json")
-    if os.path.exists(push_path):
-        try:
-            prev_push = json.load(open(push_path, encoding="utf-8"))
-        except Exception:
-            prev_push = {}
-
     built = {}
-    changed = False
     for code, secid, name in INDICES:
         path = os.path.join(HIST, code + ".csv")
         base = read_csv(path)
@@ -455,8 +460,6 @@ def main():
         if a.check:
             log(code, "bars", len(rows), "last", rows[-1]["date"], "maxjump", maxjump)
             continue
-        if rows != base:
-            changed = True
         write_csv(path, rows)
         info = build_index(code, name, rows)
         info["backtest"] = None
@@ -490,54 +493,11 @@ def main():
             "disclaimer": "历史回测不构成投资建议；信号为收盘后生成，下一交易日开盘执行。"}
     json.dump(meta, open(os.path.join(DATA, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    if not a.rebuild and (main_wave_v2 is not None or main_wave is not None):
+    if not a.rebuild and main_wave_v2 is not None:
         try:
-            update_main_wave(now, a.no_push, expected=out["data_date"])
+            update_main_wave(now, True, expected=out["data_date"])
         except Exception as e:
             log("主升浪发现器更新失败:", e)
-
-    # 新信号推送
-    if not a.no_push:
-        sent = prev_push.get("sent")
-        if not isinstance(sent, list):
-            # 兼容旧版只记录 last 的 push_state.json
-            sent = [prev_push.get("last")] if prev_push.get("last") else []
-        for code, info in built.items():
-            p = info["state"]["pending"]
-            if not p:
-                continue
-            key = "%s|%s|%s" % (code, info["end"], p)
-            if key in sent:
-                log("已推送过", key, "跳过")
-                continue
-            # 只推“当日收盘信号”；补跑隔日且已开盘则不推
-            if info["end"] != today:
-                log(code, "信号日", info["end"], "非今日，跳过推送")
-                continue
-            nm = info["name"]; lv = info["levels"]
-            if p == "BUY":
-                title = "趋势买点 | %s 买入信号" % nm
-                lines = ["**%s** 收盘 %.2f（%+.2f%%）" % (nm, lv["close"], lv["chg"] * 100),
-                         "- 信号：收盘突破 25 日高点 %.2f（含 0.5%% 缓冲）" % lv["buy_trigger"],
-                         "- 条件：站上 250 日年线 %.2f，且年线高于 60 个交易日前" % lv["ma250"],
-                         "- 执行：下一交易日开盘买入（回测按开盘价 + 5bp）",
-                         "- 初始止损：入场价 - 2×ATR22（当前 ATR %.2f）" % lv["atr22"],
-                         "", "> 规则化趋势跟随，不预测顶底；信号可能失败，严格按止损执行。"]
-            else:
-                title = "趋势卖点 | %s 卖出信号" % nm
-                lines = ["**%s** 收盘 %.2f（%+.2f%%）" % (nm, lv["close"], lv["chg"] * 100),
-                         "- 信号：收盘跌破跟踪止损 %.2f（22 日高 - 3×ATR22，只上移）" % lv["chandelier"],
-                         "- 执行：下一交易日开盘卖出（回测按开盘价 - 5bp）",
-                         "- 卖出是风险退出，不代表看空后市；趋势重新成立会再买回。",
-                         "", "> 规则化趋势跟随，不预测顶底；信号可能失败，严格按止损执行。"]
-            ok = push_plus(title, "\n".join(lines))
-            if ok:
-                sent.append(key)
-                sent = sent[-50:]
-                prev_push = {"sent": sent, "last": key, "time": now.strftime("%Y-%m-%d %H:%M"), "title": title}
-                json.dump(prev_push, open(push_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-    log("完成，数据日", out["data_date"], "变更", changed)
 
 
 def write_main_wave_status(status, as_of=None, expected=None, error=None):
@@ -564,35 +524,31 @@ def write_main_wave_status(status, as_of=None, expected=None, error=None):
 
 
 def update_main_wave(now, no_push, expected=None):
-    if main_wave_v2 is not None:
-        try:
-            benchmark = read_csv(os.path.join(HIST, "sh000300.csv"))
-            snapshot = main_wave_v2.refresh(benchmark, DATA, now, fetch_em, fallback_fetch=fetch_tx_kline)
-            if expected and snapshot["data_date"] < expected:
-                raise RuntimeError("主升浪快照未跟上指数数据日：%s < %s" % (snapshot["data_date"], expected))
-            write_main_wave_status("current", snapshot["data_date"], expected)
-        except Exception as e:
-            write_main_wave_status("failed", None, expected, str(e))
-            raise
-        log("主升浪发现器v2", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
-            "来源", snapshot.get("data_sources"))
-        if not no_push:
-            main_wave_v2.send_alerts(snapshot, DATA, now, push_plus)
-        return
-    if main_wave is None:
-        return
     try:
         benchmark = read_csv(os.path.join(HIST, "sh000300.csv"))
-        snapshot = main_wave.refresh(benchmark, DATA, now, fetch_em)
-        if expected and snapshot["data_date"] < expected:
-            raise RuntimeError("主升浪快照未跟上指数数据日：%s < %s" % (snapshot["data_date"], expected))
+        if benchmark[-1]["date"] != expected_wave_day(now):
+            raise RuntimeError("沪深300日线未对齐")
+        path = os.path.join(DATA, "main-wave.json")
+        previous = {}
+        if os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as src:
+                    previous = json.load(src)
+            except ValueError:
+                pass
+        if (previous.get("model") == "trend-v3" and previous.get("data_date") == expected
+                and previous.get("coverage") == 1 and previous.get("etfs")):
+            snapshot = previous
+        else:
+            snapshot = main_wave_v2.refresh(benchmark, DATA, now, fetch_em, fallback_fetch=fetch_tx_kline)
         write_main_wave_status("current", snapshot["data_date"], expected)
     except Exception as e:
         write_main_wave_status("failed", None, expected, str(e))
         raise
-    log("主升浪发现器", snapshot["data_date"], "ETF", len(snapshot["etfs"]))
+    log("主升浪发现器 v3", snapshot["data_date"], "ETF", len(snapshot["etfs"]), "覆盖", snapshot["coverage"],
+        "来源", snapshot.get("data_sources"))
     if not no_push:
-        main_wave.send_alerts(snapshot, DATA, now, push_plus)
+        main_wave_v2.send_alerts(snapshot, DATA, now, push_plus)
 
 
 if __name__ == "__main__":

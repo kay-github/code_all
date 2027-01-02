@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from sources import prices, quarter_before
-from update import common_basket, current_evidence, financial_flags, load_json, market_data, send_alert, signal
+from update import common_basket, current_evidence, financial_flags, load_json, market_data, signal
 
 
 def financial(name, profit=50, margin=0, inventory=0, cash=80):
@@ -71,25 +71,9 @@ class MonitorTests(unittest.TestCase):
         fetch.assert_called_once_with("0.300502", "2026-12-03", "2026-12-04", adjusted=True)
         self.assertEqual((bars, source), (fallback, "东方财富"))
 
-    def test_deduplicated_push_and_retry_after_failure(self):
-        d = {"asOf": "2026-11-29", "market": {"date": "2026-11-27"}, "reasons": ["test"],
-             "freshFinance": 3, "freshBuyers": 4, "level": 2}
-        with TemporaryDirectory() as folder, patch.dict("os.environ", {"MONITOR_SECRET": "fake-secret"}):
-            state = Path(folder) / "alert-state.json"
-            with patch("update.requests.post", return_value=Mock(ok=False, status_code=503)) as post:
-                with self.assertRaises(RuntimeError):
-                    send_alert(d, state)
-                self.assertFalse(state.exists())
-                post.assert_called_once()
-            with patch("update.requests.post", return_value=Mock(ok=True, json=lambda: {"ok": True})) as post:
-                send_alert(d, state, dry_run=True)
-                post.assert_not_called()
-                send_alert(d, state)
-                send_alert(d, state)
-                self.assertEqual(load_json(state, {})["level"], 2)
-                post.assert_called_once()
-                send_alert({**d, "level": 0, "freshBuyers": 3}, state)
-                self.assertEqual(load_json(state, {})["level"], 2)
+    def test_wechat_entry_removed(self):
+        import update
+        self.assertFalse(hasattr(update, 'send_alert'))
 
 
 if __name__ == "__main__":

@@ -12,14 +12,10 @@ on:
     tags: ['codeall-watchdog-*']
   schedule:
     - cron: '5 * * * *'        # 每小时 :05（北京），巡检 + 按需补跑
-    - cron: '17 15 * * 1-5'    # 北京 23:17 检查点，汇总推送
-    - cron: '35 0 * * 1-6'     # 北京 08:35 检查点，汇总推送
+    - cron: '17 15 * * 1-5'    # 北京 23:17 检查点，仅补跑
+    - cron: '35 0 * * 1-6'     # 北京 08:35 检查点，仅补跑
   workflow_dispatch:
     inputs:
-      notify:
-        description: 无论是否检查点都推送结果
-        type: boolean
-        default: true
       force:
         description: 忽略补跑时间窗，立即叫醒
         type: boolean
@@ -50,8 +46,7 @@ jobs:
       - name: Scan published data ages and refill behind jobs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          NOTIFY: ${{ (github.event_name == 'workflow_dispatch' && inputs.notify) || github.event.schedule == '17 15 * * 1-5' || github.event.schedule == '35 0 * * 1-6' }}
+          CHECKPOINT: ${{ github.event.schedule == '17 15 * * 1-5' || github.event.schedule == '35 0 * * 1-6' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
           DRY_RUN: ${{ startsWith(github.ref_name, 'codeall-watchdog-verify-') }}
         run: node scripts/market-watchdog.mjs

@@ -31,6 +31,11 @@ jobs:
           [[ "$stamp" == "$(date +%Y%m%d)"* ]] || exit 0
           tag="refs/tags/pulse-am-notified-$day"
           if git ls-remote --exit-code origin "$tag" >/dev/null; then exit 0; fi
+          # 合并短暂延迟，复读主分支确认仍缺数据，每交易日最多一次。
+          sleep 90
+          git fetch --quiet --depth=1 origin main
+          latest=$(git show FETCH_HEAD:tools/market-pulse/data/am/latest.json | jq -er .date)
+          [[ "$latest" < "$day" && $(date +%H%M) < 1500 ]] || exit 0
           test -n "$PUSHPLUS_TOKEN"
           jq -n --arg token "$PUSHPLUS_TOKEN" --arg day "$day" '{token:$token,title:"资金面午盘未更新",content:($day+" 12:45 后仍未生成午盘快照，保留上次数据。")}' |
             curl -fsS --max-time 20 -H 'Content-Type: application/json' -d @- https://www.pushplus.plus/send | jq -e '.code == 200'

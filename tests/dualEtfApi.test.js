@@ -36,7 +36,7 @@ test('real admin authorization, settings version, paper order receipt, private a
   const authenticated=await req({op:'admin'},'GET',null,headers);
   assert.equal(authenticated.status,200);
   const current=authenticated.body;
-  assert.equal(current.config.mainNotify,true);
+  assert.equal(current.config.mainNotify,false);
   assert.equal(current.config.shadowNotify,false);
   assert.deepEqual(current.config.holdings,{});
   assert.equal((await req({op:'save'},'POST',{revision:0,config:current.config},{cookie:headers.cookie})).status,403);
@@ -71,8 +71,7 @@ test('real admin authorization, settings version, paper order receipt, private a
   assert.equal((await req({op:'status'})).body.records,undefined);
   const test1=await req({op:'test'},'POST',{id:'dual-notify-test'},headers);
   const test2=await req({op:'test'},'POST',{id:'dual-notify-test'},headers);
-  assert.equal(test1.body.result,'accepted');
-  assert.equal(test2.body.result,'duplicate');
-  assert.equal(sent.length,1);
-  assert.match(sent[0].title,/演练/);
+  assert.equal(test1.body.result,'retired');
+  assert.equal(test2.body.result,'retired');
+  assert.equal(sent.length,0);
 });

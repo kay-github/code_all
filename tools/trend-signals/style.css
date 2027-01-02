@@ -497,3 +497,14 @@ button { font: inherit; color: inherit; }
   .wave-lede { font-size: 14px; }
   .wave-section-head { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
+
+.wave-chart { display: block; width: 100%; fill: none; margin: 9px 0; }
+.wave-badge.emerging { color: var(--amber); background: var(--amber-soft); }
+.wave-badge.broken { color: var(--red, #d45151); }
+.wave-ma20 dd, .wave-audit tr:last-child td { color: var(--accent); }
+.wave-ma60 dd { color: var(--amber); }
+.wave-audit { overflow-x: auto; margin: 15px 0; }
+.wave-audit table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.wave-audit :is(th, td) { padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: right; }
+.wave-audit :is(th, td):first-child { text-align: left; }
+.wave-audit tr:last-child td { background: var(--accent-soft); font-weight: 600; }

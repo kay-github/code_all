@@ -2,11 +2,6 @@ name: Dual ETF strategy
 on:
   # 已归档，仅保留手动运行和历史数据。
   workflow_dispatch:
-    inputs:
-      test_alert:
-        description: 发送一次标明演练的微信提醒
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -22,14 +17,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q -r apps/dual-etf/requirements.txt
-      - name: Publish strategy state and validate notifications
+      - name: Publish strategy state only
         env:
           MONITOR_SECRET: ${{ secrets.MONITOR_SECRET }}
-          TEST_ALERT: ${{ inputs.test_alert }}
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_REF_NAME" == codeall-dual-etf-verify-* || "$TEST_ALERT" == "true" ]]; then
-            python apps/dual-etf/run.py --verify-id "dual-etf-$GITHUB_RUN_ID"
-          else
-            python apps/dual-etf/run.py
-          fi
+        run: python apps/dual-etf/run.py

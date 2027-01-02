@@ -6,28 +6,26 @@
  *   - 只判断“已发布的数据是否落后于应更新交易日”，不重算行情。
  *   - 落后就通过 workflow_dispatch 叫醒对应任务，幂等由各任务自己的 expected 闸门保证。
  *   - 不向仓库提交任何文件，避免日常巡检触发整站部署；报告只上传为 Actions 产物。
- *   - 23 点、次日 8 点两个检查点推送 Pushplus；其余时段只在日志里记录。
+ *   - 仅写任务报告，保留检查点补跑。
  *
  * 用法：
  *   node scripts/market-watchdog.mjs            # 巡检，必要时补跑
  *   node scripts/market-watchdog.mjs --dry-run  # 只巡检，不补跑、不推送
- *   node scripts/market-watchdog.mjs --force    # 忽略时间窗，立即巡检并推送
+ *   node scripts/market-watchdog.mjs --force    # 忽略时间窗，立即巡检
  */
 
-import { appendFile, writeFile } from 'node:fs/promises';
+import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const BASE = (process.env.MARKET_BASE || 'https://1.688680.xyz').replace(/\/$/, '');
 const REPO = process.env.GITHUB_REPOSITORY || 'kay-github/code_all';
 const TOKEN = process.env.GITHUB_TOKEN || '';
-const PUSHPLUS = process.env.PUSHPLUS_TOKEN || '';
 const REPORT = 'market-watchdog-report.json';
 
 const argv = new Set(process.argv.slice(2));
 const DRY_RUN = argv.has('--dry-run') || process.env.DRY_RUN === 'true' || !TOKEN;
-// FORCE 只负责“越过补跑时间窗”，NOTIFY 只负责“这一轮一定要推送”，两者互不代偿。
 const FORCE = argv.has('--force') || process.env.FORCE === 'true';
-const NOTIFY = argv.has('--notify') || process.env.NOTIFY === 'true';
+
 
 const DAY = 86_400_000;
 const clock = new Intl.DateTimeFormat('sv-SE', {
@@ -41,9 +39,11 @@ function beijing(now = new Date()) {
 
 const shiftDay = (date, days) => new Date(Date.parse(date + 'T00:00:00Z') + days * DAY).toISOString().slice(0, 10);
 
+const closures = new Set(JSON.parse(await readFile(new URL('../tools/trend-signals/data/exchange-closures.json', import.meta.url), 'utf8')));
+
 function isWorkday(date) {
   const day = new Date(date + 'T00:00:00Z').getUTCDay();
-  return day !== 0 && day !== 6;
+  return day !== 0 && day !== 6 && !closures.has(date);
 }
 
 function previousWorkday(from) {
@@ -358,16 +358,11 @@ function classify({ expected, asOf, ready, readyOn = expected, now, force = fals
   return due ? 'stale' : 'pending_source';
 }
 
-function shouldNotify(problems, checkpoint, dryRun) {
-  return checkpoint && !dryRun && problems.length > 0;
-}
-
 async function main() {
   const now = new Date();
   const { day, time, minutes } = beijing(now);
   const expected = marketExpected(now);
-  // Use the actual scheduled event. A delayed hourly run must not send a second digest.
-  const checkpoint = NOTIFY;
+  const checkpoint = process.env.CHECKPOINT === 'true';
   const rows = [];
   const dispatched = new Set();
   const errors = [];
@@ -508,40 +503,6 @@ async function main() {
     }
   }
 
-  if (shouldNotify(problems, checkpoint, DRY_RUN)) {
-    if (!PUSHPLUS) {
-      // 缺 token 时不能静默：至少让运行页和日志都能看到
-      console.log('::warning::PUSHPLUS_TOKEN 未配置，本次检查点未能推送');
-    } else {
-      const lines = problems.map(row => `${row.label}：${row.asOf || '缺失'} → 应为 ${row.expected}${row.key === 'national-team' && row.state === 'missing' ? ' · ' + row.note : ''}${row.action === 'dispatched' ? '（已叫醒补跑）' : ''}`);
-      const content = [
-        `<h3>行情数据检查点 ${day} ${time.slice(0, 5)}</h3>`,
-        `<p>应更新交易日 ${expected}，${report.current}/${report.total} 个任务已是最新。</p>`,
-        '<ul>' + lines.map(line => `<li>${line}</li>`).join('') + '</ul>',
-        '<p>详情见 Actions 产物 market-watchdog-log。</p>',
-      ].join('');
-      try {
-        const response = await fetch('https://www.pushplus.plus/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            token: PUSHPLUS,
-            title: `行情数据 ${problems.length} 项未达标 · ${day}`,
-            content,
-            template: 'html',
-          }),
-          signal: AbortSignal.timeout(15_000),
-        });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const result = await response.json();
-        if (Number(result.code) !== 200) throw new Error('Pushplus code ' + result.code);
-        console.log('Pushplus 已推送');
-      } catch (error) {
-        console.error('Pushplus 推送失败：' + error.message);
-      }
-    }
-  }
-
   // 巡检自身失败（站点不可达等）要在 Actions 里变红，不能被当成正常结束。
   if (errors.length && (rows.every(row => row.state === 'unavailable') ||
       rows.some(row => row.action === 'dispatch-failed'))) {
@@ -557,4 +518,4 @@ if (entry) {
   });
 }
 
-export { JOBS, shouldNotify, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

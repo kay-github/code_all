@@ -1,4 +1,4 @@
-"""Build the daily optical watch snapshot and publish threshold-change alerts."""
+"""Build the daily optical watch snapshot."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -206,55 +206,11 @@ def build(as_of, destination, price_end=None):
     return snapshot
 
 
-def send_alert(snapshot, state_path, dry_run=False):
-    level = snapshot["level"]
-    if level is None:
-        print("Alert skipped: incomplete data.")
-        return
-    old = load_json(state_path, {})
-    previous = old.get("level", 1)
-    day = snapshot["market"]["date"]
-    if level == previous:
-        return
-    # Avoid lowering the baseline on a partial source refresh.
-    if level < previous and (snapshot["freshFinance"] < len(CODES) or snapshot["freshBuyers"] < len(BUYERS)):
-        return
-    alert = level >= 2 and level > previous
-    title = f"光通信周期观察 · {LABELS[level]}"
-    if dry_run:
-        if alert:
-            print(f"[dry-run] {title} ({day})")
-        return
-    if alert:
-        secret = os.environ.get("MONITOR_SECRET")
-        if not secret:
-            raise RuntimeError("MONITOR_SECRET missing")
-        reasons = "".join(f"<li>{escape(reason)}</li>" for reason in snapshot["reasons"])
-        content = f'<p>行情 {day}｜研究更新 {snapshot["asOf"]}</p><ul>{reasons}</ul><p><a href="{SITE}">查看财报、公告与走势</a></p>'
-        response = requests.post("https://1.688680.xyz/api/top-radar?action=notify",
-                                 headers={"Authorization": f"Bearer {secret}"},
-                                 json={"title": title, "content": content}, timeout=18)
-        if not response.ok or not response.json().get("ok"):
-            raise RuntimeError(f"notification endpoint returned HTTP {response.status_code}")
-        print("PushPlus accepted the alert.")
-    atomic_json(state_path, {"level": level, "date": day})
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", type=date.fromisoformat)
     parser.add_argument("--destination", type=Path, default=DATA / "latest.json")
-    parser.add_argument("--notify", action="store_true")
-    parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    if args.as_of and args.notify and not args.dry_run:
-        parser.error("historical snapshots cannot send notifications")
-    if args.notify:
-        snapshot = load_json(args.destination, {})
-        if snapshot.get("asOf") != today().isoformat() and not args.dry_run:
-            parser.error("refusing to notify from a snapshot that was not collected today")
-        send_alert(snapshot, DATA / "alert-state.json", args.dry_run)
-        return
     now = datetime.now(ZoneInfo("Asia/Shanghai"))
     as_of = args.as_of or now.date()
     price_end = as_of - timedelta(days=1) if not args.as_of and now.hour < 15 else as_of

@@ -59,7 +59,7 @@
 | 页面 | 路径 | 主要数据 | 现状（2026-12-01） |
 | --- | --- | --- | --- |
 | 趋势买卖点 | `/trend` | 指数/ETF 日线、信号 | 页面数据日 12-01；`signals.json` 含 12-01；默认创业板、持有视角 |
-| 主升浪发现器 | `/wave` | 17 只 ETF 日线 | P0 已加腾讯备用源（qfq→不复权）与 `expected` 闸门；待线上验证 |
+| 主升浪发现器 | `/wave` | 17 只 ETF 日线 | P0 交易日校验、东财与腾讯双源、最近 60 日连续性检查，主升浪仅收盘确认合并发送 |
 | A股板块轮动 | `/tools/sector-rotation/` | 行业日线 100 日 | `asOf=11-30`，12-01 05:39 生成 |
 | 资金面 | `/pulse` | 指数、情绪、资金 | 收盘版 11-30 20:45；午盘 12-01 |
 | 资金面历史 | `/pulse/history` | pulse 归档 | 已收录 12-01 |
@@ -334,3 +334,9 @@ Windows 计划任务 `CodeAll-Market-Watchdog` 复用 ETF 兜底的 Ubuntu-22.04
 - 幂等与失败：与上一版快照逐份额比对，事件按 id 去重；同一天重跑覆盖当日历史；单只失败沿用上一版并写 `status=partial`，失败超过 4 只整轮中止不写文件并让 workflow 变红。
 - 口径：变化分「重大 / 一般 / 线索」；重大 = 恢复申购、暂停申购、取消限购、新增限购、上调 ≥10 倍或 ≥5 倍且新额 ≥100 元/日、下调至 ≤10% 或 ≤20% 且原额 ≥100 元/日。
 - 新增份额：`python tools/qdii-quota/build_pool.py --check` 检查差异，`build_pool.py` 重建监测池。详见 [工具说明](../tools/qdii-quota/README.md)。该线沿用仓库 JSON 提交 + Vercel 自动部署模式（同逃顶/产业温度计）。
+
+### 2027-01-02 通知调整
+
+market-watchdog 只做巡检、补跑与上传报告，检查点保留。行业热度、光通信周期、指数趋势、双创 ETF 不发微信，投资目标仅保留模拟检查。午盘快照缺失后延迟 90 秒复查主分支。
+
+主升浪沿用 main-wave-daily，初步转强只在网页展示，当日放量确认合并发送。交易所休市日期由 tools/trend-signals/data/exchange-closures.json 共享，2027 年依据[上交所公告](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20261224_10842072.shtml)。历史复盘使用 python tools/trend-signals/validate_wave.py 本地缓存目录 --download，日线缓存留在仓库外，固定截止 2026-12-31。备用源可用天数会随时间变化，复核时核对 main-wave-audit.json 的 inputs。
