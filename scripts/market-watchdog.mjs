@@ -14,7 +14,7 @@
  *   node scripts/market-watchdog.mjs --force    # 忽略时间窗，立即巡检
  */
 
-import { appendFile, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const BASE = (process.env.MARKET_BASE || 'https://1.688680.xyz').replace(/\/$/, '');
@@ -39,7 +39,16 @@ function beijing(now = new Date()) {
 
 const shiftDay = (date, days) => new Date(Date.parse(date + 'T00:00:00Z') + days * DAY).toISOString().slice(0, 10);
 
-const closures = new Set(JSON.parse(await readFile(new URL('../tools/trend-signals/data/exchange-closures.json', import.meta.url), 'utf8')));
+// server-market-watchdog.sh extracts this single file as scan.mjs.
+// Keep the standalone copy in sync with exchange-closures.json via the test.
+const closures = new Set([
+  '2027-01-01', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08',
+  '2027-02-09', '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
+  '2027-04-03', '2027-04-04', '2027-04-05', '2027-05-01', '2027-05-02',
+  '2027-05-03', '2027-05-04', '2027-05-05', '2027-06-09', '2027-09-15',
+  '2027-10-01', '2027-10-02', '2027-10-03', '2027-10-04', '2027-10-05',
+  '2027-10-06', '2027-10-07',
+]);
 
 function isWorkday(date) {
   const day = new Date(date + 'T00:00:00Z').getUTCDay();
@@ -518,4 +527,4 @@ if (entry) {
   });
 }
 
-export { JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };
+export { closures, JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay, topRadarDate };

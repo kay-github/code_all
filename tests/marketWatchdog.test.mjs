@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
+  closures, JOBS, dispatchHold, etfModel, etfStageDate, etfGapNote, verifiedEtfDate, beijing, classify, completedThrough, intradayWindow, jobTiming, marketExpected, previousWorkday, shiftDay,
 } from '../scripts/market-watchdog.mjs';
 
 test('重复补跑只对近期失败退避，强制补跑可越过冷却，运行中不重复触发', () => {
@@ -305,6 +305,7 @@ test('周五两融到周一午前再催，国家队正式份额仍按周六检�
 });
 
 test('2027 年交易所休市期间沿用最近收盘日', () => {
+  assert.deepEqual([...closures], JSON.parse(readFileSync(new URL('../tools/trend-signals/data/exchange-closures.json', import.meta.url), 'utf8')));
   assert.equal(previousWorkday('2027-01-01'), '2026-12-31');
   assert.equal(previousWorkday('2027-02-14'), '2027-02-04');
   assert.equal(previousWorkday('2027-02-15'), '2027-02-15');
