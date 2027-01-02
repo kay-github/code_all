@@ -44,7 +44,7 @@ test('云端失败时立即展示默认入口，短期内不重复请求，仍�
       fetch:async()=>{requests++; return {ok:false,status:503};},addEventListener(){}});
     context.window=context;
     for(const src of scripts) await vm.runInContext(src,context);
-    assert.equal(node('tool-count').textContent, '13 个');
+    assert.equal(node('tool-count').textContent, '14 个');
     assert.ok(node('tools').children.length > 0);
     node('tool-search').value='国家队';
     node('tool-search').events.input();

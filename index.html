@@ -772,7 +772,7 @@ button:focus-visible {
   <main id="workspace-main" class="workspace-main">
     <section id="home" class="page" aria-labelledby="site-title">
       <header class="header">
-        <p class="eyebrow">自建工具 <span id="tool-count">13 个</span></p>
+        <p class="eyebrow">自建工具 <span id="tool-count">14 个</span></p>
         <h1 id="site-title" class="title">大杂烩工具站</h1>
         <p class="subtitle">行情看板、研究工具、持仓记账，按用途分组。</p>
         <div class="tool-search" role="search">
@@ -812,7 +812,8 @@ button:focus-visible {
       { id: 'marketPulse', category: '盯盘与资金', name: '资金面盘面说明', description: '午盘与收盘资金面复盘', badge: '11:30 / 15:00', url: '/pulse', icon: '盘', color: 'board', tone: 'cyan', kicker: '资金面', visible: true, image: '', newTab: false },
       { id: 'sectorRotation', category: '盯盘与资金', name: 'A股板块轮动', description: '行业ETF轮动信号与前瞻对照', badge: '收盘后', url: '/tools/sector-rotation/', icon: '轮', color: 'board', tone: 'indigo', kicker: '板块信号', visible: true, image: '', newTab: false },
       { id: 'trendSignals', category: '盯盘与资金', name: '趋势买卖点', description: '核心指数趋势买卖点与回测', badge: '每日 15:35', url: '/trend', icon: '势', color: 'board', tone: 'amber', kicker: '趋势信号', visible: true, image: '', newTab: false },
-      { id: 'waveDiscovery', category: '盯盘与资金', name: '主升浪发现器', description: '行业 ETF 主升浪早期线索', badge: '每日 15:35', url: '/wave', icon: '升', color: 'board', tone: 'rose', kicker: '主升浪', visible: true, image: '', newTab: false },
+      { id: 'waveDiscovery', category: '盯盘与资金', name: '主升浪发现器', description: '行业 ETF 启动预警与放量确认', badge: '交易日收盘后', url: '/wave', icon: '升', color: 'board', tone: 'rose', kicker: '主升浪', visible: true, image: '', newTab: false },
+      { id: 'tTrade', category: '盯盘与资金', name: '做T降本助手', description: '新易盛右侧做T信号与回测', badge: '盘中每5分钟', url: '/zuot', icon: 'T', color: 'board', tone: 'violet', kicker: '做T降本', visible: true, image: '', newTab: false },
       { id: 'marketPulseHistory', category: '盯盘与资金', name: '资金面历史档案', description: '按日回看午盘与收盘归档', badge: '每日归档', url: '/pulse/history', icon: '档', color: 'board', tone: 'violet', kicker: '历史', visible: false, image: '', newTab: false },
       { id: 'gjd', category: '盯盘与资金', name: '国家队ETF追踪', description: '汇金 ETF 申赎与托底进度', badge: '次日更新', url: '/tools/national-team-etf/', icon: '国', color: 'board', tone: 'blue', kicker: '托底', visible: true, pinned: true, image: '', newTab: false },
       { id: 'fundRecovery', category: '盯盘与资金', name: '光模块双龙仓位回补', description: '根据净值与定报观察双龙回补线索，区分收益关联和已披露持仓。', badge: '手动更新', url: '/tools/fund-dragon-recovery/', icon: '仓', color: 'board', tone: 'indigo', kicker: '机构仓位', visible: true, image: '', newTab: false },
@@ -978,6 +979,7 @@ button:focus-visible {
     cycleMirror: '/mirror',
     trendSignals: '/trend',
     waveDiscovery: '/wave',
+    tTrade: '/zuot',
   };
   const aliases = new Map([['/txdp/', 'optical'], ['/jjhc/', 'fundRecovery'], ['/taoding', 'taoding'], ['/taoding/', 'taoding'], ['/pulse', 'marketPulse'], ['/pulse/', 'marketPulse'], ['/pulse/history', 'marketPulseHistory'], ['/pulse/history/', 'marketPulseHistory'], ['/mirror', 'cycleMirror'], ['/mirror/', 'cycleMirror'], ['/industry-heat', 'industryHeat'], ['/industry-heat/', 'industryHeat'], ['/cycle-mirror', 'cycleMirror'], ['/cycle-mirror/', 'cycleMirror'], ['/trend/', 'trendSignals'], ['/trends', 'trendSignals'], ['/trends/', 'trendSignals'], ['/wave', 'waveDiscovery'], ['/wave/', 'waveDiscovery'], ['/main-wave', 'waveDiscovery'], ['/main-wave/', 'waveDiscovery']]);
   const normalizedPath = path => path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
